@@ -6,6 +6,10 @@ extends Resource
 ## Where the tables come from, and how far to trust them.
 @export_multiline var source: String = ""
 @export var mobs: Dictionary[int, MobDropsData] = { }
+## Items every mob can drop on top of its own rows, bosses and mobs without a table of their own included: what
+## live CW hands out for some of its events. Written from docs/roadmap/data/drops/global_drops.tsv, and empty
+## outside an event; the reactors and Steal leave them out.
+@export var global_items: Array[DropEntryData] = []
 ## What each reactor template drops when it breaks (its id in [member MobDropsData.mob_id]).
 @export var reactors: Dictionary[int, MobDropsData] = { }
 

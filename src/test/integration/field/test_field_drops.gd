@@ -1,5 +1,6 @@
 ## Drops on the ground (server_field.gd, server_drop.gd): mob loot (seeded GameServer.random),
-## quest-item drops, owner rules, pickups, meso and item drops from the inventory, and expiry.
+## quest-item drops, the table's global drops, owner rules, pickups, meso and item drops from the inventory, and
+## expiry.
 extends "res://test/fixtures/cw_test.gd"
 
 const Helpers = preload("res://test/integration/field/field_helpers.gd")
@@ -30,11 +31,60 @@ func _only_drop(session: ClientSession) -> ServerDrop:
 	return session.field.drops.values()[0]
 
 
+## Gives the harness's drop table the global drops [param entries], on a copy of it: the loaded table, which every
+## other test shares, is left alone.
+func _set_global_drops(entries: Array[DropEntryData]) -> void:
+	var table: DropTableData = harness.server.drop_table.duplicate()
+	table.global_items = entries
+	harness.server.drop_table = table
+
+
+## A global drop row of [param item_id] that always drops.
+func _global_row(item_id: int) -> DropEntryData:
+	var entry := DropEntryData.new()
+	entry.item_id = item_id
+	entry.chance = 1.0
+	return entry
+
+
 func test_quest_item_does_not_drop_without_the_quest() -> void:
 	var session: ClientSession = harness.join("Plain", Helpers.MUSHROOM_EAST)
 	var replies: Array[Dictionary] = Helpers.kill(harness, session, Helpers.first_mob(session))
 	assert_eq(Harness.with_op(replies, Packet.DROP_ENTER_FIELD).size(), 0)
 	assert_true(session.field.drops.is_empty())
+
+
+## A global drop falls from a mob that has no such row of its own (this one drops only a quest item), for the
+## killer like any other drop.
+func test_a_global_drop_falls_from_every_mob() -> void:
+	_set_global_drops([_global_row(RED_POTION)] as Array[DropEntryData])
+	var session: ClientSession = harness.join("Lucky", Helpers.MUSHROOM_EAST)
+	var mob: ServerMob = Helpers.first_mob(session)
+	Helpers.kill(harness, session, mob)
+	var drop: ServerDrop = _only_drop(session)
+	assert_eq(drop.item_id, RED_POTION)
+	assert_eq(drop.source_id, mob.id)
+	assert_eq(drop.owner_id, session.character.id, "the killer's, as its own rows would be")
+
+
+## A mob with no drop table at all still drops the global rows.
+func test_a_global_drop_falls_from_a_mob_without_a_table() -> void:
+	var table: DropTableData = harness.server.drop_table.duplicate()
+	table.mobs = { }
+	table.global_items = [_global_row(RED_POTION)] as Array[DropEntryData]
+	harness.server.drop_table = table
+	var session: ClientSession = harness.join("Hunter", Helpers.MUSHROOM_EAST)
+	Helpers.kill(harness, session, Helpers.first_mob(session))
+	assert_eq(_only_drop(session).item_id, RED_POTION)
+
+
+## A global row follows the same item rules its own rows do: a quest item still drops only for a character whose
+## quest needs it ([method ServerField._can_drop_for]).
+func test_a_global_quest_item_waits_for_the_quest() -> void:
+	_set_global_drops([_global_row(Helpers.TUTORIAL_DROP)] as Array[DropEntryData])
+	var session: ClientSession = harness.join("Plain", Helpers.MUSHROOM_EAST)
+	Helpers.kill(harness, session, Helpers.first_mob(session))
+	assert_true(session.field.drops.is_empty(), "nobody wants it")
 
 
 func test_quest_item_drops_for_its_quest_owner() -> void:

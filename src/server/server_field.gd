@@ -1211,16 +1211,17 @@ static func get_meso_drop(level: int, random: RandomNumberGenerator) -> int:
 ## Quest items drop only for an owner whose started quest still needs them, and a one-of-a-kind ("only") item not
 ## when the owner already holds it (drops.md 27).
 func drop_loot(mob: ServerMob, owner: ServerCharacter, delay_ms: int) -> void:
-	var table: MobDropsData = _server.drop_table.get_drops(mob.data.id) if _server.drop_table != null else null
-	if table == null:
+	var tables: DropTableData = _server.drop_table
+	if tables == null:
 		return
+	var table: MobDropsData = tables.get_drops(mob.data.id)
 	# [item id, mesos, count] per drop.
 	var loot: Array[Array] = []
 	# An admin's switches: drop chances times its drop rate, mesos times its meso rate, or everything at once
 	# (rows without a rate included; quest items still only while needed).
 	var dev: DevSettings = owner.dev if owner != null else DevSettings.new()
 	if (
-		table.meso_max > 0
+		table != null and table.meso_max > 0
 		and (dev.drop_all or table.meso_chance > 0.0 and _server.random.randf() < table.meso_chance * dev.drop_rate)
 	):
 		var mesos: int = (
@@ -1229,15 +1230,25 @@ func drop_loot(mob: ServerMob, owner: ServerCharacter, delay_ms: int) -> void:
 			else get_meso_drop(int(mob.data.get_info("level", 1)), _server.random)
 		)
 		loot.append([0, maxi(roundi(mesos * dev.meso_rate), 1), 0])
-	for entry: DropEntryData in table.items:
-		if not _can_drop_for(entry.item_id, owner):
-			continue
-		if dev.drop_all or entry.chance > 0.0 and _server.random.randf() < entry.chance * dev.drop_rate:
-			loot.append([entry.item_id, 0, _server.random.randi_range(entry.min_count, entry.max_count)])
+	# The mob's own rows, then the global ones: a mob with no table of its own still drops those.
+	if table != null:
+		for entry: DropEntryData in table.items:
+			_roll_drop(entry, owner, dev, loot)
+	for entry: DropEntryData in tables.global_items:
+		_roll_drop(entry, owner, dev, loot)
 	for index: int in loot.size():
 		@warning_ignore("integer_division")
 		var offset: int = DROP_SPACING * ((index + 1) / 2) * (1 if index % 2 == 1 else -1)
 		_drop_from_mob(mob, owner, loot[index], offset, delay_ms)
+
+
+## Rolls drop row [param entry] for [param owner] and appends what it gives ([item id, mesos, count]) to
+## [param loot]: nothing for a row without a rate (unless drop-everything is on) or an item the owner can't have.
+func _roll_drop(entry: DropEntryData, owner: ServerCharacter, dev: DevSettings, loot: Array[Array]) -> void:
+	if not _can_drop_for(entry.item_id, owner):
+		return
+	if dev.drop_all or entry.chance > 0.0 and _server.random.randf() < entry.chance * dev.drop_rate:
+		loot.append([entry.item_id, 0, _server.random.randi_range(entry.min_count, entry.max_count)])
 
 
 ## Lets one drop ([item id, mesos, count]) fall from [param mob] for [param owner], [param offset] px from it, landing

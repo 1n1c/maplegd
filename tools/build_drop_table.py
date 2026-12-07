@@ -25,6 +25,9 @@ OUTPUT = os.path.join(HERE, "..", "src", "server", "data", "drop_table_cw.tres")
 REMOVED_FILE = "removed_drops.tsv"
 # Values edited by hand (kind, owner_id, item_id, field, value, owner, item, edited), applied over the built ones.
 EDITED_FILE = "edited_drops.tsv"
+# The items every mob drops on top of its own rows (item_id, chance, min_count, max_count, note), as live CW hands
+# out for some of its events. No rows means no global drops, and the table is built as it was before.
+GLOBAL_FILE = "global_drops.tsv"
 # The fields edited_drops.tsv may set: an item's, and the mesos' (item id 0).
 ITEM_FIELDS = {"chance": float, "min_count": int, "max_count": int, "observed": bool}
 MESO_FIELDS = ("meso_chance", "meso_min", "meso_max")
@@ -245,30 +248,52 @@ def build_reactors():
     return mesos, items
 
 
+def read_global():
+    """The global drop rows (``GLOBAL_FILE``), as DropEntryData fields; empty when the file has no rows."""
+    entries = []
+    for row in read_tsv(GLOBAL_FILE):
+        item_id = number(row["item_id"], int)
+        if not item_id:
+            continue
+        entries.append({
+            "item_id": item_id,
+            "chance": number(row["chance"]),
+            "min_count": number(row["min_count"], int, 1),
+            "max_count": number(row["max_count"], int, 1),
+        })
+    return entries
+
+
+def write_entries(lines, rng, entry_script, entries):
+    """Appends ``entries`` as DropEntryData sub-resources to ``lines``; returns their resource ids."""
+    entry_ids = []
+    for entry in entries:
+        entry_id = resource_id(rng)
+        entry_ids.append(entry_id)
+        lines += [f'[sub_resource type="Resource" id="{entry_id}"]', f'script = ExtResource("{entry_script}")']
+        for key, value in entry.items():
+            if isinstance(value, bool):
+                if value:
+                    lines.append(f"{key} = true")
+            elif isinstance(value, float):
+                if value:
+                    lines.append(f"{key} = {gd_float(value)}")
+            elif isinstance(value, str):
+                if value:
+                    lines.append(f'{key} = "{value}"')
+            elif value or key == "item_id":
+                if not (key in ("min_count", "max_count") and value == 1):
+                    lines.append(f"{key} = {value}")
+        lines.append("")
+    return entry_ids
+
+
 def write_group(lines, rng, scripts, ids, mesos, items, reactor=False):
     """Appends the sub-resources of ``ids`` (mobs or reactors) to ``lines``; returns id → resource id."""
     entry_script, mob_script = scripts
     refs = {}
     for group_id in ids:
-        entry_ids = []
-        for entry in items.get(group_id, []):
-            entry_id = resource_id(rng)
-            entry_ids.append(entry_id)
-            lines += [f'[sub_resource type="Resource" id="{entry_id}"]', f'script = ExtResource("{entry_script}")']
-            for key, value in entry.items():
-                if isinstance(value, bool):
-                    if value:
-                        lines.append(f"{key} = true")
-                elif isinstance(value, float):
-                    if value:
-                        lines.append(f"{key} = {gd_float(value)}")
-                elif isinstance(value, str):
-                    if value:
-                        lines.append(f'{key} = "{value}"')
-                elif value or key == "item_id":
-                    if not (key in ("min_count", "max_count") and value == 1):
-                        lines.append(f"{key} = {value}")
-            lines.append("")
+        entry_ids = write_entries(lines, rng, entry_script, items.get(group_id, []))
         ref = resource_id(rng)
         refs[group_id] = ref
         lines += [f'[sub_resource type="Resource" id="{ref}"]', f'script = ExtResource("{mob_script}")',
@@ -313,14 +338,21 @@ def main():
     mob_ids = write_group(lines, rng, (entry_script, mob_script), sorted(set(mesos) | set(items)), mesos, items)
     reactor_ids = write_group(lines, rng, (entry_script, mob_script),
                               sorted(set(reactor_mesos) | set(reactor_items)), reactor_mesos, reactor_items, True)
+    global_entries = read_global()
+    global_ids = write_entries(lines, rng, entry_script, global_entries)
     mobs = ",\n".join(f'{mob_id}: SubResource("{ref}")' for mob_id, ref in mob_ids.items())
     reactors = ",\n".join(f'{reactor_id}: SubResource("{ref}")' for reactor_id, ref in reactor_ids.items())
     lines += ["[resource]", f'script = ExtResource("{table_script}")', f'source = "{SOURCE_TEXT}"',
               f'mobs = Dictionary[int, ExtResource("{mob_script}")]({{\n{mobs}\n}})',
-              f'reactors = Dictionary[int, ExtResource("{mob_script}")]({{\n{reactors}\n}})', ""]
+              f'reactors = Dictionary[int, ExtResource("{mob_script}")]({{\n{reactors}\n}})']
+    if global_ids:
+        joined = ", ".join(f'SubResource("{entry_id}")' for entry_id in global_ids)
+        lines.append(f'global_items = Array[ExtResource("{entry_script}")]([{joined}])')
+    lines.append("")
     with open(OUTPUT, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines))
-    print(f"{len(mob_ids)} mobs, {sum(len(v) for v in items.values())} item rows, {len(reactor_ids)} reactors "
+    print(f"{len(mob_ids)} mobs, {sum(len(v) for v in items.values())} item rows, {len(reactor_ids)} reactors, "
+          f"{len(global_entries)} global drops "
           f"({len(removed)} removed and {edited} values edited by hand) -> {OUTPUT}")
 
 
