@@ -319,9 +319,9 @@ script = ExtResource("1_st0gf")
 template_id = 22
 info = {
 "MADamage": 0,
-"MDDamage": 15,
+"MDDamage": 10,
 "PADamage": 131,
-"PDDamage": 15,
+"PDDamage": 20,
 "acc": 101,
 "bodyAttack": 1,
 "eva": 15,

@@ -270,7 +270,7 @@ script = ExtResource("1_noh64")
 template_id = 12
 info = {
 "MADamage": 0,
-"MDDamage": 30,
+"MDDamage": 15,
 "PADamage": 40,
 "PDDamage": 0,
 "acc": 69,

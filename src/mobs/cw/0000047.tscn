@@ -195,9 +195,9 @@ script = ExtResource("1_7fpft")
 template_id = 47
 info = {
 "MADamage": 311,
-"MDDamage": 50,
+"MDDamage": 20,
 "PADamage": 226,
-"PDDamage": 0,
+"PDDamage": 5,
 "acc": 146,
 "bodyAttack": 1,
 "elemAttr": "F2I2H3",

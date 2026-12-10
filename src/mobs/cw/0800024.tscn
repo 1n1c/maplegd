@@ -246,7 +246,7 @@ info = {
 "bodyAttack": 1,
 "eva": 7,
 "exp": 49,
-"flySpeed": -50,
+"flySpeed": -62,
 "fs": 10.0,
 "hideName": 1,
 "level": 15,

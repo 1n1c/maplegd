@@ -309,9 +309,9 @@ script = ExtResource("1_afwnu")
 template_id = 37
 info = {
 "MADamage": 0,
-"MDDamage": 30,
+"MDDamage": 20,
 "PADamage": 237,
-"PDDamage": 0,
+"PDDamage": 10,
 "acc": 120,
 "bodyAttack": 1,
 "elemAttr": "I2F3",

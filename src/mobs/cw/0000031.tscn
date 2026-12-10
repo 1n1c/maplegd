@@ -309,9 +309,9 @@ script = ExtResource("1_qolyo")
 template_id = 31
 info = {
 "MADamage": 0,
-"MDDamage": 0,
+"MDDamage": 10,
 "PADamage": 202,
-"PDDamage": 30,
+"PDDamage": 20,
 "acc": 112,
 "bodyAttack": 1,
 "elemAttr": "S2",

@@ -339,7 +339,7 @@ script = ExtResource("1_ppp2h")
 template_id = 7
 info = {
 "MADamage": 0,
-"MDDamage": 20,
+"MDDamage": 5,
 "PADamage": 13,
 "PDDamage": 10,
 "acc": 53,

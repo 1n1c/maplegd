@@ -266,7 +266,7 @@ script = ExtResource("1_ly5mx")
 template_id = 13
 info = {
 "MADamage": 0,
-"MDDamage": 30,
+"MDDamage": 20,
 "PADamage": 54,
 "PDDamage": 0,
 "acc": 79,

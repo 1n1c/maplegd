@@ -307,9 +307,9 @@ script = ExtResource("1_ehbn3")
 template_id = 44
 info = {
 "MADamage": 0,
-"MDDamage": 15,
+"MDDamage": 10,
 "PADamage": 257,
-"PDDamage": 15,
+"PDDamage": 10,
 "acc": 128,
 "bodyAttack": 1,
 "elemAttr": "L3",
@@ -317,7 +317,7 @@ info = {
 "exp": 127,
 "fs": 10.0,
 "level": 49,
-"maxHP": 2899,
+"maxHP": 2657,
 "maxMP": 50,
 "pushed": 225,
 "speed": 30,

@@ -293,7 +293,7 @@ script = ExtResource("1_cou3q")
 template_id = 16
 info = {
 "MADamage": 0,
-"MDDamage": 20,
+"MDDamage": 10,
 "PADamage": 89,
 "PDDamage": 10,
 "acc": 85,
