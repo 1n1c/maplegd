@@ -128,9 +128,9 @@ mouse_filter = 2
 
 [node name="password" type="TextureRect" parent="Omok" unique_id=472229687]
 layout_mode = 0
-offset_left = 60.0
+offset_left = 64.0
 offset_top = 117.0
-offset_right = 60.0
+offset_right = 64.0
 offset_bottom = 117.0
 mouse_filter = 2
 
@@ -247,9 +247,9 @@ mouse_filter = 2
 
 [node name="password" type="TextureRect" parent="MatchCards" unique_id=1098092017]
 layout_mode = 0
-offset_left = 60.0
+offset_left = 64.0
 offset_top = 144.0
-offset_right = 60.0
+offset_right = 64.0
 offset_bottom = 144.0
 mouse_filter = 2
 
@@ -279,7 +279,7 @@ anchors_preset = 0
 offset_left = 170.0
 offset_top = 83.0
 offset_right = 245.0
-offset_bottom = 100.0
+offset_bottom = 101.0
 script = ExtResource("7_wo2p2")
 centered = true
 

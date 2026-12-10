@@ -154,3 +154,20 @@ func _answers_with_enter_held_for(held_ms: int) -> Array:
 	Input.flush_buffered_events()
 	await wait_process_frames(1)
 	return answers
+
+## The Match Cards create popup: its layout, including the board combo Omok has no equal of, and the two art
+## pairs the private check box switches in opposite directions - the password box takes the "disabled" art of
+## the pair while the label beside it takes the "enabled" one.
+func test_minigame_create_match_cards() -> void:
+	var dialog: MinigameCreateDialog = MinigameCreateDialog.ask(MiniRoomPackets.MATCH_CARDS)
+	await _pin("minigame_create_match_cards", dialog)
+	var holder: Node = dialog.get_node(MinigameCreateDialog.KIND_NODES[MiniRoomPackets.MATCH_CARDS])
+	var layout: UiLayoutData = Assets.ui_layout(MinigameCreateDialog.UI_NAME)
+	var box: TextureRect = holder.get_node(^"textinput")
+	var label: TextureRect = holder.get_node(^"password")
+	assert_eq(box.texture, layout.get_canvas("Popup/textinput_enabled").texture, "a public room's password box")
+	assert_eq(label.texture, layout.get_canvas("Popup/password_disabled").texture, "a public room's label")
+	(holder.get_node(^"Check") as UiCheckBox).clicked.emit()
+	await wait_process_frames(1)
+	assert_eq(box.texture, layout.get_canvas("Popup/textinput_disabled").texture, "a private room's password box")
+	assert_eq(label.texture, layout.get_canvas("Popup/password_enabled").texture, "a private room's label")

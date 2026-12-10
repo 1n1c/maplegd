@@ -1,7 +1,8 @@
 ## The mini-game create popup (social.md "Mini games" 2; UI/Minigame.img/Popup, the labels baked in): Omok 266 × 181,
 ## Match Cards 266 × 208. The title edit at (24, 50) (219 / 218 × 15, 30 characters), the private check box at
 ## (60, 93) / (60, 120) enabling the password edit at (118, 113) / (118, 140) (128 × 15, 12 characters) over its
-## "textinput" / "password" art, Match Cards' board combo ("4 X 3", "5 X 4", "6 X 5") at (170, 83), OK / Cancel at
+## "textinput" art at (117, 112) / (117, 139) and its "password" art at (64, 117) / (64, 144), Match Cards' board
+## combo ("4 X 3", "5 X 4", "6 X 5") at (170, 83), 75 × 18, OK / Cancel at
 ## (160, 151) / (160, 178) and (210, …). The prompt "Enter the name of the room for the / minigame." (SP 1981; Arial
 ## 12 white, lines 15 px apart from (50, 19)), the private / public icon box at (16, check box y − 1) and OK disabled
 ## while the title is empty come from live screenshots. Trailing spaces are trimmed. Its scene
@@ -25,10 +26,12 @@ const LAYOUTS: Dictionary[int, Array] = {
 }
 const PASSWORD_SIZE := Vector2(128, 15)
 const COMBO_AT := Vector2(170, 83)
-const COMBO_SIZE := Vector2(75, 17)
+const COMBO_SIZE := Vector2(75, 18)
 const OK_X: float = 160.0
 const CANCEL_X: float = 210.0
 const PRIVACY_ICON_LEFT: float = 16.0
+## The "password" art's left, 4 px right of the check box it sits under.
+const PASSWORD_ART_LEFT: float = 64.0
 const PROMPT: Array[String] = ["Enter the name of the room for the", "minigame."]
 const PROMPT_AT := Vector2(50, 19)
 const PROMPT_PITCH: float = 15.0
@@ -92,7 +95,7 @@ static func _build_kind(layout: UiLayoutData, basic: UiLayoutData, each_kind: in
 	holder.add_child(icon)
 	for entry: Array in [
 		["Popup/textinput", password_at - Vector2(1, 1)],
-		["Popup/password", Vector2(check_at.x, password_at.y + 4)],
+		["Popup/password", Vector2(PASSWORD_ART_LEFT, password_at.y + 4)],
 	]:
 		var art := TextureRect.new()
 		art.name = str(entry[0]).get_file()
@@ -181,15 +184,18 @@ func _refresh_ok() -> void:
 		_ok.disabled = _title.text.strip_edges().is_empty()
 
 
-## The password edit and its art follow the check box, and the icon shows private or public.
+## The password edit and its art follow the check box, and the icon shows private or public. The two art pairs
+## are named for the look, not for the widget: a private room takes the box's "disabled" art and the label's
+## "enabled" one, so they switch in opposite directions off the one check box (social.md "Mini games" 2).
 func _refresh_privacy() -> void:
 	var layout: UiLayoutData = Assets.ui_layout(UI_NAME)
 	var on: bool = _check.checked
 	_password.editable = on
 	if not on:
 		_password.clear()
-	var suffix: String = "_enabled" if on else "_disabled"
 	for art: TextureRect in _password_art:
+		var private_art: bool = art.name == &"password"
+		var suffix: String = "_enabled" if on == private_art else "_disabled"
 		var canvas: SpriteData = layout.get_canvas("Popup/%s%s" % [art.name, suffix])
 		art.texture = canvas.texture if canvas != null else null
 	var icon: SpriteData = layout.get_canvas("Popup/icon_private" if on else "Popup/icon_public")

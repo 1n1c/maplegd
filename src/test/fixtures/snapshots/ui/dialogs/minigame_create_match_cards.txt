@@ -1,0 +1,16 @@
+"size 266x208
+0,0 266x208 texture res://assets_cw/ui/Minigame.png@1,422,266x208
+50,19 0x0 text 'Enter the name of the room for the' arial_12.fnt 12 #ffffff
+50,34 0x0 text 'minigame.' arial_12.fnt 12 #ffffff
+24,50 218x15 edit arial_12.fnt 12 #000000 max 30
+170,83 5x17 texture res://assets_cw/ui/Basic.png@473,325,5x17
+175,83 52x17 texture res://assets_cw/ui/Basic.png@471,346,5x17
+227,83 18x17 texture res://assets_cw/ui/Basic.png@136,366,18x17
+185,85 0x0 text '4 X 3' arial_12.fnt 12 #000000
+16,119 43x40 texture res://assets_cw/ui/Minigame.png@307,1228,43x40
+60,120 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
+117,139 130x17 texture res://assets_cw/ui/Minigame.png@856,1316,130x17
+118,140 128x15 edit arial_12.fnt 12 #000000 max 12 secret readonly
+64,144 49x7 texture res://assets_cw/ui/Minigame.png@735,1337,49x7
+160,178 47x18 texture_button res://assets_cw/ui/Basic.png@228,325,47x18 disabled
+210,178 47x18 texture_button res://assets_cw/ui/Basic.png@326,325,47x18 enabled"
