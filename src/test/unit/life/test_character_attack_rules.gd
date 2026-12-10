@@ -58,7 +58,8 @@ func test_roll_knockback_chance() -> void:
 
 
 ## Rush 5 (immune 1); a passed Power Knockback 2 (immune 1); process 1 rolls the weapon's chance
-## (immune mobs still draw); other skills 1 without a draw.
+## (immune mobs still draw), which since CW v3.0 is Power Knockback's own type, so a failed one still pushes as
+## the weapon does; other skills 1 without a draw.
 func test_skill_knockback_types() -> void:
 	var mob: MobData = Assets.mob(2)
 	var boss: MobData = Assets.mob(700000)
@@ -69,7 +70,7 @@ func test_skill_knockback_types() -> void:
 	var power_knockback: SkillData = Assets.skill(CharacterAttack.POWER_KNOCKBACK)
 	assert_eq(CharacterAttack.get_skill_knockback(power_knockback, always, mob, true, _random(1)), 2)
 	assert_eq(CharacterAttack.get_skill_knockback(power_knockback, always, boss, true, _random(1)), 1)
-	assert_eq(CharacterAttack.get_skill_knockback(power_knockback, always, mob, false, _random(1)), 1)
+	assert_eq(CharacterAttack.get_skill_knockback(power_knockback, always, mob, false, _random(1)), 2)
 	var power_strike: SkillData = Assets.skill(1001001)
 	assert_eq(CharacterAttack.get_skill_knockback(power_strike, always, mob, false, _random(1)), 2)
 	assert_eq(CharacterAttack.get_skill_knockback(power_strike, _pushing_weapon(0), mob, false, _random(1)), 1)

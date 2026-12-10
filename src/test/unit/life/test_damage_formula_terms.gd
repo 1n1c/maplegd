@@ -175,6 +175,32 @@ func test_bow_shot_uses_dexterity_then_strength() -> void:
 	assert_eq(row[4], 2.5)
 
 
+## A crossbow shoots harder than a bow or a claw (CW v3.0).
+func test_crossbow_shot_hits_harder_than_a_bow() -> void:
+	var stats: CharacterStats = _distinct_stats()
+	var shoot: int = DamageFormulas.ActionType.SHOOT
+	assert_eq(_formula_row(stats, WeaponAttack.WeaponType.CROSSBOW, shoot)[4], 2.7)
+	assert_eq(_formula_row(stats, WeaponAttack.WeaponType.BOW, shoot)[4], 2.5)
+	assert_eq(_formula_row(stats, WeaponAttack.WeaponType.CLAW, shoot)[4], 2.5)
+
+
+## CW v3.0 raised the one-handed sword (with the wand and staff) and the one-handed axe and blunt weapon.
+func test_one_handed_multipliers() -> void:
+	var stats: CharacterStats = _distinct_stats()
+	for weapon_type: int in [
+		WeaponAttack.WeaponType.ONE_HANDED_SWORD,
+		WeaponAttack.WeaponType.WAND,
+		WeaponAttack.WeaponType.STAFF,
+	]:
+		for action_type: int in ALL_ACTION_TYPES:
+			if action_type != DamageFormulas.ActionType.CROUCH:
+				assert_eq(_formula_row(stats, weapon_type, action_type)[4], 2.0, str(weapon_type))
+	for weapon_type: int in [WeaponAttack.WeaponType.ONE_HANDED_AXE, WeaponAttack.WeaponType.ONE_HANDED_BLUNT]:
+		assert_eq(_formula_row(stats, weapon_type, DamageFormulas.ActionType.SWING)[4], 2.6, str(weapon_type))
+		assert_eq(_formula_row(stats, weapon_type, DamageFormulas.ActionType.STAB)[4], 1.4, str(weapon_type))
+		assert_eq(_formula_row(stats, weapon_type, DamageFormulas.ActionType.MIXED)[4], 2.0, str(weapon_type))
+
+
 ## A bow swung (or mixed) hits with multiplier 1 and the /300 /300 /150 divisors.
 func test_bow_swing_is_weak() -> void:
 	var row: Array = _formula_row(_distinct_stats(), WeaponAttack.WeaponType.BOW, DamageFormulas.ActionType.SWING)
@@ -314,7 +340,7 @@ func test_shown_attack_range_sword() -> void:
 	stats.total_dexterity = 30
 	stats.weapon_attack = 17
 	stats.weapon_usable = true
-	assert_eq(DamageFormulas.get_shown_attack_range(stats, 1302000), Vector2i(19, 37))
+	assert_eq(DamageFormulas.get_shown_attack_range(stats, 1302000), Vector2i(19, 39))
 
 
 func test_shown_attack_range_bare_hands() -> void:
@@ -334,8 +360,8 @@ func test_shown_attack_range_unusable_weapon_gets_bare_attack() -> void:
 	stats.weapon_attack = 0
 	stats.weapon_usable = false
 	var shown: Vector2i = DamageFormulas.get_shown_attack_range(stats, 1302000)
-	# 5 × 2.2 truncates to 10 (2.2 is just below in floating point).
-	assert_eq(shown, Vector2i(5, 10))
+	# 5 × the sword's high multiplier, with no mastery.
+	assert_eq(shown, Vector2i(5, 11))
 
 
 ## Shooting weapons add the projectile's attack; melee weapons ignore it.

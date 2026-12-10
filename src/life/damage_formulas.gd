@@ -560,10 +560,10 @@ static func get_weapon_formula(
 	match weapon_type:
 		WeaponAttack.WeaponType.ONE_HANDED_SWORD, WeaponAttack.WeaponType.WAND, WeaponAttack.WeaponType.STAFF:
 			_set_stats(formula, stats.total_strength, stats.total_dexterity)
-			formula.multiplier = 1.8
+			formula.multiplier = 2.0
 		WeaponAttack.WeaponType.ONE_HANDED_AXE, WeaponAttack.WeaponType.ONE_HANDED_BLUNT:
 			_set_stats(formula, stats.total_strength, stats.total_dexterity)
-			formula.multiplier = _by_action(action_type, 2.4, 1.2, 0.0, 1.7999999999999998)
+			formula.multiplier = _by_action(action_type, 2.6, 1.4, 0.0, 2.0)
 		WeaponAttack.WeaponType.DAGGER:
 			_set_stats(formula, stats.total_luck, stats.total_strength + stats.total_dexterity)
 			formula.multiplier = _by_action(action_type, 1.0, 2.0, 0.0, 1.5)
@@ -600,7 +600,8 @@ static func get_weapon_formula(
 					formula.primary_divisor = 300.0
 					formula.secondary_divisor = 300.0
 				ActionType.SHOOT:
-					formula.multiplier = 2.5
+					# A crossbow shoots harder than a bow or a claw (CW v3.0).
+					formula.multiplier = 2.7 if weapon_type == WeaponAttack.WeaponType.CROSSBOW else 2.5
 	# A crouched attack always has a multiplier of 1.
 	if action_type == ActionType.CROUCH:
 		formula.multiplier = 1.0

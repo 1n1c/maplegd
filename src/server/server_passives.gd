@@ -11,18 +11,25 @@ const NIMBLE_RECOVERY: int = 4200001
 ## Drain (Assassin): its "prop" % absorbs "x" % of the damage dealt as HP, at most a quarter of the thief's max HP
 ## and the mob's max HP (CW's skill text).
 const DRAIN: int = 4101002
-## Final Attack: Spear / Polearm (Spearman) absorb "x" % of their damage the same way, at most 15 % of max HP
-## (skills.md 36: the v1.1.0 description lowered the cap from 25 % with no data key changing, so it is the
-## server's). Their "prop" is the proc that arms the skill (skills.md 40), not the absorb's own chance, so the
-## absorb always lands.
+## Final Attack: Spear / Polearm (Spearman) absorb "x" % of their damage the same way, at most 10 % of max HP
+## since CW v3.0 (skills.md 36: the descriptions set the cap with no data key changing, so it is the server's).
+## Their "prop" is the proc that arms the skill (skills.md 40), not the absorb's own chance, so the absorb always
+## lands.
 const FINAL_ATTACK_SPEAR: int = 1301000
 const FINAL_ATTACK_POLEARM: int = 1301001
+## The absorb itself waits out a cooldown, which live CW keeps on an invisible skill of its own (30 levels of
+## nothing but "cooltime", icons inlinked from Final Attack): id → that skill. It gates the recovery only, never
+## the proc, and the client shows it like any other cooldown.
+const RECOVERY_COOLDOWNS: Dictionary[int, int] = {
+	FINAL_ATTACK_SPEAR: 1301006,
+	FINAL_ATTACK_POLEARM: 1301007,
+}
 ## The skills that absorb HP from the damage they deal: id → [the most of max HP one absorb may take, as a
 ## percent, whether the skill's "prop" rolls the absorb].
 const HP_ABSORBERS: Dictionary[int, Array] = {
 	DRAIN: [25, true],
-	FINAL_ATTACK_SPEAR: [15, false],
-	FINAL_ATTACK_POLEARM: [15, false],
+	FINAL_ATTACK_SPEAR: [10, false],
+	FINAL_ATTACK_POLEARM: [10, false],
 }
 ## MP Eater (all three 2nd-job mages): on a magic attack, "prop" % per mob hit to take "x" % of the mob's max MP
 ## (no more than it has; none at 0), then a "cooltime" (5 s) lockout (CW's skill text).
@@ -62,6 +69,9 @@ static func on_absorb(
 	var character: ServerCharacter = session.character
 	if skill == null or level <= 0 or dealt <= 0 or character.stats.hp <= 0:
 		return
+	var cooldown_id: int = RECOVERY_COOLDOWNS.get(skill_id, 0)
+	if cooldown_id != 0 and character.skill_cooldowns.has(cooldown_id):
+		return
 	var absorber: Array = HP_ABSORBERS[skill_id]
 	if bool(absorber[1]) and server.random.randi_range(0, 99) >= skill.get_value(level, "prop"):
 		return
@@ -74,6 +84,24 @@ static func on_absorb(
 	character.stats.hp += absorbed
 	session.send_to_client(UserEffectPackets.user_effect_heal(absorbed))
 	session.send_to_client(CharacterPackets.stat_changed(character.get_stat_values(["hp"])))
+	if cooldown_id != 0:
+		_start_recovery_cooldown(server, session, cooldown_id, level)
+
+
+## Puts the HP recovery on the cooldown its invisible skill [param cooldown_id] holds, at [param level] (every
+## level holds the same one).
+static func _start_recovery_cooldown(
+	server: GameServer,
+	session: ClientSession,
+	cooldown_id: int,
+	level: int,
+) -> void:
+	var skill: SkillData = Assets.skill(cooldown_id)
+	var cooltime: int = skill.get_value(level, "cooltimeMS") if skill != null else 0
+	if cooltime <= 0:
+		return
+	session.character.skill_cooldowns[cooldown_id] = server.now_ms + cooltime
+	session.send_to_client(SkillPackets.skill_cooldown(cooldown_id, cooltime))
 
 
 ## A magic attack hit [param mob]: the mage's MP Eater rolls to take the mob's MP, shown with the skill's effect on

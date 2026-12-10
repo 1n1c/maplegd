@@ -183,7 +183,7 @@
 "max_per_slot": 500,
 "price": 500,
 "quantity": 1,
-"unit_price": 0.3
+"unit_price": 0.5
 }],
 "npc_id": 212,
 "op": 100037,

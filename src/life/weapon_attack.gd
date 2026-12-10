@@ -130,6 +130,16 @@ const MELEE_CHOICES: Dictionary = {
 ## shootF.
 const FINAL_ATTACK_CHOICES: Dictionary = { 1: [8, 18], 2: [15, 21], 3: [24], 5: [12, 18], 8: [16] }
 const FINAL_ATTACK_SHOT: int = 24
+## The one action a Final Attack swings with, by weapon type (skills.md 43a): swingOF, swingTF, stabTF and
+## swingPF. The swords are deliberately left out and keep picking from their alternate row at random.
+const FINAL_ATTACK_ACTIONS: Dictionary[WeaponType, int] = {
+	WeaponType.ONE_HANDED_AXE: 8,
+	WeaponType.ONE_HANDED_BLUNT: 8,
+	WeaponType.TWO_HANDED_AXE: 12,
+	WeaponType.TWO_HANDED_BLUNT: 12,
+	WeaponType.SPEAR: 21,
+	WeaponType.POLEARM: 15,
+}
 ## Rush (Fighter, Page, Spearman) picks its action by weapon, not at random: entry 0 with a two-handed weapon
 ## (types 40-59), else entry 1 (combat.md 6).
 const RUSH_SKILLS: Array[int] = [1101005, 1201005, 1301005]
@@ -236,14 +246,18 @@ static func choose_skill_action(weapon: AvatarPartData, skill: SkillData, roll: 
 	return get_action_id(StringName(skill.actions[roll % skill.actions.size()]))
 
 
-## The action a Final Attack swings with: one of the weapon's alternate row picked by [param roll], shootF for a
-## bow's shot ([param shooting]); the normal choice when the weapon has no alternate row.
+## The action a Final Attack swings with: the one [constant FINAL_ATTACK_ACTIONS] fixes for the weapon's type,
+## shootF for a bow's shot ([param shooting]), else one of the weapon's alternate row picked by [param roll]; the
+## normal choice when the weapon has no alternate row.
 static func choose_final_attack_action(weapon: AvatarPartData, shooting: bool, roll: int) -> int:
 	if weapon == null:
 		return -1
 	var type: int = int(weapon.info.get("attack", 0))
 	if shooting:
 		return FINAL_ATTACK_SHOT if type == 3 else choose_shoot_action(weapon, roll)
+	var fixed: int = FINAL_ATTACK_ACTIONS.get(get_weapon_type(weapon.id), -1)
+	if fixed >= 0:
+		return fixed
 	var choices: Array = FINAL_ATTACK_CHOICES.get(type, [])
 	return int(choices[roll % choices.size()]) if not choices.is_empty() else choose_action(weapon, false, roll)
 

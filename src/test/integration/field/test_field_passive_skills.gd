@@ -109,7 +109,7 @@ func test_drain_heals_a_share_of_the_damage() -> void:
 
 
 ## The two spear Final Attacks absorb as well, with no roll of their own: their "prop" is the proc that armed the
-## skill. The cap is 15 % of max HP, and never more than the mob's own.
+## skill. The cap is 10 % of max HP, and never more than the mob's own.
 func test_the_spear_final_attacks_absorb_every_time() -> void:
 	for skill_id: int in [ServerPassives.FINAL_ATTACK_SPEAR, ServerPassives.FINAL_ATTACK_POLEARM]:
 		var session: ClientSession = _join("Spear%d" % skill_id, Helpers.EMPTY_HOUSE, 130, { skill_id: 30 })
@@ -117,16 +117,47 @@ func test_the_spear_final_attacks_absorb_every_time() -> void:
 		# Damage 100, so the absorbed share is the skill's "x" itself.
 		var share: int = Assets.skill(skill_id).get_value(30, "x")
 		@warning_ignore("integer_division")
-		var cap: int = character.get_max_hp() * 15 / 100
+		var cap: int = character.get_max_hp() * 10 / 100
 		character.stats.hp = 1
 		ServerPassives.on_absorb(harness.server, session, skill_id, 30, 100, 5000)
 		assert_eq(character.stats.hp - 1, mini(share, cap), "x % of the damage, with no roll of its own")
 		character.stats.hp = 1
+		_end_recovery_cooldown(session, skill_id)
 		ServerPassives.on_absorb(harness.server, session, skill_id, 30, 999999, 999999)
-		assert_eq(character.stats.hp - 1, cap, "at most 15 % of max HP")
+		assert_eq(character.stats.hp - 1, cap, "at most 10 % of max HP")
 		character.stats.hp = 1
+		_end_recovery_cooldown(session, skill_id)
 		ServerPassives.on_absorb(harness.server, session, skill_id, 30, 999999, 7)
-		assert_eq(character.stats.hp - 1, 7, "never more than the mob's max HP")
+		assert_eq(character.stats.hp - 1, mini(cap, 7), "never more than the mob's max HP")
+
+
+## The recovery waits out the cooldown its invisible skill holds (30 s), which the client is told about; the
+## absorb comes back once it ends.
+func test_the_spear_final_attack_recovery_waits_out_its_cooldown() -> void:
+	var skill_id: int = ServerPassives.FINAL_ATTACK_SPEAR
+	var cooldown_id: int = ServerPassives.RECOVERY_COOLDOWNS[skill_id]
+	var session: ClientSession = _join("Waiting", Helpers.EMPTY_HOUSE, 130, { skill_id: 30 })
+	var character: ServerCharacter = session.character
+	character.stats.hp = 1
+	ServerPassives.on_absorb(harness.server, session, skill_id, 30, 100, 5000)
+	assert_gt(character.stats.hp, 1, "the first absorb heals")
+	assert_true(character.skill_cooldowns.has(cooldown_id), "the recovery is on cooldown")
+	assert_eq(
+		character.skill_cooldowns[cooldown_id] - harness.server.now_ms,
+		Assets.skill(cooldown_id).get_value(30, "cooltimeMS"),
+		"the invisible skill's 30 s",
+	)
+	var healed: int = character.stats.hp
+	ServerPassives.on_absorb(harness.server, session, skill_id, 30, 100, 5000)
+	assert_eq(character.stats.hp, healed, "the next one heals nothing")
+	_end_recovery_cooldown(session, skill_id)
+	ServerPassives.on_absorb(harness.server, session, skill_id, 30, 100, 5000)
+	assert_gt(character.stats.hp, healed, "and it heals again once the cooldown ends")
+
+
+## Ends the wait on [param skill_id]'s HP recovery, as its 30 s would.
+func _end_recovery_cooldown(session: ClientSession, skill_id: int) -> void:
+	session.character.skill_cooldowns.erase(ServerPassives.RECOVERY_COOLDOWNS[skill_id])
 
 
 func test_mp_eater_takes_mob_mp_then_waits() -> void:
@@ -159,9 +190,9 @@ func test_a_final_attack_cast_heals_its_caster() -> void:
 	harness.send(session, CombatPackets.attack(Packet.MELEE_ATTACK, skill_id, 30, [Helpers.target(mob.id, [100])]))
 	harness.step(session)
 	@warning_ignore("integer_division")
-	var cap: int = character.get_max_hp() * 15 / 100
+	var cap: int = character.get_max_hp() * 10 / 100
 	var share: int = Assets.skill(skill_id).get_value(30, "x")
-	assert_eq(character.stats.hp - 1, mini(share, cap), "x % of the 100 damage, under the 15 % cap")
+	assert_eq(character.stats.hp - 1, mini(share, cap), "x % of the 100 damage, under the 10 % cap")
 
 
 func test_steal_drops_one_item_once() -> void:

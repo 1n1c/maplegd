@@ -140,10 +140,10 @@ func test_recharging_stars() -> void:
 	var session: ClientSession = _visit(DEPARTMENT_STORE, STORE_NPC, 1000, { SUBI: 100 })
 	harness.send(session, ShopPackets.shop_recharge(1))
 	var replies: Array[Dictionary] = harness.step(session)
-	# 400 missing × 0.3 a star = 120 mesos.
+	# 400 missing × 0.5 a star = 200 mesos.
 	var expected: Array[Dictionary] = [
 		InventoryPackets.inventory_operation(ItemData.Tab.USE, { 1: [SUBI, 500] }),
-		CharacterPackets.stat_changed({ "meso": 880 }),
+		CharacterPackets.stat_changed({ "meso": 800 }),
 		_result(ShopPackets.OK),
 	]
 	assert_eq(replies, expected)
@@ -158,9 +158,9 @@ func test_recharging_an_emptied_stack() -> void:
 	assert_eq(session.character.inventory.tabs[ItemData.Tab.USE][1], [SUBI, 0], "the stack stays, empty")
 	harness.send(session, ShopPackets.shop_recharge(1))
 	var replies: Array[Dictionary] = harness.step(session)
-	# 500 missing × 0.3 a star = 150 mesos.
+	# 500 missing × 0.5 a star = 250 mesos.
 	assert_eq(replies[0], InventoryPackets.inventory_operation(ItemData.Tab.USE, { 1: [SUBI, 500] }))
-	assert_eq(replies[1], CharacterPackets.stat_changed({ "meso": 850 }))
+	assert_eq(replies[1], CharacterPackets.stat_changed({ "meso": 750 }))
 	assert_eq(replies[2], _result(ShopPackets.OK))
 
 

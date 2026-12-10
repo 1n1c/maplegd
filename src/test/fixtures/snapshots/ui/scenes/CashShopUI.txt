@@ -20,35 +20,31 @@
 458,181 235x87 texture res://assets_cw/ui/CashShopUI.png@1,1941,235x87
 696,181 235x87 texture res://assets_cw/ui/CashShopUI.png@1,1941,235x87
 934,181 235x87 texture res://assets_cw/ui/CashShopUI.png@1,1941,235x87
-466,187 29x13 texture res://assets_cw/ui/CashShopUI.png@1311,2350,29x13
-704,187 43x13 texture res://assets_cw/ui/CashShopUI.png@1089,2350,43x13
+466,187 43x13 texture res://assets_cw/ui/CashShopUI.png@1089,2350,43x13
+704,187 29x13 texture res://assets_cw/ui/CashShopUI.png@1311,2350,29x13
 942,187 29x13 texture res://assets_cw/ui/CashShopUI.png@1311,2350,29x13
 522,191 17x16 texture_button res://assets_cw/ui/CashShopUI.png@2024,2030,17x16 enabled
 760,191 17x16 texture_button res://assets_cw/ui/CashShopUI.png@2024,2030,17x16 enabled
-548,192 0x0 text 'Mystery Fashion C...' arial_12.fnt 12 #000000
-659,192 0x0 text '(11)' arial_12.fnt 12 #000000
-786,192 0x0 text 'Regular Store Permit' arial_12.fnt 12 #000000
+548,192 0x0 text 'Holiday Store Permit' arial_12.fnt 12 #000000
+786,192 0x0 text 'Mystery Fashion C...' arial_12.fnt 12 #000000
+897,192 0x0 text '(11)' arial_12.fnt 12 #000000
 1024,192 0x0 text 'Monthly Essentials' arial_12.fnt 12 #000000
-472,193 62x68 texture res://assets_cw/item/05222000.png@1,1,31x34
-710,197 60x60 texture res://assets_cw/item/05140006.png@1,1,30x30
+710,193 62x68 texture res://assets_cw/item/05222000.png@1,1,31x34
+472,197 60x60 texture res://assets_cw/item/05140007.png@1,1,30x30
 948,197 60x60 texture res://assets_cw/item/09100003.png@1,1,30x30
-622,217 0x0 text '38,500 MP' arial_12.fnt 12 #000000
-867,217 0x0 text '1,500 MP' arial_12.fnt 12 #000000
+860,217 0x0 text '38,500 MP' arial_12.fnt 12 #000000
 1098,217 0x0 text '28,600 MP' arial_12.fnt 12 #000000
-622,223 58x1 color #000000
-867,223 51x1 color #000000
+860,223 58x1 color #000000
 1098,223 58x1 color #000000
-544,233 35x13 texture res://assets_cw/ui/CashShopUI.png@1171,2350,35x13
 782,233 35x13 texture res://assets_cw/ui/CashShopUI.png@1171,2350,35x13
 1020,233 35x13 texture res://assets_cw/ui/CashShopUI.png@1171,2350,35x13
-549,234 0x0 text '9%' arial_10.fnt 10 #000000
-784,234 0x0 text '93%' arial_10.fnt 10 #000000
+787,234 0x0 text '9%' arial_10.fnt 10 #000000
 1022,234 0x0 text '65%' arial_10.fnt 10 #000000
 548,236 134x21 texture_button res://assets_cw/ui/CashShopUI.png@1854,2152,134x21 enabled
 786,236 134x21 texture_button res://assets_cw/ui/CashShopUI.png@1854,2152,134x21 enabled
 1024,236 134x21 texture_button res://assets_cw/ui/CashShopUI.png@1854,2152,134x21 enabled
-586,239 0x0 text '35,000 MP' arial_12.fnt 12 #000000
-832,239 0x0 text '100 MP' arial_12.fnt 12 #000000
+589,239 0x0 text '1,200 MP' arial_12.fnt 12 #000000
+824,239 0x0 text '35,000 MP' arial_12.fnt 12 #000000
 1065,239 0x0 text '9,900 MP' arial_12.fnt 12 #000000
 944,243 16x16 texture_button res://assets_cw/ui/CashShopUI.png@617,2316,16x16 enabled
 243,250 0x0 custom Avatar

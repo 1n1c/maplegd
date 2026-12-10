@@ -54,12 +54,12 @@ func _roll(
 	return Helpers.damages(result)
 
 
-## Every line of a basic sword swing lies within the formula's bounds: (base + STR × M / 100 × 1.8 +
+## Every line of a basic sword swing lies within the formula's bounds: (base + STR × M / 100 × 2.0 +
 ## DEX / 100) × weapon attack, M = 0.07 without mastery.
 func test_basic_swing_within_formula_bounds() -> void:
 	var stats: CharacterStats = Helpers.make_fighter(30, 999, 50)
-	var low: int = int((0.8 + 100 * 0.07 / 100.0 * 1.8 + 0.5) * 50)
-	var high: int = int((1.0 + 1.8 + 0.5) * 50)
+	var low: int = int((0.8 + 100 * 0.07 / 100.0 * 2.0 + 0.5) * 50)
+	var high: int = int((1.0 + 2.0 + 0.5) * 50)
 	var seen: Array[int] = []
 	for seed_value: int in SEEDS:
 		for damage: int in _roll(stats, SWORD, SWING_O1, _plain_mob(), seed_value):
@@ -90,7 +90,7 @@ func test_explicit_basic_swing_values() -> void:
 		4,
 		CRand32.new(0x12345678, 0x9ABCDEF0, 0x0FEDCBA9),
 	)
-	assert_eq(Helpers.lines_to_array(result), [[130, false], [134, false], [121, false], [145, false]])
+	assert_eq(Helpers.lines_to_array(result), [[137, false], [141, false], [127, false], [153, false]])
 
 
 ## No weapon id: no stat terms (multiplier 0), only the base roll × weapon attack.
@@ -124,12 +124,12 @@ func test_lucky_seven_ignores_mastery() -> void:
 		assert_eq(with_mastery, plain)
 
 
-## Lucky Seven Lv 1: 60 % × (0.8..1.0 + LUK × 0.5..1 / 100 × 3 + (STR + DEX) / 100) × weapon attack.
+## Lucky Seven Lv 1: 50 % × (0.8..1.0 + LUK × 0.5..1 / 100 × 3 + (STR + DEX) / 100) × weapon attack.
 func test_lucky_seven_bounds_use_luck() -> void:
 	var lucky_seven: SkillData = Assets.skill(DamageFormulas.LUCKY_SEVEN)
 	var stats: CharacterStats = Helpers.make_fighter(30, 999, 50)
-	var low: int = int(0.6 * (0.8 + 60 * 0.5 / 100.0 * 3.0 + 1.5) * 50)
-	var high: int = int(0.6 * (1.0 + 60 / 100.0 * 3.0 + 1.5) * 50)
+	var low: int = int(0.5 * (0.8 + 60 * 0.5 / 100.0 * 3.0 + 1.5) * 50)
+	var high: int = int(0.5 * (1.0 + 60 / 100.0 * 3.0 + 1.5) * 50)
 	for seed_value: int in SEEDS:
 		var damages: Array[int] = _roll(stats, CLAW, SWING_O1, _plain_mob(), seed_value, 2, lucky_seven, 1)
 		for damage: int in damages:

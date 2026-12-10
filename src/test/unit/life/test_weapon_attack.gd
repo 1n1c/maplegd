@@ -10,6 +10,11 @@ const CROSSBOW: int = 1462000
 const CLAW: int = 1472000
 const STAFF: int = 1382000
 const TWO_HANDED_SWORD: int = 1402000
+const ONE_HANDED_AXE: int = 1312000
+const ONE_HANDED_BLUNT: int = 1322000
+const TWO_HANDED_AXE: int = 1412000
+const TWO_HANDED_BLUNT: int = 1422000
+const POLEARM: int = 1442000
 
 
 func after_each() -> void:
@@ -100,6 +105,32 @@ func test_final_attack_choices() -> void:
 		WeaponAttack.choose_action(_weapon(STAFF), false, 0),
 	)
 	assert_eq(WeaponAttack.choose_final_attack_action(null, false, 0), -1)
+
+
+## Since CW v3.0 the action is fixed per weapon type, whatever the roll: swingOF for a one-handed axe or blunt
+## weapon, swingTF two-handed, stabTF for a spear and swingPF for a polearm. The swords keep rolling.
+func test_final_attack_actions_are_fixed_per_weapon() -> void:
+	var fixed: Dictionary[int, int] = {
+		ONE_HANDED_AXE: 8,
+		ONE_HANDED_BLUNT: 8,
+		TWO_HANDED_AXE: 12,
+		TWO_HANDED_BLUNT: 12,
+		SPEAR: 21,
+		POLEARM: 15,
+	}
+	for item_id: int in fixed:
+		for roll: int in 4:
+			assert_eq(
+				WeaponAttack.choose_final_attack_action(_weapon(item_id), false, roll),
+				fixed[item_id],
+				"%d roll %d" % [item_id, roll],
+			)
+	for item_id: int in [SWORD, TWO_HANDED_SWORD]:
+		var rolled: Array[int] = []
+		for roll: int in 2:
+			rolled.append(WeaponAttack.choose_final_attack_action(_weapon(item_id), false, roll))
+		assert_eq(rolled.size(), 2, str(item_id))
+		assert_ne(rolled[0], rolled[1], "%d picks at random" % item_id)
 
 
 func test_pieced_actions() -> void:

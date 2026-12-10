@@ -55,7 +55,7 @@ func _act(character: CharacterView, action: StringName, facing_left: bool = true
 			(child as ItemEffectLayer).follow()
 
 
-func test_the_set_holds_the_three_live_items() -> void:
+func test_the_set_holds_the_live_items() -> void:
 	var effects: SpriteAnimationSetData = Assets.item_effects()
 	assert_not_null(effects)
 	var keys: Array = effects.animations.keys()
@@ -72,6 +72,33 @@ func test_the_set_holds_the_three_live_items() -> void:
 			"1107010/proneStab",
 			"1107010/rope",
 			"1107010/rope2",
+			"1107028/alert",
+			"1107028/default",
+			"1107028/jump",
+			"1107028/prone",
+			"1107028/proneStab",
+			"1107028/shoot1",
+			"1107028/shoot2",
+			"1107028/shootF",
+			"1107028/stabO1",
+			"1107028/stabO2",
+			"1107028/stabOF",
+			"1107028/stabT1",
+			"1107028/stabT2",
+			"1107028/stabTF",
+			"1107028/swingO1",
+			"1107028/swingO2",
+			"1107028/swingO3",
+			"1107028/swingOF",
+			"1107028/swingP1",
+			"1107028/swingP2",
+			"1107028/swingPF",
+			"1107028/swingT1",
+			"1107028/swingT2",
+			"1107028/swingT3",
+			"1107028/swingTF",
+			"1107028/walk1",
+			"1107028/walk2",
 			"1107063/default",
 			"1107063/ladder",
 			"1107063/rope",

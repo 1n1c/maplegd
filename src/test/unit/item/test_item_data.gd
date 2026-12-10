@@ -46,10 +46,10 @@ func test_prices_and_sell_prices() -> void:
 	assert_true(ItemData.is_rechargeable(SUBI))
 	assert_false(ItemData.is_rechargeable(RED_POTION))
 	assert_true(ItemData.is_rechargeable(2330000))
-	assert_almost_eq(subi.get_unit_price(), 0.3, 0.000001)
+	assert_almost_eq(subi.get_unit_price(), 0.5, 0.000001)
 	# price + ceil(quantity x unitPrice)
-	assert_eq(subi.get_sell_price(500), 250 + 150)
-	assert_eq(subi.get_sell_price(7), 250 + 3)
+	assert_eq(subi.get_sell_price(500), 250 + 250)
+	assert_eq(subi.get_sell_price(7), 250 + 4)
 
 
 func test_chairs() -> void:

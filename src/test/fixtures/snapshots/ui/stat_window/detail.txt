@@ -4,7 +4,7 @@
 60,33 0x0 text 'Tester' arial_12.fnt 12 #000000
 61,55 46x7 texture res://assets_cw/ui/CharacterStat.png@263,523,46x7
 61,67 30x5 texture res://assets_cw/ui/CharacterStat.png@200,552,30x5
-259,68 0x0 text '28 - 45' arial_12.fnt 12 #000000
+259,68 0x0 text '29 - 48' arial_12.fnt 12 #000000
 60,79 0x0 text '30' arial_12.fnt 12 #000000
 259,86 0x0 text '38' arial_12.fnt 12 #000000
 60,97 0x0 text '900/1200' arial_12.fnt 12 #000000
