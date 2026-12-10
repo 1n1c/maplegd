@@ -56,7 +56,7 @@ What the options do is listed in [tools/README.md](../tools/README.md); the ones
 | `--quests`, `--pets`, `--cash-shop` | The quest data, pets and pet equipment, the Cash Shop catalog |
 | `--include-unreleased` | Also converts what the packs' `pack_ignore.txt` hides - third-job skills and 106 unreleased mobs. Not needed to play |
 
-The map ids the repository expects are the file names in `src/maps/cw/` (340 scenes). On a shell that can
+The map ids the repository expects are the file names in `src/maps/cw/` (345 scenes). On a shell that can
 list them:
 
 ```bash
