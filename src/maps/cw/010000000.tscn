@@ -3527,42 +3527,42 @@ properties = {
 }
 
 [node name="Portal38" type="Sprite2D" parent="Portals" unique_id=1548764319]
-position = Vector2(4825, 135)
+position = Vector2(4748, 135)
 script = ExtResource("22_blqri")
 id = 38
 portal_name = "tp"
 type = 6
 
 [node name="Portal39" type="Sprite2D" parent="Portals" unique_id=1057485478]
-position = Vector2(4738, 314)
+position = Vector2(4825, 135)
 script = ExtResource("22_blqri")
 id = 39
 portal_name = "tp"
 type = 6
 
 [node name="Portal40" type="Sprite2D" parent="Portals" unique_id=1421251820]
-position = Vector2(4823, 316)
+position = Vector2(4738, 314)
 script = ExtResource("22_blqri")
 id = 40
 portal_name = "tp"
 type = 6
 
 [node name="Portal41" type="Sprite2D" parent="Portals" unique_id=1360540136]
-position = Vector2(4882, 315)
+position = Vector2(4823, 316)
 script = ExtResource("22_blqri")
 id = 41
 portal_name = "tp"
 type = 6
 
 [node name="Portal42" type="Sprite2D" parent="Portals" unique_id=247835801]
-position = Vector2(4956, 315)
+position = Vector2(4882, 315)
 script = ExtResource("22_blqri")
 id = 42
 portal_name = "tp"
 type = 6
 
 [node name="Portal43" type="Sprite2D" parent="Portals" unique_id=576904184]
-position = Vector2(4748, 135)
+position = Vector2(4956, 315)
 script = ExtResource("22_blqri")
 id = 43
 portal_name = "tp"

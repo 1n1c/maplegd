@@ -1860,9 +1860,25 @@ properties = {
 }
 
 [node name="Portal4" type="Sprite2D" parent="Portals" unique_id=615728149]
-position = Vector2(-872, 346)
+position = Vector2(270, 1668)
 script = ExtResource("15_ivbru")
 id = 4
+portal_name = "out01"
+type = 1
+target_map = 10006141
+target_portal_name = "in00"
+properties = {
+"delay": 0,
+"hideTooltip": 0,
+"horizontalImpact": 0,
+"onlyOnce": 0,
+"shownAtMinimap": 0
+}
+
+[node name="Portal5" type="Sprite2D" parent="Portals" unique_id=477007380]
+position = Vector2(-872, 346)
+script = ExtResource("15_ivbru")
+id = 5
 portal_name = "in00"
 type = 2
 target_map = 10006130
@@ -1874,10 +1890,10 @@ properties = {
 "onlyOnce": 0
 }
 
-[node name="Portal5" type="Sprite2D" parent="Portals" unique_id=477007380]
+[node name="Portal6" type="Sprite2D" parent="Portals" unique_id=899622709]
 position = Vector2(-812, 1546)
 script = ExtResource("15_ivbru")
-id = 5
+id = 6
 portal_name = "out00"
 type = 2
 target_map = 10006150
@@ -1888,6 +1904,7 @@ properties = {
 "horizontalImpact": 0,
 "onlyOnce": 0
 }
+
 
 [node name="Foregrounds" type="Node2D" parent="." unique_id=334024893]
 

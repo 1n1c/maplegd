@@ -3228,7 +3228,7 @@ target_map = 10007040
 target_portal_name = "h006"
 
 [node name="Portal8" type="Sprite2D" parent="Portals" unique_id=2004094370]
-position = Vector2(-214, -834)
+position = Vector2(-314, -834)
 script = ExtResource("13_wgd17")
 id = 8
 portal_name = "h006"
@@ -3271,13 +3271,30 @@ target_map = 10007040
 target_portal_name = "h006"
 
 [node name="Portal13" type="Sprite2D" parent="Portals" unique_id=322759587]
-position = Vector2(-1916, 178)
+position = Vector2(-639, -594)
 script = ExtResource("13_wgd17")
 id = 13
+portal_name = "top00"
+type = 1
+target_map = 10007041
+target_portal_name = "down00"
+properties = {
+"delay": 0,
+"hideTooltip": 0,
+"horizontalImpact": 0,
+"onlyOnce": 0,
+"shownAtMinimap": 0
+}
+
+[node name="Portal14" type="Sprite2D" parent="Portals" unique_id=1869963284]
+position = Vector2(-1916, 178)
+script = ExtResource("13_wgd17")
+id = 14
 portal_name = "west00"
 type = 2
 target_map = 10007030
 target_portal_name = "east00"
+
 
 [node name="Foregrounds" type="Node2D" parent="." unique_id=411433527]
 
