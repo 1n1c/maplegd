@@ -3452,7 +3452,7 @@ position = Vector2(5004, -137)
 script = ExtResource("22_blqri")
 id = 31
 portal_name = "in03"
-type = 8
+type = 7
 script_name = "pt_10000000_in03"
 properties = {
 "delay": 0,
