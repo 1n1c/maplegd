@@ -351,3 +351,64 @@ func test_start_codes_over_real_quests() -> void:
 		table.append([id, codes[id]])
 	assert_gt(table.size(), 300)
 	assert_snapshot("quest/start_codes_beginner_30", table)
+
+
+## Classic World v3.0's new quest chains run on converted data alone: the Henesys, Forgotten Hollow and Florina
+## Beach chains, King Clang's and the three Helping ones. Every quest is started and completed with a character
+## who meets its requirements and has killed everything its completion asks for, so a quest left unplayable means
+## the data behind it is missing rather than the chain being wrong. Started and completed in separate passes, each
+## run to a fixed point: Helping Riel wants King Clang's quest *started* while King Clang wants the three Helping
+## ones done, so a quest has to be able to sit started while the others run.
+func test_the_v3_chains_play_through_on_the_converted_data() -> void:
+	var quests: Array[int] = [
+		10131, 10605, 10606, 10607, 10608, 10609, 10610, 10704, 10705, 10706, 10707, 10708, 10709, 10710,
+		10711, 10712, 10713
+	]
+	var context: QuestChecks.Context = _context(70, 110)
+	context.fame = 100
+	context.count_item = func(_item_id: int) -> int:
+		return 999
+	context.get_skill_level = func(_skill_id: int) -> int:
+		return 1
+	var records: QuestRecords = context.records
+	var started: Array[int] = []
+	var completed: Array[int] = []
+	var refusals: Dictionary[int, String] = { }
+	while true:
+		var progressed: bool = false
+		for quest_id: int in quests:
+			var quest: QuestData = Assets.quest(quest_id)
+			assert_not_null(quest, "quest %d is converted" % quest_id)
+			if quest == null or started.has(quest_id) or completed.has(quest_id):
+				continue
+			var start: int = QuestChecks.check_start(quest, context, int(quest.start_check.get("npc", 0)))
+			if start != QuestChecks.OK:
+				refusals[quest_id] = "start refused %d" % start
+				continue
+			var mobs: Dictionary = quest.complete_check.get("mob", { })
+			var progress: String = ""
+			for index: int in mobs.size():
+				progress = QuestRecords.set_mob_count(progress, index, 999, mobs.size())
+			records.apply(quest_id, QuestRecords.State.STARTED, progress)
+			started.append(quest_id)
+			refusals.erase(quest_id)
+			progressed = true
+		for quest_id: int in started.duplicate():
+			var quest: QuestData = Assets.quest(quest_id)
+			var npc: int = int(quest.complete_check.get("npc", 0))
+			var finish: int = QuestChecks.check_complete(quest, context, npc)
+			if finish != QuestChecks.OK:
+				refusals[quest_id] = "completion refused %d" % finish
+				continue
+			records.apply(quest_id, QuestRecords.State.COMPLETED, context.now)
+			started.erase(quest_id)
+			completed.append(quest_id)
+			refusals.erase(quest_id)
+			progressed = true
+		if not progressed:
+			break
+	var left: Array[String] = []
+	for quest_id: int in quests:
+		if not completed.has(quest_id):
+			left.append("%d %s" % [quest_id, refusals.get(quest_id, "no verdict")])
+	assert_eq(left, [] as Array[String], "every v3.0 quest plays through")
