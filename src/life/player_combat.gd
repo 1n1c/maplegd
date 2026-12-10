@@ -42,8 +42,6 @@ const WRONG_WEAPON_MESSAGE: String = (
 )
 const NO_ARROWS_MESSAGE: String = "You have used up all of your arrows."
 const NO_STARS_MESSAGE: String = "You have used up all of your throwing-stars."
-## A skill that passes the air test used on a rope or ladder (SP 2688; the shared notice throttle).
-const ROPE_MESSAGE: String = "That cannot be used while you're on a rope or ladder."
 ## The shared notice throttle (ShowStringPoolNoticeThrottled_q): the same message again within this long is
 ## dropped; one global last-message slot, so alternating messages always show.
 const NOTICE_GAP_MS: int = 1000
@@ -267,11 +265,12 @@ func try_skill(skill_id: int, now_ms: int, mobs: Array[Mob]) -> void:
 	if not _fits_skill_weapon(skill, now_ms):
 		return
 	# The air test (skills.md 5.7): off a foothold or with a jump pending (a rope or ladder counts) only skills with
-	# marker 22 / 52 go on, silently refused otherwise; one that passes but is on a rope or ladder shows SP 2688.
+	# marker 22 / 52 go on, silently refused otherwise. A skill that passes the air test but is used on a rope or
+	# ladder is refused too, and in silence: CharacterStateCheck speaks in only one of its 17 refusals, and that one
+	# is a summon off land.
 	if (_player.controller.foothold == null or _player.controller.jump_requested) and not skill.can_use_in_air():
 		return
 	if _player.controller.ladder_rope != null:
-		_show_notice(ROPE_MESSAGE, now_ms)
 		return
 	var legacy: bool = skill.id == SkillData.THREE_SNAILS
 	if legacy and not _check_same_spot(skill, skill_level):
