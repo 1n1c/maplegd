@@ -71,6 +71,7 @@ func test_skill_knockback_types() -> void:
 	assert_eq(CharacterAttack.get_skill_knockback(power_knockback, always, mob, true, _random(1)), 2)
 	assert_eq(CharacterAttack.get_skill_knockback(power_knockback, always, boss, true, _random(1)), 1)
 	assert_eq(CharacterAttack.get_skill_knockback(power_knockback, always, mob, false, _random(1)), 2)
+	assert_eq(CharacterAttack.get_skill_knockback(power_knockback, always, boss, false, _random(1)), 1)
 	var power_strike: SkillData = Assets.skill(1001001)
 	assert_eq(CharacterAttack.get_skill_knockback(power_strike, always, mob, false, _random(1)), 2)
 	assert_eq(CharacterAttack.get_skill_knockback(power_strike, _pushing_weapon(0), mob, false, _random(1)), 1)
