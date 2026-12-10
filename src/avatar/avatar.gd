@@ -684,7 +684,7 @@ static func _get_load_slot(part: AvatarPartData) -> int:
 
 ## The frame [param part] draws for frame [param index] of [param of_action] (the body's, redirects resolved).
 func _frame_of(part: AvatarPartData, of_action: StringName, index: int) -> AvatarFrameData:
-	# A face accessory follows the face's expression unless it has the body's action (1017144, 1017145).
+	# A face accessory follows the face's expression unless it has the body's action (1027096, 1027097).
 	if _is_face(part) or _is_face_accessory(part) and part.get_frames(of_action).is_empty():
 		var face_frame: AvatarFrameData = part.get_frame(face_expression.get_action_name(), face_expression.frame_index)
 		return face_frame if face_frame != null else part.get_frame(FaceExpression.FALLBACK_NAME, 0)

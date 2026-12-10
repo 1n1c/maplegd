@@ -788,6 +788,8 @@ info = {
 "fs": 10.0,
 "hideLevel": 0,
 "hpRecovery": 168,
+"hpTagBgcolor": 5,
+"hpTagColor": 1,
 "level": 32,
 "maxHP": 16820,
 "maxMP": 100,
