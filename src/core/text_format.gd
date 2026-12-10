@@ -63,7 +63,12 @@ static func cut_to_width_trimmed(
 ## line, both upgrade-scroll paths and seven more). The parts "%dh", "%dm" and "%ds" follow in that order, each only
 ## when its value is above zero and with nothing between them, so 30 reads "30s", 90 "1m30s", 3600 "1h" and 3661
 ## "1h1m1s". The callers split the seconds themselves and pass days as 0, so a day or more reads as hours: 86400 is
-## "24h", not "1d". Nothing left to show reads "0s".
+## "24h", not "1d".
+##
+## Zero reads "0s", which is this clone's choice: the client's formatter returns an empty string there, and its
+## callers answer that case with a line of their own ("The Cooldown is currently active." on the refusal path). No
+## live item has a zero cooldown and the wait line is only drawn while more than a millisecond is left, so nothing
+## reaches it today; a countdown that runs to zero would want the switch rather than this fallback.
 static func duration(seconds: int) -> String:
 	var left: int = maxi(seconds, 0)
 	var text: String = ""

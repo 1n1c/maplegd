@@ -94,5 +94,7 @@ func test_duration_drops_the_empty_parts() -> void:
 	assert_eq(TextFormat.duration(3661), "1h1m1s")
 	assert_eq(TextFormat.duration(3600 + 5), "1h5s")
 	assert_eq(TextFormat.duration(86400), "24h")
+	# The client returns an empty string for zero and its callers show a line of their own instead; "0s" is this
+	# clone's fallback, and nothing live reaches it.
 	assert_eq(TextFormat.duration(0), "0s")
 	assert_eq(TextFormat.duration(-5), "0s")
