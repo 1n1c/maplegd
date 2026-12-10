@@ -24,7 +24,7 @@ const COUPONS: Dictionary[int, Array] = {
 	5153000: [SKIN, false],
 }
 const HAIR_COLORS: int = 8
-## The style dialog's color names (sub_1401F2D10 / sub_1401F2F00; not the Beauty Album's).
+## The style dialog's own color names, read from its two name tables (not the Beauty Album's).
 const HAIR_COLOR_NAMES: Array[String] = ["Black", "Red", "Orange", "Yellow", "Green", "Blue", "Violet", "Hazel"]
 const LENS_COLOR_NAMES: Array[String] = [
 	"Black",
