@@ -12,6 +12,8 @@
 class_name CraftingClient
 extends FieldClient
 
+## The profession the Crafting key opens on, the client's cleared tab index.
+const FIRST_PROFESSION: int = 0
 const REQUEST_GAP_MS: int = 500
 const FINISH_GAP_MS: int = 200
 ## The notices by reply code (SP 5993, 6021-6027, 6046).
@@ -44,7 +46,6 @@ const CRY: int = 4
 const RESULT_EXPRESSION_MS: int = 2000
 
 var _window: CraftingWindow
-var _last_tab: int = 0
 var _last_request_ms: int = -REQUEST_GAP_MS
 var _last_finish_ms: int = -FINISH_GAP_MS
 ## The craft in progress: its recipe, the items left and when the current one finishes (field time).
@@ -70,16 +71,17 @@ func open_tool(npc_id: int) -> bool:
 	return true
 
 
-## The Crafting key / Shortcut menu entry: opens the window on the last tab, or closes it.
+## The Crafting key / Shortcut menu entry: opens the window, or closes it. The key picks no profession - the
+## client's tab index lives on the window, so a close takes it with it and the next one opens on the first
+## profession. Only a tool NPC and learning a profession choose a tab (ui-windows.md 84).
 func toggle() -> void:
 	if is_instance_valid(_window):
 		_window.close_requested.emit()
 	else:
-		open(_last_tab)
+		open(FIRST_PROFESSION)
 
 
 func open(profession: int) -> void:
-	_last_tab = profession
 	if is_instance_valid(_window):
 		if not is_crafting():
 			_window.show_profession(profession)
@@ -93,7 +95,6 @@ func open(profession: int) -> void:
 	_window.close_requested.connect(
 		func() -> void:
 			cancel()
-			_last_tab = window.profession
 			window.queue_free()
 			if _window == window:
 				_window = null,
