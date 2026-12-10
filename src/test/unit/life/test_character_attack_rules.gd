@@ -57,9 +57,10 @@ func test_roll_knockback_chance() -> void:
 	assert_between(pushed, 20, 70)
 
 
-## Rush 5 (immune 1); a passed Power Knockback 2 (immune 1); process 1 rolls the weapon's chance
-## (immune mobs still draw), which since CW v3.0 is Power Knockback's own type, so a failed one still pushes as
-## the weapon does; other skills 1 without a draw.
+## Rush 5 (immune 1); a passed Power Knockback 2 (immune 1); process 1 rolls the weapon's chance, which since CW
+## v3.0 is Power Knockback's own type, so a failed one still pushes as the weapon does; other skills 1 without a
+## draw. An immune mob leaves at the gate ahead of the roll, so it draws nothing either way: Power Knockback's own
+## "prop" is the one number a boss hit still uses up, and that is drawn per attack in [PlayerCombat], not here.
 func test_skill_knockback_types() -> void:
 	var mob: MobData = Assets.mob(2)
 	var boss: MobData = Assets.mob(700000)
@@ -78,8 +79,11 @@ func test_skill_knockback_types() -> void:
 	var used: CRand32 = _random(6)
 	var twin: CRand32 = _random(6)
 	assert_eq(CharacterAttack.get_skill_knockback(power_strike, always, boss, false, used), 1)
-	twin.next()
-	assert_eq(used.next(), twin.next(), "an immune mob still uses up the roll")
+	assert_eq(used.next(), twin.next(), "no draw for an immune mob")
+	used = _random(6)
+	twin = _random(6)
+	assert_eq(CharacterAttack.get_skill_knockback(power_knockback, always, boss, true, used), 1)
+	assert_eq(used.next(), twin.next(), "a passed prop draws nothing more on a boss")
 
 
 func test_skill_knockback_without_roll() -> void:

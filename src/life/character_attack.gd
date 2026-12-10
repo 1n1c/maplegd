@@ -778,11 +778,14 @@ static func is_push_immune(mob: MobData) -> bool:
 
 
 ## The knockback type a hit of melee skill [param skill] gives [param mob] (Classic World QueueDamage step
-## 0x142A00F30; combat.md 18): none beyond type 1 for mobs with "defenseMob", "ignoreMoveImpact", "boss" or
-## "invincible"; else type 5 for Rush; type 2 for Power Knockback when its "prop" passed for the attack
-## ([param pushed]), and for process-type-1 skills without both 19 and 27 when [param random] rolls under
-## [param weapon]'s chance; type 1 otherwise, with no roll. For an immune mob a process-1 skill still draws its roll
-## (using up a random number) and gives type 1.
+## 0x142A00F30; combat.md 18): type 1 and nothing else for a mob with "defenseMob", "ignoreMoveImpact", "boss" or
+## "invincible", and for a skill with both processes 19 and 27; else type 5 for Rush; type 2 for Power Knockback when
+## its "prop" passed for the attack ([param pushed]); else, for a process-type-1 skill, type 2 when [param random]
+## rolls under [param weapon]'s chance; type 1 otherwise.
+##
+## The gate leaves before the weapon roll (the branch the jump at 1428121E0 skips holds the only CRand32 call in the
+## step), so a hit on an immune mob draws no random at all. Power Knockback's "prop" is drawn once per attack ahead of
+## the gate (0x142811B76, the same generator), so an attack on a boss still uses that number up and no other.
 static func get_skill_knockback(
 	skill: SkillData,
 	weapon: AvatarPartData,
@@ -790,21 +793,20 @@ static func get_skill_knockback(
 	pushed: bool,
 	random: CRand32,
 ) -> int:
-	var immune: bool = is_push_immune(mob)
-	if skill.is_rush():
-		return 1 if immune else 5
-	if pushed:
-		return 1 if immune else 2
 	var processes: Array[int] = skill.get_process_types()
-	if NO_ROLL_PROCESSES.all(
+	var no_roll: bool = NO_ROLL_PROCESSES.all(
 		func(process: int) -> bool:
 			return process in processes,
-	):
+	)
+	if is_push_immune(mob) or no_roll:
 		return 1
+	if skill.is_rush():
+		return 5
+	if pushed:
+		return 2
 	if KNOCKBACK_ROLL_PROCESS in processes:
 		var chance: int = clampi(int(weapon.info.get("knockback", 0)) if weapon != null else 0, 0, 100)
-		var rolled: bool = random.next() % 100 < chance
-		return 2 if rolled and not immune else 1
+		return 2 if random.next() % 100 < chance else 1
 	return 1
 
 
