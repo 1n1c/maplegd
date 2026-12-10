@@ -93,6 +93,19 @@ func test_skill_action_choices() -> void:
 	assert_eq(WeaponAttack.choose_skill_action(_weapon(SWORD), two_actions, 0), 62)
 
 
+func test_steal_is_not_pinned_to_one_action() -> void:
+	# Steal is the one skill whose "action" is a bare string rather than a list, and the client walks that
+	# node's numbered children: a string has none, so the dagger's five actions decide (combat.md 6).
+	var steal: SkillData = Assets.skill(4201002)
+	assert_eq(steal.actions, [] as Array[String], "Steal carries no action of its own")
+	var swung: Dictionary[int, bool] = { }
+	for roll: int in 20:
+		swung[WeaponAttack.choose_skill_action(_weapon(1332000), steal, roll)] = true
+	var actions: Array = swung.keys()
+	actions.sort()
+	assert_eq(actions, [5, 6, 7, 16, 17], "swingO1-3 and stabO1-2, the dagger's row")
+
+
 func test_final_attack_choices() -> void:
 	assert_eq(WeaponAttack.choose_final_attack_action(_weapon(SWORD), false, 0), 8)
 	assert_eq(WeaponAttack.choose_final_attack_action(_weapon(SWORD), false, 1), 18)

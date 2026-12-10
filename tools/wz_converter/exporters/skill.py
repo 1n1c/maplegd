@@ -157,12 +157,10 @@ def export_skill(context: ExportContext, skill_id: int) -> str | None:
     action_node = entry.child("action")
     if action_node is not None:
         resolved_action = action_node.resolve()
-        if resolved_action.kind is NodeKind.STRING:
-            # A scalar action is the one action the skill always uses (Steal's "swingO2"), not a list to pick from.
-            actions = [str(resolved_action.value)]
-        else:
-            actions = [str(child.resolve().value) for child in numbered_children(resolved_action)
-                       if child.resolve().kind is NodeKind.STRING]
+        # The client walks "action"'s numbered children, so a scalar (only Steal's "swingO2") loads as nothing
+        # and the weapon's own actions decide. Keeping it as a one-item list would pin the skill to it.
+        actions = [str(child.resolve().value) for child in numbered_children(resolved_action)
+                   if child.resolve().kind is NodeKind.STRING]
     common = entry.child("common")
     info = entry.child("info")
     req = entry.child("req")
