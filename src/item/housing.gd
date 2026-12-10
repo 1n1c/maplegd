@@ -20,10 +20,13 @@ const CATEGORY_TRAINING: int = 2
 const CATEGORY_CRAFTING: int = 3
 const START_LIMITS: Array[int] = [14, 0, 0, 0]
 ## Per category: each step's added slots, the most, the mesos and the citizenship grade the first step needs
-## ("grade_step" more each further step). Live: decor 16 needs Helpful Stranger (3), storage 1 for 10,000 (its most,
-## per meowdb), training 1 needs Recognized Guest (4), crafting 1 for 50,000; the rest assumed.
+## ("grade_step" more each further step, never past the top grade). Live: decor 16 needs Helpful Stranger (3),
+## storage 1 for 10,000 (its most, per meowdb), training 1 needs Recognized Guest (4), crafting 1 for 50,000; the
+## rest assumed. Classic World v3.0 raised the decor most from 30 to 50 and gave the steps a price and grade table
+## of their own, which is the registrar's server-side text and has not been read off live: the steps past 30 keep
+## the ladder below, so they ask the top grade and nothing (roadmap P6-04).
 const EXPANSIONS: Array[Dictionary] = [
-	{ "step": 2, "max": 30, "mesos": 0, "grade": 3, "grade_step": 1 },
+	{ "step": 2, "max": 50, "mesos": 0, "grade": 3, "grade_step": 1 },
 	{ "step": 1, "max": 1, "mesos": 10000, "grade": 0, "grade_step": 0 },
 	{ "step": 1, "max": 1, "mesos": 0, "grade": 4, "grade_step": 0 },
 	{ "step": 1, "max": 6, "mesos": 50000, "grade": 0, "grade_step": 0 },

@@ -28,7 +28,10 @@ func talk() -> void:
 		await say(todo(FULL_TEXT % name))
 		return
 	var steps_done: int = int((current - Housing.START_LIMITS[category]) / float(rule["step"]))
-	var grade: int = int(rule["grade"]) + int(rule["grade_step"]) * steps_done
+	# The ladder stops at the top grade: decor's 18 steps would otherwise ask for grades that do not exist.
+	var grade: int = mini(
+		int(rule["grade"]) + int(rule["grade_step"]) * steps_done, Citizenship.MAX_GRADE
+	)
 	var town: int = int(house["town"])
 	if (
 		grade > 0

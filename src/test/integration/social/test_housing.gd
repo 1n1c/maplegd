@@ -439,6 +439,27 @@ func test_an_expansion_sends_the_new_limits() -> void:
 	assert_eq(info["house"]["limits"], [16, 0, 0, 0])
 
 
+## Decor runs to 50 (Classic World v3.0 raised it from 30), and the grade each step asks for stops at the top
+## one: the ladder would otherwise want a fifteenth citizenship grade for a house that live lets you fill.
+func test_decor_expands_to_fifty_for_a_top_grade_citizen() -> void:
+	buy_house()
+	make_citizen(owner_session, Citizenship.MAX_GRADE)
+	go_in(owner_session, owner_key())
+	var limits: Array = []
+	for step: int in 17:
+		Social.drain(harness, [owner_session, guest])
+		request(owner_session, Housing.EXPAND, { "category": Housing.CATEGORY_DECOR })
+		harness.send(owner_session, NpcPackets.npc_dialog_reply(NpcDialogs.YES_NO, NpcDialogs.YES))
+		var info: Dictionary = Social.event(harness.step(owner_session), EVENT, Housing.EVENT_HOUSE_INFO)
+		limits = info["house"]["limits"]
+	assert_eq(limits, [48, 0, 0, 0], "seventeen steps of two from fourteen")
+	Social.drain(harness, [owner_session, guest])
+	request(owner_session, Housing.EXPAND, { "category": Housing.CATEGORY_DECOR })
+	harness.send(owner_session, NpcPackets.npc_dialog_reply(NpcDialogs.YES_NO, NpcDialogs.YES))
+	var last: Dictionary = Social.event(harness.step(owner_session), EVENT, Housing.EVENT_HOUSE_INFO)
+	assert_eq(last["house"]["limits"], [50, 0, 0, 0], "the most decor slots")
+
+
 ## CW keeps the house in the active town: the clerk refuses a transfer away from it ("House exists in the user's
 ## current town - cannot inactivate."), so the house portal never ends up in a town the character left.
 func test_the_house_town_cannot_be_left() -> void:
