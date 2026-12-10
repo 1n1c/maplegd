@@ -56,14 +56,14 @@ properties = {
 atlas = ExtResource("4_el0kx")
 region = Rect2(1, 1, 198, 108)
 
-[sub_resource type="Resource" id="Resource_615"]
+[sub_resource type="Resource" id="Resource_613"]
 script = ExtResource("3_us4og")
 texture = SubResource("AtlasTexture_1")
 delay = 120
 
-[sub_resource type="Resource" id="Resource_616"]
+[sub_resource type="Resource" id="Resource_614"]
 script = ExtResource("5_23r1b")
-canvas = SubResource("Resource_615")
+canvas = SubResource("Resource_613")
 width = 3180
 height = 1740
 center_x = 1990
@@ -299,187 +299,187 @@ y = 89
 rx = -55
 ry = -40
 
-[node name="Map010007040" type="Node2D" unique_id=1757563160]
+[node name="Map010007040" type="Node2D" unique_id=1494967690]
 script = ExtResource("1_dx6v8")
 map_id = 10007040
 info = SubResource("Resource_0d6ra")
 map_name = "Hot Sand"
 street_name = "Florina Road"
-minimap = SubResource("Resource_616")
-asset_root = "res://assets_cw"
+minimap = SubResource("Resource_614")
+asset_root = "assets_cw"
 
-[node name="Backgrounds" type="Node2D" parent="." unique_id=209158039]
+[node name="Backgrounds" type="Node2D" parent="." unique_id=2035979002]
 
-[node name="Background0" type="Node2D" parent="Backgrounds" unique_id=967145716]
+[node name="Background0" type="Node2D" parent="Backgrounds" unique_id=98831601]
 script = ExtResource("6_kclvk")
 data = SubResource("Resource_axouw")
 
-[node name="Background1" type="Node2D" parent="Backgrounds" unique_id=1143496570]
+[node name="Background1" type="Node2D" parent="Backgrounds" unique_id=2096988641]
 script = ExtResource("6_kclvk")
 data = SubResource("Resource_nqmuu")
 
-[node name="Background2" type="Node2D" parent="Backgrounds" unique_id=859945656]
+[node name="Background2" type="Node2D" parent="Backgrounds" unique_id=1687515817]
 script = ExtResource("6_kclvk")
 data = SubResource("Resource_sp0fh")
 
-[node name="Background3" type="Node2D" parent="Backgrounds" unique_id=206360471]
+[node name="Background3" type="Node2D" parent="Backgrounds" unique_id=626910784]
 script = ExtResource("6_kclvk")
 data = SubResource("Resource_2bxxg")
 
-[node name="Background4" type="Node2D" parent="Backgrounds" unique_id=1187178424]
+[node name="Background4" type="Node2D" parent="Backgrounds" unique_id=1590439883]
 script = ExtResource("6_kclvk")
 data = SubResource("Resource_x0x0t")
 
-[node name="Background5" type="Node2D" parent="Backgrounds" unique_id=543283045]
+[node name="Background5" type="Node2D" parent="Backgrounds" unique_id=1505881591]
 script = ExtResource("6_kclvk")
 data = SubResource("Resource_rn0cg")
 
-[node name="Background6" type="Node2D" parent="Backgrounds" unique_id=1700563261]
+[node name="Background6" type="Node2D" parent="Backgrounds" unique_id=851249758]
 script = ExtResource("6_kclvk")
 data = SubResource("Resource_5tjxt")
 
-[node name="Background7" type="Node2D" parent="Backgrounds" unique_id=2070543320]
+[node name="Background7" type="Node2D" parent="Backgrounds" unique_id=1267018667]
 script = ExtResource("6_kclvk")
 data = SubResource("Resource_xtujl")
 
-[node name="Background8" type="Node2D" parent="Backgrounds" unique_id=516988129]
+[node name="Background8" type="Node2D" parent="Backgrounds" unique_id=825693235]
 script = ExtResource("6_kclvk")
 data = SubResource("Resource_7j5ea")
 
-[node name="Background9" type="Node2D" parent="Backgrounds" unique_id=2042044507]
+[node name="Background9" type="Node2D" parent="Backgrounds" unique_id=848041993]
 script = ExtResource("6_kclvk")
 data = SubResource("Resource_fp072")
 
-[node name="Background10" type="Node2D" parent="Backgrounds" unique_id=1024598165]
+[node name="Background10" type="Node2D" parent="Backgrounds" unique_id=216399322]
 script = ExtResource("6_kclvk")
 data = SubResource("Resource_otbdi")
 
-[node name="Background11" type="Node2D" parent="Backgrounds" unique_id=1002221231]
+[node name="Background11" type="Node2D" parent="Backgrounds" unique_id=1730768253]
 script = ExtResource("6_kclvk")
 data = SubResource("Resource_o3qxp")
 
-[node name="Background12" type="Node2D" parent="Backgrounds" unique_id=1356050321]
+[node name="Background12" type="Node2D" parent="Backgrounds" unique_id=1041170401]
 script = ExtResource("6_kclvk")
 data = SubResource("Resource_ahwwb")
 
-[node name="Background13" type="Node2D" parent="Backgrounds" unique_id=883149041]
+[node name="Background13" type="Node2D" parent="Backgrounds" unique_id=879973981]
 script = ExtResource("6_kclvk")
 data = SubResource("Resource_15kql")
 
-[node name="Background14" type="Node2D" parent="Backgrounds" unique_id=362292808]
+[node name="Background14" type="Node2D" parent="Backgrounds" unique_id=1859639469]
 script = ExtResource("6_kclvk")
 data = SubResource("Resource_pe1at")
 
-[node name="Background15" type="Node2D" parent="Backgrounds" unique_id=438487454]
+[node name="Background15" type="Node2D" parent="Backgrounds" unique_id=808202750]
 script = ExtResource("6_kclvk")
 data = SubResource("Resource_orqsb")
 
-[node name="Background16" type="Node2D" parent="Backgrounds" unique_id=723321615]
+[node name="Background16" type="Node2D" parent="Backgrounds" unique_id=543673864]
 script = ExtResource("6_kclvk")
 data = SubResource("Resource_p4ow6")
 
-[node name="Background17" type="Node2D" parent="Backgrounds" unique_id=1321689262]
+[node name="Background17" type="Node2D" parent="Backgrounds" unique_id=1601269058]
 script = ExtResource("6_kclvk")
 data = SubResource("Resource_36vaj")
 
-[node name="Background18" type="Node2D" parent="Backgrounds" unique_id=443886662]
+[node name="Background18" type="Node2D" parent="Backgrounds" unique_id=291772081]
 script = ExtResource("6_kclvk")
 data = SubResource("Resource_83igu")
 
-[node name="Background19" type="Node2D" parent="Backgrounds" unique_id=561147752]
+[node name="Background19" type="Node2D" parent="Backgrounds" unique_id=927252085]
 script = ExtResource("6_kclvk")
 data = SubResource("Resource_qntlr")
 
-[node name="Background20" type="Node2D" parent="Backgrounds" unique_id=1688066554]
+[node name="Background20" type="Node2D" parent="Backgrounds" unique_id=872483793]
 script = ExtResource("6_kclvk")
 data = SubResource("Resource_q6h1c")
 
-[node name="Layer0" type="Node2D" parent="." unique_id=350782322]
+[node name="Layer0" type="Node2D" parent="." unique_id=1720716665]
 script = ExtResource("8_jg8iy")
 tile_set_name = "tile_woodSand"
 
-[node name="Objects" type="Node2D" parent="Layer0" unique_id=1186678637]
+[node name="Objects" type="Node2D" parent="Layer0" unique_id=2037013563]
 
-[node name="Object0" type="Sprite2D" parent="Layer0/Objects" unique_id=1160326842]
+[node name="Object0" type="Sprite2D" parent="Layer0/Objects" unique_id=760305549]
 position = Vector2(-925, 80)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/2"
 z = 4
-z_m = 62
+z_m = 57
 
-[node name="Object1" type="Sprite2D" parent="Layer0/Objects" unique_id=404952254]
+[node name="Object1" type="Sprite2D" parent="Layer0/Objects" unique_id=1539926861]
 position = Vector2(-1506, 104)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/3"
 z = 6
-z_m = 49
+z_m = 57
 
-[node name="Object2" type="Sprite2D" parent="Layer0/Objects" unique_id=985696957]
+[node name="Object2" type="Sprite2D" parent="Layer0/Objects" unique_id=1960947644]
 position = Vector2(1001, 166)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 3
-z_m = 40
+z_m = 35
 
-[node name="Object3" type="Sprite2D" parent="Layer0/Objects" unique_id=1480465812]
+[node name="Object3" type="Sprite2D" parent="Layer0/Objects" unique_id=1567947005]
 position = Vector2(944, 151)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 64
+z_m = 35
 
-[node name="Object4" type="Sprite2D" parent="Layer0/Objects" unique_id=1882052196]
+[node name="Object4" type="Sprite2D" parent="Layer0/Objects" unique_id=171537527]
 position = Vector2(-280, 91)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/2"
 z = 1
-z_m = 26
+z_m = 20
 
-[node name="Object5" type="Sprite2D" parent="Layer0/Objects" unique_id=515983205]
+[node name="Object5" type="Sprite2D" parent="Layer0/Objects" unique_id=210472481]
 position = Vector2(-1145, 177)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/artificiality/0"
 z = 3
-z_m = 38
+z_m = 57
 
-[node name="Object6" type="Sprite2D" parent="Layer0/Objects" unique_id=1317075715]
+[node name="Object6" type="Sprite2D" parent="Layer0/Objects" unique_id=2101539067]
 position = Vector2(-559, 100)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/2"
 z = 2
-z_m = 47
+z_m = 20
 
-[node name="Object7" type="Sprite2D" parent="Layer0/Objects" unique_id=1189307060]
+[node name="Object7" type="Sprite2D" parent="Layer0/Objects" unique_id=664194272]
 position = Vector2(-614, 165)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 4
-z_m = 47
+z_m = 20
 
-[node name="Object8" type="Sprite2D" parent="Layer0/Objects" unique_id=795889591]
+[node name="Object8" type="Sprite2D" parent="Layer0/Objects" unique_id=629401490]
 position = Vector2(-1173, 120)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/3"
 z = 5
-z_m = 38
+z_m = 57
 
-[node name="Object9" type="Sprite2D" parent="Layer0/Objects" unique_id=1769617087]
+[node name="Object9" type="Sprite2D" parent="Layer0/Objects" unique_id=282111785]
 position = Vector2(-471, 1)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/0"
-z_m = 26
+z_m = 20
 
-[node name="Object10" type="Sprite2D" parent="Layer0/Objects" unique_id=1817576251]
+[node name="Object10" type="Sprite2D" parent="Layer0/Objects" unique_id=272965530]
 position = Vector2(-64, 135)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -487,39 +487,39 @@ animation_path = "sandBeach/nature/7"
 z = 3
 z_m = 20
 
-[node name="Object11" type="Sprite2D" parent="Layer0/Objects" unique_id=239820114]
+[node name="Object11" type="Sprite2D" parent="Layer0/Objects" unique_id=1802633877]
 position = Vector2(-238, 156)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 3
-z_m = 26
+z_m = 20
 
-[node name="Object12" type="Sprite2D" parent="Layer0/Objects" unique_id=246148781]
+[node name="Object12" type="Sprite2D" parent="Layer0/Objects" unique_id=2000515241]
 position = Vector2(-388, 167)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 2
-z_m = 26
+z_m = 20
 
-[node name="Object13" type="Sprite2D" parent="Layer0/Objects" unique_id=1219190655]
+[node name="Object13" type="Sprite2D" parent="Layer0/Objects" unique_id=1577341831]
 position = Vector2(675, 143)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 43
+z_m = 1
 
-[node name="Object14" type="Sprite2D" parent="Layer0/Objects" unique_id=207292832]
+[node name="Object14" type="Sprite2D" parent="Layer0/Objects" unique_id=1774592399]
 position = Vector2(448, 177)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 53
+z_m = 1
 
-[node name="Object15" type="Sprite2D" parent="Layer0/Objects" unique_id=1029312954]
+[node name="Object15" type="Sprite2D" parent="Layer0/Objects" unique_id=172478135]
 position = Vector2(-121, 144)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -527,47 +527,47 @@ animation_path = "sandBeach/artificiality/0"
 z = 3
 z_m = 20
 
-[node name="Object16" type="Sprite2D" parent="Layer0/Objects" unique_id=1465086182]
+[node name="Object16" type="Sprite2D" parent="Layer0/Objects" unique_id=1449598682]
 position = Vector2(-411, 125)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/3"
 z = 3
-z_m = 26
+z_m = 20
 
-[node name="Object17" type="Sprite2D" parent="Layer0/Objects" unique_id=725493311]
+[node name="Object17" type="Sprite2D" parent="Layer0/Objects" unique_id=831353201]
 position = Vector2(860, 138)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/artificiality/7"
 z = 3
-z_m = 67
+z_m = 35
 
-[node name="Object18" type="Sprite2D" parent="Layer0/Objects" unique_id=2083308271]
+[node name="Object18" type="Sprite2D" parent="Layer0/Objects" unique_id=629193858]
 position = Vector2(5, 129)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 70
+z_m = 20
 
-[node name="Object19" type="Sprite2D" parent="Layer0/Objects" unique_id=1193547390]
+[node name="Object19" type="Sprite2D" parent="Layer0/Objects" unique_id=1069106668]
 position = Vector2(29, 136)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 4
-z_m = 70
+z_m = 20
 
-[node name="Object20" type="Sprite2D" parent="Layer0/Objects" unique_id=1642230369]
+[node name="Object20" type="Sprite2D" parent="Layer0/Objects" unique_id=688216649]
 position = Vector2(91, 144)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/9"
 z = 3
-z_m = 68
+z_m = 49
 
-[node name="Object21" type="Sprite2D" parent="Layer0/Objects" unique_id=1253309798]
+[node name="Object21" type="Sprite2D" parent="Layer0/Objects" unique_id=130750682]
 position = Vector2(177, 165)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -575,319 +575,319 @@ animation_path = "sandBeach/nature/7"
 z = 3
 z_m = 7
 
-[node name="Object22" type="Sprite2D" parent="Layer0/Objects" unique_id=633375124]
+[node name="Object22" type="Sprite2D" parent="Layer0/Objects" unique_id=1924407941]
 position = Vector2(230, 170)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 5
-z_m = 50
+z_m = 7
 
-[node name="Object23" type="Sprite2D" parent="Layer0/Objects" unique_id=1643408462]
+[node name="Object23" type="Sprite2D" parent="Layer0/Objects" unique_id=1198643660]
 position = Vector2(-1089, 159)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 38
+z_m = 57
 
-[node name="Object24" type="Sprite2D" parent="Layer0/Objects" unique_id=443168445]
+[node name="Object24" type="Sprite2D" parent="Layer0/Objects" unique_id=457345964]
 position = Vector2(-1051, 158)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 4
-z_m = 38
+z_m = 57
 
-[node name="Object25" type="Sprite2D" parent="Layer0/Objects" unique_id=1963241932]
+[node name="Object25" type="Sprite2D" parent="Layer0/Objects" unique_id=1893949799]
 position = Vector2(-836, 130)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 5
-z_m = 62
+z_m = 57
 
-[node name="Object26" type="Sprite2D" parent="Layer0/Objects" unique_id=1547979846]
+[node name="Object26" type="Sprite2D" parent="Layer0/Objects" unique_id=238507071]
 position = Vector2(-804, 127)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 4
-z_m = 62
+z_m = 57
 
-[node name="Object27" type="Sprite2D" parent="Layer0/Objects" unique_id=1230655701]
+[node name="Object27" type="Sprite2D" parent="Layer0/Objects" unique_id=471736732]
 position = Vector2(-783, 131)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 62
+z_m = 57
 
-[node name="Object28" type="Sprite2D" parent="Layer0/Objects" unique_id=1739628636]
+[node name="Object28" type="Sprite2D" parent="Layer0/Objects" unique_id=1544318968]
 position = Vector2(-728, 138)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 4
-z_m = 69
+z_m = 57
 
-[node name="Object29" type="Sprite2D" parent="Layer0/Objects" unique_id=2144410376]
+[node name="Object29" type="Sprite2D" parent="Layer0/Objects" unique_id=592003571]
 position = Vector2(-319, 163)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 4
-z_m = 26
+z_m = 20
 
-[node name="Object30" type="Sprite2D" parent="Layer0/Objects" unique_id=1148417811]
+[node name="Object30" type="Sprite2D" parent="Layer0/Objects" unique_id=69994323]
 position = Vector2(-280, 159)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 26
+z_m = 20
 
-[node name="Object31" type="Sprite2D" parent="Layer0/Objects" unique_id=1074304079]
+[node name="Object31" type="Sprite2D" parent="Layer0/Objects" unique_id=1866424504]
 position = Vector2(-575, 166)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/9"
 z = 4
-z_m = 26
+z_m = 20
 
-[node name="Object32" type="Sprite2D" parent="Layer0/Objects" unique_id=203237341]
+[node name="Object32" type="Sprite2D" parent="Layer0/Objects" unique_id=1519907112]
 position = Vector2(735, 134)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 3
-z_m = 72
+z_m = 1
 
-[node name="Object33" type="Sprite2D" parent="Layer0/Objects" unique_id=447122027]
+[node name="Object33" type="Sprite2D" parent="Layer0/Objects" unique_id=1967825253]
 position = Vector2(538, 179)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/artificiality/0"
 z = 4
-z_m = 35
+z_m = 1
 
-[node name="Object34" type="Sprite2D" parent="Layer0/Objects" unique_id=1996829349]
+[node name="Object34" type="Sprite2D" parent="Layer0/Objects" unique_id=144378746]
 position = Vector2(255, 177)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 3
-z_m = 50
+z_m = 7
 
-[node name="Object35" type="Sprite2D" parent="Layer0/Objects" unique_id=713099692]
+[node name="Object35" type="Sprite2D" parent="Layer0/Objects" unique_id=1559699360]
 position = Vector2(281, 179)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 4
-z_m = 50
+z_m = 7
 
-[node name="Object36" type="Sprite2D" parent="Layer0/Objects" unique_id=2030069455]
+[node name="Object36" type="Sprite2D" parent="Layer0/Objects" unique_id=952657397]
 position = Vector2(570, 157)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/8"
+z = 4
+z_m = 1
+
+[node name="Object37" type="Sprite2D" parent="Layer0/Objects" unique_id=25511709]
+position = Vector2(621, 151)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/7"
+z = 4
+z_m = 1
+
+[node name="Object38" type="Sprite2D" parent="Layer0/Objects" unique_id=790321133]
+position = Vector2(1093, 166)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/7"
+z = 3
+z_m = 35
+
+[node name="Object39" type="Sprite2D" parent="Layer0/Objects" unique_id=1278399626]
+position = Vector2(1129, 167)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 4
 z_m = 35
 
-[node name="Object37" type="Sprite2D" parent="Layer0/Objects" unique_id=163230359]
-position = Vector2(621, 151)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/7"
-z = 4
-z_m = 65
-
-[node name="Object38" type="Sprite2D" parent="Layer0/Objects" unique_id=1724625857]
-position = Vector2(1093, 166)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/7"
-z = 3
-z_m = 58
-
-[node name="Object39" type="Sprite2D" parent="Layer0/Objects" unique_id=676824138]
-position = Vector2(1129, 167)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/8"
-z = 4
-z_m = 58
-
-[node name="Object40" type="Sprite2D" parent="Layer0/Objects" unique_id=98295394]
+[node name="Object40" type="Sprite2D" parent="Layer0/Objects" unique_id=1519394102]
 position = Vector2(1153, 167)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 58
+z_m = 35
 
-[node name="Object41" type="Sprite2D" parent="Layer0/Objects" unique_id=351263784]
+[node name="Object41" type="Sprite2D" parent="Layer0/Objects" unique_id=670942485]
 position = Vector2(1180, 168)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 4
-z_m = 58
+z_m = 35
 
-[node name="Object42" type="Sprite2D" parent="Layer0/Objects" unique_id=576765337]
+[node name="Object42" type="Sprite2D" parent="Layer0/Objects" unique_id=186202174]
 position = Vector2(488, 166)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 5
-z_m = 53
+z_m = 1
 
-[node name="Object43" type="Sprite2D" parent="Layer0/Objects" unique_id=1899728270]
+[node name="Object43" type="Sprite2D" parent="Layer0/Objects" unique_id=2062855749]
 position = Vector2(-663, 144)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/artificiality/0"
 z = 4
-z_m = 47
+z_m = 20
 
-[node name="Object44" type="Sprite2D" parent="Layer0/Objects" unique_id=917078043]
+[node name="Object44" type="Sprite2D" parent="Layer0/Objects" unique_id=339193299]
 position = Vector2(784, 127)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/9"
 z = 3
-z_m = 74
+z_m = 35
 
-[node name="Object45" type="Sprite2D" parent="Layer0/Objects" unique_id=832232924]
+[node name="Object45" type="Sprite2D" parent="Layer0/Objects" unique_id=1070189564]
 position = Vector2(-1834, 91)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/2"
 z = 2
-z_m = 57
+z_m = 44
 
-[node name="Object46" type="Sprite2D" parent="Layer0/Objects" unique_id=1807049817]
+[node name="Object46" type="Sprite2D" parent="Layer0/Objects" unique_id=829821914]
 position = Vector2(-1747, 115)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/3"
 z = 3
-z_m = 57
+z_m = 44
 
-[node name="Object47" type="Sprite2D" parent="Layer0/Objects" unique_id=1322328033]
+[node name="Object47" type="Sprite2D" parent="Layer0/Objects" unique_id=1104296927]
 position = Vector2(-1863, 157)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 57
+z_m = 44
 
-[node name="Object48" type="Sprite2D" parent="Layer0/Objects" unique_id=60670868]
+[node name="Object48" type="Sprite2D" parent="Layer0/Objects" unique_id=1460681300]
 position = Vector2(-1797, 153)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 4
-z_m = 57
+z_m = 44
 
-[node name="Object49" type="Sprite2D" parent="Layer0/Objects" unique_id=1467457428]
+[node name="Object49" type="Sprite2D" parent="Layer0/Objects" unique_id=1889085336]
 position = Vector2(-1743, 148)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 2
-z_m = 57
+z_m = 44
 
-[node name="Object50" type="Sprite2D" parent="Layer0/Objects" unique_id=518250754]
+[node name="Object50" type="Sprite2D" parent="Layer0/Objects" unique_id=82619430]
 position = Vector2(-1915, 161)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 57
+z_m = 44
 
-[node name="Object51" type="Sprite2D" parent="Layer0/Objects" unique_id=1404539424]
+[node name="Object51" type="Sprite2D" parent="Layer0/Objects" unique_id=1627887838]
 position = Vector2(-1987, 166)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 3
-z_m = 60
+z_m = 46
 
-[node name="Object52" type="Sprite2D" parent="Layer0/Objects" unique_id=1418167908]
+[node name="Object52" type="Sprite2D" parent="Layer0/Objects" unique_id=206029536]
 position = Vector2(-1961, 165)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/9"
 z = 4
-z_m = 60
+z_m = 46
 
-[node name="Object53" type="Sprite2D" parent="Layer0/Objects" unique_id=180928210]
+[node name="Object53" type="Sprite2D" parent="Layer0/Objects" unique_id=1043580506]
 position = Vector2(-1674, 135)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 71
+z_m = 44
 
-[node name="Object54" type="Sprite2D" parent="Layer0/Objects" unique_id=605377561]
+[node name="Object54" type="Sprite2D" parent="Layer0/Objects" unique_id=123425053]
 position = Vector2(-1622, 127)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 3
-z_m = 73
+z_m = 57
 
-[node name="Object55" type="Sprite2D" parent="Layer0/Objects" unique_id=1033075086]
+[node name="Object55" type="Sprite2D" parent="Layer0/Objects" unique_id=1740436161]
 position = Vector2(-1589, 127)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 4
-z_m = 73
+z_m = 57
 
-[node name="Object56" type="Sprite2D" parent="Layer0/Objects" unique_id=33873921]
+[node name="Object56" type="Sprite2D" parent="Layer0/Objects" unique_id=1963754141]
 position = Vector2(-1561, 134)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 3
-z_m = 49
+z_m = 57
 
-[node name="Object57" type="Sprite2D" parent="Layer0/Objects" unique_id=757511633]
+[node name="Object57" type="Sprite2D" parent="Layer0/Objects" unique_id=331628682]
 position = Vector2(-1527, 138)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/9"
 z = 3
-z_m = 49
+z_m = 57
 
-[node name="Object58" type="Sprite2D" parent="Layer0/Objects" unique_id=286419694]
+[node name="Object58" type="Sprite2D" parent="Layer0/Objects" unique_id=1217960239]
 position = Vector2(-1471, 147)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/artificiality/0"
 z = 2
-z_m = 49
+z_m = 57
 
-[node name="Object59" type="Sprite2D" parent="Layer0/Objects" unique_id=1431982639]
+[node name="Object59" type="Sprite2D" parent="Layer0/Objects" unique_id=1279611516]
 position = Vector2(-1440, 154)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 49
+z_m = 57
 
-[node name="Object60" type="Sprite2D" parent="Layer0/Objects" unique_id=946243516]
+[node name="Object60" type="Sprite2D" parent="Layer0/Objects" unique_id=1468841170]
 position = Vector2(-1416, 164)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 4
-z_m = 49
+z_m = 57
 
-[node name="Object61" type="Sprite2D" parent="Layer0/Objects" unique_id=572577491]
+[node name="Object61" type="Sprite2D" parent="Layer0/Objects" unique_id=2123786653]
 position = Vector2(130, 155)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -895,867 +895,882 @@ animation_path = "sandBeach/nature/7"
 z = 3
 z_m = 7
 
-[node name="Object62" type="Sprite2D" parent="Layer0/Objects" unique_id=1769522887]
+[node name="Object62" type="Sprite2D" parent="Layer0/Objects" unique_id=523356775]
 position = Vector2(-1294, 179)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/artificiality/7"
 z = 4
-z_m = 44
+z_m = 57
 
-[node name="Object63" type="Sprite2D" parent="Layer0/Objects" unique_id=1548311128]
+[node name="Object63" type="Sprite2D" parent="Layer0/Objects" unique_id=75300137]
 position = Vector2(-1370, 99)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/2"
 z = 1
-z_m = 49
+z_m = 57
 
-[node name="Object64" type="Sprite2D" parent="Layer0/Objects" unique_id=1841610938]
+[node name="Object64" type="Sprite2D" parent="Layer0/Objects" unique_id=14244993]
 position = Vector2(-1236, 167)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/artificiality/0"
-z_m = 38
+z_m = 57
 
-[node name="Object65" type="Sprite2D" parent="Layer0/Objects" unique_id=178135916]
+[node name="Object65" type="Sprite2D" parent="Layer0/Objects" unique_id=246876667]
 position = Vector2(-1119, 161)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 4
-z_m = 38
+z_m = 57
 
-[node name="Object66" type="Sprite2D" parent="Layer0/Objects" unique_id=1354287663]
+[node name="Object66" type="Sprite2D" parent="Layer0/Objects" unique_id=715037965]
 position = Vector2(-638, 163)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/artificiality/0"
 z = 1
-z_m = 26
+z_m = 20
 
-[node name="Object67" type="Sprite2D" parent="Layer0/Objects" unique_id=1894289914]
+[node name="Object67" type="Sprite2D" parent="Layer0/Objects" unique_id=1739669903]
 position = Vector2(-493, 180)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/artificiality/7"
 z = 4
-z_m = 26
+z_m = 20
 
-[node name="Object68" type="Sprite2D" parent="Layer0/Objects" unique_id=1539068870]
+[node name="Object68" type="Sprite2D" parent="Layer0/Objects" unique_id=103775619]
 position = Vector2(1045, 100)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/2"
 z = 5
-z_m = 40
+z_m = 35
 
-[node name="Object69" type="Sprite2D" parent="Layer0/Objects" unique_id=1581086416]
+[node name="Object69" type="Sprite2D" parent="Layer0/Objects" unique_id=1537436074]
 position = Vector2(1028, 168)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 1
-z_m = 40
+z_m = 35
 
-[node name="Object70" type="Sprite2D" parent="Layer0/Objects" unique_id=243427702]
+[node name="Object70" type="Sprite2D" parent="Layer0/Objects" unique_id=1674286102]
 position = Vector2(-261, -125)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 1
-z_m = 26
+z_m = 20
 
-[node name="Object71" type="Sprite2D" parent="Layer0/Objects" unique_id=1872933231]
+[node name="Object71" type="Sprite2D" parent="Layer0/Objects" unique_id=1923916394]
 position = Vector2(-31, 150)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/2"
 z_m = 20
 
-[node name="Object72" type="Sprite2D" parent="Layer0/Objects" unique_id=902434251]
+[node name="Object72" type="Sprite2D" parent="Layer0/Objects" unique_id=1670538216]
 position = Vector2(-181, 164)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/3"
-z_m = 26
+z_m = 20
 
-[node name="Object73" type="Sprite2D" parent="Layer0/Objects" unique_id=118619858]
+[node name="Object73" type="Sprite2D" parent="Layer0/Objects" unique_id=1829399880]
 position = Vector2(196, 206)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/2"
 z_m = 7
 
-[node name="Object74" type="Sprite2D" parent="Layer0/Objects" unique_id=228946064]
+[node name="Object74" type="Sprite2D" parent="Layer0/Objects" unique_id=1140335117]
 position = Vector2(-1585, 106)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/6"
-z_m = 49
+z_m = 57
 
-[node name="Object75" type="Sprite2D" parent="Layer0/Objects" unique_id=1646515110]
+[node name="Object75" type="Sprite2D" parent="Layer0/Objects" unique_id=780671504]
 position = Vector2(-1019, -148)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/6"
 z = 3
-z_m = 81
+z_m = 57
 
-[node name="Object76" type="Sprite2D" parent="Layer0/Objects" unique_id=2079243501]
+[node name="Object76" type="Sprite2D" parent="Layer0/Objects" unique_id=1132755779]
 position = Vector2(-832, -387)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/6"
 z = 3
-z_m = 96
+z_m = 70
 
-[node name="Object77" type="Sprite2D" parent="Layer0/Objects" unique_id=1624609436]
+[node name="Object77" type="Sprite2D" parent="Layer0/Objects" unique_id=253369337]
 position = Vector2(-330, -629)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/6"
 z = 1
-z_m = 110
+z_m = 89
 
-[node name="Object78" type="Sprite2D" parent="Layer0/Objects" unique_id=1928643833]
+[node name="Object78" type="Sprite2D" parent="Layer0/Objects" unique_id=1101247048]
 position = Vector2(-1443, -125)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 81
+z_m = 57
 
-[node name="Object79" type="Sprite2D" parent="Layer0/Objects" unique_id=1326306446]
+[node name="Object79" type="Sprite2D" parent="Layer0/Objects" unique_id=548027348]
 position = Vector2(-1383, -125)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 3
-z_m = 81
+z_m = 57
 
-[node name="Object80" type="Sprite2D" parent="Layer0/Objects" unique_id=1181080510]
+[node name="Object80" type="Sprite2D" parent="Layer0/Objects" unique_id=1843344916]
 position = Vector2(-1352, -124)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 4
-z_m = 81
+z_m = 57
 
-[node name="Object81" type="Sprite2D" parent="Layer0/Objects" unique_id=860333000]
+[node name="Object81" type="Sprite2D" parent="Layer0/Objects" unique_id=2042349355]
 position = Vector2(-1322, -124)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 3
-z_m = 81
+z_m = 57
 
-[node name="Object82" type="Sprite2D" parent="Layer0/Objects" unique_id=1504688892]
+[node name="Object82" type="Sprite2D" parent="Layer0/Objects" unique_id=1763062856]
 position = Vector2(-1266, -125)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 81
+z_m = 57
 
-[node name="Object83" type="Sprite2D" parent="Layer0/Objects" unique_id=930173200]
+[node name="Object83" type="Sprite2D" parent="Layer0/Objects" unique_id=519061625]
 position = Vector2(-1236, -124)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 4
-z_m = 81
+z_m = 57
 
-[node name="Object84" type="Sprite2D" parent="Layer0/Objects" unique_id=1338248752]
+[node name="Object84" type="Sprite2D" parent="Layer0/Objects" unique_id=381897947]
 position = Vector2(-1167, -125)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 81
+z_m = 57
 
-[node name="Object85" type="Sprite2D" parent="Layer0/Objects" unique_id=2138159094]
+[node name="Object85" type="Sprite2D" parent="Layer0/Objects" unique_id=1718623133]
 position = Vector2(-1103, -125)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 3
-z_m = 81
+z_m = 57
 
-[node name="Object86" type="Sprite2D" parent="Layer0/Objects" unique_id=1815478070]
+[node name="Object86" type="Sprite2D" parent="Layer0/Objects" unique_id=1658608177]
 position = Vector2(-1032, -125)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 4
-z_m = 81
+z_m = 57
 
-[node name="Object87" type="Sprite2D" parent="Layer0/Objects" unique_id=1337332289]
+[node name="Object87" type="Sprite2D" parent="Layer0/Objects" unique_id=923824954]
 position = Vector2(-995, -126)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 1
-z_m = 81
+z_m = 57
 
-[node name="Object88" type="Sprite2D" parent="Layer0/Objects" unique_id=861094913]
+[node name="Object88" type="Sprite2D" parent="Layer0/Objects" unique_id=58754526]
 position = Vector2(-979, -124)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/9"
 z = 3
-z_m = 81
+z_m = 57
 
-[node name="Object89" type="Sprite2D" parent="Layer0/Objects" unique_id=1678354774]
+[node name="Object89" type="Sprite2D" parent="Layer0/Objects" unique_id=51055935]
 position = Vector2(-1278, -129)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/artificiality/0"
-z_m = 81
+z_m = 57
 
-[node name="Object90" type="Sprite2D" parent="Layer0/Objects" unique_id=1271657776]
+[node name="Object90" type="Sprite2D" parent="Layer0/Objects" unique_id=2049733069]
 position = Vector2(-1066, -386)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/6"
 z = 3
-z_m = 96
+z_m = 70
 
-[node name="Object91" type="Sprite2D" parent="Layer0/Objects" unique_id=448376702]
+[node name="Object91" type="Sprite2D" parent="Layer0/Objects" unique_id=317867453]
 position = Vector2(-1401, -149)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/6"
 z = 5
-z_m = 81
+z_m = 57
 
-[node name="Object92" type="Sprite2D" parent="Layer0/Objects" unique_id=699984124]
+[node name="Object92" type="Sprite2D" parent="Layer0/Objects" unique_id=2017474237]
 position = Vector2(-1075, -366)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 4
-z_m = 96
+z_m = 70
 
-[node name="Object93" type="Sprite2D" parent="Layer0/Objects" unique_id=207667697]
+[node name="Object93" type="Sprite2D" parent="Layer0/Objects" unique_id=2026542287]
 position = Vector2(-1032, -365)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 3
-z_m = 96
+z_m = 70
 
-[node name="Object94" type="Sprite2D" parent="Layer0/Objects" unique_id=421989911]
+[node name="Object94" type="Sprite2D" parent="Layer0/Objects" unique_id=192124691]
 position = Vector2(-964, -365)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 96
+z_m = 70
 
-[node name="Object95" type="Sprite2D" parent="Layer0/Objects" unique_id=99183880]
+[node name="Object95" type="Sprite2D" parent="Layer0/Objects" unique_id=1493938312]
 position = Vector2(-846, -364)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 4
-z_m = 96
+z_m = 70
 
-[node name="Object96" type="Sprite2D" parent="Layer0/Objects" unique_id=796653138]
+[node name="Object96" type="Sprite2D" parent="Layer0/Objects" unique_id=1816304504]
 position = Vector2(-903, -365)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/9"
 z = 3
-z_m = 96
+z_m = 70
 
-[node name="Object97" type="Sprite2D" parent="Layer0/Objects" unique_id=492536186]
+[node name="Object97" type="Sprite2D" parent="Layer0/Objects" unique_id=826135468]
 position = Vector2(-780, -365)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 3
-z_m = 96
+z_m = 70
 
-[node name="Object98" type="Sprite2D" parent="Layer0/Objects" unique_id=321481059]
+[node name="Object98" type="Sprite2D" parent="Layer0/Objects" unique_id=284457599]
 position = Vector2(-747, -365)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/9"
 z = 3
-z_m = 96
+z_m = 70
 
-[node name="Object99" type="Sprite2D" parent="Layer0/Objects" unique_id=1653682251]
+[node name="Object99" type="Sprite2D" parent="Layer0/Objects" unique_id=765865752]
 position = Vector2(-690, -365)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 3
-z_m = 96
+z_m = 70
 
-[node name="Object100" type="Sprite2D" parent="Layer0/Objects" unique_id=901809705]
+[node name="Object100" type="Sprite2D" parent="Layer0/Objects" unique_id=45747685]
 position = Vector2(-666, -364)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 4
-z_m = 96
+z_m = 70
 
-[node name="Object101" type="Sprite2D" parent="Layer0/Objects" unique_id=200412185]
+[node name="Object101" type="Sprite2D" parent="Layer0/Objects" unique_id=1075019137]
 position = Vector2(-637, -364)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 96
+z_m = 70
 
-[node name="Object102" type="Sprite2D" parent="Layer0/Objects" unique_id=82083711]
+[node name="Object102" type="Sprite2D" parent="Layer0/Objects" unique_id=1545246196]
 position = Vector2(-387, -652)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/5"
 z = 2
-z_m = 110
+z_m = 89
 
-[node name="Object103" type="Sprite2D" parent="Layer0/Objects" unique_id=1935698709]
+[node name="Object103" type="Sprite2D" parent="Layer0/Objects" unique_id=654083747]
 position = Vector2(-475, -702)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/4"
 z = 3
-z_m = 110
+z_m = 89
 
-[node name="Object104" type="Sprite2D" parent="Layer0/Objects" unique_id=1625248273]
+[node name="Object104" type="Sprite2D" parent="Layer0/Objects" unique_id=1136159796]
 position = Vector2(-449, -604)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 4
-z_m = 110
+z_m = 89
 
-[node name="Object105" type="Sprite2D" parent="Layer0/Objects" unique_id=1227991015]
+[node name="Object105" type="Sprite2D" parent="Layer0/Objects" unique_id=1728229730]
 position = Vector2(-418, -605)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 3
-z_m = 110
+z_m = 89
 
-[node name="Object106" type="Sprite2D" parent="Layer0/Objects" unique_id=1641302369]
+[node name="Object106" type="Sprite2D" parent="Layer0/Objects" unique_id=1719168058]
 position = Vector2(-393, -605)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 5
-z_m = 110
+z_m = 89
 
-[node name="Object107" type="Sprite2D" parent="Layer0/Objects" unique_id=491277658]
+[node name="Object107" type="Sprite2D" parent="Layer0/Objects" unique_id=1214598149]
 position = Vector2(-357, -606)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 110
+z_m = 89
 
-[node name="Object108" type="Sprite2D" parent="Layer0/Objects" unique_id=1134969792]
+[node name="Object108" type="Sprite2D" parent="Layer0/Objects" unique_id=1501483092]
 position = Vector2(-323, -604)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 4
-z_m = 110
+z_m = 89
 
-[node name="Object109" type="Sprite2D" parent="Layer0/Objects" unique_id=455255249]
+[node name="Object109" type="Sprite2D" parent="Layer0/Objects" unique_id=1026243370]
 position = Vector2(-506, -604)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 4
-z_m = 110
+z_m = 89
 
-[node name="Object110" type="Sprite2D" parent="Layer0/Objects" unique_id=763058783]
-position = Vector2(-561, -606)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/8"
-z = 3
-z_m = 110
-
-[node name="Object111" type="Sprite2D" parent="Layer0/Objects" unique_id=849381486]
-position = Vector2(-603, -604)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/7"
-z = 3
-z_m = 110
-
-[node name="Object112" type="Sprite2D" parent="Layer0/Objects" unique_id=286966973]
-position = Vector2(-643, -603)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/8"
-z = 2
-z_m = 110
-
-[node name="Object113" type="Sprite2D" parent="Layer0/Objects" unique_id=208637647]
-position = Vector2(-727, -604)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/7"
-z = 3
-z_m = 110
-
-[node name="Object114" type="Sprite2D" parent="Layer0/Objects" unique_id=94337750]
-position = Vector2(-258, -943)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/4"
-z = 3
-z_m = 117
-
-[node name="Object115" type="Sprite2D" parent="Layer0/Objects" unique_id=1561020675]
-position = Vector2(-284, -846)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/7"
-z = 5
-z_m = 117
-
-[node name="Object116" type="Sprite2D" parent="Layer0/Objects" unique_id=540704634]
-position = Vector2(-253, -845)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/8"
-z = 4
-z_m = 117
-
-[node name="Object117" type="Sprite2D" parent="Layer0/Objects" unique_id=1940203758]
-position = Vector2(-221, -867)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/6"
-z = 5
-z_m = 117
-
-[node name="Object118" type="Sprite2D" parent="Layer0/Objects" unique_id=618426934]
-position = Vector2(-203, -846)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/8"
-z = 3
-z_m = 117
-
-[node name="Object119" type="Sprite2D" parent="Layer0/Objects" unique_id=190374497]
-position = Vector2(-173, -846)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/7"
-z = 2
-z_m = 117
-
-[node name="Object120" type="Sprite2D" parent="Layer0/Objects" unique_id=1827350619]
-position = Vector2(-149, -893)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/5"
-z = 3
-z_m = 117
-
-[node name="Object121" type="Sprite2D" parent="Layer0/Objects" unique_id=212858984]
-position = Vector2(-352, -845)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/7"
-z = 3
-z_m = 117
-
-[node name="Object122" type="Sprite2D" parent="Layer0/Objects" unique_id=2115240889]
-position = Vector2(-93, -845)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/7"
-z = 3
-z_m = 117
-
-[node name="Object123" type="Sprite2D" parent="Layer0/Objects" unique_id=1888614012]
-position = Vector2(-65, -845)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/8"
-z = 4
-z_m = 117
-
-[node name="Object124" type="Sprite2D" parent="Layer0/Objects" unique_id=1357743395]
-position = Vector2(-33, -843)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/7"
-z = 3
-z_m = 117
-
-[node name="Object125" type="Sprite2D" parent="Layer0/Objects" unique_id=1032143557]
-position = Vector2(14, -847)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/artificiality/0"
-z = 5
-z_m = 117
-
-[node name="Object126" type="Sprite2D" parent="Layer0/Objects" unique_id=1648808541]
-position = Vector2(40, -843)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/8"
-z = 6
-z_m = 117
-
-[node name="Object127" type="Sprite2D" parent="Layer0/Objects" unique_id=52290265]
-position = Vector2(87, -846)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/7"
-z = 3
-z_m = 117
-
-[node name="Object128" type="Sprite2D" parent="Layer0/Objects" unique_id=744447461]
-position = Vector2(192, -507)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/6"
-z = 3
-z_m = 105
-
-[node name="Object129" type="Sprite2D" parent="Layer0/Objects" unique_id=608054851]
-position = Vector2(280, -508)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/6"
-z = 4
-z_m = 105
-
-[node name="Object130" type="Sprite2D" parent="Layer0/Objects" unique_id=164059129]
-position = Vector2(179, -485)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/7"
-z = 4
-z_m = 105
-
-[node name="Object131" type="Sprite2D" parent="Layer0/Objects" unique_id=1640936884]
-position = Vector2(261, -485)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/7"
-z = 3
-z_m = 105
-
-[node name="Object132" type="Sprite2D" parent="Layer0/Objects" unique_id=705716602]
-position = Vector2(326, -485)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/8"
-z = 3
-z_m = 105
-
-[node name="Object133" type="Sprite2D" parent="Layer0/Objects" unique_id=2080047479]
-position = Vector2(381, -484)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/7"
-z = 4
-z_m = 105
-
-[node name="Object134" type="Sprite2D" parent="Layer0/Objects" unique_id=769413480]
-position = Vector2(431, -484)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/8"
-z = 3
-z_m = 105
-
-[node name="Object135" type="Sprite2D" parent="Layer0/Objects" unique_id=290104757]
-position = Vector2(461, -484)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/7"
-z = 2
-z_m = 105
-
-[node name="Object136" type="Sprite2D" parent="Layer0/Objects" unique_id=2036837276]
-position = Vector2(493, -326)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/6"
-z = 3
-z_m = 93
-
-[node name="Object137" type="Sprite2D" parent="Layer0/Objects" unique_id=449788520]
-position = Vector2(617, -325)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/6"
-z = 3
-z_m = 93
-
-[node name="Object138" type="Sprite2D" parent="Layer0/Objects" unique_id=860981368]
-position = Vector2(472, -305)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/7"
-z = 4
-z_m = 93
-
-[node name="Object139" type="Sprite2D" parent="Layer0/Objects" unique_id=1560214774]
-position = Vector2(418, -305)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/7"
-z = 3
-z_m = 93
-
-[node name="Object140" type="Sprite2D" parent="Layer0/Objects" unique_id=1508570480]
-position = Vector2(367, -304)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/8"
-z = 3
-z_m = 93
-
-[node name="Object141" type="Sprite2D" parent="Layer0/Objects" unique_id=1905751413]
-position = Vector2(774, -221)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/4"
-z = 3
-z_m = 80
-
-[node name="Object142" type="Sprite2D" parent="Layer0/Objects" unique_id=1213441783]
-position = Vector2(650, -170)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/5"
-z = 3
-z_m = 80
-
-[node name="Object143" type="Sprite2D" parent="Layer0/Objects" unique_id=1761330748]
-position = Vector2(678, -125)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/7"
-z = 4
-z_m = 80
-
-[node name="Object144" type="Sprite2D" parent="Layer0/Objects" unique_id=1893366881]
-position = Vector2(726, -125)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/8"
-z = 3
-z_m = 80
-
-[node name="Object145" type="Sprite2D" parent="Layer0/Objects" unique_id=877111267]
-position = Vector2(766, -125)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/7"
-z = 4
-z_m = 80
-
-[node name="Object146" type="Sprite2D" parent="Layer0/Objects" unique_id=1328689224]
-position = Vector2(795, -123)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/8"
-z = 5
-z_m = 80
-
-[node name="Object147" type="Sprite2D" parent="Layer0/Objects" unique_id=2122727240]
-position = Vector2(831, -124)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/7"
-z = 3
-z_m = 80
-
-[node name="Object148" type="Sprite2D" parent="Layer0/Objects" unique_id=621739425]
-position = Vector2(629, -123)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/8"
-z = 2
-z_m = 80
-
-[node name="Object149" type="Sprite2D" parent="Layer0/Objects" unique_id=10318520]
-position = Vector2(578, -124)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/7"
-z = 3
-z_m = 80
-
-[node name="Object150" type="Sprite2D" parent="Layer0/Objects" unique_id=911287418]
-position = Vector2(531, -123)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/8"
-z = 3
-z_m = 80
-
-[node name="Object151" type="Sprite2D" parent="Layer0/Objects" unique_id=2053998628]
-position = Vector2(-276, -178)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/artificiality/11"
-z = 3
-z_m = 26
-
-[node name="Object152" type="Sprite2D" parent="Layer0/Objects" unique_id=1826289873]
-position = Vector2(-210, -128)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/artificiality/0"
-z = 3
-z_m = 26
-
-[node name="Object153" type="Sprite2D" parent="Layer0/Objects" unique_id=199873997]
-position = Vector2(-189, -123)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/8"
-z = 4
-z_m = 26
-
-[node name="Object154" type="Sprite2D" parent="Layer0/Objects" unique_id=1615838386]
-position = Vector2(-151, -124)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/9"
-z = 3
-z_m = 26
-
-[node name="Object155" type="Sprite2D" parent="Layer0/Objects" unique_id=751973745]
-position = Vector2(-297, -126)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/7"
-z = 3
-z_m = 26
-
-[node name="Object156" type="Sprite2D" parent="Layer0/Objects" unique_id=1473769536]
-position = Vector2(928, -19)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/1"
-z_m = 40
-
-[node name="Object157" type="Sprite2D" parent="Layer0/Objects" unique_id=1350000799]
-position = Vector2(1012, 141)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/3"
-z = 6
-z_m = 40
-
-[node name="Object158" type="Sprite2D" parent="Layer0/Objects" unique_id=1713325024]
-position = Vector2(1080, 161)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/artificiality/0"
-z = 1
-z_m = 40
-
-[node name="Object159" type="Sprite2D" parent="Layer0/Objects" unique_id=1662804222]
-position = Vector2(667, 135)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/3"
-z = 1
-z_m = 43
-
-[node name="Object160" type="Sprite2D" parent="Layer0/Objects" unique_id=482299238]
-position = Vector2(-435, -780)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/1"
-
-[node name="Object161" type="Sprite2D" parent="Layer0/Objects" unique_id=1091385310]
-position = Vector2(506, -471)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/1"
-
-[node name="Object162" type="Sprite2D" parent="Layer0/Objects" unique_id=1438452267]
-position = Vector2(-830, -541)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/1"
-
-[node name="Object163" type="Sprite2D" parent="Layer0/Objects" unique_id=2063769494]
-position = Vector2(-899, -32)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/1"
-
-[node name="Object164" type="Sprite2D" parent="Layer0/Objects" unique_id=577288803]
-position = Vector2(550, 145)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/0"
-
-[node name="Object165" type="Sprite2D" parent="Layer0/Objects" unique_id=2137438487]
-position = Vector2(733, -190)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_acc2"
-animation_path = "sandBeach/nature/2"
-z = 6
-
-[node name="Object166" type="Sprite2D" parent="Layer0/Objects" unique_id=840781272]
+[node name="Object110" type="Sprite2D" parent="Layer0/Objects" unique_id=282888277]
 position = Vector2(-1168, -144)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/3"
+z_m = 57
+properties = {
+"piece": 110
+}
 
-[node name="Object167" type="Sprite2D" parent="Layer0/Objects" unique_id=2007140289]
+[node name="Object111" type="Sprite2D" parent="Layer0/Objects" unique_id=81744495]
 position = Vector2(-722, -390)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/3"
 z = 1
+z_m = 70
+properties = {
+"piece": 111
+}
 
-[node name="Object168" type="Sprite2D" parent="Layer0/Objects" unique_id=2103830534]
+[node name="Object112" type="Sprite2D" parent="Layer0/Objects" unique_id=2116276889]
 position = Vector2(-704, -363)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/artificiality/0"
 z = 7
+z_m = 70
+properties = {
+"piece": 112
+}
 
-[node name="Tiles" type="Node2D" parent="Layer0" unique_id=858465827]
+[node name="Object113" type="Sprite2D" parent="Layer0/Objects" unique_id=1789215370]
+position = Vector2(-625, -815)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/artificiality/14"
+z = 9
+z_m = 89
+properties = {
+"dynamic": 0,
+"move": 0,
+"piece": 113,
+"r": 0,
+"timeScale": 100
+}
 
-[node name="TileLayer0" type="TileMapLayer" parent="Layer0/Tiles" unique_id=1626157975]
+[node name="Object114" type="Sprite2D" parent="Layer0/Objects" unique_id=1396915208]
+position = Vector2(-258, -943)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/4"
+z = 3
+z_m = 89
+
+[node name="Object115" type="Sprite2D" parent="Layer0/Objects" unique_id=1619531182]
+position = Vector2(-284, -846)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/7"
+z = 5
+z_m = 89
+
+[node name="Object116" type="Sprite2D" parent="Layer0/Objects" unique_id=373627951]
+position = Vector2(-253, -845)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/8"
+z = 4
+z_m = 89
+
+[node name="Object117" type="Sprite2D" parent="Layer0/Objects" unique_id=1072421830]
+position = Vector2(-221, -867)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/6"
+z = 5
+z_m = 89
+
+[node name="Object118" type="Sprite2D" parent="Layer0/Objects" unique_id=1600997183]
+position = Vector2(-203, -846)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/8"
+z = 3
+z_m = 89
+
+[node name="Object119" type="Sprite2D" parent="Layer0/Objects" unique_id=1597376914]
+position = Vector2(-173, -846)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/7"
+z = 2
+z_m = 89
+
+[node name="Object120" type="Sprite2D" parent="Layer0/Objects" unique_id=1420190453]
+position = Vector2(-149, -893)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/5"
+z = 3
+z_m = 89
+
+[node name="Object121" type="Sprite2D" parent="Layer0/Objects" unique_id=1506438584]
+position = Vector2(-352, -845)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/7"
+z = 3
+z_m = 89
+
+[node name="Object122" type="Sprite2D" parent="Layer0/Objects" unique_id=312830954]
+position = Vector2(-93, -845)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/7"
+z = 3
+z_m = 89
+
+[node name="Object123" type="Sprite2D" parent="Layer0/Objects" unique_id=688469617]
+position = Vector2(-65, -845)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/8"
+z = 4
+z_m = 89
+
+[node name="Object124" type="Sprite2D" parent="Layer0/Objects" unique_id=1875493435]
+position = Vector2(-33, -843)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/7"
+z = 3
+z_m = 89
+
+[node name="Object125" type="Sprite2D" parent="Layer0/Objects" unique_id=1985400224]
+position = Vector2(14, -847)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/artificiality/0"
+z = 5
+z_m = 89
+
+[node name="Object126" type="Sprite2D" parent="Layer0/Objects" unique_id=1510673138]
+position = Vector2(40, -843)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/8"
+z = 6
+z_m = 89
+
+[node name="Object127" type="Sprite2D" parent="Layer0/Objects" unique_id=1742790319]
+position = Vector2(87, -846)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/7"
+z = 3
+z_m = 89
+
+[node name="Object128" type="Sprite2D" parent="Layer0/Objects" unique_id=1815732583]
+position = Vector2(192, -507)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/6"
+z = 3
+z_m = 77
+
+[node name="Object129" type="Sprite2D" parent="Layer0/Objects" unique_id=2074808711]
+position = Vector2(280, -508)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/6"
+z = 4
+z_m = 77
+
+[node name="Object130" type="Sprite2D" parent="Layer0/Objects" unique_id=1392694110]
+position = Vector2(179, -485)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/7"
+z = 4
+z_m = 77
+
+[node name="Object131" type="Sprite2D" parent="Layer0/Objects" unique_id=572802768]
+position = Vector2(261, -485)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/7"
+z = 3
+z_m = 77
+
+[node name="Object132" type="Sprite2D" parent="Layer0/Objects" unique_id=103944455]
+position = Vector2(326, -485)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/8"
+z = 3
+z_m = 77
+
+[node name="Object133" type="Sprite2D" parent="Layer0/Objects" unique_id=1740659614]
+position = Vector2(381, -484)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/7"
+z = 4
+z_m = 67
+
+[node name="Object134" type="Sprite2D" parent="Layer0/Objects" unique_id=1994024032]
+position = Vector2(431, -484)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/8"
+z = 3
+z_m = 67
+
+[node name="Object135" type="Sprite2D" parent="Layer0/Objects" unique_id=1762416281]
+position = Vector2(461, -484)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/7"
+z = 2
+z_m = 67
+
+[node name="Object136" type="Sprite2D" parent="Layer0/Objects" unique_id=616153192]
+position = Vector2(493, -326)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/6"
+z = 3
+z_m = 67
+
+[node name="Object137" type="Sprite2D" parent="Layer0/Objects" unique_id=1184863649]
+position = Vector2(617, -325)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/6"
+z = 3
+z_m = 67
+
+[node name="Object138" type="Sprite2D" parent="Layer0/Objects" unique_id=1020936731]
+position = Vector2(472, -305)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/7"
+z = 4
+z_m = 67
+
+[node name="Object139" type="Sprite2D" parent="Layer0/Objects" unique_id=1127061153]
+position = Vector2(418, -305)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/7"
+z = 3
+z_m = 67
+
+[node name="Object140" type="Sprite2D" parent="Layer0/Objects" unique_id=109469041]
+position = Vector2(367, -304)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/8"
+z = 3
+z_m = 67
+
+[node name="Object141" type="Sprite2D" parent="Layer0/Objects" unique_id=1490405387]
+position = Vector2(774, -221)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/4"
+z = 3
+z_m = 35
+
+[node name="Object142" type="Sprite2D" parent="Layer0/Objects" unique_id=642579668]
+position = Vector2(650, -170)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/5"
+z = 3
+z_m = 35
+
+[node name="Object143" type="Sprite2D" parent="Layer0/Objects" unique_id=155382294]
+position = Vector2(678, -125)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/7"
+z = 4
+z_m = 35
+
+[node name="Object144" type="Sprite2D" parent="Layer0/Objects" unique_id=986084981]
+position = Vector2(726, -125)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/8"
+z = 3
+z_m = 35
+
+[node name="Object145" type="Sprite2D" parent="Layer0/Objects" unique_id=230583371]
+position = Vector2(766, -125)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/7"
+z = 4
+z_m = 35
+
+[node name="Object146" type="Sprite2D" parent="Layer0/Objects" unique_id=2027919184]
+position = Vector2(795, -123)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/8"
+z = 5
+z_m = 35
+
+[node name="Object147" type="Sprite2D" parent="Layer0/Objects" unique_id=1377335177]
+position = Vector2(831, -124)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/7"
+z = 3
+z_m = 35
+
+[node name="Object148" type="Sprite2D" parent="Layer0/Objects" unique_id=1617867936]
+position = Vector2(629, -123)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/8"
+z = 2
+z_m = 35
+
+[node name="Object149" type="Sprite2D" parent="Layer0/Objects" unique_id=416751775]
+position = Vector2(578, -124)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/7"
+z = 3
+z_m = 56
+
+[node name="Object150" type="Sprite2D" parent="Layer0/Objects" unique_id=1969536365]
+position = Vector2(531, -123)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/8"
+z = 3
+z_m = 56
+
+[node name="Object151" type="Sprite2D" parent="Layer0/Objects" unique_id=247160031]
+position = Vector2(-276, -178)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/artificiality/11"
+z = 3
+z_m = 20
+
+[node name="Object152" type="Sprite2D" parent="Layer0/Objects" unique_id=1597223491]
+position = Vector2(-210, -128)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/artificiality/0"
+z = 3
+z_m = 20
+
+[node name="Object153" type="Sprite2D" parent="Layer0/Objects" unique_id=946501650]
+position = Vector2(-189, -123)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/8"
+z = 4
+z_m = 20
+
+[node name="Object154" type="Sprite2D" parent="Layer0/Objects" unique_id=1478799858]
+position = Vector2(-151, -124)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/9"
+z = 3
+z_m = 55
+
+[node name="Object155" type="Sprite2D" parent="Layer0/Objects" unique_id=958528823]
+position = Vector2(-297, -126)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/7"
+z = 3
+z_m = 20
+
+[node name="Object156" type="Sprite2D" parent="Layer0/Objects" unique_id=424048553]
+position = Vector2(928, -19)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/1"
+z_m = 35
+
+[node name="Object157" type="Sprite2D" parent="Layer0/Objects" unique_id=1224870955]
+position = Vector2(1012, 141)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/3"
+z = 6
+z_m = 35
+
+[node name="Object158" type="Sprite2D" parent="Layer0/Objects" unique_id=602833812]
+position = Vector2(1080, 161)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/artificiality/0"
+z = 1
+z_m = 35
+
+[node name="Object159" type="Sprite2D" parent="Layer0/Objects" unique_id=1545766885]
+position = Vector2(667, 135)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/3"
+z = 1
+z_m = 1
+
+[node name="Object160" type="Sprite2D" parent="Layer0/Objects" unique_id=849849771]
+position = Vector2(-435, -780)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/1"
+z_m = 89
+
+[node name="Object161" type="Sprite2D" parent="Layer0/Objects" unique_id=2032112409]
+position = Vector2(506, -471)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/1"
+z_m = 67
+
+[node name="Object162" type="Sprite2D" parent="Layer0/Objects" unique_id=1811807591]
+position = Vector2(-830, -541)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/1"
+z_m = 70
+
+[node name="Object163" type="Sprite2D" parent="Layer0/Objects" unique_id=2098155593]
+position = Vector2(-899, -32)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/1"
+z_m = 57
+
+[node name="Object164" type="Sprite2D" parent="Layer0/Objects" unique_id=2049237064]
+position = Vector2(550, 145)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/0"
+z_m = 1
+
+[node name="Object165" type="Sprite2D" parent="Layer0/Objects" unique_id=2031645725]
+position = Vector2(733, -190)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_acc2"
+animation_path = "sandBeach/nature/2"
+z = 6
+z_m = 35
+
+[node name="Object166" type="Sprite2D" parent="Layer0/Objects" unique_id=782556140]
+position = Vector2(-736, -630)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_guide"
+animation_path = "midForest/danger/2"
+z = 10
+properties = {
+"dynamic": 0,
+"move": 0,
+"piece": 166,
+"r": 0,
+"timeScale": 100
+}
+
+[node name="Tiles" type="Node2D" parent="Layer0" unique_id=1089820458]
+
+[node name="TileLayer0" type="TileMapLayer" parent="Layer0/Tiles" unique_id=1062619572]
 position = Vector2(45, 30)
-tile_map_data = PackedByteArray("AAD7//L/AgAAAAAAAAABAPL/AgAAAAAAAAD8//L/BQAAAAAAAAD9//L/BQAAAAAAAAD+//L/BQAAAAAAAAD///L/BAAAAAAAAAD9//b/AQAAAAAAAAD3//b/AgAAAAAAAAD4//b/BQAAAAAAAAD6//b/AwAAAAAAAAD7//b/BQAAAAAAAAD5//b/BQAAAAAAAAABAPj/AgAAAAAAAAAFAPj/AgAAAAAAAAACAPj/BQAAAAAAAAADAPj/BQAAAAAAAADz//r/AQAAAAAAAAD5//r/AQAAAAAAAAD3//r/BQAAAAAAAAD2//r/BQAAAAAAAAD1//r/BQAAAAAAAAD0//r/AwAAAAAAAAADAPv/AgAAAAAAAAAHAPv/AgAAAAAAAAAEAPv/BQAAAAAAAAAFAPv/BQAAAAAAAAD8//7/AgAAAAAAAAD+//7/AgAAAAAAAADv//7/AgAAAAAAAAD1//7/AgAAAAAAAADw//7/BQAAAAAAAADy//7/BQAAAAAAAADz//7/AwAAAAAAAADx//7/AwAAAAAAAAAFAP7/AgAAAAAAAAAJAP7/AgAAAAAAAAAGAP7/BQAAAAAAAAAHAP7/BQAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAD7//L/AgAAAAAAAAABAPL/AgAAAAAAAAD8//L/BQAAAAAAAAD9//L/BQAAAAAAAAD+//L/BQAAAAAAAAD///L/BAAAAAAAAAD9//b/AQAAAAAAAAD3//b/AgAAAAAAAAD4//b/BQAAAAAAAAD6//b/AwAAAAAAAAD7//b/BQAAAAAAAAD5//b/BQAAAAAAAAABAPj/AgAAAAAAAAAFAPj/AgAAAAAAAAACAPj/BQAAAAAAAAADAPj/BQAAAAAAAADz//r/AQAAAAAAAAD5//r/AQAAAAAAAAD3//r/BQAAAAAAAAD2//r/BQAAAAAAAAD1//r/BQAAAAAAAAD0//r/AwAAAAAAAAADAPv/AgAAAAAAAAAHAPv/AgAAAAAAAAAEAPv/BQAAAAAAAAAFAPv/BQAAAAAAAADv//7/AgAAAAAAAAD1//7/AgAAAAAAAADw//7/BQAAAAAAAADy//7/BQAAAAAAAADz//7/AwAAAAAAAADx//7/AwAAAAAAAAAFAP7/AgAAAAAAAAAJAP7/AgAAAAAAAAAGAP7/BQAAAAAAAAAHAP7/BQAAAAAAAAD8//7/AgAAAAAAAAD+//7/AgAAAAAAAAA=")
 tile_set = ExtResource("10_g5k0a")
 rendering_quadrant_size = 1
 
-[node name="TileLayer1" type="TileMapLayer" parent="Layer0/Tiles" unique_id=1935749197]
+[node name="TileLayer1" type="TileMapLayer" parent="Layer0/Tiles" unique_id=570573596]
 position = Vector2(45, 30)
-tile_map_data = PackedByteArray("AAD7//L/AQAAAAAAAAABAPL/AQAAAAAAAAD8//L/AwAAAAAAAAD9//L/AwAAAAAAAAD+//L/BAAAAAAAAAAAAPL/AwAAAAAAAAD///L/BQAAAAAAAAD9//b/AgAAAAAAAAD3//b/AQAAAAAAAAD4//b/BAAAAAAAAAD6//b/BQAAAAAAAAD8//b/BQAAAAAAAAD7//b/AwAAAAAAAAD5//b/AwAAAAAAAAABAPj/AQAAAAAAAAAFAPj/AQAAAAAAAAACAPj/BAAAAAAAAAADAPj/AwAAAAAAAAAEAPj/BAAAAAAAAADz//r/AgAAAAAAAAD5//r/AgAAAAAAAAD3//r/AwAAAAAAAAD2//r/BAAAAAAAAAD4//r/BQAAAAAAAAD1//r/AwAAAAAAAAD0//r/BQAAAAAAAAADAPv/AQAAAAAAAAAHAPv/AQAAAAAAAAAEAPv/AwAAAAAAAAAFAPv/BAAAAAAAAAAGAPv/BAAAAAAAAAD8//7/AQAAAAAAAAD+//7/AQAAAAAAAAD9//7/BAAAAAAAAADv//7/AQAAAAAAAAD1//7/AQAAAAAAAADw//7/AwAAAAAAAADy//7/BAAAAAAAAAD0//7/AwAAAAAAAADz//7/BQAAAAAAAADx//7/BQAAAAAAAAAFAP7/AQAAAAAAAAAJAP7/AQAAAAAAAAAGAP7/BAAAAAAAAAAIAP7/BAAAAAAAAAAHAP7/BAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAD7//L/AQAAAAAAAAABAPL/AQAAAAAAAAD8//L/AwAAAAAAAAD9//L/AwAAAAAAAAD+//L/BAAAAAAAAAAAAPL/AwAAAAAAAAD///L/BQAAAAAAAAD9//b/AgAAAAAAAAD3//b/AQAAAAAAAAD4//b/BAAAAAAAAAD6//b/BQAAAAAAAAD8//b/BQAAAAAAAAD7//b/AwAAAAAAAAD5//b/AwAAAAAAAAABAPj/AQAAAAAAAAAFAPj/AQAAAAAAAAACAPj/BAAAAAAAAAADAPj/AwAAAAAAAAAEAPj/BAAAAAAAAADz//r/AgAAAAAAAAD5//r/AgAAAAAAAAD3//r/AwAAAAAAAAD2//r/BAAAAAAAAAD4//r/BQAAAAAAAAD1//r/AwAAAAAAAAD0//r/BQAAAAAAAAADAPv/AQAAAAAAAAAHAPv/AQAAAAAAAAAEAPv/AwAAAAAAAAAFAPv/BAAAAAAAAAAGAPv/BAAAAAAAAADv//7/AQAAAAAAAAD1//7/AQAAAAAAAADw//7/AwAAAAAAAADy//7/BAAAAAAAAAD0//7/AwAAAAAAAADz//7/BQAAAAAAAADx//7/BQAAAAAAAAAFAP7/AQAAAAAAAAAJAP7/AQAAAAAAAAAGAP7/BAAAAAAAAAAIAP7/BAAAAAAAAAAHAP7/BAAAAAAAAAD8//7/AQAAAAAAAAD+//7/AQAAAAAAAAD9//7/BAAAAAAAAAA=")
 tile_set = ExtResource("10_g5k0a")
 rendering_quadrant_size = 1
 
-[node name="TileLayer2" type="TileMapLayer" parent="Layer0/Tiles" unique_id=197342360]
+[node name="TileLayer2" type="TileMapLayer" parent="Layer0/Tiles" unique_id=1587044088]
 position = Vector2(45, 30)
-tile_map_data = PackedByteArray("AAD7//L/BQAAAAAAAAAAAPL/BQAAAAAAAAD8//b/AwAAAAAAAAD3//b/BQAAAAAAAAABAPj/BQAAAAAAAAAEAPj/BQAAAAAAAAD4//r/AwAAAAAAAADz//r/BQAAAAAAAAADAPv/BQAAAAAAAAAGAPv/BQAAAAAAAAD9//7/BQAAAAAAAAD8//7/BQAAAAAAAADv//7/BQAAAAAAAAD0//7/BQAAAAAAAAAFAP7/BQAAAAAAAAAIAP7/BQAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAD7//L/BQAAAAAAAAAAAPL/BQAAAAAAAAD8//b/AwAAAAAAAAD3//b/BQAAAAAAAAABAPj/BQAAAAAAAAAEAPj/BQAAAAAAAAD4//r/AwAAAAAAAADz//r/BQAAAAAAAAADAPv/BQAAAAAAAAAGAPv/BQAAAAAAAADv//7/BQAAAAAAAAD0//7/BQAAAAAAAAAFAP7/BQAAAAAAAAAIAP7/BQAAAAAAAAD9//7/BQAAAAAAAAD8//7/BQAAAAAAAAA=")
 tile_set = ExtResource("10_g5k0a")
 rendering_quadrant_size = 1
 
-[node name="TileLayer3" type="TileMapLayer" parent="Layer0/Tiles" unique_id=1319454791]
+[node name="TileLayer3" type="TileMapLayer" parent="Layer0/Tiles" unique_id=84400182]
 position = Vector2(45, 30)
-tile_map_data = PackedByteArray("AAD7//L/AwAAAAAAAAD3//b/BAAAAAAAAAABAPj/AwAAAAAAAADz//r/AwAAAAAAAAADAPv/AwAAAAAAAAD8//7/AwAAAAAAAADv//7/BAAAAAAAAAAFAP7/BAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAD7//L/AwAAAAAAAAD3//b/BAAAAAAAAAABAPj/AwAAAAAAAADz//r/AwAAAAAAAAADAPv/AwAAAAAAAADv//7/BAAAAAAAAAAFAP7/BAAAAAAAAAD8//7/AwAAAAAAAAA=")
 tile_set = ExtResource("10_g5k0a")
 rendering_quadrant_size = 1
 
-[node name="Life" type="Node2D" parent="Layer0" unique_id=2045206801]
+[node name="Life" type="Node2D" parent="Layer0" unique_id=2073057202]
 
 [node name="Mob7" parent="Layer0/Life" unique_id=929326079 instance=ExtResource("11_7s4mr")]
 position = Vector2(-1463, -113)
@@ -1765,7 +1780,7 @@ foothold_id = 2
 range_left = -1493
 range_right = -937
 
-[node name="Mob8" parent="Layer0/Life" unique_id=1863998367 instance=ExtResource("11_7s4mr")]
+[node name="Mob8" parent="Layer0/Life" unique_id=600791356 instance=ExtResource("11_7s4mr")]
 position = Vector2(-1085, -113)
 spawn_id = 8
 spawn_y = -123
@@ -1773,7 +1788,7 @@ foothold_id = 7
 range_left = -1493
 range_right = -937
 
-[node name="Mob9" parent="Layer0/Life" unique_id=14252148 instance=ExtResource("11_7s4mr")]
+[node name="Mob9" parent="Layer0/Life" unique_id=985752106 instance=ExtResource("11_7s4mr")]
 position = Vector2(-1120, -353)
 spawn_id = 9
 spawn_y = -366
@@ -1781,7 +1796,7 @@ foothold_id = 31
 range_left = -1133
 range_right = -577
 
-[node name="Mob10" parent="Layer0/Life" unique_id=1686309884 instance=ExtResource("11_7s4mr")]
+[node name="Mob10" parent="Layer0/Life" unique_id=564314932 instance=ExtResource("11_7s4mr")]
 position = Vector2(-659, -353)
 spawn_id = 10
 spawn_y = -364
@@ -1789,7 +1804,7 @@ foothold_id = 36
 range_left = -1133
 range_right = -577
 
-[node name="Mob11" parent="Layer0/Life" unique_id=404470304 instance=ExtResource("11_7s4mr")]
+[node name="Mob11" parent="Layer0/Life" unique_id=188420280 instance=ExtResource("11_7s4mr")]
 position = Vector2(-28, -833)
 spawn_id = 11
 spawn_y = -843
@@ -1797,7 +1812,7 @@ foothold_id = 47
 range_left = -413
 range_right = 143
 
-[node name="Mob12" parent="Layer0/Life" unique_id=162656544 instance=ExtResource("11_7s4mr")]
+[node name="Mob12" parent="Layer0/Life" unique_id=28595152 instance=ExtResource("11_7s4mr")]
 position = Vector2(-526, -593)
 spawn_id = 12
 spawn_y = -598
@@ -1805,7 +1820,7 @@ foothold_id = 26
 range_left = -773
 range_right = -217
 
-[node name="Mob13" parent="Layer0/Life" unique_id=1661275259 instance=ExtResource("11_7s4mr")]
+[node name="Mob13" parent="Layer0/Life" unique_id=2145292797 instance=ExtResource("11_7s4mr")]
 position = Vector2(-255, -593)
 spawn_id = 13
 spawn_y = -605
@@ -1813,7 +1828,7 @@ foothold_id = 21
 range_left = -773
 range_right = -217
 
-[node name="Mob14" parent="Layer0/Life" unique_id=267527578 instance=ExtResource("11_7s4mr")]
+[node name="Mob14" parent="Layer0/Life" unique_id=1076153962 instance=ExtResource("11_7s4mr")]
 position = Vector2(-295, -833)
 spawn_id = 14
 spawn_y = -844
@@ -1821,7 +1836,7 @@ foothold_id = 43
 range_left = -413
 range_right = 143
 
-[node name="Mob15" parent="Layer0/Life" unique_id=148356155 instance=ExtResource("11_7s4mr")]
+[node name="Mob15" parent="Layer0/Life" unique_id=345461471 instance=ExtResource("11_7s4mr")]
 position = Vector2(110, -833)
 spawn_id = 15
 spawn_y = -843
@@ -1829,7 +1844,7 @@ foothold_id = 48
 range_left = -413
 range_right = 143
 
-[node name="Mob16" parent="Layer0/Life" unique_id=506368757 instance=ExtResource("11_7s4mr")]
+[node name="Mob16" parent="Layer0/Life" unique_id=717274689 instance=ExtResource("11_7s4mr")]
 position = Vector2(195, -473)
 spawn_id = 16
 spawn_y = -482
@@ -1837,7 +1852,7 @@ foothold_id = 53
 range_left = 127
 range_right = 503
 
-[node name="Mob17" parent="Layer0/Life" unique_id=1334041026 instance=ExtResource("11_7s4mr")]
+[node name="Mob17" parent="Layer0/Life" unique_id=184160612 instance=ExtResource("11_7s4mr")]
 position = Vector2(356, -293)
 spawn_id = 17
 spawn_y = -305
@@ -1845,7 +1860,7 @@ foothold_id = 62
 range_left = 307
 range_right = 683
 
-[node name="Mob18" parent="Layer0/Life" unique_id=658365964 instance=ExtResource("11_7s4mr")]
+[node name="Mob18" parent="Layer0/Life" unique_id=508549152 instance=ExtResource("11_7s4mr")]
 position = Vector2(498, -293)
 spawn_id = 18
 spawn_y = -310
@@ -1853,7 +1868,7 @@ foothold_id = 63
 range_left = 307
 range_right = 683
 
-[node name="Mob19" parent="Layer0/Life" unique_id=821665244 instance=ExtResource("11_7s4mr")]
+[node name="Mob19" parent="Layer0/Life" unique_id=11709112 instance=ExtResource("11_7s4mr")]
 position = Vector2(487, -113)
 spawn_id = 19
 spawn_y = -120
@@ -1861,7 +1876,7 @@ foothold_id = 68
 range_left = 487
 range_right = 863
 
-[node name="Mob20" parent="Layer0/Life" unique_id=757806981 instance=ExtResource("11_7s4mr")]
+[node name="Mob20" parent="Layer0/Life" unique_id=457373689 instance=ExtResource("11_7s4mr")]
 position = Vector2(625, -113)
 spawn_id = 20
 spawn_y = -126
@@ -1869,7 +1884,7 @@ foothold_id = 70
 range_left = 487
 range_right = 863
 
-[node name="Mob21" parent="Layer0/Life" unique_id=1663557086 instance=ExtResource("11_7s4mr")]
+[node name="Mob21" parent="Layer0/Life" unique_id=1902845635 instance=ExtResource("11_7s4mr")]
 position = Vector2(865, -113)
 spawn_id = 21
 spawn_y = -123
@@ -1885,7 +1900,7 @@ foothold_id = 75
 range_left = 487
 range_right = 863
 
-[node name="Mob28" parent="Layer0/Life" unique_id=1224630324 instance=ExtResource("12_n5ch5")]
+[node name="Mob28" parent="Layer0/Life" unique_id=360133328 instance=ExtResource("12_n5ch5")]
 position = Vector2(644, -293)
 spawn_id = 28
 spawn_y = -306
@@ -1893,7 +1908,7 @@ foothold_id = 66
 range_left = 307
 range_right = 683
 
-[node name="Mob29" parent="Layer0/Life" unique_id=1888793954 instance=ExtResource("12_n5ch5")]
+[node name="Mob29" parent="Layer0/Life" unique_id=1792816768 instance=ExtResource("12_n5ch5")]
 position = Vector2(467, -473)
 spawn_id = 29
 spawn_y = -484
@@ -1901,7 +1916,7 @@ foothold_id = 58
 range_left = 127
 range_right = 503
 
-[node name="Mob30" parent="Layer0/Life" unique_id=1741660716 instance=ExtResource("12_n5ch5")]
+[node name="Mob30" parent="Layer0/Life" unique_id=1815872555 instance=ExtResource("12_n5ch5")]
 position = Vector2(332, -473)
 spawn_id = 30
 spawn_y = -482
@@ -1909,7 +1924,7 @@ foothold_id = 55
 range_left = 127
 range_right = 503
 
-[node name="Mob31" parent="Layer0/Life" unique_id=907637475 instance=ExtResource("12_n5ch5")]
+[node name="Mob31" parent="Layer0/Life" unique_id=419005663 instance=ExtResource("12_n5ch5")]
 position = Vector2(-146, -833)
 spawn_id = 31
 spawn_y = -846
@@ -1917,7 +1932,7 @@ foothold_id = 44
 range_left = -413
 range_right = 143
 
-[node name="Mob32" parent="Layer0/Life" unique_id=82377421 instance=ExtResource("12_n5ch5")]
+[node name="Mob32" parent="Layer0/Life" unique_id=967536540 instance=ExtResource("12_n5ch5")]
 position = Vector2(-423, -593)
 spawn_id = 32
 spawn_y = -608
@@ -1925,7 +1940,7 @@ foothold_id = 20
 range_left = -773
 range_right = -217
 
-[node name="Mob33" parent="Layer0/Life" unique_id=2110375753 instance=ExtResource("12_n5ch5")]
+[node name="Mob33" parent="Layer0/Life" unique_id=1154258612 instance=ExtResource("12_n5ch5")]
 position = Vector2(-1012, -353)
 spawn_id = 33
 spawn_y = -361
@@ -1933,7 +1948,7 @@ foothold_id = 39
 range_left = -1133
 range_right = -577
 
-[node name="Mob34" parent="Layer0/Life" unique_id=1405249851 instance=ExtResource("12_n5ch5")]
+[node name="Mob34" parent="Layer0/Life" unique_id=775709404 instance=ExtResource("12_n5ch5")]
 position = Vector2(-1329, -113)
 spawn_id = 34
 spawn_y = -123
@@ -1941,7 +1956,7 @@ foothold_id = 3
 range_left = -1493
 range_right = -937
 
-[node name="Mob35" parent="Layer0/Life" unique_id=111455029 instance=ExtResource("11_7s4mr")]
+[node name="Mob35" parent="Layer0/Life" unique_id=1607707269 instance=ExtResource("11_7s4mr")]
 position = Vector2(-1217, -113)
 spawn_id = 35
 spawn_y = -127
@@ -1949,7 +1964,7 @@ foothold_id = 11
 range_left = -1493
 range_right = -937
 
-[node name="Mob36" parent="Layer0/Life" unique_id=2004739915 instance=ExtResource("11_7s4mr")]
+[node name="Mob36" parent="Layer0/Life" unique_id=1733237963 instance=ExtResource("11_7s4mr")]
 position = Vector2(-891, -353)
 spawn_id = 36
 spawn_y = -367
@@ -1957,562 +1972,561 @@ foothold_id = 38
 range_left = -1133
 range_right = -577
 
-[node name="Layer1" type="Node2D" parent="." unique_id=664556984]
+[node name="Layer1" type="Node2D" parent="." unique_id=2087300896]
 script = ExtResource("8_jg8iy")
 
-[node name="Objects" type="Node2D" parent="Layer1" unique_id=1800770199]
+[node name="Objects" type="Node2D" parent="Layer1" unique_id=2034057028]
 
-[node name="Object0" type="Sprite2D" parent="Layer1/Objects" unique_id=1767120676]
+[node name="Object0" type="Sprite2D" parent="Layer1/Objects" unique_id=1927017399]
 position = Vector2(-1476, -105)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_connect"
 animation_path = "rope/0/0"
 z = 3
-z_m = 84
+z_m = 59
 
-[node name="Object1" type="Sprite2D" parent="Layer1/Objects" unique_id=143572792]
+[node name="Object1" type="Sprite2D" parent="Layer1/Objects" unique_id=961182895]
 position = Vector2(-1476, -20)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_connect"
 animation_path = "rope/0/3"
 z = 3
-z_m = 76
+z_m = 51
 
-[node name="Object2" type="Sprite2D" parent="Layer1/Objects" unique_id=514175362]
+[node name="Object2" type="Sprite2D" parent="Layer1/Objects" unique_id=498648197]
 position = Vector2(-1476, 54)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_connect"
 animation_path = "rope/0/2"
 z = 3
-z_m = 76
+z_m = 51
 
-[node name="Object3" type="Sprite2D" parent="Layer1/Objects" unique_id=1328326169]
+[node name="Object3" type="Sprite2D" parent="Layer1/Objects" unique_id=1691819909]
 position = Vector2(-1084, -344)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_connect"
 animation_path = "rope/0/0"
 z = 3
-z_m = 98
+z_m = 71
 
-[node name="Object4" type="Sprite2D" parent="Layer1/Objects" unique_id=1966658459]
+[node name="Object4" type="Sprite2D" parent="Layer1/Objects" unique_id=1416294821]
 position = Vector2(-1084, -259)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_connect"
 animation_path = "rope/0/3"
 z = 3
-z_m = 91
+z_m = 65
 
-[node name="Object5" type="Sprite2D" parent="Layer1/Objects" unique_id=215420276]
+[node name="Object5" type="Sprite2D" parent="Layer1/Objects" unique_id=1093512551]
 position = Vector2(-1084, -185)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_connect"
 animation_path = "rope/0/2"
 z = 3
-z_m = 91
+z_m = 65
 
-[node name="Object6" type="Sprite2D" parent="Layer1/Objects" unique_id=1016682828]
+[node name="Object6" type="Sprite2D" parent="Layer1/Objects" unique_id=445321828]
 position = Vector2(-501, -584)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_connect"
-animation_path = "rope/0/0"
-z = 3
-z_m = 111
-
-[node name="Object7" type="Sprite2D" parent="Layer1/Objects" unique_id=810308063]
-position = Vector2(-501, -499)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_connect"
-animation_path = "rope/0/3"
-z = 3
-z_m = 106
-
-[node name="Object8" type="Sprite2D" parent="Layer1/Objects" unique_id=1408090695]
-position = Vector2(-501, -379)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_connect"
-animation_path = "rope/0/3"
-z = 3
-z_m = 97
-
-[node name="Object9" type="Sprite2D" parent="Layer1/Objects" unique_id=51071065]
-position = Vector2(-501, -259)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_connect"
-animation_path = "rope/0/3"
-z = 3
-z_m = 92
-
-[node name="Object10" type="Sprite2D" parent="Layer1/Objects" unique_id=1481256129]
-position = Vector2(-501, -184)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_connect"
-animation_path = "rope/0/2"
-z = 3
-z_m = 90
-
-[node name="Object11" type="Sprite2D" parent="Layer1/Objects" unique_id=2084356767]
-position = Vector2(-407, -823)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_connect"
-animation_path = "rope/0/0"
-z = 3
-z_m = 118
-
-[node name="Object12" type="Sprite2D" parent="Layer1/Objects" unique_id=284588416]
-position = Vector2(-407, -738)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_connect"
-animation_path = "rope/0/3"
-z = 3
-z_m = 116
-
-[node name="Object13" type="Sprite2D" parent="Layer1/Objects" unique_id=981675846]
-position = Vector2(-407, -663)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_connect"
-animation_path = "rope/0/2"
-z = 3
-z_m = 115
-
-[node name="Object14" type="Sprite2D" parent="Layer1/Objects" unique_id=1091441268]
-position = Vector2(552, -105)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_connect"
 animation_path = "rope/0/0"
 z = 3
 z_m = 83
 
-[node name="Object15" type="Sprite2D" parent="Layer1/Objects" unique_id=2111763263]
-position = Vector2(552, -20)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_connect"
-animation_path = "rope/0/3"
-z = 3
-z_m = 77
-
-[node name="Object16" type="Sprite2D" parent="Layer1/Objects" unique_id=1736474356]
-position = Vector2(552, 55)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_connect"
-animation_path = "rope/0/2"
-z = 3
-z_m = 75
-
-[node name="Object17" type="Sprite2D" parent="Layer1/Objects" unique_id=1946123967]
-position = Vector2(423, -285)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_connect"
-animation_path = "rope/0/0"
-z = 3
-z_m = 94
-
-[node name="Object18" type="Sprite2D" parent="Layer1/Objects" unique_id=1237503298]
-position = Vector2(423, -200)
-script = ExtResource("9_7sxra")
-object_set_name = "obj_connect"
-animation_path = "rope/0/3"
-z = 3
-z_m = 89
-
-[node name="Object19" type="Sprite2D" parent="Layer1/Objects" unique_id=460916783]
-position = Vector2(423, -80)
+[node name="Object7" type="Sprite2D" parent="Layer1/Objects" unique_id=2065763238]
+position = Vector2(-501, -499)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_connect"
 animation_path = "rope/0/3"
 z = 3
 z_m = 79
 
-[node name="Object20" type="Sprite2D" parent="Layer1/Objects" unique_id=1065663878]
+[node name="Object8" type="Sprite2D" parent="Layer1/Objects" unique_id=1166654200]
+position = Vector2(-501, -379)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_connect"
+animation_path = "rope/0/3"
+z = 3
+z_m = 72
+
+[node name="Object9" type="Sprite2D" parent="Layer1/Objects" unique_id=314295236]
+position = Vector2(-501, -259)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_connect"
+animation_path = "rope/0/3"
+z = 3
+z_m = 66
+
+[node name="Object10" type="Sprite2D" parent="Layer1/Objects" unique_id=89587682]
+position = Vector2(-501, -184)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_connect"
+animation_path = "rope/0/2"
+z = 3
+z_m = 64
+
+[node name="Object11" type="Sprite2D" parent="Layer1/Objects" unique_id=329464784]
+position = Vector2(-407, -823)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_connect"
+animation_path = "rope/0/0"
+z = 3
+z_m = 90
+
+[node name="Object12" type="Sprite2D" parent="Layer1/Objects" unique_id=1474353170]
+position = Vector2(-407, -738)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_connect"
+animation_path = "rope/0/3"
+z = 3
+z_m = 88
+
+[node name="Object13" type="Sprite2D" parent="Layer1/Objects" unique_id=1611367359]
+position = Vector2(-407, -663)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_connect"
+animation_path = "rope/0/2"
+z = 3
+z_m = 87
+
+[node name="Object14" type="Sprite2D" parent="Layer1/Objects" unique_id=363335953]
+position = Vector2(552, -105)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_connect"
+animation_path = "rope/0/0"
+z = 3
+z_m = 58
+
+[node name="Object15" type="Sprite2D" parent="Layer1/Objects" unique_id=1373858827]
+position = Vector2(552, -20)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_connect"
+animation_path = "rope/0/3"
+z = 3
+z_m = 52
+
+[node name="Object16" type="Sprite2D" parent="Layer1/Objects" unique_id=449768210]
+position = Vector2(552, 55)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_connect"
+animation_path = "rope/0/2"
+z = 3
+z_m = 50
+
+[node name="Object17" type="Sprite2D" parent="Layer1/Objects" unique_id=150102172]
+position = Vector2(423, -285)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_connect"
+animation_path = "rope/0/0"
+z = 3
+z_m = 68
+
+[node name="Object18" type="Sprite2D" parent="Layer1/Objects" unique_id=872576148]
+position = Vector2(423, -200)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_connect"
+animation_path = "rope/0/3"
+z = 3
+z_m = 63
+
+[node name="Object19" type="Sprite2D" parent="Layer1/Objects" unique_id=20979149]
+position = Vector2(423, -80)
+script = ExtResource("9_7sxra")
+object_set_name = "obj_connect"
+animation_path = "rope/0/3"
+z = 3
+z_m = 54
+
+[node name="Object20" type="Sprite2D" parent="Layer1/Objects" unique_id=162234452]
 position = Vector2(423, -5)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_connect"
 animation_path = "rope/0/2"
 z = 3
-z_m = 78
+z_m = 53
 
-[node name="Object21" type="Sprite2D" parent="Layer1/Objects" unique_id=547676827]
+[node name="Object21" type="Sprite2D" parent="Layer1/Objects" unique_id=1773893931]
 position = Vector2(388, -464)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_connect"
 animation_path = "rope/0/0"
 z = 3
-z_m = 107
+z_m = 78
 
-[node name="Object22" type="Sprite2D" parent="Layer1/Objects" unique_id=1316277332]
+[node name="Object22" type="Sprite2D" parent="Layer1/Objects" unique_id=775089771]
 position = Vector2(388, -424)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_connect"
 animation_path = "rope/0/1"
 z = 3
-z_m = 104
+z_m = 76
 
-[node name="Object23" type="Sprite2D" parent="Layer1/Objects" unique_id=1597183373]
+[node name="Object23" type="Sprite2D" parent="Layer1/Objects" unique_id=1314534882]
 position = Vector2(388, -394)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_connect"
 animation_path = "rope/0/1"
 z = 3
-z_m = 103
+z_m = 75
 
-[node name="Object24" type="Sprite2D" parent="Layer1/Objects" unique_id=447057827]
+[node name="Object24" type="Sprite2D" parent="Layer1/Objects" unique_id=1204568690]
 position = Vector2(388, -364)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_connect"
 animation_path = "rope/0/2"
 z = 3
-z_m = 102
+z_m = 74
 
-[node name="Tiles" type="Node2D" parent="Layer1" unique_id=1755204243]
+[node name="Tiles" type="Node2D" parent="Layer1" unique_id=527197377]
 
-[node name="Life" type="Node2D" parent="Layer1" unique_id=57939053]
+[node name="Life" type="Node2D" parent="Layer1" unique_id=2000218098]
 
-[node name="Layer2" type="Node2D" parent="." unique_id=1068784233]
+[node name="Layer2" type="Node2D" parent="." unique_id=1040520876]
 script = ExtResource("8_jg8iy")
 
-[node name="Objects" type="Node2D" parent="Layer2" unique_id=794097067]
+[node name="Objects" type="Node2D" parent="Layer2" unique_id=905743465]
 
-[node name="Object0" type="Sprite2D" parent="Layer2/Objects" unique_id=2043410479]
+[node name="Object0" type="Sprite2D" parent="Layer2/Objects" unique_id=1714420727]
 position = Vector2(212, -506)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/6"
 z = 3
-z_m = 108
+z_m = 80
 
-[node name="Object1" type="Sprite2D" parent="Layer2/Objects" unique_id=2061883376]
+[node name="Object1" type="Sprite2D" parent="Layer2/Objects" unique_id=151247268]
 position = Vector2(310, -507)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/6"
 z = 3
-z_m = 109
+z_m = 81
 
-[node name="Object2" type="Sprite2D" parent="Layer2/Objects" unique_id=1862542294]
+[node name="Object2" type="Sprite2D" parent="Layer2/Objects" unique_id=718313068]
 position = Vector2(527, -350)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/5"
 z = 3
-z_m = 95
+z_m = 69
 
-[node name="Object3" type="Sprite2D" parent="Layer2/Objects" unique_id=1996943730]
+[node name="Object3" type="Sprite2D" parent="Layer2/Objects" unique_id=445623872]
 position = Vector2(586, -326)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/6"
 z = 3
-z_m = 95
+z_m = 69
 
-[node name="Object4" type="Sprite2D" parent="Layer2/Objects" unique_id=1188326117]
+[node name="Object4" type="Sprite2D" parent="Layer2/Objects" unique_id=139313029]
 position = Vector2(565, -302)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 4
-z_m = 95
+z_m = 69
 
-[node name="Object5" type="Sprite2D" parent="Layer2/Objects" unique_id=602844813]
+[node name="Object5" type="Sprite2D" parent="Layer2/Objects" unique_id=1865846501]
 position = Vector2(528, -300)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 5
-z_m = 95
+z_m = 69
 
-[node name="Object6" type="Sprite2D" parent="Layer2/Objects" unique_id=1966581019]
+[node name="Object6" type="Sprite2D" parent="Layer2/Objects" unique_id=733028738]
 position = Vector2(-1390, -124)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 86
+z_m = 61
 
-[node name="Object7" type="Sprite2D" parent="Layer2/Objects" unique_id=710395952]
+[node name="Object7" type="Sprite2D" parent="Layer2/Objects" unique_id=41622269]
 position = Vector2(-1297, -122)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 3
-z_m = 85
+z_m = 60
 
-[node name="Object8" type="Sprite2D" parent="Layer2/Objects" unique_id=702363344]
+[node name="Object8" type="Sprite2D" parent="Layer2/Objects" unique_id=325335215]
 position = Vector2(-1196, -123)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/9"
 z = 3
-z_m = 88
+z_m = 60
 
-[node name="Object9" type="Sprite2D" parent="Layer2/Objects" unique_id=484317901]
+[node name="Object9" type="Sprite2D" parent="Layer2/Objects" unique_id=2094490225]
 position = Vector2(-1221, -172)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/5"
 z = 3
-z_m = 88
+z_m = 60
 
-[node name="Object10" type="Sprite2D" parent="Layer2/Objects" unique_id=1547160268]
+[node name="Object10" type="Sprite2D" parent="Layer2/Objects" unique_id=771204774]
 position = Vector2(-1269, -148)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/6"
 z = 3
-z_m = 85
+z_m = 60
 
-[node name="Object11" type="Sprite2D" parent="Layer2/Objects" unique_id=419468876]
+[node name="Object11" type="Sprite2D" parent="Layer2/Objects" unique_id=1910517264]
 position = Vector2(-1002, -365)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 101
+z_m = 73
 
-[node name="Object12" type="Sprite2D" parent="Layer2/Objects" unique_id=679187909]
+[node name="Object12" type="Sprite2D" parent="Layer2/Objects" unique_id=1899203949]
 position = Vector2(-934, -363)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 3
-z_m = 99
+z_m = 73
 
-[node name="Object13" type="Sprite2D" parent="Layer2/Objects" unique_id=383989107]
+[node name="Object13" type="Sprite2D" parent="Layer2/Objects" unique_id=490943682]
 position = Vector2(-804, -365)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 100
+z_m = 73
 
-[node name="Object14" type="Sprite2D" parent="Layer2/Objects" unique_id=1130638205]
+[node name="Object14" type="Sprite2D" parent="Layer2/Objects" unique_id=2142465014]
 position = Vector2(-900, -462)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/4"
 z = 3
-z_m = 101
+z_m = 73
 
-[node name="Object15" type="Sprite2D" parent="Layer2/Objects" unique_id=846533163]
+[node name="Object15" type="Sprite2D" parent="Layer2/Objects" unique_id=203890745]
 position = Vector2(-630, -652)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/5"
 z = 3
-z_m = 112
+z_m = 84
 
-[node name="Object16" type="Sprite2D" parent="Layer2/Objects" unique_id=1685642819]
+[node name="Object16" type="Sprite2D" parent="Layer2/Objects" unique_id=472205627]
 position = Vector2(-645, -604)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 4
-z_m = 112
+z_m = 84
 
-[node name="Object17" type="Sprite2D" parent="Layer2/Objects" unique_id=437672789]
+[node name="Object17" type="Sprite2D" parent="Layer2/Objects" unique_id=573284072]
 position = Vector2(-618, -603)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 5
-z_m = 112
+z_m = 84
 
-[node name="Object18" type="Sprite2D" parent="Layer2/Objects" unique_id=461800491]
+[node name="Object18" type="Sprite2D" parent="Layer2/Objects" unique_id=1995779100]
 position = Vector2(-705, -604)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 3
-z_m = 113
+z_m = 85
 
-[node name="Object19" type="Sprite2D" parent="Layer2/Objects" unique_id=664366083]
+[node name="Object19" type="Sprite2D" parent="Layer2/Objects" unique_id=1913816708]
 position = Vector2(-300, -605)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 3
-z_m = 114
+z_m = 86
 
-[node name="Object20" type="Sprite2D" parent="Layer2/Objects" unique_id=2044527813]
+[node name="Object20" type="Sprite2D" parent="Layer2/Objects" unique_id=462317262]
 position = Vector2(-315, -867)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/6"
 z = 3
-z_m = 119
+z_m = 91
 
-[node name="Object21" type="Sprite2D" parent="Layer2/Objects" unique_id=618511260]
+[node name="Object21" type="Sprite2D" parent="Layer2/Objects" unique_id=1151069176]
 position = Vector2(-311, -844)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 4
-z_m = 119
+z_m = 91
 
-[node name="Object22" type="Sprite2D" parent="Layer2/Objects" unique_id=1473700638]
+[node name="Object22" type="Sprite2D" parent="Layer2/Objects" unique_id=864012889]
 position = Vector2(-100, -844)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 3
-z_m = 120
+z_m = 92
 
-[node name="Object23" type="Sprite2D" parent="Layer2/Objects" unique_id=28334582]
+[node name="Object23" type="Sprite2D" parent="Layer2/Objects" unique_id=673278241]
 position = Vector2(62, -845)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 121
+z_m = 93
 
-[node name="Object24" type="Sprite2D" parent="Layer2/Objects" unique_id=99865391]
+[node name="Object24" type="Sprite2D" parent="Layer2/Objects" unique_id=1274427151]
 position = Vector2(712, -125)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 87
+z_m = 62
 
-[node name="Object25" type="Sprite2D" parent="Layer2/Objects" unique_id=2138900277]
+[node name="Object25" type="Sprite2D" parent="Layer2/Objects" unique_id=1405206246]
 position = Vector2(673, -147)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/6"
 z = 3
-z_m = 87
+z_m = 62
 
-[node name="Tiles" type="Node2D" parent="Layer2" unique_id=44010663]
+[node name="Tiles" type="Node2D" parent="Layer2" unique_id=559562000]
 
-[node name="Life" type="Node2D" parent="Layer2" unique_id=787861827]
+[node name="Life" type="Node2D" parent="Layer2" unique_id=592561265]
 
-[node name="Layer3" type="Node2D" parent="." unique_id=1491858159]
+[node name="Layer3" type="Node2D" parent="." unique_id=1414010112]
 script = ExtResource("8_jg8iy")
 
-[node name="Objects" type="Node2D" parent="Layer3" unique_id=858774239]
+[node name="Objects" type="Node2D" parent="Layer3" unique_id=789660260]
 
-[node name="Object0" type="Sprite2D" parent="Layer3/Objects" unique_id=1772891961]
+[node name="Object0" type="Sprite2D" parent="Layer3/Objects" unique_id=328593076]
 position = Vector2(0, 217)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/foot/0"
 z = 1
 
-[node name="Object1" type="Sprite2D" parent="Layer3/Objects" unique_id=585036446]
+[node name="Object1" type="Sprite2D" parent="Layer3/Objects" unique_id=596306526]
 position = Vector2(800, 217)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/foot/0"
 z = 1
 
-[node name="Object2" type="Sprite2D" parent="Layer3/Objects" unique_id=133090915]
+[node name="Object2" type="Sprite2D" parent="Layer3/Objects" unique_id=1236352380]
 position = Vector2(574, 289)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/artificiality/0"
 z = 4
 
-[node name="Object3" type="Sprite2D" parent="Layer3/Objects" unique_id=1578666202]
+[node name="Object3" type="Sprite2D" parent="Layer3/Objects" unique_id=1217132763]
 position = Vector2(-1704, 324)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/foot/2"
 z = 3
-z_m = 1
 
-[node name="Object4" type="Sprite2D" parent="Layer3/Objects" unique_id=618000963]
+[node name="Object4" type="Sprite2D" parent="Layer3/Objects" unique_id=1088023606]
 position = Vector2(318, 225)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/artificiality/2"
 z = 3
 
-[node name="Object5" type="Sprite2D" parent="Layer3/Objects" unique_id=1127897141]
+[node name="Object5" type="Sprite2D" parent="Layer3/Objects" unique_id=1134718961]
 position = Vector2(-800, 217)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/foot/0"
 z = 2
 
-[node name="Object6" type="Sprite2D" parent="Layer3/Objects" unique_id=625608131]
+[node name="Object6" type="Sprite2D" parent="Layer3/Objects" unique_id=406340706]
 position = Vector2(-904, 324)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/foot/2"
 z = 3
 
-[node name="Object7" type="Sprite2D" parent="Layer3/Objects" unique_id=138816904]
+[node name="Object7" type="Sprite2D" parent="Layer3/Objects" unique_id=1952253408]
 position = Vector2(-504, 337)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/foot/1"
 z = 3
 
-[node name="Object8" type="Sprite2D" parent="Layer3/Objects" unique_id=105911994]
+[node name="Object8" type="Sprite2D" parent="Layer3/Objects" unique_id=1214343106]
 position = Vector2(-104, 324)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/foot/2"
 z = 3
 
-[node name="Object9" type="Sprite2D" parent="Layer3/Objects" unique_id=2105354169]
+[node name="Object9" type="Sprite2D" parent="Layer3/Objects" unique_id=1630924788]
 position = Vector2(296, 337)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/foot/1"
 z = 3
 
-[node name="Object10" type="Sprite2D" parent="Layer3/Objects" unique_id=1995522766]
+[node name="Object10" type="Sprite2D" parent="Layer3/Objects" unique_id=1611490619]
 position = Vector2(696, 324)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/foot/2"
 z = 3
 
-[node name="Object11" type="Sprite2D" parent="Layer3/Objects" unique_id=659225544]
+[node name="Object11" type="Sprite2D" parent="Layer3/Objects" unique_id=1816740991]
 position = Vector2(1096, 337)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/foot/1"
 z = 3
 
-[node name="Object12" type="Sprite2D" parent="Layer3/Objects" unique_id=31932690]
+[node name="Object12" type="Sprite2D" parent="Layer3/Objects" unique_id=965317879]
 position = Vector2(-1600, 217)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/foot/0"
 z = 2
 
-[node name="Object13" type="Sprite2D" parent="Layer3/Objects" unique_id=87839500]
+[node name="Object13" type="Sprite2D" parent="Layer3/Objects" unique_id=8501843]
 position = Vector2(-1304, 337)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/foot/1"
 z = 3
 
-[node name="Object14" type="Sprite2D" parent="Layer3/Objects" unique_id=375834203]
+[node name="Object14" type="Sprite2D" parent="Layer3/Objects" unique_id=2017262680]
 position = Vector2(471, 254)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 2
 
-[node name="Object15" type="Sprite2D" parent="Layer3/Objects" unique_id=1994232677]
+[node name="Object15" type="Sprite2D" parent="Layer3/Objects" unique_id=1946607221]
 position = Vector2(156, 277)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 2
 
-[node name="Tiles" type="Node2D" parent="Layer3" unique_id=855067033]
+[node name="Tiles" type="Node2D" parent="Layer3" unique_id=133954124]
 
-[node name="Life" type="Node2D" parent="Layer3" unique_id=346150992]
+[node name="Life" type="Node2D" parent="Layer3" unique_id=1737161062]
 
-[node name="Mob0" parent="Layer3/Life" unique_id=1962218224 instance=ExtResource("11_7s4mr")]
+[node name="Mob0" parent="Layer3/Life" unique_id=1832911808 instance=ExtResource("11_7s4mr")]
 position = Vector2(-1699, 158)
 spawn_y = 133
 foothold_id = 108
 range_left = -1982
 range_right = 1182
 
-[node name="Mob1" parent="Layer3/Life" unique_id=1932774709 instance=ExtResource("11_7s4mr")]
+[node name="Mob1" parent="Layer3/Life" unique_id=1241631918 instance=ExtResource("11_7s4mr")]
 position = Vector2(-1221, 182)
 spawn_id = 1
 spawn_y = 161
@@ -2520,7 +2534,7 @@ foothold_id = 115
 range_left = -1982
 range_right = 1182
 
-[node name="Mob2" parent="Layer3/Life" unique_id=15850606 instance=ExtResource("11_7s4mr")]
+[node name="Mob2" parent="Layer3/Life" unique_id=1397766140 instance=ExtResource("11_7s4mr")]
 position = Vector2(-807, 144)
 spawn_id = 2
 spawn_y = 128
@@ -2528,7 +2542,7 @@ foothold_id = 100
 range_left = -1982
 range_right = 1182
 
-[node name="Mob3" parent="Layer3/Life" unique_id=73541363 instance=ExtResource("11_7s4mr")]
+[node name="Mob3" parent="Layer3/Life" unique_id=1276625469 instance=ExtResource("11_7s4mr")]
 position = Vector2(-397, 182)
 spawn_id = 3
 spawn_y = 166
@@ -2536,7 +2550,7 @@ foothold_id = 76
 range_left = -1982
 range_right = 1182
 
-[node name="Mob4" parent="Layer3/Life" unique_id=834946612 instance=ExtResource("11_7s4mr")]
+[node name="Mob4" parent="Layer3/Life" unique_id=1145749441 instance=ExtResource("11_7s4mr")]
 position = Vector2(-187, 169)
 spawn_id = 4
 spawn_y = 85
@@ -2544,7 +2558,7 @@ foothold_id = 78
 range_left = -1982
 range_right = 1182
 
-[node name="Mob5" parent="Layer3/Life" unique_id=131987667 instance=ExtResource("11_7s4mr")]
+[node name="Mob5" parent="Layer3/Life" unique_id=1488873006 instance=ExtResource("11_7s4mr")]
 position = Vector2(-1396, 178)
 spawn_id = 5
 spawn_y = 145
@@ -2552,7 +2566,7 @@ foothold_id = 114
 range_left = -1982
 range_right = 1182
 
-[node name="Mob6" parent="Layer3/Life" unique_id=210503876 instance=ExtResource("11_7s4mr")]
+[node name="Mob6" parent="Layer3/Life" unique_id=144641611 instance=ExtResource("11_7s4mr")]
 position = Vector2(734, 152)
 spawn_id = 6
 spawn_y = 128
@@ -2560,7 +2574,7 @@ foothold_id = 89
 range_left = -1982
 range_right = 1182
 
-[node name="Mob22" parent="Layer3/Life" unique_id=691185100 instance=ExtResource("12_n5ch5")]
+[node name="Mob22" parent="Layer3/Life" unique_id=380786217 instance=ExtResource("12_n5ch5")]
 position = Vector2(-677, 165)
 spawn_id = 22
 spawn_y = 146
@@ -2568,7 +2582,7 @@ foothold_id = 103
 range_left = -1982
 range_right = 1182
 
-[node name="Mob23" parent="Layer3/Life" unique_id=1545982346 instance=ExtResource("12_n5ch5")]
+[node name="Mob23" parent="Layer3/Life" unique_id=710231355 instance=ExtResource("12_n5ch5")]
 position = Vector2(-986, 169)
 spawn_id = 23
 spawn_y = 140
@@ -2576,7 +2590,7 @@ foothold_id = 98
 range_left = -1982
 range_right = 1182
 
-[node name="Mob24" parent="Layer3/Life" unique_id=1768281372 instance=ExtResource("12_n5ch5")]
+[node name="Mob24" parent="Layer3/Life" unique_id=1808251129 instance=ExtResource("12_n5ch5")]
 position = Vector2(-542, 182)
 spawn_id = 24
 spawn_y = 154
@@ -2584,7 +2598,7 @@ foothold_id = 105
 range_left = -1982
 range_right = 1182
 
-[node name="Mob25" parent="Layer3/Life" unique_id=487289077 instance=ExtResource("12_n5ch5")]
+[node name="Mob25" parent="Layer3/Life" unique_id=377070140 instance=ExtResource("12_n5ch5")]
 position = Vector2(57, 152)
 spawn_id = 25
 spawn_y = 110
@@ -2592,7 +2606,7 @@ foothold_id = 82
 range_left = -1982
 range_right = 1182
 
-[node name="Mob26" parent="Layer3/Life" unique_id=778244472 instance=ExtResource("12_n5ch5")]
+[node name="Mob26" parent="Layer3/Life" unique_id=160297608 instance=ExtResource("12_n5ch5")]
 position = Vector2(1046, 182)
 spawn_id = 26
 spawn_y = 150
@@ -2600,12 +2614,12 @@ foothold_id = 95
 range_left = -1982
 range_right = 1182
 
-[node name="Layer4" type="Node2D" parent="." unique_id=248377376]
+[node name="Layer4" type="Node2D" parent="." unique_id=1582940212]
 script = ExtResource("8_jg8iy")
 
-[node name="Objects" type="Node2D" parent="Layer4" unique_id=1667487792]
+[node name="Objects" type="Node2D" parent="Layer4" unique_id=865929587]
 
-[node name="Object0" type="Sprite2D" parent="Layer4/Objects" unique_id=752823066]
+[node name="Object0" type="Sprite2D" parent="Layer4/Objects" unique_id=878322137]
 position = Vector2(-375, 238)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -2613,15 +2627,15 @@ animation_path = "sandBeach/nature/8"
 z = 3
 z_m = 18
 
-[node name="Object1" type="Sprite2D" parent="Layer4/Objects" unique_id=351841882]
+[node name="Object1" type="Sprite2D" parent="Layer4/Objects" unique_id=1378847428]
 position = Vector2(-989, 134)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/3"
 z = 3
-z_m = 28
+z_m = 26
 
-[node name="Object2" type="Sprite2D" parent="Layer4/Objects" unique_id=1603227638]
+[node name="Object2" type="Sprite2D" parent="Layer4/Objects" unique_id=56228607]
 position = Vector2(-1170, 276)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -2629,7 +2643,7 @@ animation_path = "sandBeach/artificiality/8"
 z = 3
 z_m = 3
 
-[node name="Object3" type="Sprite2D" parent="Layer4/Objects" unique_id=1621058871]
+[node name="Object3" type="Sprite2D" parent="Layer4/Objects" unique_id=591190843]
 position = Vector2(841, 246)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -2637,7 +2651,7 @@ animation_path = "sandBeach/nature/9"
 z = 3
 z_m = 16
 
-[node name="Object4" type="Sprite2D" parent="Layer4/Objects" unique_id=613701124]
+[node name="Object4" type="Sprite2D" parent="Layer4/Objects" unique_id=924877288]
 position = Vector2(-1813, 269)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -2645,15 +2659,15 @@ animation_path = "sandBeach/artificiality/2"
 z = 3
 z_m = 9
 
-[node name="Object5" type="Sprite2D" parent="Layer4/Objects" unique_id=1920664075]
+[node name="Object5" type="Sprite2D" parent="Layer4/Objects" unique_id=523870716]
 position = Vector2(-431, 179)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 4
-z_m = 51
+z_m = 40
 
-[node name="Object6" type="Sprite2D" parent="Layer4/Objects" unique_id=212633801]
+[node name="Object6" type="Sprite2D" parent="Layer4/Objects" unique_id=1792961522]
 position = Vector2(-1483, 255)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -2661,47 +2675,47 @@ animation_path = "sandBeach/artificiality/2"
 z = 3
 z_m = 13
 
-[node name="Object7" type="Sprite2D" parent="Layer4/Objects" unique_id=455921792]
+[node name="Object7" type="Sprite2D" parent="Layer4/Objects" unique_id=6290051]
 position = Vector2(-904, 176)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/artificiality/0"
 z = 3
-z_m = 28
+z_m = 26
 
-[node name="Object8" type="Sprite2D" parent="Layer4/Objects" unique_id=242938270]
+[node name="Object8" type="Sprite2D" parent="Layer4/Objects" unique_id=1370734007]
 position = Vector2(-824, 177)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/artificiality/1"
 z = 3
-z_m = 45
+z_m = 37
 
-[node name="Object9" type="Sprite2D" parent="Layer4/Objects" unique_id=1739410272]
+[node name="Object9" type="Sprite2D" parent="Layer4/Objects" unique_id=1692026155]
 position = Vector2(-951, 212)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/artificiality/2"
 z = 3
-z_m = 28
+z_m = 26
 
-[node name="Object10" type="Sprite2D" parent="Layer4/Objects" unique_id=1946019370]
+[node name="Object10" type="Sprite2D" parent="Layer4/Objects" unique_id=271570939]
 position = Vector2(-646, 174)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/9"
 z = 3
-z_m = 36
+z_m = 32
 
-[node name="Object11" type="Sprite2D" parent="Layer4/Objects" unique_id=1658302649]
+[node name="Object11" type="Sprite2D" parent="Layer4/Objects" unique_id=152931926]
 position = Vector2(-1106, 198)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/artificiality/2"
 z = 3
-z_m = 37
+z_m = 33
 
-[node name="Object12" type="Sprite2D" parent="Layer4/Objects" unique_id=586082950]
+[node name="Object12" type="Sprite2D" parent="Layer4/Objects" unique_id=1409591925]
 position = Vector2(-514, 236)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -2709,23 +2723,23 @@ animation_path = "sandBeach/artificiality/1"
 z = 3
 z_m = 17
 
-[node name="Object13" type="Sprite2D" parent="Layer4/Objects" unique_id=2077641058]
+[node name="Object13" type="Sprite2D" parent="Layer4/Objects" unique_id=1983275377]
 position = Vector2(-568, 204)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/artificiality/2"
 z = 3
-z_m = 31
+z_m = 29
 
-[node name="Object14" type="Sprite2D" parent="Layer4/Objects" unique_id=1413999005]
+[node name="Object14" type="Sprite2D" parent="Layer4/Objects" unique_id=1357619722]
 position = Vector2(937, 221)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 4
-z_m = 25
+z_m = 24
 
-[node name="Object15" type="Sprite2D" parent="Layer4/Objects" unique_id=872741633]
+[node name="Object15" type="Sprite2D" parent="Layer4/Objects" unique_id=2082438750]
 position = Vector2(-203, 260)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -2733,15 +2747,15 @@ animation_path = "sandBeach/artificiality/0"
 z = 4
 z_m = 8
 
-[node name="Object16" type="Sprite2D" parent="Layer4/Objects" unique_id=662648819]
+[node name="Object16" type="Sprite2D" parent="Layer4/Objects" unique_id=828227414]
 position = Vector2(-666, 170)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 4
-z_m = 36
+z_m = 32
 
-[node name="Object17" type="Sprite2D" parent="Layer4/Objects" unique_id=1480833849]
+[node name="Object17" type="Sprite2D" parent="Layer4/Objects" unique_id=1724498714]
 position = Vector2(1032, 243)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -2749,23 +2763,23 @@ animation_path = "sandBeach/artificiality/1"
 z = 3
 z_m = 14
 
-[node name="Object18" type="Sprite2D" parent="Layer4/Objects" unique_id=1488804909]
+[node name="Object18" type="Sprite2D" parent="Layer4/Objects" unique_id=629313103]
 position = Vector2(-632, 201)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 5
-z_m = 36
+z_m = 32
 
-[node name="Object19" type="Sprite2D" parent="Layer4/Objects" unique_id=428698284]
+[node name="Object19" type="Sprite2D" parent="Layer4/Objects" unique_id=1252118051]
 position = Vector2(1130, 220)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/artificiality/2"
 z = 3
-z_m = 24
+z_m = 23
 
-[node name="Object20" type="Sprite2D" parent="Layer4/Objects" unique_id=860725333]
+[node name="Object20" type="Sprite2D" parent="Layer4/Objects" unique_id=882966912]
 position = Vector2(-324, 287)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -2773,30 +2787,30 @@ animation_path = "sandBeach/artificiality/1"
 z = 3
 z_m = 4
 
-[node name="Object21" type="Sprite2D" parent="Layer4/Objects" unique_id=607844765]
+[node name="Object21" type="Sprite2D" parent="Layer4/Objects" unique_id=752445036]
 position = Vector2(-1435, 196)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/artificiality/0"
 z = 3
-z_m = 27
+z_m = 25
 
-[node name="Object22" type="Sprite2D" parent="Layer4/Objects" unique_id=300665265]
+[node name="Object22" type="Sprite2D" parent="Layer4/Objects" unique_id=881486111]
 position = Vector2(842, 171)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/artificiality/10"
-z_m = 56
+z_m = 43
 
-[node name="Object23" type="Sprite2D" parent="Layer4/Objects" unique_id=1010607836]
+[node name="Object23" type="Sprite2D" parent="Layer4/Objects" unique_id=228983874]
 position = Vector2(-47, 210)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/artificiality/2"
 z = 2
-z_m = 29
+z_m = 27
 
-[node name="Object24" type="Sprite2D" parent="Layer4/Objects" unique_id=1412344779]
+[node name="Object24" type="Sprite2D" parent="Layer4/Objects" unique_id=1802389687]
 position = Vector2(-929, 282)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -2804,47 +2818,47 @@ animation_path = "sandBeach/artificiality/1"
 z = 3
 z_m = 6
 
-[node name="Object25" type="Sprite2D" parent="Layer4/Objects" unique_id=1232358168]
+[node name="Object25" type="Sprite2D" parent="Layer4/Objects" unique_id=1285042320]
 position = Vector2(-1891, 204)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 32
+z_m = 9
 
-[node name="Object26" type="Sprite2D" parent="Layer4/Objects" unique_id=2086323359]
+[node name="Object26" type="Sprite2D" parent="Layer4/Objects" unique_id=2123598108]
 position = Vector2(-1835, 173)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 54
+z_m = 9
 
-[node name="Object27" type="Sprite2D" parent="Layer4/Objects" unique_id=2001410576]
+[node name="Object27" type="Sprite2D" parent="Layer4/Objects" unique_id=841905377]
 position = Vector2(-1716, 164)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 3
-z_m = 61
+z_m = 9
 
-[node name="Object28" type="Sprite2D" parent="Layer4/Objects" unique_id=1349927012]
+[node name="Object28" type="Sprite2D" parent="Layer4/Objects" unique_id=850800459]
 position = Vector2(-1682, 173)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/9"
 z = 3
-z_m = 41
+z_m = 9
 
-[node name="Object29" type="Sprite2D" parent="Layer4/Objects" unique_id=1149092686]
+[node name="Object29" type="Sprite2D" parent="Layer4/Objects" unique_id=1214984558]
 position = Vector2(-1671, 195)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 4
-z_m = 41
+z_m = 9
 
-[node name="Object30" type="Sprite2D" parent="Layer4/Objects" unique_id=1286664295]
+[node name="Object30" type="Sprite2D" parent="Layer4/Objects" unique_id=1301216886]
 position = Vector2(-696, 266)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -2852,15 +2866,15 @@ animation_path = "sandBeach/nature/8"
 z = 2
 z_m = 10
 
-[node name="Object31" type="Sprite2D" parent="Layer4/Objects" unique_id=488498825]
+[node name="Object31" type="Sprite2D" parent="Layer4/Objects" unique_id=1019955347]
 position = Vector2(-1643, 226)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/9"
 z = 3
-z_m = 22
+z_m = 9
 
-[node name="Object32" type="Sprite2D" parent="Layer4/Objects" unique_id=1089904614]
+[node name="Object32" type="Sprite2D" parent="Layer4/Objects" unique_id=1582915984]
 position = Vector2(-1184, 182)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -2868,23 +2882,23 @@ animation_path = "sandBeach/nature/8"
 z = 2
 z_m = 19
 
-[node name="Object33" type="Sprite2D" parent="Layer4/Objects" unique_id=463211267]
+[node name="Object33" type="Sprite2D" parent="Layer4/Objects" unique_id=1904897850]
 position = Vector2(-1036, 182)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 4
-z_m = 28
+z_m = 26
 
-[node name="Object34" type="Sprite2D" parent="Layer4/Objects" unique_id=1519404158]
+[node name="Object34" type="Sprite2D" parent="Layer4/Objects" unique_id=84847764]
 position = Vector2(-774, 150)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 3
-z_m = 66
+z_m = 48
 
-[node name="Object35" type="Sprite2D" parent="Layer4/Objects" unique_id=235521061]
+[node name="Object35" type="Sprite2D" parent="Layer4/Objects" unique_id=1748397917]
 position = Vector2(-1103, 264)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -2892,23 +2906,23 @@ animation_path = "sandBeach/nature/8"
 z = 3
 z_m = 12
 
-[node name="Object36" type="Sprite2D" parent="Layer4/Objects" unique_id=471021230]
+[node name="Object36" type="Sprite2D" parent="Layer4/Objects" unique_id=723044338]
 position = Vector2(-1650, 79)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/2"
 z = 3
-z_m = 61
+z_m = 9
 
-[node name="Object37" type="Sprite2D" parent="Layer4/Objects" unique_id=1072670071]
+[node name="Object37" type="Sprite2D" parent="Layer4/Objects" unique_id=450428419]
 position = Vector2(1148, 184)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 3
-z_m = 46
+z_m = 38
 
-[node name="Object38" type="Sprite2D" parent="Layer4/Objects" unique_id=2015194269]
+[node name="Object38" type="Sprite2D" parent="Layer4/Objects" unique_id=390577589]
 position = Vector2(-1242, 115)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -2916,15 +2930,15 @@ animation_path = "sandBeach/nature/2"
 z = 3
 z_m = 19
 
-[node name="Object39" type="Sprite2D" parent="Layer4/Objects" unique_id=216528831]
+[node name="Object39" type="Sprite2D" parent="Layer4/Objects" unique_id=1389561214]
 position = Vector2(897, 159)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 63
+z_m = 47
 
-[node name="Object40" type="Sprite2D" parent="Layer4/Objects" unique_id=891154735]
+[node name="Object40" type="Sprite2D" parent="Layer4/Objects" unique_id=1397335287]
 position = Vector2(-1563, 227)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -2932,7 +2946,7 @@ animation_path = "sandBeach/nature/8"
 z = 3
 z_m = 21
 
-[node name="Object41" type="Sprite2D" parent="Layer4/Objects" unique_id=218332292]
+[node name="Object41" type="Sprite2D" parent="Layer4/Objects" unique_id=1304703483]
 position = Vector2(-1394, 251)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -2940,54 +2954,54 @@ animation_path = "sandBeach/nature/9"
 z = 3
 z_m = 15
 
-[node name="Object42" type="Sprite2D" parent="Layer4/Objects" unique_id=1799143701]
+[node name="Object42" type="Sprite2D" parent="Layer4/Objects" unique_id=31039365]
 position = Vector2(-513, 179)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 3
-z_m = 52
+z_m = 41
 
-[node name="Object43" type="Sprite2D" parent="Layer4/Objects" unique_id=796387927]
+[node name="Object43" type="Sprite2D" parent="Layer4/Objects" unique_id=172313778]
 position = Vector2(50, 117)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/3"
 z = 3
-z_m = 55
+z_m = 42
 
-[node name="Object44" type="Sprite2D" parent="Layer4/Objects" unique_id=1220752138]
+[node name="Object44" type="Sprite2D" parent="Layer4/Objects" unique_id=801970717]
 position = Vector2(-459, 176)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 51
+z_m = 40
 
-[node name="Object45" type="Sprite2D" parent="Layer4/Objects" unique_id=1240468053]
+[node name="Object45" type="Sprite2D" parent="Layer4/Objects" unique_id=666066247]
 position = Vector2(794, 223)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 4
-z_m = 23
+z_m = 22
 
-[node name="Object46" type="Sprite2D" parent="Layer4/Objects" unique_id=120193522]
+[node name="Object46" type="Sprite2D" parent="Layer4/Objects" unique_id=2071625468]
 position = Vector2(767, 210)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
-z_m = 23
+z_m = 22
 
-[node name="Object47" type="Sprite2D" parent="Layer4/Objects" unique_id=1035766903]
+[node name="Object47" type="Sprite2D" parent="Layer4/Objects" unique_id=391127224]
 position = Vector2(-988, 202)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/9"
 z = 4
-z_m = 28
+z_m = 26
 
-[node name="Object48" type="Sprite2D" parent="Layer4/Objects" unique_id=249098599]
+[node name="Object48" type="Sprite2D" parent="Layer4/Objects" unique_id=1717734696]
 position = Vector2(445, 264)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -2995,7 +3009,7 @@ animation_path = "sandBeach/nature/7"
 z = 3
 z_m = 11
 
-[node name="Object49" type="Sprite2D" parent="Layer4/Objects" unique_id=281214149]
+[node name="Object49" type="Sprite2D" parent="Layer4/Objects" unique_id=800311923]
 position = Vector2(77, 292)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -3003,7 +3017,7 @@ animation_path = "sandBeach/nature/8"
 z = 3
 z_m = 5
 
-[node name="Object50" type="Sprite2D" parent="Layer4/Objects" unique_id=1613975120]
+[node name="Object50" type="Sprite2D" parent="Layer4/Objects" unique_id=892043009]
 position = Vector2(403, 247)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -3011,7 +3025,7 @@ animation_path = "sandBeach/nature/8"
 z = 3
 z_m = 11
 
-[node name="Object51" type="Sprite2D" parent="Layer4/Objects" unique_id=98663675]
+[node name="Object51" type="Sprite2D" parent="Layer4/Objects" unique_id=2105590640]
 position = Vector2(370, 238)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -3019,7 +3033,7 @@ animation_path = "sandBeach/nature/8"
 z = 2
 z_m = 11
 
-[node name="Object52" type="Sprite2D" parent="Layer4/Objects" unique_id=452294705]
+[node name="Object52" type="Sprite2D" parent="Layer4/Objects" unique_id=948710999]
 position = Vector2(-1292, 219)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -3027,23 +3041,23 @@ animation_path = "sandBeach/nature/7"
 z = 3
 z_m = 19
 
-[node name="Object53" type="Sprite2D" parent="Layer4/Objects" unique_id=2038869019]
+[node name="Object53" type="Sprite2D" parent="Layer4/Objects" unique_id=1382591503]
 position = Vector2(426, 193)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 3
-z_m = 42
+z_m = 36
 
-[node name="Object54" type="Sprite2D" parent="Layer4/Objects" unique_id=1522794161]
+[node name="Object54" type="Sprite2D" parent="Layer4/Objects" unique_id=1917534135]
 position = Vector2(490, 181)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/9"
 z = 3
-z_m = 48
+z_m = 39
 
-[node name="Object55" type="Sprite2D" parent="Layer4/Objects" unique_id=1027701987]
+[node name="Object55" type="Sprite2D" parent="Layer4/Objects" unique_id=1080829344]
 position = Vector2(-1319, 233)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -3051,21 +3065,21 @@ animation_path = "sandBeach/nature/8"
 z = 4
 z_m = 19
 
-[node name="Object56" type="Sprite2D" parent="Layer4/Objects" unique_id=2144232818]
+[node name="Object56" type="Sprite2D" parent="Layer4/Objects" unique_id=2124090173]
 position = Vector2(563, 167)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
-z_m = 59
+z_m = 45
 
-[node name="Object57" type="Sprite2D" parent="Layer4/Objects" unique_id=717542129]
+[node name="Object57" type="Sprite2D" parent="Layer4/Objects" unique_id=707833913]
 position = Vector2(251, 184)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
-z_m = 34
+z_m = 31
 
-[node name="Object58" type="Sprite2D" parent="Layer4/Objects" unique_id=55057233]
+[node name="Object58" type="Sprite2D" parent="Layer4/Objects" unique_id=1124631221]
 position = Vector2(-1754, 39)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -3073,39 +3087,39 @@ animation_path = "sandBeach/nature/0"
 z = 4
 z_m = 9
 
-[node name="Object59" type="Sprite2D" parent="Layer4/Objects" unique_id=814898947]
+[node name="Object59" type="Sprite2D" parent="Layer4/Objects" unique_id=832210330]
 position = Vector2(209, 201)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/7"
 z = 3
-z_m = 34
+z_m = 31
 
-[node name="Object60" type="Sprite2D" parent="Layer4/Objects" unique_id=255519733]
+[node name="Object60" type="Sprite2D" parent="Layer4/Objects" unique_id=1829452729]
 position = Vector2(158, 209)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/nature/8"
 z = 3
-z_m = 30
+z_m = 28
 
-[node name="Object61" type="Sprite2D" parent="Layer4/Objects" unique_id=752845604]
+[node name="Object61" type="Sprite2D" parent="Layer4/Objects" unique_id=773056643]
 position = Vector2(787, 169)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/artificiality/9"
 z = 3
-z_m = 23
+z_m = 22
 
-[node name="Object62" type="Sprite2D" parent="Layer4/Objects" unique_id=1662148262]
+[node name="Object62" type="Sprite2D" parent="Layer4/Objects" unique_id=1498907296]
 position = Vector2(679, 196)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/artificiality/2"
 z = 3
-z_m = 39
+z_m = 34
 
-[node name="Object63" type="Sprite2D" parent="Layer4/Objects" unique_id=91460256]
+[node name="Object63" type="Sprite2D" parent="Layer4/Objects" unique_id=1927818271]
 position = Vector2(379, 308)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
@@ -3113,59 +3127,59 @@ animation_path = "sandBeach/artificiality/1"
 z = 3
 z_m = 2
 
-[node name="Object64" type="Sprite2D" parent="Layer4/Objects" unique_id=1312048018]
+[node name="Object64" type="Sprite2D" parent="Layer4/Objects" unique_id=570127812]
 position = Vector2(-266, 202)
 script = ExtResource("9_7sxra")
 object_set_name = "obj_acc2"
 animation_path = "sandBeach/artificiality/2"
 z = 3
-z_m = 33
+z_m = 30
 
-[node name="Tiles" type="Node2D" parent="Layer4" unique_id=1450033361]
+[node name="Tiles" type="Node2D" parent="Layer4" unique_id=670890885]
 
-[node name="Life" type="Node2D" parent="Layer4" unique_id=330292410]
+[node name="Life" type="Node2D" parent="Layer4" unique_id=1441823605]
 
-[node name="Layer5" type="Node2D" parent="." unique_id=1106374188]
+[node name="Layer5" type="Node2D" parent="." unique_id=203149202]
 script = ExtResource("8_jg8iy")
 
-[node name="Objects" type="Node2D" parent="Layer5" unique_id=1952329619]
+[node name="Objects" type="Node2D" parent="Layer5" unique_id=1024397692]
 
-[node name="Tiles" type="Node2D" parent="Layer5" unique_id=527673718]
+[node name="Tiles" type="Node2D" parent="Layer5" unique_id=857008548]
 
-[node name="Life" type="Node2D" parent="Layer5" unique_id=2101443641]
+[node name="Life" type="Node2D" parent="Layer5" unique_id=354795816]
 
-[node name="Layer6" type="Node2D" parent="." unique_id=349380494]
+[node name="Layer6" type="Node2D" parent="." unique_id=24124522]
 script = ExtResource("8_jg8iy")
 
-[node name="Objects" type="Node2D" parent="Layer6" unique_id=505522746]
+[node name="Objects" type="Node2D" parent="Layer6" unique_id=1416794324]
 
-[node name="Tiles" type="Node2D" parent="Layer6" unique_id=29024545]
+[node name="Tiles" type="Node2D" parent="Layer6" unique_id=1820795663]
 
-[node name="Life" type="Node2D" parent="Layer6" unique_id=1799521191]
+[node name="Life" type="Node2D" parent="Layer6" unique_id=534663670]
 
-[node name="Layer7" type="Node2D" parent="." unique_id=226609852]
+[node name="Layer7" type="Node2D" parent="." unique_id=1076062476]
 script = ExtResource("8_jg8iy")
 
-[node name="Objects" type="Node2D" parent="Layer7" unique_id=2057519595]
+[node name="Objects" type="Node2D" parent="Layer7" unique_id=2013982037]
 
-[node name="Tiles" type="Node2D" parent="Layer7" unique_id=789746266]
+[node name="Tiles" type="Node2D" parent="Layer7" unique_id=1534904928]
 
-[node name="Life" type="Node2D" parent="Layer7" unique_id=269253912]
+[node name="Life" type="Node2D" parent="Layer7" unique_id=2054155298]
 
-[node name="Portals" type="Node2D" parent="." unique_id=1281288490]
+[node name="Portals" type="Node2D" parent="." unique_id=210518404]
 
-[node name="Portal0" type="Sprite2D" parent="Portals" unique_id=2041500832]
+[node name="Portal0" type="Sprite2D" parent="Portals" unique_id=2010221567]
 position = Vector2(-276, -170)
 script = ExtResource("13_wgd17")
 portal_name = "sp"
 
-[node name="Portal1" type="Sprite2D" parent="Portals" unique_id=1964753950]
+[node name="Portal1" type="Sprite2D" parent="Portals" unique_id=2005395757]
 position = Vector2(-189, -169)
 script = ExtResource("13_wgd17")
 id = 1
 portal_name = "sp"
 
-[node name="Portal2" type="Sprite2D" parent="Portals" unique_id=1094409333]
+[node name="Portal2" type="Sprite2D" parent="Portals" unique_id=220647650]
 position = Vector2(-131, 159)
 script = ExtResource("13_wgd17")
 id = 2
@@ -3174,7 +3188,7 @@ type = 1
 target_map = 10007040
 target_portal_name = "h001_1"
 
-[node name="Portal3" type="Sprite2D" parent="Portals" unique_id=1943056075]
+[node name="Portal3" type="Sprite2D" parent="Portals" unique_id=561070901]
 position = Vector2(-219, -113)
 script = ExtResource("13_wgd17")
 id = 3
@@ -3183,7 +3197,7 @@ type = 1
 target_map = 10007040
 target_portal_name = "h001"
 
-[node name="Portal4" type="Sprite2D" parent="Portals" unique_id=963317010]
+[node name="Portal4" type="Sprite2D" parent="Portals" unique_id=1144765701]
 position = Vector2(-1583, 145)
 script = ExtResource("13_wgd17")
 id = 4
@@ -3192,7 +3206,7 @@ type = 1
 target_map = 10007040
 target_portal_name = "h003"
 
-[node name="Portal5" type="Sprite2D" parent="Portals" unique_id=1448715940]
+[node name="Portal5" type="Sprite2D" parent="Portals" unique_id=1351431299]
 position = Vector2(-1017, -114)
 script = ExtResource("13_wgd17")
 id = 5
@@ -3201,7 +3215,7 @@ type = 1
 target_map = 10007040
 target_portal_name = "h004"
 
-[node name="Portal6" type="Sprite2D" parent="Portals" unique_id=934302006]
+[node name="Portal6" type="Sprite2D" parent="Portals" unique_id=196337719]
 position = Vector2(-824, -354)
 script = ExtResource("13_wgd17")
 id = 6
@@ -3210,7 +3224,7 @@ type = 1
 target_map = 10007040
 target_portal_name = "h005"
 
-[node name="Portal7" type="Sprite2D" parent="Portals" unique_id=353231742]
+[node name="Portal7" type="Sprite2D" parent="Portals" unique_id=1783032906]
 position = Vector2(-327, -594)
 script = ExtResource("13_wgd17")
 id = 7
@@ -3219,14 +3233,14 @@ type = 1
 target_map = 10007040
 target_portal_name = "h006"
 
-[node name="Portal8" type="Sprite2D" parent="Portals" unique_id=2004094370]
+[node name="Portal8" type="Sprite2D" parent="Portals" unique_id=1116588969]
 position = Vector2(-314, -834)
 script = ExtResource("13_wgd17")
 id = 8
 portal_name = "h006"
 type = 1
 
-[node name="Portal9" type="Sprite2D" parent="Portals" unique_id=1904067496]
+[node name="Portal9" type="Sprite2D" parent="Portals" unique_id=1064284535]
 position = Vector2(855, 150)
 script = ExtResource("13_wgd17")
 id = 9
@@ -3235,7 +3249,7 @@ type = 1
 target_map = 10007040
 target_portal_name = "h008"
 
-[node name="Portal10" type="Sprite2D" parent="Portals" unique_id=1278877913]
+[node name="Portal10" type="Sprite2D" parent="Portals" unique_id=975560555]
 position = Vector2(651, -113)
 script = ExtResource("13_wgd17")
 id = 10
@@ -3244,7 +3258,7 @@ type = 1
 target_map = 10007040
 target_portal_name = "h009"
 
-[node name="Portal11" type="Sprite2D" parent="Portals" unique_id=892701813]
+[node name="Portal11" type="Sprite2D" parent="Portals" unique_id=51768966]
 position = Vector2(528, -294)
 script = ExtResource("13_wgd17")
 id = 11
@@ -3253,7 +3267,7 @@ type = 1
 target_map = 10007040
 target_portal_name = "h010"
 
-[node name="Portal12" type="Sprite2D" parent="Portals" unique_id=563531131]
+[node name="Portal12" type="Sprite2D" parent="Portals" unique_id=1726937909]
 position = Vector2(284, -474)
 script = ExtResource("13_wgd17")
 id = 12
@@ -3262,7 +3276,7 @@ type = 1
 target_map = 10007040
 target_portal_name = "h006"
 
-[node name="Portal13" type="Sprite2D" parent="Portals" unique_id=322759587]
+[node name="Portal13" type="Sprite2D" parent="Portals" unique_id=1675644980]
 position = Vector2(-639, -594)
 script = ExtResource("13_wgd17")
 id = 13
@@ -3278,7 +3292,7 @@ properties = {
 "shownAtMinimap": 0
 }
 
-[node name="Portal14" type="Sprite2D" parent="Portals" unique_id=1869963284]
+[node name="Portal14" type="Sprite2D" parent="Portals" unique_id=1469379205]
 position = Vector2(-1916, 178)
 script = ExtResource("13_wgd17")
 id = 14
@@ -3287,671 +3301,670 @@ type = 2
 target_map = 10007030
 target_portal_name = "east00"
 
+[node name="Foregrounds" type="Node2D" parent="." unique_id=512162152]
 
-[node name="Foregrounds" type="Node2D" parent="." unique_id=411433527]
+[node name="Footholds" type="Node2D" parent="." unique_id=881606127]
 
-[node name="Footholds" type="Node2D" parent="." unique_id=58251960]
-
-[node name="Foothold1" type="Node2D" parent="Footholds" unique_id=1674916372]
+[node name="Foothold1" type="Node2D" parent="Footholds" unique_id=22968386]
 position = Vector2(-1513, -90)
 script = ExtResource("14_n5iq5")
 id = 1
-group = 81
+group = 57
 end = Vector2i(0, -23)
 next_id = 2
 
-[node name="Foothold2" type="Node2D" parent="Footholds" unique_id=1181588627]
+[node name="Foothold2" type="Node2D" parent="Footholds" unique_id=2037073954]
 position = Vector2(-1513, -113)
 script = ExtResource("14_n5iq5")
 id = 2
-group = 81
+group = 57
 end = Vector2i(56, 0)
 prev_id = 1
 next_id = 4
 
-[node name="Foothold3" type="Node2D" parent="Footholds" unique_id=799495869]
+[node name="Foothold3" type="Node2D" parent="Footholds" unique_id=550361661]
 position = Vector2(-1395, -113)
 script = ExtResource("14_n5iq5")
 id = 3
-group = 81
+group = 57
 end = Vector2i(90, 0)
 prev_id = 4
 next_id = 11
 
-[node name="Foothold4" type="Node2D" parent="Footholds" unique_id=1071665665]
+[node name="Foothold4" type="Node2D" parent="Footholds" unique_id=1363025318]
 position = Vector2(-1457, -113)
 script = ExtResource("14_n5iq5")
 id = 4
-group = 81
+group = 57
 end = Vector2i(62, 0)
 prev_id = 2
 next_id = 3
 
-[node name="Foothold5" type="Node2D" parent="Footholds" unique_id=1224000493]
+[node name="Foothold5" type="Node2D" parent="Footholds" unique_id=1946855256]
 position = Vector2(-1215, -113)
 script = ExtResource("14_n5iq5")
 id = 5
-group = 81
+group = 57
 end = Vector2i(90, 0)
 prev_id = 11
 next_id = 7
 
-[node name="Foothold6" type="Node2D" parent="Footholds" unique_id=2611403]
+[node name="Foothold6" type="Node2D" parent="Footholds" unique_id=1534632832]
 position = Vector2(-1035, -113)
 script = ExtResource("14_n5iq5")
 id = 6
-group = 81
+group = 57
 end = Vector2i(62, 0)
 prev_id = 7
 next_id = 8
 
-[node name="Foothold7" type="Node2D" parent="Footholds" unique_id=1995673379]
+[node name="Foothold7" type="Node2D" parent="Footholds" unique_id=909216581]
 position = Vector2(-1125, -113)
 script = ExtResource("14_n5iq5")
 id = 7
-group = 81
+group = 57
 end = Vector2i(90, 0)
 prev_id = 5
 next_id = 6
 
-[node name="Foothold8" type="Node2D" parent="Footholds" unique_id=1903930122]
+[node name="Foothold8" type="Node2D" parent="Footholds" unique_id=629340348]
 position = Vector2(-973, -113)
 script = ExtResource("14_n5iq5")
 id = 8
-group = 81
+group = 57
 end = Vector2i(28, 0)
 prev_id = 6
 next_id = 9
 
-[node name="Foothold9" type="Node2D" parent="Footholds" unique_id=402204232]
+[node name="Foothold9" type="Node2D" parent="Footholds" unique_id=1602632869]
 position = Vector2(-945, -113)
 script = ExtResource("14_n5iq5")
 id = 9
-group = 81
+group = 57
 end = Vector2i(28, 0)
 prev_id = 8
 next_id = 10
 
-[node name="Foothold10" type="Node2D" parent="Footholds" unique_id=1745742467]
+[node name="Foothold10" type="Node2D" parent="Footholds" unique_id=1011144621]
 position = Vector2(-917, -113)
 script = ExtResource("14_n5iq5")
 id = 10
-group = 81
+group = 57
 end = Vector2i(0, 23)
 prev_id = 9
 
-[node name="Foothold11" type="Node2D" parent="Footholds" unique_id=1895945629]
+[node name="Foothold11" type="Node2D" parent="Footholds" unique_id=1004373389]
 position = Vector2(-1305, -113)
 script = ExtResource("14_n5iq5")
 id = 11
-group = 81
+group = 57
 end = Vector2i(90, 0)
 prev_id = 3
 next_id = 5
 
-[node name="Foothold12" type="Node2D" parent="Footholds" unique_id=2457433]
+[node name="Foothold12" type="Node2D" parent="Footholds" unique_id=1719934688]
 position = Vector2(-225, -113)
 script = ExtResource("14_n5iq5")
 id = 12
-group = 82
+group = 55
 end = Vector2i(62, 0)
 prev_id = 15
 next_id = 16
 
-[node name="Foothold13" type="Node2D" parent="Footholds" unique_id=1409736087]
+[node name="Foothold13" type="Node2D" parent="Footholds" unique_id=230538438]
 position = Vector2(-343, -90)
 script = ExtResource("14_n5iq5")
 id = 13
-group = 82
+group = 55
 end = Vector2i(0, -23)
 next_id = 14
 
-[node name="Foothold14" type="Node2D" parent="Footholds" unique_id=1378885273]
+[node name="Foothold14" type="Node2D" parent="Footholds" unique_id=1095389869]
 position = Vector2(-343, -113)
 script = ExtResource("14_n5iq5")
 id = 14
-group = 82
+group = 55
 end = Vector2i(56, 0)
 prev_id = 13
 next_id = 15
 
-[node name="Foothold15" type="Node2D" parent="Footholds" unique_id=13836945]
+[node name="Foothold15" type="Node2D" parent="Footholds" unique_id=1568689864]
 position = Vector2(-287, -113)
 script = ExtResource("14_n5iq5")
 id = 15
-group = 82
+group = 55
 end = Vector2i(62, 0)
 prev_id = 14
 next_id = 12
 
-[node name="Foothold16" type="Node2D" parent="Footholds" unique_id=204264860]
+[node name="Foothold16" type="Node2D" parent="Footholds" unique_id=2132787347]
 position = Vector2(-163, -113)
 script = ExtResource("14_n5iq5")
 id = 16
-group = 82
+group = 55
 end = Vector2i(28, 0)
 prev_id = 12
 next_id = 17
 
-[node name="Foothold17" type="Node2D" parent="Footholds" unique_id=977960236]
+[node name="Foothold17" type="Node2D" parent="Footholds" unique_id=496983592]
 position = Vector2(-135, -113)
 script = ExtResource("14_n5iq5")
 id = 17
-group = 82
+group = 55
 end = Vector2i(28, 0)
 prev_id = 16
 next_id = 18
 
-[node name="Foothold18" type="Node2D" parent="Footholds" unique_id=1855826583]
+[node name="Foothold18" type="Node2D" parent="Footholds" unique_id=154022805]
 position = Vector2(-107, -113)
 script = ExtResource("14_n5iq5")
 id = 18
-group = 82
+group = 55
 end = Vector2i(0, 23)
 prev_id = 17
 
-[node name="Foothold19" type="Node2D" parent="Footholds" unique_id=1553675605]
+[node name="Foothold19" type="Node2D" parent="Footholds" unique_id=1096167742]
 position = Vector2(-675, -593)
 script = ExtResource("14_n5iq5")
 id = 19
-group = 110
+group = 82
 end = Vector2i(90, 0)
 prev_id = 29
 next_id = 26
 
-[node name="Foothold20" type="Node2D" parent="Footholds" unique_id=1004369159]
+[node name="Foothold20" type="Node2D" parent="Footholds" unique_id=2075518715]
 position = Vector2(-495, -593)
 script = ExtResource("14_n5iq5")
 id = 20
-group = 110
+group = 82
 end = Vector2i(90, 0)
 prev_id = 26
 next_id = 22
 
-[node name="Foothold21" type="Node2D" parent="Footholds" unique_id=1613115145]
+[node name="Foothold21" type="Node2D" parent="Footholds" unique_id=365902574]
 position = Vector2(-315, -593)
 script = ExtResource("14_n5iq5")
 id = 21
-group = 110
+group = 82
 end = Vector2i(62, 0)
 prev_id = 22
 next_id = 23
 
-[node name="Foothold22" type="Node2D" parent="Footholds" unique_id=1432683599]
+[node name="Foothold22" type="Node2D" parent="Footholds" unique_id=713748574]
 position = Vector2(-405, -593)
 script = ExtResource("14_n5iq5")
 id = 22
-group = 110
+group = 82
 end = Vector2i(90, 0)
 prev_id = 20
 next_id = 21
 
-[node name="Foothold23" type="Node2D" parent="Footholds" unique_id=1911218647]
+[node name="Foothold23" type="Node2D" parent="Footholds" unique_id=357458689]
 position = Vector2(-253, -593)
 script = ExtResource("14_n5iq5")
 id = 23
-group = 110
+group = 82
 end = Vector2i(28, 0)
 prev_id = 21
 next_id = 24
 
-[node name="Foothold24" type="Node2D" parent="Footholds" unique_id=647348702]
+[node name="Foothold24" type="Node2D" parent="Footholds" unique_id=72219722]
 position = Vector2(-225, -593)
 script = ExtResource("14_n5iq5")
 id = 24
-group = 110
+group = 82
 end = Vector2i(28, 0)
 prev_id = 23
 next_id = 25
 
-[node name="Foothold25" type="Node2D" parent="Footholds" unique_id=1932399454]
+[node name="Foothold25" type="Node2D" parent="Footholds" unique_id=43525370]
 position = Vector2(-197, -593)
 script = ExtResource("14_n5iq5")
 id = 25
-group = 110
+group = 82
 end = Vector2i(0, 23)
 prev_id = 24
 
-[node name="Foothold26" type="Node2D" parent="Footholds" unique_id=776584290]
+[node name="Foothold26" type="Node2D" parent="Footholds" unique_id=687287824]
 position = Vector2(-585, -593)
 script = ExtResource("14_n5iq5")
 id = 26
-group = 110
+group = 82
 end = Vector2i(90, 0)
 prev_id = 19
 next_id = 20
 
-[node name="Foothold27" type="Node2D" parent="Footholds" unique_id=1420915118]
+[node name="Foothold27" type="Node2D" parent="Footholds" unique_id=1647750412]
 position = Vector2(-793, -570)
 script = ExtResource("14_n5iq5")
 id = 27
-group = 110
+group = 82
 end = Vector2i(0, -23)
 next_id = 28
 
-[node name="Foothold28" type="Node2D" parent="Footholds" unique_id=34651728]
+[node name="Foothold28" type="Node2D" parent="Footholds" unique_id=130115532]
 position = Vector2(-793, -593)
 script = ExtResource("14_n5iq5")
 id = 28
-group = 110
+group = 82
 end = Vector2i(56, 0)
 prev_id = 27
 next_id = 29
 
-[node name="Foothold29" type="Node2D" parent="Footholds" unique_id=1149111801]
+[node name="Foothold29" type="Node2D" parent="Footholds" unique_id=987060494]
 position = Vector2(-737, -593)
 script = ExtResource("14_n5iq5")
 id = 29
-group = 110
+group = 82
 end = Vector2i(62, 0)
 prev_id = 28
 next_id = 19
 
-[node name="Foothold30" type="Node2D" parent="Footholds" unique_id=1787082654]
+[node name="Foothold30" type="Node2D" parent="Footholds" unique_id=389222632]
 position = Vector2(-1153, -330)
 script = ExtResource("14_n5iq5")
 id = 30
-group = 96
+group = 70
 end = Vector2i(0, -23)
 next_id = 31
 
-[node name="Foothold31" type="Node2D" parent="Footholds" unique_id=526586167]
+[node name="Foothold31" type="Node2D" parent="Footholds" unique_id=215433496]
 position = Vector2(-1153, -353)
 script = ExtResource("14_n5iq5")
 id = 31
-group = 96
+group = 70
 end = Vector2i(56, 0)
 prev_id = 30
 next_id = 37
 
-[node name="Foothold32" type="Node2D" parent="Footholds" unique_id=153514712]
+[node name="Foothold32" type="Node2D" parent="Footholds" unique_id=414892623]
 position = Vector2(-613, -353)
 script = ExtResource("14_n5iq5")
 id = 32
-group = 96
+group = 70
 end = Vector2i(56, 0)
 prev_id = 36
 next_id = 33
 
-[node name="Foothold33" type="Node2D" parent="Footholds" unique_id=818733392]
+[node name="Foothold33" type="Node2D" parent="Footholds" unique_id=1777467983]
 position = Vector2(-557, -353)
 script = ExtResource("14_n5iq5")
 id = 33
-group = 96
+group = 70
 end = Vector2i(0, 23)
 prev_id = 32
 
-[node name="Foothold34" type="Node2D" parent="Footholds" unique_id=1470191088]
+[node name="Foothold34" type="Node2D" parent="Footholds" unique_id=696738328]
 position = Vector2(-765, -353)
 script = ExtResource("14_n5iq5")
 id = 34
-group = 96
+group = 70
 end = Vector2i(90, 0)
 prev_id = 35
 next_id = 36
 
-[node name="Foothold35" type="Node2D" parent="Footholds" unique_id=1181952915]
+[node name="Foothold35" type="Node2D" parent="Footholds" unique_id=1843240211]
 position = Vector2(-855, -353)
 script = ExtResource("14_n5iq5")
 id = 35
-group = 96
+group = 70
 end = Vector2i(90, 0)
 prev_id = 38
 next_id = 34
 
-[node name="Foothold36" type="Node2D" parent="Footholds" unique_id=908131925]
+[node name="Foothold36" type="Node2D" parent="Footholds" unique_id=1546717643]
 position = Vector2(-675, -353)
 script = ExtResource("14_n5iq5")
 id = 36
-group = 96
+group = 70
 end = Vector2i(62, 0)
 prev_id = 34
 next_id = 32
 
-[node name="Foothold37" type="Node2D" parent="Footholds" unique_id=246476811]
+[node name="Foothold37" type="Node2D" parent="Footholds" unique_id=1643139142]
 position = Vector2(-1097, -353)
 script = ExtResource("14_n5iq5")
 id = 37
-group = 96
+group = 70
 end = Vector2i(62, 0)
 prev_id = 31
 next_id = 39
 
-[node name="Foothold38" type="Node2D" parent="Footholds" unique_id=1614200436]
+[node name="Foothold38" type="Node2D" parent="Footholds" unique_id=568621491]
 position = Vector2(-945, -353)
 script = ExtResource("14_n5iq5")
 id = 38
-group = 96
+group = 70
 end = Vector2i(90, 0)
 prev_id = 39
 next_id = 35
 
-[node name="Foothold39" type="Node2D" parent="Footholds" unique_id=983805040]
+[node name="Foothold39" type="Node2D" parent="Footholds" unique_id=1435961431]
 position = Vector2(-1035, -353)
 script = ExtResource("14_n5iq5")
 id = 39
-group = 96
+group = 70
 end = Vector2i(90, 0)
 prev_id = 37
 next_id = 38
 
-[node name="Foothold40" type="Node2D" parent="Footholds" unique_id=672232010]
+[node name="Foothold40" type="Node2D" parent="Footholds" unique_id=2113992191]
 position = Vector2(-433, -810)
 script = ExtResource("14_n5iq5")
 id = 40
-group = 117
+group = 89
 end = Vector2i(0, -23)
 next_id = 41
 
-[node name="Foothold41" type="Node2D" parent="Footholds" unique_id=1002456823]
+[node name="Foothold41" type="Node2D" parent="Footholds" unique_id=514415860]
 position = Vector2(-433, -833)
 script = ExtResource("14_n5iq5")
 id = 41
-group = 117
+group = 89
 end = Vector2i(56, 0)
 prev_id = 40
 next_id = 42
 
-[node name="Foothold42" type="Node2D" parent="Footholds" unique_id=865174754]
+[node name="Foothold42" type="Node2D" parent="Footholds" unique_id=1187560710]
 position = Vector2(-377, -833)
 script = ExtResource("14_n5iq5")
 id = 42
-group = 117
+group = 89
 end = Vector2i(62, 0)
 prev_id = 41
 next_id = 43
 
-[node name="Foothold43" type="Node2D" parent="Footholds" unique_id=375526182]
+[node name="Foothold43" type="Node2D" parent="Footholds" unique_id=449280452]
 position = Vector2(-315, -833)
 script = ExtResource("14_n5iq5")
 id = 43
-group = 117
+group = 89
 end = Vector2i(90, 0)
 prev_id = 42
 next_id = 44
 
-[node name="Foothold44" type="Node2D" parent="Footholds" unique_id=1425358870]
+[node name="Foothold44" type="Node2D" parent="Footholds" unique_id=1070397947]
 position = Vector2(-225, -833)
 script = ExtResource("14_n5iq5")
 id = 44
-group = 117
+group = 89
 end = Vector2i(90, 0)
 prev_id = 43
 next_id = 45
 
-[node name="Foothold45" type="Node2D" parent="Footholds" unique_id=656258268]
+[node name="Foothold45" type="Node2D" parent="Footholds" unique_id=860276514]
 position = Vector2(-135, -833)
 script = ExtResource("14_n5iq5")
 id = 45
-group = 117
+group = 89
 end = Vector2i(90, 0)
 prev_id = 44
 next_id = 47
 
-[node name="Foothold46" type="Node2D" parent="Footholds" unique_id=890239165]
+[node name="Foothold46" type="Node2D" parent="Footholds" unique_id=1158683279]
 position = Vector2(45, -833)
 script = ExtResource("14_n5iq5")
 id = 46
-group = 117
+group = 89
 end = Vector2i(62, 0)
 prev_id = 47
 next_id = 48
 
-[node name="Foothold47" type="Node2D" parent="Footholds" unique_id=955442573]
+[node name="Foothold47" type="Node2D" parent="Footholds" unique_id=1041800962]
 position = Vector2(-45, -833)
 script = ExtResource("14_n5iq5")
 id = 47
-group = 117
+group = 89
 end = Vector2i(90, 0)
 prev_id = 45
 next_id = 46
 
-[node name="Foothold48" type="Node2D" parent="Footholds" unique_id=1350166849]
+[node name="Foothold48" type="Node2D" parent="Footholds" unique_id=540660896]
 position = Vector2(107, -833)
 script = ExtResource("14_n5iq5")
 id = 48
-group = 117
+group = 89
 end = Vector2i(28, 0)
 prev_id = 46
 next_id = 49
 
-[node name="Foothold49" type="Node2D" parent="Footholds" unique_id=2020545385]
+[node name="Foothold49" type="Node2D" parent="Footholds" unique_id=457729557]
 position = Vector2(135, -833)
 script = ExtResource("14_n5iq5")
 id = 49
-group = 117
+group = 89
 end = Vector2i(28, 0)
 prev_id = 48
 next_id = 50
 
-[node name="Foothold50" type="Node2D" parent="Footholds" unique_id=699500519]
+[node name="Foothold50" type="Node2D" parent="Footholds" unique_id=1494896456]
 position = Vector2(163, -833)
 script = ExtResource("14_n5iq5")
 id = 50
-group = 117
+group = 89
 end = Vector2i(0, 23)
 prev_id = 49
 
-[node name="Foothold51" type="Node2D" parent="Footholds" unique_id=1141103586]
+[node name="Foothold51" type="Node2D" parent="Footholds" unique_id=968963624]
 position = Vector2(107, -450)
 script = ExtResource("14_n5iq5")
 id = 51
-group = 105
+group = 77
 end = Vector2i(0, -23)
 next_id = 52
 
-[node name="Foothold52" type="Node2D" parent="Footholds" unique_id=322678455]
+[node name="Foothold52" type="Node2D" parent="Footholds" unique_id=1623526569]
 position = Vector2(107, -473)
 script = ExtResource("14_n5iq5")
 id = 52
-group = 105
+group = 77
 end = Vector2i(56, 0)
 prev_id = 51
 next_id = 53
 
-[node name="Foothold53" type="Node2D" parent="Footholds" unique_id=1207793293]
+[node name="Foothold53" type="Node2D" parent="Footholds" unique_id=538282354]
 position = Vector2(163, -473)
 script = ExtResource("14_n5iq5")
 id = 53
-group = 105
+group = 77
 end = Vector2i(62, 0)
 prev_id = 52
 next_id = 54
 
-[node name="Foothold54" type="Node2D" parent="Footholds" unique_id=367439659]
+[node name="Foothold54" type="Node2D" parent="Footholds" unique_id=1415320962]
 position = Vector2(225, -473)
 script = ExtResource("14_n5iq5")
 id = 54
-group = 105
+group = 77
 end = Vector2i(90, 0)
 prev_id = 53
 next_id = 55
 
-[node name="Foothold55" type="Node2D" parent="Footholds" unique_id=1376035591]
+[node name="Foothold55" type="Node2D" parent="Footholds" unique_id=462991630]
 position = Vector2(315, -473)
 script = ExtResource("14_n5iq5")
 id = 55
-group = 105
+group = 77
 end = Vector2i(90, 0)
 prev_id = 54
 next_id = 58
 
-[node name="Foothold56" type="Node2D" parent="Footholds" unique_id=930372620]
+[node name="Foothold56" type="Node2D" parent="Footholds" unique_id=86934121]
 position = Vector2(467, -473)
 script = ExtResource("14_n5iq5")
 id = 56
-group = 105
+group = 77
 end = Vector2i(56, 0)
 prev_id = 58
 next_id = 57
 
-[node name="Foothold57" type="Node2D" parent="Footholds" unique_id=1830235682]
+[node name="Foothold57" type="Node2D" parent="Footholds" unique_id=1007434074]
 position = Vector2(523, -473)
 script = ExtResource("14_n5iq5")
 id = 57
-group = 105
+group = 77
 end = Vector2i(0, 23)
 prev_id = 56
 
-[node name="Foothold58" type="Node2D" parent="Footholds" unique_id=192316199]
+[node name="Foothold58" type="Node2D" parent="Footholds" unique_id=773161933]
 position = Vector2(405, -473)
 script = ExtResource("14_n5iq5")
 id = 58
-group = 105
+group = 77
 end = Vector2i(62, 0)
 prev_id = 55
 next_id = 56
 
-[node name="Foothold59" type="Node2D" parent="Footholds" unique_id=1921885603]
+[node name="Foothold59" type="Node2D" parent="Footholds" unique_id=773401938]
 position = Vector2(287, -270)
 script = ExtResource("14_n5iq5")
 id = 59
-group = 93
+group = 67
 end = Vector2i(0, -23)
 next_id = 60
 
-[node name="Foothold60" type="Node2D" parent="Footholds" unique_id=1536928433]
+[node name="Foothold60" type="Node2D" parent="Footholds" unique_id=2080959955]
 position = Vector2(287, -293)
 script = ExtResource("14_n5iq5")
 id = 60
-group = 93
+group = 67
 end = Vector2i(56, 0)
 prev_id = 59
 next_id = 62
 
-[node name="Foothold61" type="Node2D" parent="Footholds" unique_id=898217556]
+[node name="Foothold61" type="Node2D" parent="Footholds" unique_id=1696225854]
 position = Vector2(405, -293)
 script = ExtResource("14_n5iq5")
 id = 61
-group = 93
+group = 67
 end = Vector2i(90, 0)
 prev_id = 62
 next_id = 63
 
-[node name="Foothold62" type="Node2D" parent="Footholds" unique_id=1258166567]
+[node name="Foothold62" type="Node2D" parent="Footholds" unique_id=176893758]
 position = Vector2(343, -293)
 script = ExtResource("14_n5iq5")
 id = 62
-group = 93
+group = 67
 end = Vector2i(62, 0)
 prev_id = 60
 next_id = 61
 
-[node name="Foothold63" type="Node2D" parent="Footholds" unique_id=6504309]
+[node name="Foothold63" type="Node2D" parent="Footholds" unique_id=1939301642]
 position = Vector2(495, -293)
 script = ExtResource("14_n5iq5")
 id = 63
-group = 93
+group = 67
 end = Vector2i(90, 0)
 prev_id = 61
 next_id = 66
 
-[node name="Foothold64" type="Node2D" parent="Footholds" unique_id=1319931409]
+[node name="Foothold64" type="Node2D" parent="Footholds" unique_id=1290913114]
 position = Vector2(647, -293)
 script = ExtResource("14_n5iq5")
 id = 64
-group = 93
+group = 67
 end = Vector2i(56, 0)
 prev_id = 66
 next_id = 65
 
-[node name="Foothold65" type="Node2D" parent="Footholds" unique_id=348271346]
+[node name="Foothold65" type="Node2D" parent="Footholds" unique_id=852391399]
 position = Vector2(703, -293)
 script = ExtResource("14_n5iq5")
 id = 65
-group = 93
+group = 67
 end = Vector2i(0, 23)
 prev_id = 64
 
-[node name="Foothold66" type="Node2D" parent="Footholds" unique_id=2027859095]
+[node name="Foothold66" type="Node2D" parent="Footholds" unique_id=776676589]
 position = Vector2(585, -293)
 script = ExtResource("14_n5iq5")
 id = 66
-group = 93
+group = 67
 end = Vector2i(62, 0)
 prev_id = 63
 next_id = 64
 
-[node name="Foothold67" type="Node2D" parent="Footholds" unique_id=1234303313]
+[node name="Foothold67" type="Node2D" parent="Footholds" unique_id=1810935504]
 position = Vector2(467, -90)
 script = ExtResource("14_n5iq5")
 id = 67
-group = 80
+group = 56
 end = Vector2i(0, -23)
 next_id = 68
 
-[node name="Foothold68" type="Node2D" parent="Footholds" unique_id=367327793]
+[node name="Foothold68" type="Node2D" parent="Footholds" unique_id=594815328]
 position = Vector2(467, -113)
 script = ExtResource("14_n5iq5")
 id = 68
-group = 80
+group = 56
 end = Vector2i(56, 0)
 prev_id = 67
 next_id = 69
 
-[node name="Foothold69" type="Node2D" parent="Footholds" unique_id=2080130068]
+[node name="Foothold69" type="Node2D" parent="Footholds" unique_id=892237997]
 position = Vector2(523, -113)
 script = ExtResource("14_n5iq5")
 id = 69
-group = 80
+group = 56
 end = Vector2i(62, 0)
 prev_id = 68
 next_id = 70
 
-[node name="Foothold70" type="Node2D" parent="Footholds" unique_id=155520224]
+[node name="Foothold70" type="Node2D" parent="Footholds" unique_id=295022462]
 position = Vector2(585, -113)
 script = ExtResource("14_n5iq5")
 id = 70
-group = 80
+group = 56
 end = Vector2i(90, 0)
 prev_id = 69
 next_id = 75
 
-[node name="Foothold71" type="Node2D" parent="Footholds" unique_id=16878162]
+[node name="Foothold71" type="Node2D" parent="Footholds" unique_id=1590468091]
 position = Vector2(765, -113)
 script = ExtResource("14_n5iq5")
 id = 71
-group = 80
+group = 56
 end = Vector2i(62, 0)
 prev_id = 75
 next_id = 72
 
-[node name="Foothold72" type="Node2D" parent="Footholds" unique_id=2026831501]
+[node name="Foothold72" type="Node2D" parent="Footholds" unique_id=2044057181]
 position = Vector2(827, -113)
 script = ExtResource("14_n5iq5")
 id = 72
-group = 80
+group = 56
 end = Vector2i(28, 0)
 prev_id = 71
 next_id = 73
 
-[node name="Foothold73" type="Node2D" parent="Footholds" unique_id=737099645]
+[node name="Foothold73" type="Node2D" parent="Footholds" unique_id=265315587]
 position = Vector2(855, -113)
 script = ExtResource("14_n5iq5")
 id = 73
-group = 80
+group = 56
 end = Vector2i(28, 0)
 prev_id = 72
 next_id = 74
 
-[node name="Foothold74" type="Node2D" parent="Footholds" unique_id=96317544]
+[node name="Foothold74" type="Node2D" parent="Footholds" unique_id=1322830224]
 position = Vector2(883, -113)
 script = ExtResource("14_n5iq5")
 id = 74
-group = 80
+group = 56
 end = Vector2i(0, 23)
 prev_id = 73
 
-[node name="Foothold75" type="Node2D" parent="Footholds" unique_id=1580667424]
+[node name="Foothold75" type="Node2D" parent="Footholds" unique_id=315441331]
 position = Vector2(675, -113)
 script = ExtResource("14_n5iq5")
 id = 75
-group = 80
+group = 56
 end = Vector2i(90, 0)
 prev_id = 70
 next_id = 71
 
-[node name="Foothold76" type="Node2D" parent="Footholds" unique_id=2076358793]
+[node name="Foothold76" type="Node2D" parent="Footholds" unique_id=978530097]
 position = Vector2(-402, 182)
 script = ExtResource("14_n5iq5")
 id = 76
@@ -3960,7 +3973,7 @@ end = Vector2i(122, -7)
 prev_id = 105
 next_id = 77
 
-[node name="Foothold77" type="Node2D" parent="Footholds" unique_id=1746280450]
+[node name="Foothold77" type="Node2D" parent="Footholds" unique_id=1644050043]
 position = Vector2(-280, 175)
 script = ExtResource("14_n5iq5")
 id = 77
@@ -3969,7 +3982,7 @@ end = Vector2i(92, -6)
 prev_id = 76
 next_id = 78
 
-[node name="Foothold78" type="Node2D" parent="Footholds" unique_id=72277225]
+[node name="Foothold78" type="Node2D" parent="Footholds" unique_id=1286277730]
 position = Vector2(-188, 169)
 script = ExtResource("14_n5iq5")
 id = 78
@@ -3978,7 +3991,7 @@ end = Vector2i(95, -12)
 prev_id = 77
 next_id = 79
 
-[node name="Foothold79" type="Node2D" parent="Footholds" unique_id=1122125236]
+[node name="Foothold79" type="Node2D" parent="Footholds" unique_id=363745963]
 position = Vector2(-93, 157)
 script = ExtResource("14_n5iq5")
 id = 79
@@ -3987,7 +4000,7 @@ end = Vector2i(61, -12)
 prev_id = 78
 next_id = 80
 
-[node name="Foothold80" type="Node2D" parent="Footholds" unique_id=45325528]
+[node name="Foothold80" type="Node2D" parent="Footholds" unique_id=2067857830]
 position = Vector2(-32, 145)
 script = ExtResource("14_n5iq5")
 id = 80
@@ -3996,7 +4009,7 @@ end = Vector2i(28, -2)
 prev_id = 79
 next_id = 81
 
-[node name="Foothold81" type="Node2D" parent="Footholds" unique_id=1608048149]
+[node name="Foothold81" type="Node2D" parent="Footholds" unique_id=1311733095]
 position = Vector2(-4, 143)
 script = ExtResource("14_n5iq5")
 id = 81
@@ -4005,7 +4018,7 @@ end = Vector2i(36, 4)
 prev_id = 80
 next_id = 82
 
-[node name="Foothold82" type="Node2D" parent="Footholds" unique_id=2138767809]
+[node name="Foothold82" type="Node2D" parent="Footholds" unique_id=210565130]
 position = Vector2(32, 147)
 script = ExtResource("14_n5iq5")
 id = 82
@@ -4014,7 +4027,7 @@ end = Vector2i(78, 16)
 prev_id = 81
 next_id = 83
 
-[node name="Foothold83" type="Node2D" parent="Footholds" unique_id=83157191]
+[node name="Foothold83" type="Node2D" parent="Footholds" unique_id=645211541]
 position = Vector2(110, 163)
 script = ExtResource("14_n5iq5")
 id = 83
@@ -4023,7 +4036,7 @@ end = Vector2i(65, 12)
 prev_id = 82
 next_id = 84
 
-[node name="Foothold84" type="Node2D" parent="Footholds" unique_id=452412029]
+[node name="Foothold84" type="Node2D" parent="Footholds" unique_id=998400213]
 position = Vector2(175, 175)
 script = ExtResource("14_n5iq5")
 id = 84
@@ -4032,7 +4045,7 @@ end = Vector2i(53, 7)
 prev_id = 83
 next_id = 85
 
-[node name="Foothold85" type="Node2D" parent="Footholds" unique_id=1780317235]
+[node name="Foothold85" type="Node2D" parent="Footholds" unique_id=2121969682]
 position = Vector2(228, 182)
 script = ExtResource("14_n5iq5")
 id = 85
@@ -4041,7 +4054,7 @@ end = Vector2i(170, 0)
 prev_id = 84
 next_id = 86
 
-[node name="Foothold86" type="Node2D" parent="Footholds" unique_id=662803590]
+[node name="Foothold86" type="Node2D" parent="Footholds" unique_id=259459943]
 position = Vector2(398, 182)
 script = ExtResource("14_n5iq5")
 id = 86
@@ -4050,7 +4063,7 @@ end = Vector2i(122, -7)
 prev_id = 85
 next_id = 87
 
-[node name="Foothold87" type="Node2D" parent="Footholds" unique_id=2138341243]
+[node name="Foothold87" type="Node2D" parent="Footholds" unique_id=1781954800]
 position = Vector2(520, 175)
 script = ExtResource("14_n5iq5")
 id = 87
@@ -4059,7 +4072,7 @@ end = Vector2i(92, -6)
 prev_id = 86
 next_id = 88
 
-[node name="Foothold88" type="Node2D" parent="Footholds" unique_id=1485840617]
+[node name="Foothold88" type="Node2D" parent="Footholds" unique_id=206641811]
 position = Vector2(612, 169)
 script = ExtResource("14_n5iq5")
 id = 88
@@ -4068,7 +4081,7 @@ end = Vector2i(95, -12)
 prev_id = 87
 next_id = 89
 
-[node name="Foothold89" type="Node2D" parent="Footholds" unique_id=722841538]
+[node name="Foothold89" type="Node2D" parent="Footholds" unique_id=227839505]
 position = Vector2(707, 157)
 script = ExtResource("14_n5iq5")
 id = 89
@@ -4077,7 +4090,7 @@ end = Vector2i(61, -12)
 prev_id = 88
 next_id = 90
 
-[node name="Foothold90" type="Node2D" parent="Footholds" unique_id=1242385389]
+[node name="Foothold90" type="Node2D" parent="Footholds" unique_id=529260261]
 position = Vector2(768, 145)
 script = ExtResource("14_n5iq5")
 id = 90
@@ -4086,7 +4099,7 @@ end = Vector2i(28, -2)
 prev_id = 89
 next_id = 91
 
-[node name="Foothold91" type="Node2D" parent="Footholds" unique_id=97766793]
+[node name="Foothold91" type="Node2D" parent="Footholds" unique_id=1396176224]
 position = Vector2(796, 143)
 script = ExtResource("14_n5iq5")
 id = 91
@@ -4095,7 +4108,7 @@ end = Vector2i(36, 4)
 prev_id = 90
 next_id = 92
 
-[node name="Foothold92" type="Node2D" parent="Footholds" unique_id=1034479590]
+[node name="Foothold92" type="Node2D" parent="Footholds" unique_id=918121196]
 position = Vector2(832, 147)
 script = ExtResource("14_n5iq5")
 id = 92
@@ -4104,7 +4117,7 @@ end = Vector2i(78, 16)
 prev_id = 91
 next_id = 93
 
-[node name="Foothold93" type="Node2D" parent="Footholds" unique_id=1354320517]
+[node name="Foothold93" type="Node2D" parent="Footholds" unique_id=1472634140]
 position = Vector2(910, 163)
 script = ExtResource("14_n5iq5")
 id = 93
@@ -4113,7 +4126,7 @@ end = Vector2i(65, 12)
 prev_id = 92
 next_id = 94
 
-[node name="Foothold94" type="Node2D" parent="Footholds" unique_id=162802438]
+[node name="Foothold94" type="Node2D" parent="Footholds" unique_id=1170187272]
 position = Vector2(975, 175)
 script = ExtResource("14_n5iq5")
 id = 94
@@ -4122,7 +4135,7 @@ end = Vector2i(53, 7)
 prev_id = 93
 next_id = 95
 
-[node name="Foothold95" type="Node2D" parent="Footholds" unique_id=2140297669]
+[node name="Foothold95" type="Node2D" parent="Footholds" unique_id=2050944532]
 position = Vector2(1028, 182)
 script = ExtResource("14_n5iq5")
 id = 95
@@ -4130,7 +4143,7 @@ layer = 3
 end = Vector2i(174, 0)
 prev_id = 94
 
-[node name="Foothold96" type="Node2D" parent="Footholds" unique_id=458893621]
+[node name="Foothold96" type="Node2D" parent="Footholds" unique_id=1068213141]
 position = Vector2(-1202, 182)
 script = ExtResource("14_n5iq5")
 id = 96
@@ -4139,7 +4152,7 @@ end = Vector2i(122, -7)
 prev_id = 115
 next_id = 97
 
-[node name="Foothold97" type="Node2D" parent="Footholds" unique_id=850180967]
+[node name="Foothold97" type="Node2D" parent="Footholds" unique_id=1726528989]
 position = Vector2(-1080, 175)
 script = ExtResource("14_n5iq5")
 id = 97
@@ -4148,7 +4161,7 @@ end = Vector2i(92, -6)
 prev_id = 96
 next_id = 98
 
-[node name="Foothold98" type="Node2D" parent="Footholds" unique_id=303765415]
+[node name="Foothold98" type="Node2D" parent="Footholds" unique_id=1652761697]
 position = Vector2(-988, 169)
 script = ExtResource("14_n5iq5")
 id = 98
@@ -4157,7 +4170,7 @@ end = Vector2i(95, -12)
 prev_id = 97
 next_id = 99
 
-[node name="Foothold99" type="Node2D" parent="Footholds" unique_id=1163731944]
+[node name="Foothold99" type="Node2D" parent="Footholds" unique_id=1882633289]
 position = Vector2(-893, 157)
 script = ExtResource("14_n5iq5")
 id = 99
@@ -4166,7 +4179,7 @@ end = Vector2i(61, -12)
 prev_id = 98
 next_id = 100
 
-[node name="Foothold100" type="Node2D" parent="Footholds" unique_id=456402090]
+[node name="Foothold100" type="Node2D" parent="Footholds" unique_id=119177824]
 position = Vector2(-832, 145)
 script = ExtResource("14_n5iq5")
 id = 100
@@ -4175,7 +4188,7 @@ end = Vector2i(28, -2)
 prev_id = 99
 next_id = 101
 
-[node name="Foothold101" type="Node2D" parent="Footholds" unique_id=42883193]
+[node name="Foothold101" type="Node2D" parent="Footholds" unique_id=1642572542]
 position = Vector2(-804, 143)
 script = ExtResource("14_n5iq5")
 id = 101
@@ -4184,7 +4197,7 @@ end = Vector2i(36, 4)
 prev_id = 100
 next_id = 102
 
-[node name="Foothold102" type="Node2D" parent="Footholds" unique_id=150636194]
+[node name="Foothold102" type="Node2D" parent="Footholds" unique_id=776875511]
 position = Vector2(-768, 147)
 script = ExtResource("14_n5iq5")
 id = 102
@@ -4193,7 +4206,7 @@ end = Vector2i(78, 16)
 prev_id = 101
 next_id = 103
 
-[node name="Foothold103" type="Node2D" parent="Footholds" unique_id=1116225364]
+[node name="Foothold103" type="Node2D" parent="Footholds" unique_id=500266971]
 position = Vector2(-690, 163)
 script = ExtResource("14_n5iq5")
 id = 103
@@ -4202,7 +4215,7 @@ end = Vector2i(65, 12)
 prev_id = 102
 next_id = 104
 
-[node name="Foothold104" type="Node2D" parent="Footholds" unique_id=1097018668]
+[node name="Foothold104" type="Node2D" parent="Footholds" unique_id=1602882043]
 position = Vector2(-625, 175)
 script = ExtResource("14_n5iq5")
 id = 104
@@ -4211,7 +4224,7 @@ end = Vector2i(53, 7)
 prev_id = 103
 next_id = 105
 
-[node name="Foothold105" type="Node2D" parent="Footholds" unique_id=244556564]
+[node name="Foothold105" type="Node2D" parent="Footholds" unique_id=85910001]
 position = Vector2(-572, 182)
 script = ExtResource("14_n5iq5")
 id = 105
@@ -4220,7 +4233,7 @@ end = Vector2i(170, 0)
 prev_id = 104
 next_id = 76
 
-[node name="Foothold106" type="Node2D" parent="Footholds" unique_id=330617957]
+[node name="Foothold106" type="Node2D" parent="Footholds" unique_id=1140569636]
 position = Vector2(-2002, 182)
 script = ExtResource("14_n5iq5")
 id = 106
@@ -4228,7 +4241,7 @@ layer = 3
 end = Vector2i(122, -7)
 next_id = 107
 
-[node name="Foothold107" type="Node2D" parent="Footholds" unique_id=1969109769]
+[node name="Foothold107" type="Node2D" parent="Footholds" unique_id=543669917]
 position = Vector2(-1880, 175)
 script = ExtResource("14_n5iq5")
 id = 107
@@ -4237,7 +4250,7 @@ end = Vector2i(92, -6)
 prev_id = 106
 next_id = 108
 
-[node name="Foothold108" type="Node2D" parent="Footholds" unique_id=532392271]
+[node name="Foothold108" type="Node2D" parent="Footholds" unique_id=1704799628]
 position = Vector2(-1788, 169)
 script = ExtResource("14_n5iq5")
 id = 108
@@ -4246,7 +4259,7 @@ end = Vector2i(95, -12)
 prev_id = 107
 next_id = 109
 
-[node name="Foothold109" type="Node2D" parent="Footholds" unique_id=1087969643]
+[node name="Foothold109" type="Node2D" parent="Footholds" unique_id=2070977840]
 position = Vector2(-1693, 157)
 script = ExtResource("14_n5iq5")
 id = 109
@@ -4255,7 +4268,7 @@ end = Vector2i(61, -12)
 prev_id = 108
 next_id = 110
 
-[node name="Foothold110" type="Node2D" parent="Footholds" unique_id=561013940]
+[node name="Foothold110" type="Node2D" parent="Footholds" unique_id=129540931]
 position = Vector2(-1632, 145)
 script = ExtResource("14_n5iq5")
 id = 110
@@ -4264,7 +4277,7 @@ end = Vector2i(28, -2)
 prev_id = 109
 next_id = 111
 
-[node name="Foothold111" type="Node2D" parent="Footholds" unique_id=974079388]
+[node name="Foothold111" type="Node2D" parent="Footholds" unique_id=1298910846]
 position = Vector2(-1604, 143)
 script = ExtResource("14_n5iq5")
 id = 111
@@ -4273,7 +4286,7 @@ end = Vector2i(36, 4)
 prev_id = 110
 next_id = 112
 
-[node name="Foothold112" type="Node2D" parent="Footholds" unique_id=518943601]
+[node name="Foothold112" type="Node2D" parent="Footholds" unique_id=516368626]
 position = Vector2(-1568, 147)
 script = ExtResource("14_n5iq5")
 id = 112
@@ -4282,7 +4295,7 @@ end = Vector2i(78, 16)
 prev_id = 111
 next_id = 113
 
-[node name="Foothold113" type="Node2D" parent="Footholds" unique_id=1600269009]
+[node name="Foothold113" type="Node2D" parent="Footholds" unique_id=1120378207]
 position = Vector2(-1490, 163)
 script = ExtResource("14_n5iq5")
 id = 113
@@ -4291,7 +4304,7 @@ end = Vector2i(65, 12)
 prev_id = 112
 next_id = 114
 
-[node name="Foothold114" type="Node2D" parent="Footholds" unique_id=686295196]
+[node name="Foothold114" type="Node2D" parent="Footholds" unique_id=379705889]
 position = Vector2(-1425, 175)
 script = ExtResource("14_n5iq5")
 id = 114
@@ -4300,7 +4313,7 @@ end = Vector2i(53, 7)
 prev_id = 113
 next_id = 115
 
-[node name="Foothold115" type="Node2D" parent="Footholds" unique_id=36213409]
+[node name="Foothold115" type="Node2D" parent="Footholds" unique_id=474985054]
 position = Vector2(-1372, 182)
 script = ExtResource("14_n5iq5")
 id = 115
@@ -4309,9 +4322,9 @@ end = Vector2i(170, 0)
 prev_id = 114
 next_id = 96
 
-[node name="LadderRopes" type="Node2D" parent="." unique_id=642801616]
+[node name="LadderRopes" type="Node2D" parent="." unique_id=1213970645]
 
-[node name="Rope1" type="Node2D" parent="LadderRopes" unique_id=1573750925]
+[node name="Rope1" type="Node2D" parent="LadderRopes" unique_id=785080711]
 position = Vector2(-1476, -111)
 script = ExtResource("15_eld3f")
 id = 1
@@ -4319,7 +4332,7 @@ has_upper_foothold = true
 length = 202
 layer = 1
 
-[node name="Rope2" type="Node2D" parent="LadderRopes" unique_id=945714883]
+[node name="Rope2" type="Node2D" parent="LadderRopes" unique_id=1436859321]
 position = Vector2(-1084, -351)
 script = ExtResource("15_eld3f")
 id = 2
@@ -4327,7 +4340,7 @@ has_upper_foothold = true
 length = 203
 layer = 1
 
-[node name="Rope3" type="Node2D" parent="LadderRopes" unique_id=821087719]
+[node name="Rope3" type="Node2D" parent="LadderRopes" unique_id=940052645]
 position = Vector2(-501, -591)
 script = ExtResource("15_eld3f")
 id = 3
@@ -4335,7 +4348,7 @@ has_upper_foothold = true
 length = 444
 layer = 1
 
-[node name="Rope4" type="Node2D" parent="LadderRopes" unique_id=699775716]
+[node name="Rope4" type="Node2D" parent="LadderRopes" unique_id=412206284]
 position = Vector2(-407, -831)
 script = ExtResource("15_eld3f")
 id = 4
@@ -4343,7 +4356,7 @@ has_upper_foothold = true
 length = 205
 layer = 1
 
-[node name="Rope5" type="Node2D" parent="LadderRopes" unique_id=939086337]
+[node name="Rope5" type="Node2D" parent="LadderRopes" unique_id=1385967351]
 position = Vector2(552, -111)
 script = ExtResource("15_eld3f")
 id = 5
@@ -4351,7 +4364,7 @@ has_upper_foothold = true
 length = 203
 layer = 1
 
-[node name="Rope6" type="Node2D" parent="LadderRopes" unique_id=684777145]
+[node name="Rope6" type="Node2D" parent="LadderRopes" unique_id=1112069953]
 position = Vector2(423, -291)
 script = ExtResource("15_eld3f")
 id = 6
@@ -4359,7 +4372,7 @@ has_upper_foothold = true
 length = 323
 layer = 1
 
-[node name="Rope7" type="Node2D" parent="LadderRopes" unique_id=558190689]
+[node name="Rope7" type="Node2D" parent="LadderRopes" unique_id=434789464]
 position = Vector2(388, -471)
 script = ExtResource("15_eld3f")
 id = 7
