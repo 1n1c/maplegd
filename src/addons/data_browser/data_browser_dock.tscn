@@ -105,7 +105,7 @@ autowrap_mode = 3
 
 [node name="RowMenu" type="PopupMenu" parent="."]
 unique_name_in_owner = true
-item_count = 10
+item_count = 11
 item_0/text = "Inspect"
 item_0/id = 0
 item_1/text = "Open Scene"
@@ -126,6 +126,8 @@ item_8/id = 8
 item_8/separator = true
 item_9/text = "Remove Drop…"
 item_9/id = 7
+item_10/text = "Add as Global Drop…"
+item_10/id = 10
 
 [node name="HeaderMenu" type="PopupMenu" parent="."]
 unique_name_in_owner = true
@@ -145,6 +147,65 @@ unique_name_in_owner = true
 title = "Remove Drop"
 ok_button_text = "Remove"
 dialog_autowrap = true
+
+[node name="GlobalDialog" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+title = "Add Global Drop"
+size = Vector2i(460, 200)
+ok_button_text = "Add"
+dialog_autowrap = true
+
+[node name="Fields" type="VBoxContainer" parent="GlobalDialog"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Note" type="Label" parent="GlobalDialog/Fields"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Grid" type="GridContainer" parent="GlobalDialog/Fields"]
+layout_mode = 2
+columns = 2
+
+[node name="ChanceLabel" type="Label" parent="GlobalDialog/Fields/Grid"]
+layout_mode = 2
+text = "Chance %"
+
+[node name="Chance" type="SpinBox" parent="GlobalDialog/Fields/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 100.0
+step = 0.0001
+
+[node name="MinLabel" type="Label" parent="GlobalDialog/Fields/Grid"]
+layout_mode = 2
+text = "Count, least"
+
+[node name="Min" type="SpinBox" parent="GlobalDialog/Fields/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+max_value = 9999.0
+value = 1.0
+
+[node name="MaxLabel" type="Label" parent="GlobalDialog/Fields/Grid"]
+layout_mode = 2
+text = "Count, most"
+
+[node name="Max" type="SpinBox" parent="GlobalDialog/Fields/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+max_value = 9999.0
+value = 1.0
 
 [node name="EditDelay" type="Timer" parent="."]
 unique_name_in_owner = true
@@ -175,4 +236,5 @@ one_shot = true
 [connection signal="timeout" from="SearchDelay" to="." method="_on_search_delay_timeout"]
 [connection signal="finished" from="Player" to="." method="_on_player_finished"]
 [connection signal="confirmed" from="RemoveDialog" to="." method="_on_remove_dialog_confirmed"]
+[connection signal="confirmed" from="GlobalDialog" to="." method="_on_global_dialog_confirmed"]
 [connection signal="timeout" from="EditDelay" to="." method="_on_edit_delay_timeout"]

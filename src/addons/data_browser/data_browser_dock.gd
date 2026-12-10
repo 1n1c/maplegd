@@ -8,6 +8,8 @@
 ## inspects its resource; double-clicking opens its scene (or shows its file); clicking a sound plays it. A drop's
 ## right-click menu removes it from the drop table (and lists it in removed_drops.tsv, so rebuilds leave it out);
 ## a drop's chance, counts or meso values edited in the Inspector are saved and listed in edited_drops.tsv the same way.
+## An item's or a drop's menu also adds it as a global drop (one every mob drops, as CW's events hand out), kept in
+## the table's global_items and listed in global_drops.tsv.
 extends MarginContainer
 
 const Namespace := preload("res://addons/data_browser/yard/namespace.gd")
@@ -53,7 +55,8 @@ const MAX_FACET_VALUES: int = 40
 ## A filter token: a column key or title, an operator, a value.
 const FILTER_PATTERN: String = "^([A-Za-z_.%]+)(>=|<=|!=|=|:|>|<)(.+)$"
 
-enum MenuId { INSPECT, OPEN_SCENE, SHOW_FILE, COPY_ID, COPY_NAME, COPY_PATH, REMOVE_DROP = 7, SHOW_DROPS = 9 }
+enum MenuId { INSPECT, OPEN_SCENE, SHOW_FILE, COPY_ID, COPY_NAME, COPY_PATH, REMOVE_DROP = 7, SHOW_DROPS = 9,
+		ADD_GLOBAL_DROP = 10 }
 
 ## The Drops page filter that "Show Drops" / "Show Who Drops This" types, by the row's category.
 const RELATED_DROPS_FILTERS: Dictionary[String, String] = {
@@ -69,9 +72,24 @@ const REMOVED_DROPS_HEADER: String = "kind\towner_id\titem_id\towner\titem\tremo
 const EDITED_DROPS_FILE: String = "../docs/roadmap/data/drops/edited_drops.tsv"
 const EDITED_DROPS_HEADER: String = "kind\towner_id\titem_id\tfield\tvalue\towner\titem\tedited"
 const DROP_TABLE_PATH: String = "res://server/data/drop_table_cw.tres"
+## The global drops (what every mob drops on top of its own rows), the builder's source for the table's
+## global_items. The Drops page shows them as rows of their own, from "Global".
+const GLOBAL_DROPS_FILE: String = "../docs/roadmap/data/drops/global_drops.tsv"
+const GLOBAL_DROPS_HEADER: String = "item_id	chance	min_count	max_count	note"
+## The drop table's property the global drops live in, and what the Drops page shows instead of an owner.
+const GLOBAL_KEY: String = "global_items"
+const GLOBAL_KIND: String = "global"
+const GLOBAL_SOURCE: String = "Global"
+const GLOBAL_OWNER: String = "Every mob"
+## The note a hand-added global drop carries in global_drops.tsv.
+const GLOBAL_NOTE: String = "added in the Data screen"
+## What the Drops page's Sources column says for one.
+const GLOBAL_SOURCES: String = "Data screen"
 ## The fields whose edits the builder keeps: a drop's, and a mob's or reactor's mesos (item id 0).
 const KEPT_ITEM_FIELDS: PackedStringArray = ["chance", "min_count", "max_count", "observed"]
 const KEPT_MESO_FIELDS: PackedStringArray = ["meso_chance", "meso_min", "meso_max"]
+## A global drop's, which global_drops.tsv keeps (it has no source columns).
+const KEPT_GLOBAL_FIELDS: PackedStringArray = ["chance", "min_count", "max_count"]
 enum HeaderMenuId { HIDE, FREEZE, RESET_WIDTHS }
 
 @onready var _columns_menu: MenuButton = %Columns
@@ -90,6 +108,11 @@ enum HeaderMenuId { HIDE, FREEZE, RESET_WIDTHS }
 @onready var _search_delay: Timer = %SearchDelay
 @onready var _player: AudioStreamPlayer = %Player
 @onready var _remove_dialog: ConfirmationDialog = %RemoveDialog
+@onready var _global_dialog: ConfirmationDialog = %GlobalDialog
+@onready var _global_note: Label = %Note
+@onready var _global_chance: SpinBox = %Chance
+@onready var _global_min: SpinBox = %Min
+@onready var _global_max: SpinBox = %Max
 @onready var _edit_delay: Timer = %EditDelay
 
 ## Set by the plugin before adding the screen; the scene opened for editing stays an empty layout.
@@ -113,6 +136,8 @@ var _base_row_height: float = 0.0
 var _menu_row: Dictionary = {}
 ## The drop row the remove dialog asks about.
 var _removing_row: Dictionary = {}
+## The item the global drop dialog asks about: [item id, name, icon].
+var _global_item: Array = []
 ## Inspector edits to the drop table waiting to be saved: "kind|owner|item|field" -> [kind, owner id, item id, field].
 var _pending_edits: Dictionary = {}
 var _table_edited: bool = false
@@ -847,6 +872,9 @@ func _on_table_cell_right_selected(row_id: StringName, _col: StringName, _mouse_
 	var scene: String = _menu_row.get("scene", "")
 	_menu.set_item_disabled(_menu.get_item_index(MenuId.OPEN_SCENE), scene == "" or not ResourceLoader.exists(scene))
 	_menu.set_item_disabled(_menu.get_item_index(MenuId.REMOVE_DROP), not _can_remove(_menu_row))
+	var add_global: int = _menu.get_item_index(MenuId.ADD_GLOBAL_DROP)
+	_menu.set_item_text(add_global, "Edit Global Drop…" if _is_global_row(_menu_row) else "Add as Global Drop…")
+	_menu.set_item_disabled(add_global, _global_item_of(_menu_row).is_empty())
 	var show_drops: int = _menu.get_item_index(MenuId.SHOW_DROPS)
 	_menu.set_item_text(show_drops, "Show Who Drops This" if _category in ["equips", "items"] else "Show Drops")
 	_menu.set_item_disabled(show_drops, not RELATED_DROPS_FILTERS.has(_category))
@@ -872,6 +900,8 @@ func _on_row_menu_id_pressed(id: int) -> void:
 			_show_related_drops(_menu_row)
 		MenuId.REMOVE_DROP:
 			_ask_remove(_menu_row)
+		MenuId.ADD_GLOBAL_DROP:
+			_ask_add_global(_menu_row)
 
 
 #region Removing drops
@@ -894,9 +924,14 @@ func _ask_remove(row: Dictionary) -> void:
 	if not _can_remove(row):
 		return
 	_removing_row = row
-	_remove_dialog.dialog_text = ("Remove %s from %s's drops?\n\nThis saves %s and lists the drop in %s, "
-			+ "so rebuilding the table leaves it out. Delete that line and rebuild to bring it back.") % [
-			row["name"], _row_value(row, "owner"), str(row["path"]).get_file(), REMOVED_DROPS_FILE.get_file()]
+	if _is_global_row(row):
+		_remove_dialog.dialog_text = ("Stop every mob dropping %s?\n\nThis saves %s and takes the drop "
+				+ "out of %s, so rebuilding the table leaves it out.") % [
+				row["name"], str(row["path"]).get_file(), GLOBAL_DROPS_FILE.get_file()]
+	else:
+		_remove_dialog.dialog_text = ("Remove %s from %s's drops?\n\nThis saves %s and lists the drop in %s, "
+				+ "so rebuilding the table leaves it out. Delete that line and rebuild to bring it back.") % [
+				row["name"], _row_value(row, "owner"), str(row["path"]).get_file(), REMOVED_DROPS_FILE.get_file()]
 	_remove_dialog.popup_centered()
 
 
@@ -909,6 +944,9 @@ func _on_remove_dialog_confirmed() -> void:
 func _remove_drop(row: Dictionary) -> void:
 	var focus: Array = row.get("focus", [])
 	var table: Resource = load(row["path"])
+	if _is_global_row(row):
+		_remove_global_drop(row, table, focus)
+		return
 	var group: Resource = _follow(table, focus.slice(0, 2)) if table != null else null
 	if group == null:
 		push_error("Data screen: %s has no drops at %s" % [row["path"], focus.slice(0, 2)])
@@ -943,6 +981,103 @@ func _remove_drop(row: Dictionary) -> void:
 		EditorInterface.edit_resource(group)
 
 
+## Takes a global drop out of the table's global_items and out of global_drops.tsv (a rebuild then leaves it out),
+## and off the Drops page.
+func _remove_global_drop(row: Dictionary, table: Resource, focus: Array) -> void:
+	var items: Array = table.get(GLOBAL_KEY) if table != null else []
+	var number: int = int(focus[1])
+	var expected: Variant = _row_value(row, "item")
+	if number >= items.size() or expected == null or int(items[number].get(&"item_id")) != int(expected):
+		push_error("Data screen: the drop table changed since the index was built; reload and try again")
+		return
+	items.remove_at(number)
+	table.set(GLOBAL_KEY, items)
+	if not _save_drop_table(table):
+		return
+	_write_global_file(_global_rows_of(table))
+	_drop_index_row(row, focus)
+
+
+## Saves the drop table and tells the editor; false when it couldn't be written.
+func _save_drop_table(table: Resource) -> bool:
+	var error: Error = ResourceSaver.save(table)
+	if error != OK:
+		push_error("Data screen: can't save %s (%s)" % [table.resource_path, error_string(error)])
+		return false
+	if Engine.is_editor_hint():
+		EditorInterface.get_resource_filesystem().update_file(table.resource_path)
+	return true
+
+
+## Whether [param row] is one of the Drops page's global drops.
+func _is_global_row(row: Dictionary) -> bool:
+	var focus: Array = row.get("focus", [])
+	return _category == "drops" and focus.size() >= 2 and str(focus[0]) == GLOBAL_KEY
+
+
+## The item [param row] could become a global drop of ([item id, name, icon]), or [] for a row with no item of its
+## own (a mesos row, or a category that isn't items, equips or drops).
+func _global_item_of(row: Dictionary) -> Array:
+	if row.is_empty():
+		return []
+	var item_id: int = 0
+	if _category == "equips" or _category == "items":
+		item_id = int(row["id"])
+	elif _category == "drops":
+		var value: Variant = _row_value(row, "item")
+		item_id = int(value) if value != null else 0
+	if item_id == 0:
+		return []
+	return [item_id, str(row["name"]), row.get("icon")]
+
+
+## The table's global drop of [param item_id], or null.
+func _find_global_entry(table: Resource, item_id: int) -> Resource:
+	if table == null:
+		return null
+	for entry: Resource in table.get(GLOBAL_KEY) as Array:
+		if int(entry.get(&"item_id")) == item_id:
+			return entry
+	return null
+
+
+## Where global_drops.tsv is, as a path outside the project.
+func _global_file_path() -> String:
+	return ProjectSettings.globalize_path("res://").path_join(GLOBAL_DROPS_FILE).simplify_path()
+
+
+## The table's global drops as global_drops.tsv rows ([item id, chance, least, most, note]), each keeping the note
+## the file already gives it.
+func _global_rows_of(table: Resource) -> Array:
+	var notes: Dictionary = {}
+	var path: String = _global_file_path()
+	if FileAccess.file_exists(path):
+		for line: String in FileAccess.get_file_as_string(path).split("\n", false):
+			var fields: PackedStringArray = line.strip_edges(false, true).split("\t")
+			if fields.size() >= 5 and fields[0] != "item_id":
+				notes[int(fields[0])] = fields[4]
+	var rows: Array = []
+	for entry: Resource in table.get(GLOBAL_KEY) as Array:
+		var item_id: int = int(entry.get(&"item_id"))
+		rows.append([item_id, float(entry.get(&"chance")), int(entry.get(&"min_count")),
+				int(entry.get(&"max_count")), str(notes.get(item_id, GLOBAL_NOTE))])
+	return rows
+
+
+## Writes [param rows] as the whole of global_drops.tsv: what the builder reads back on a rebuild.
+func _write_global_file(rows: Array) -> void:
+	var path: String = _global_file_path()
+	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		push_error("Data screen: can't write %s (%s)" % [path, error_string(FileAccess.get_open_error())])
+		return
+	file.store_line(GLOBAL_DROPS_HEADER)
+	for row: Array in rows:
+		var fields: PackedStringArray = [str(row[0]), String.num(float(row[1]), 7), str(row[2]), str(row[3]),
+				str(row[4]).replace("\t", " ")]
+		file.store_line("\t".join(fields))
+
+
 ## Appends the drop to removed_drops.tsv (with its header when the file is new).
 func _record_removed(kind: String, owner_id: int, item_id: int, owner: String, item: String) -> void:
 	var path: String = ProjectSettings.globalize_path("res://").path_join(REMOVED_DROPS_FILE).simplify_path()
@@ -964,12 +1099,16 @@ func _drop_index_row(row: Dictionary, focus: Array) -> void:
 	var index: Dictionary = _load_index(_category)
 	var rows: Array = index["rows"]
 	rows.erase(row)
-	if focus.size() >= 4:
+	# The entries after the removed one move down a place in their array: mob and reactor drops by their 4th step,
+	# the global drops by their 2nd.
+	var step: int = 1 if str(focus[0]) == GLOBAL_KEY else 3
+	if focus.size() > step:
 		for other: Dictionary in rows:
 			var other_focus: Array = other.get("focus", [])
-			if (other_focus.size() >= 4 and str(other_focus[0]) == str(focus[0])
-					and int(other_focus[1]) == int(focus[1]) and int(other_focus[3]) > int(focus[3])):
-				other_focus[3] = int(other_focus[3]) - 1
+			if (other_focus.size() > step and str(other_focus[0]) == str(focus[0])
+					and (step == 1 or int(other_focus[1]) == int(focus[1]))
+					and int(other_focus[step]) > int(focus[step])):
+				other_focus[step] = int(other_focus[step]) - 1
 	var path: String = _index_path(_category)
 	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
 	if file != null:
@@ -978,6 +1117,132 @@ func _drop_index_row(row: Dictionary, focus: Array) -> void:
 		_index_times[_category] = FileAccess.get_modified_time(path)
 	_fill_categories()
 	_show_category()
+
+#endregion
+
+
+#region Global drops
+
+## Asks for the chance and counts of [param row]'s item as a global drop (its own values when it is one already).
+func _ask_add_global(row: Dictionary) -> void:
+	var item: Array = _global_item_of(row)
+	if item.is_empty():
+		return
+	_global_item = item
+	var entry: Resource = _find_global_entry(load(DROP_TABLE_PATH), int(item[0]))
+	_global_chance.value = float(entry.get(&"chance")) * 100.0 if entry != null else 0.0
+	_global_min.value = int(entry.get(&"min_count")) if entry != null else 1
+	_global_max.value = int(entry.get(&"max_count")) if entry != null else 1
+	_global_dialog.title = "Edit Global Drop" if entry != null else "Add Global Drop"
+	_global_dialog.ok_button_text = "Save" if entry != null else "Add"
+	_global_note.text = ("Every mob drops %s on top of its own rows, at this chance per kill (0 %% never drops)."
+			+ "\n\nThis saves %s and lists the drop in %s, so rebuilding the table keeps it.") % [
+			item[1], DROP_TABLE_PATH.get_file(), GLOBAL_DROPS_FILE.get_file()]
+	_global_dialog.popup_centered()
+
+
+func _on_global_dialog_confirmed() -> void:
+	if _global_item.is_empty():
+		return
+	var item: Array = _global_item
+	_global_item = []
+	_set_global_drop(int(item[0]), str(item[1]), item[2], _global_chance.value / 100.0, int(_global_min.value),
+			int(_global_max.value))
+
+
+## Puts item [param item_id] in the table's global drops at [param chance] (0..1), [param low] to [param high] of
+## it, or re-rates the one already there; saves the table, lists it in global_drops.tsv and shows it on the Drops
+## page.
+func _set_global_drop(item_id: int, item_name: String, icon: Variant, chance: float, low: int, high: int) -> void:
+	var table: Resource = load(DROP_TABLE_PATH)
+	if table == null:
+		push_error("Data screen: %s is missing" % DROP_TABLE_PATH)
+		return
+	var entry: Resource = _find_global_entry(table, item_id)
+	var items: Array = table.get(GLOBAL_KEY)
+	if entry == null:
+		entry = DropEntryData.new()
+		entry.set(&"item_id", item_id)
+		items.append(entry)
+		table.set(GLOBAL_KEY, items)
+	entry.set(&"chance", chance)
+	entry.set(&"min_count", mini(low, high))
+	entry.set(&"max_count", maxi(low, high))
+	if not _save_drop_table(table):
+		return
+	_write_global_file(_global_rows_of(table))
+	_refresh_global_index(table, item_id, item_name, icon)
+	if Engine.is_editor_hint():
+		EditorInterface.edit_resource(entry)
+
+
+## A global drop's Drops page values by column key.
+func _global_row_values(row_id: int, item_name: String, item_id: int, entry: Resource) -> Dictionary:
+	var low: int = int(entry.get(&"min_count"))
+	var high: int = int(entry.get(&"max_count"))
+	return {
+		"id": row_id,
+		"name": item_name,
+		"item": item_id,
+		"source_kind": GLOBAL_SOURCE,
+		"owner": GLOBAL_OWNER,
+		"owner_id": 0,
+		"chance": snappedf(float(entry.get(&"chance")) * 100.0, 0.0001),
+		"count": str(low) if low == high else "%d-%d" % [low, high],
+		"confirmed": "Yes" if bool(entry.get(&"observed")) else "No",
+		"sources": GLOBAL_SOURCES,
+		"votes": "",
+	}
+
+
+## The Drops index row of global drop [param item_id], or {}.
+func _find_global_row(drops: Dictionary, item_id: int) -> Dictionary:
+	for row: Dictionary in drops.get("rows", []):
+		var focus: Array = row.get("focus", [])
+		if focus.size() >= 2 and str(focus[0]) == GLOBAL_KEY and int(_drop_row_value(drops, row, "item")) == item_id:
+			return row
+	return {}
+
+
+## Shows global drop [param item_id] on the Drops page: its row refreshed, or a new one for a drop just added
+## ([param item_name] and [param icon] are its item's, only read for a new row).
+func _refresh_global_index(table: Resource, item_id: int, item_name: String, icon: Variant) -> void:
+	var drops: Dictionary = _load_index("drops")
+	var entry: Resource = _find_global_entry(table, item_id)
+	if drops.is_empty() or entry == null:
+		return
+	var number: int = (table.get(GLOBAL_KEY) as Array).find(entry)
+	var row: Dictionary = _find_global_row(drops, item_id)
+	if row.is_empty():
+		var highest: int = 0
+		for other: Dictionary in drops.get("rows", []):
+			highest = maxi(highest, int(other.get("id", 0)))
+		var values: Dictionary = _global_row_values(highest + 1, item_name, item_id, entry)
+		row = {"id": highest + 1, "name": item_name, "path": DROP_TABLE_PATH, "scene": "", "icon": icon,
+				"tooltip": "", "values": [], "focus": [GLOBAL_KEY, number]}
+		for column: Dictionary in drops.get("columns", []):
+			(row["values"] as Array).append(values.get(str(column["key"]), ""))
+		(drops["rows"] as Array).append(row)
+	else:
+		row["focus"] = [GLOBAL_KEY, number]
+		var values: Dictionary = _global_row_values(int(row["id"]), str(row["name"]), item_id, entry)
+		for key: String in values:
+			_set_drop_row_value(drops, row, key, values[key])
+	_save_index("drops", drops)
+
+
+## Writes [param index] back to [param category]'s index file and shows it when that page is open.
+func _save_index(category: String, index: Dictionary) -> void:
+	var path: String = _index_path(category)
+	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		push_error("Data screen: can't write %s (%s)" % [path, error_string(FileAccess.get_open_error())])
+		return
+	file.store_string(JSON.stringify(index))
+	file.close()
+	_index_times[category] = FileAccess.get_modified_time(path)
+	if _category == category:
+		_refresh_rows()
 
 #endregion
 
@@ -995,6 +1260,8 @@ func _on_inspector_property_edited(property: String) -> void:
 	_table_edited = true
 	_edit_delay.start()
 	var kept: PackedStringArray = KEPT_MESO_FIELDS if place["item_id"] == 0 else KEPT_ITEM_FIELDS
+	if str(place["kind"]) == GLOBAL_KIND:
+		kept = KEPT_GLOBAL_FIELDS
 	if property not in kept:
 		push_warning("Data screen: the drop table is saved, but a rebuild resets %s (only %s are kept)"
 				% [property, ", ".join(kept)])
@@ -1007,6 +1274,11 @@ func _on_inspector_property_edited(property: String) -> void:
 ## mob's or reactor's drops, which hold its mesos), group (its MobDropsData) and focus (its index path); or {}.
 func _drop_place(edited: Object) -> Dictionary:
 	var table: Resource = load(DROP_TABLE_PATH)
+	if edited is DropEntryData:
+		var global_number: int = (table.get(GLOBAL_KEY) as Array).find(edited)
+		if global_number >= 0:
+			return {"kind": GLOBAL_KIND, "owner_id": 0, "item_id": int(edited.get(&"item_id")), "group": edited,
+					"focus": [GLOBAL_KEY, global_number]}
 	for key: String in ["mobs", "reactors"]:
 		var groups: Dictionary = table.get(key)
 		for owner_id: int in groups:
@@ -1039,6 +1311,21 @@ func _on_edit_delay_timeout() -> void:
 	_pending_edits.clear()
 	if edits.is_empty():
 		return
+	# The global drops keep their own file, and their rows have no owner to look up.
+	var globals: Array = edits.filter(
+		func(edit: Array) -> bool:
+			return str(edit[0]) == GLOBAL_KIND,
+	)
+	if not globals.is_empty():
+		_write_global_file(_global_rows_of(table))
+		for edit: Array in globals:
+			_refresh_global_index(table, int(edit[2]), "", null)
+		edits = edits.filter(
+			func(edit: Array) -> bool:
+				return str(edit[0]) != GLOBAL_KIND,
+		)
+		if edits.is_empty():
+			return
 	_record_edits(table, edits)
 	_update_drop_rows(table, edits)
 
@@ -1151,14 +1438,7 @@ func _update_drop_rows(table: Resource, edits: Array) -> void:
 			_set_drop_row_value(drops, row, "confirmed", "Yes" if confirmed else "No")
 		_set_drop_row_value(drops, row, "chance", snappedf(chance * 100.0, 0.0001))
 		_set_drop_row_value(drops, row, "count", str(low) if low == high else "%d-%d" % [low, high])
-	var path: String = _index_path("drops")
-	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
-	if file != null:
-		file.store_string(JSON.stringify(drops))
-		file.close()
-		_index_times["drops"] = FileAccess.get_modified_time(path)
-	if _category == "drops":
-		_refresh_rows()
+	_save_index("drops", drops)
 
 #endregion
 

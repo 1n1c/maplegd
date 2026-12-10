@@ -659,6 +659,28 @@ def _drop_rows(index: Index) -> list[dict]:
         return []
     tres = read(path)
     rows = []
+    # The global drops (every mob drops them on top of its own rows, as CW's events hand out) have no owner.
+    for number, ref in enumerate(tres.resource.get("global_items") or []):
+        entry = tres.sub(ref) or {}
+        item_id = int(entry.get("item_id", 0))
+        low, high = int(entry.get("min_count", 1)), int(entry.get("max_count", 1))
+        rows.append({
+            "id": len(rows) + 1,
+            "name": index.names.get("equips", {}).get(item_id, index.names.get("items", {}).get(item_id,
+                                                                                                str(item_id))),
+            "path": index.res_path(path),
+            "focus": ["global_items", number],
+            "icon": index.item_icons.get(item_id),
+            "source_kind": "Global",
+            "owner": "Every mob",
+            "owner_id": 0,
+            "item": item_id or None,
+            "chance": round(float(entry.get("chance", 0)) * 100, 4),
+            "count": f"{low}" if low == high else f"{low}-{high}",
+            "sources": "Data screen",
+            "votes": "",
+            "confirmed": "Yes" if entry.get("observed") else "No",
+        })
     for source_kind, key in (("Mob", "mobs"), ("Reactor", "reactors")):
         table = tres.resource.get(key) or {}
         for owner_id, ref in table.items():
