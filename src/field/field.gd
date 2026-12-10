@@ -41,9 +41,13 @@ const IN_MAP_PORTAL_GAP_MS: int = KeyRouter.REPEAT_DELAY_MS
 const PORTAL_CLOSED: String = "The portal is closed for now."
 const CANNOT_GO_THERE: String = "You cannot go to that place."
 const CANNOT_TELEPORT: String = "You cannot teleport from here."
-## The battle lock's line ([method is_battle_locked]; login-and-channels.md "Channel change" 3, 5). Assumed until
-## traced: it goes to the chat log as a system line.
+## The general battle lock's line ([method is_battle_locked]; login-and-channels.md "Channel change" 3, 5), with
+## the seconds left. Assumed until traced: it goes to the chat log as a system line.
 const IN_BATTLE: String = "You can't do that during battle. Please try again in %d sec."
+## The channel lock's line, which the same notice shows without a countdown: the client's channel-change gate
+## tests the channel lock and a server stat, and the stat is a modern one no Classic World skill or item sets, so
+## this is the only battle refusal a channel change can give (login-and-channels.md "Channel change" 3, 5).
+const CHANNEL_IN_BATTLE: String = "You can't do that during battle. Please try again later."
 ## The character arrives this far above its portal and drops onto the ground below (CUserLocal 0x949513).
 const SPAWN_RAISE: int = 10
 ## The client asks the server about expired buffs at most this often, for stats this close to their end

@@ -92,7 +92,7 @@ func _open_channel_window() -> void:
 
 
 ## The client's checks before a channel change goes out, in order (login-and-channels.md "Channel change" 3): the
-## exclusive gate (silent), the battle lock (not for GMs), the map's no-migrate limit. The window has closed already,
+## exclusive gate (silent), the channel lock (not for GMs), the map's no-migrate limit. The window has closed already,
 ## so a refusal shows without it (ui-windows.md 77).
 func _request_channel_change(target: int) -> void:
 	hud.close_channel_window()
@@ -102,7 +102,7 @@ func _request_channel_change(target: int) -> void:
 		return
 	var locked_ms: int = field.player.channel_lock_until_ms - Time.get_ticks_msec()
 	if locked_ms > 0 and not field.player_stats.is_gm():
-		hud.chat_log.add_line(Field.IN_BATTLE % ceili(locked_ms / 1000.0), ChatType.SYSTEM)
+		hud.chat_log.add_line(Field.CHANNEL_IN_BATTLE, ChatType.SYSTEM)
 		return
 	if _forbids_migration():
 		hud.chat_log.add_line(CANNOT_ON_MAP, ChatType.SYSTEM)
