@@ -8,6 +8,8 @@ extends "res://test/fixtures/cw_test.gd"
 const CLOUDS_CAPE: int = 1107010
 const TANIA_CLOAK: int = 1107063
 const FIREFLY_EARRINGS: int = 1032024
+## The first item effect with a state for every attack action (CW v3.0).
+const ICY_SWEET_PENGUIN: int = 1107028
 const BASE_LOOK: Array = [["", 2000], ["", 12000], ["Face", 20000], ["Hair", 30000]]
 
 
@@ -104,6 +106,15 @@ func test_the_set_holds_the_live_items() -> void:
 			"1107063/rope",
 		],
 	)
+
+
+## An effect with the full action set follows the character's attacks, not just its standing poses.
+func test_an_attack_effect_follows_every_swing() -> void:
+	var effects: SpriteAnimationSetData = Assets.item_effects()
+	for action: StringName in [&"swingO1", &"swingT3", &"stabOF", &"shoot1", &"shootF", &"prone", &"walk2"]:
+		assert_eq(ItemEffects.get_state(effects, ICY_SWEET_PENGUIN, action), action, "penguin: %s" % action)
+	# The capes have no attack state of their own: the standing one stands in.
+	assert_eq(ItemEffects.get_state(effects, CLOUDS_CAPE, &"swingO1"), &"default")
 
 
 func test_the_state_follows_the_action_and_falls_back() -> void:
