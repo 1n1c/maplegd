@@ -654,10 +654,10 @@ range_left = -1597
 range_right = 166
 
 [node name="Mob15" parent="Layer4/Life" unique_id=941490424 instance=ExtResource("10_g1wnv")]
-position = Vector2(-418, 126)
+position = Vector2(-614, -235)
 spawn_id = 15
-spawn_y = 116
-foothold_id = 14
+spawn_y = -254
+foothold_id = 46
 range_left = -1597
 range_right = 166
 
@@ -774,10 +774,10 @@ range_left = -1597
 range_right = 166
 
 [node name="Mob30" parent="Layer4/Life" unique_id=1554777913 instance=ExtResource("10_g1wnv")]
-position = Vector2(-904, 133)
+position = Vector2(-843, -239)
 spawn_id = 30
-spawn_y = 125
-foothold_id = 27
+spawn_y = -258
+foothold_id = 38
 range_left = -1597
 range_right = 166
 
@@ -807,10 +807,10 @@ range_left = -1597
 range_right = 166
 
 [node name="Mob34" parent="Layer4/Life" unique_id=1703294525 instance=ExtResource("11_ce311")]
-position = Vector2(-763, 133)
+position = Vector2(-963, -243)
 spawn_id = 34
-spawn_y = 117
-foothold_id = 29
+spawn_y = -265
+foothold_id = 35
 range_left = -1597
 range_right = 166
 
@@ -828,46 +828,6 @@ scale = Vector2(-1, 1)
 spawn_id = 36
 spawn_y = -252
 foothold_id = 43
-range_left = -1597
-range_right = 166
-
-[node name="Mob37" parent="Layer4/Life" unique_id=1898851782 instance=ExtResource("11_ce311")]
-position = Vector2(-616, -235)
-spawn_id = 37
-spawn_y = -243
-foothold_id = 46
-range_left = -1597
-range_right = 166
-
-[node name="Mob38" parent="Layer4/Life" unique_id=1099575318 instance=ExtResource("11_ce311")]
-position = Vector2(25, 110)
-spawn_id = 38
-spawn_y = 91
-foothold_id = 20
-range_left = -1597
-range_right = 166
-
-[node name="Mob39" parent="Layer4/Life" unique_id=1483343698 instance=ExtResource("11_ce311")]
-position = Vector2(164, 163)
-spawn_id = 39
-spawn_y = 113
-foothold_id = 24
-range_left = -1597
-range_right = 166
-
-[node name="Mob40" parent="Layer4/Life" unique_id=1499584298 instance=ExtResource("11_ce311")]
-position = Vector2(-963, -243)
-spawn_id = 40
-spawn_y = -265
-foothold_id = 35
-range_left = -1597
-range_right = 166
-
-[node name="Mob41" parent="Layer4/Life" unique_id=1823010731 instance=ExtResource("11_ce311")]
-position = Vector2(-852, -239)
-spawn_id = 41
-spawn_y = -256
-foothold_id = 37
 range_left = -1597
 range_right = 166
 

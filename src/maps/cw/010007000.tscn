@@ -15,6 +15,8 @@
 [ext_resource type="PackedScene" path="res://npcs/cw/0000803.tscn" id="13_7jg3n"]
 [ext_resource type="PackedScene" path="res://npcs/cw/0000804.tscn" id="14_e01ad"]
 [ext_resource type="PackedScene" path="res://npcs/cw/0000801.tscn" id="15_wube1"]
+[ext_resource type="PackedScene" path="res://npcs/cw/0000805.tscn" id="19_zcwyo"]
+[ext_resource type="PackedScene" path="res://npcs/cw/0000806.tscn" id="20_mh4rw"]
 [ext_resource type="Script" path="res://field/map/map_portal.gd" id="16_1dldt"]
 [ext_resource type="Script" path="res://field/map/map_foothold.gd" id="17_8ammk"]
 [ext_resource type="Script" path="res://field/map/map_ladder_rope.gd" id="18_nw8q4"]
@@ -1327,6 +1329,23 @@ tile_set = ExtResource("10_4tlc6")
 rendering_quadrant_size = 1
 
 [node name="Life" type="Node2D" parent="Layer2" unique_id=1864512737]
+
+[node name="Npc5" parent="Layer2/Life" unique_id=219282177 instance=ExtResource("19_zcwyo")]
+position = Vector2(1582, -173)
+scale = Vector2(-1, 1)
+spawn_id = 5
+spawn_y = -196
+foothold_id = 103
+range_left = 1532
+range_right = 1632
+
+[node name="Npc6" parent="Layer2/Life" unique_id=569993082 instance=ExtResource("20_mh4rw")]
+position = Vector2(1670, -173)
+spawn_id = 6
+spawn_y = -196
+foothold_id = 104
+range_left = 1620
+range_right = 1720
 
 [node name="Layer3" type="Node2D" parent="." unique_id=1901417297]
 script = ExtResource("8_5sr7d")

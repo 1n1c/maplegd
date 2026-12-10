@@ -2244,8 +2244,8 @@ position = Vector2(681, -2666)
 spawn_id = 3
 spawn_y = -2677
 foothold_id = 314
-range_left = 181
-range_right = 592
+range_left = 641
+range_right = 753
 
 [node name="Mob4" parent="Layer3/Life" unique_id=397383470 instance=ExtResource("11_8apll")]
 position = Vector2(-1181, -1482)

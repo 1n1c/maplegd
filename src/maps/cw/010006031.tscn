@@ -1112,6 +1112,7 @@ spawn_y = -97
 foothold_id = 20
 range_left = 2231
 range_right = 3259
+respawn_time = 300
 
 [node name="Mob24" parent="Layer3/Life" unique_id=429154077 instance=ExtResource("14_2dyry")]
 position = Vector2(2910, -85)
@@ -1120,6 +1121,7 @@ spawn_y = -96
 foothold_id = 18
 range_left = 2231
 range_right = 3259
+respawn_time = 300
 
 [node name="Mob25" parent="Layer3/Life" unique_id=990114871 instance=ExtResource("14_2dyry")]
 position = Vector2(3211, 395)
@@ -1128,6 +1130,7 @@ spawn_y = 373
 foothold_id = 32
 range_left = 2051
 range_right = 3439
+respawn_time = 300
 
 [node name="Layer4" type="Node2D" parent="." unique_id=1748375108]
 script = ExtResource("8_dirp1")

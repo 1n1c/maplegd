@@ -1364,13 +1364,14 @@ foothold_id = 29
 range_left = -1054
 range_right = 514
 
-[node name="Mob3" parent="Layer2/Life" unique_id=1355332106 instance=ExtResource("11_b8342")]
-position = Vector2(-635, -641)
+[node name="Mob3" parent="Layer2/Life" unique_id=1355332106 instance=ExtResource("14_voyio")]
+position = Vector2(20, -341)
 spawn_id = 3
-spawn_y = -659
-foothold_id = 27
+spawn_y = -364
+foothold_id = 54
 range_left = -1054
 range_right = 514
+respawn_time = 300
 
 [node name="Mob4" parent="Layer2/Life" unique_id=962393557 instance=ExtResource("11_b8342")]
 position = Vector2(-195, -641)
@@ -1563,12 +1564,13 @@ spawn_y = 716
 foothold_id = 9
 range_left = -1054
 range_right = 514
+respawn_time = 300
 
-[node name="Mob28" parent="Layer2/Life" unique_id=1936653129 instance=ExtResource("14_voyio")]
-position = Vector2(20, -341)
+[node name="Mob28" parent="Layer2/Life" unique_id=1936653129 instance=ExtResource("13_wluts")]
+position = Vector2(-620, -641)
 spawn_id = 28
-spawn_y = -364
-foothold_id = 54
+spawn_y = -659
+foothold_id = 27
 range_left = -1054
 range_right = 514
 

@@ -675,6 +675,7 @@ spawn_y = 2419
 foothold_id = 12
 range_left = 267
 range_right = 1626
+respawn_time = 180
 
 [node name="Mob9" parent="Layer3/Life" unique_id=1857158355 instance=ExtResource("15_8rj77")]
 position = Vector2(1177, 2445)
@@ -683,6 +684,7 @@ spawn_y = 2414
 foothold_id = 11
 range_left = 267
 range_right = 1626
+respawn_time = 180
 
 [node name="Layer4" type="Node2D" parent="." unique_id=1880133518]
 script = ExtResource("8_a13xr")

@@ -744,6 +744,7 @@ spawn_y = 751
 foothold_id = 3
 range_left = -1009
 range_right = 559
+respawn_time = 180
 
 [node name="Mob5" parent="Layer3/Life" unique_id=1636114415 instance=ExtResource("12_ke4qq")]
 position = Vector2(-78, 349)

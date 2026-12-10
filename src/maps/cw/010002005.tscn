@@ -264,13 +264,13 @@ z_m = 3
 [node name="Life" type="Node2D" parent="Layer0" unique_id=741604168]
 
 [node name="Npc1" parent="Layer0/Life" unique_id=1012032058 instance=ExtResource("7_ahuor")]
-position = Vector2(-103, -247)
+position = Vector2(-101, -247)
 scale = Vector2(-1, 1)
 spawn_id = 1
-spawn_y = -246
+spawn_y = -248
 foothold_id = 5
-range_left = -153
-range_right = -53
+range_left = -151
+range_right = -51
 
 [node name="Npc2" parent="Layer0/Life" unique_id=1565598438 instance=ExtResource("8_p3bg8")]
 position = Vector2(77, -245)
@@ -519,7 +519,7 @@ z_m = 1
 position = Vector2(-118, 183)
 scale = Vector2(-1, 1)
 spawn_y = 181
-foothold_id = 24
+foothold_id = 27
 range_left = -168
 range_right = -68
 

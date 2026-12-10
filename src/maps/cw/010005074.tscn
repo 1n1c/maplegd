@@ -1050,7 +1050,7 @@ range_right = 567
 position = Vector2(-293, 346)
 spawn_id = 2
 spawn_y = 334
-foothold_id = 197
+foothold_id = 192
 range_left = -297
 range_right = 567
 
@@ -1058,7 +1058,7 @@ range_right = 567
 position = Vector2(191, 396)
 spawn_id = 3
 spawn_y = 386
-foothold_id = 210
+foothold_id = 205
 range_left = -297
 range_right = 567
 
@@ -1066,7 +1066,7 @@ range_right = 567
 position = Vector2(70, 395)
 spawn_id = 4
 spawn_y = 378
-foothold_id = 209
+foothold_id = 204
 range_left = -297
 range_right = 567
 
@@ -1074,7 +1074,7 @@ range_right = 567
 position = Vector2(6, 667)
 spawn_id = 5
 spawn_y = 653
-foothold_id = 228
+foothold_id = 223
 range_left = -297
 range_right = 567
 
@@ -1082,7 +1082,7 @@ range_right = 567
 position = Vector2(-286, 698)
 spawn_id = 6
 spawn_y = 680
-foothold_id = 258
+foothold_id = 253
 range_left = -297
 range_right = 567
 
@@ -1090,7 +1090,7 @@ range_right = 567
 position = Vector2(-252, 994)
 spawn_id = 7
 spawn_y = 964
-foothold_id = 287
+foothold_id = 282
 range_left = -297
 range_right = 567
 
@@ -1098,7 +1098,7 @@ range_right = 567
 position = Vector2(86, 1041)
 spawn_id = 8
 spawn_y = 1029
-foothold_id = 267
+foothold_id = 262
 range_left = -297
 range_right = 567
 
@@ -1106,7 +1106,7 @@ range_right = 567
 position = Vector2(203, 1034)
 spawn_id = 9
 spawn_y = 1023
-foothold_id = 269
+foothold_id = 264
 range_left = -297
 range_right = 567
 
@@ -1114,7 +1114,7 @@ range_right = 567
 position = Vector2(-109, 1318)
 spawn_id = 10
 spawn_y = 1308
-foothold_id = 343
+foothold_id = 338
 range_left = -297
 range_right = 567
 
@@ -1122,7 +1122,7 @@ range_right = 567
 position = Vector2(-244, 1342)
 spawn_id = 11
 spawn_y = 1321
-foothold_id = 306
+foothold_id = 301
 range_left = -297
 range_right = 567
 
@@ -1130,7 +1130,7 @@ range_right = 567
 position = Vector2(120, 1428)
 spawn_id = 12
 spawn_y = 1405
-foothold_id = 364
+foothold_id = 359
 range_left = -297
 range_right = 567
 
@@ -1146,7 +1146,7 @@ range_right = 567
 position = Vector2(341, 1552)
 spawn_id = 14
 spawn_y = 1525
-foothold_id = 337
+foothold_id = 332
 range_left = -297
 range_right = 567
 
@@ -1171,7 +1171,7 @@ respawn_time = 1800
 position = Vector2(130, 675)
 spawn_id = 17
 spawn_y = 622
-foothold_id = 238
+foothold_id = 233
 range_left = -297
 range_right = 567
 respawn_time = 1800
@@ -1180,7 +1180,7 @@ respawn_time = 1800
 position = Vector2(126, 1317)
 spawn_id = 18
 spawn_y = 1292
-foothold_id = 347
+foothold_id = 342
 range_left = -297
 range_right = 567
 
@@ -1188,7 +1188,7 @@ range_right = 567
 position = Vector2(5, 1316)
 spawn_id = 19
 spawn_y = 1292
-foothold_id = 346
+foothold_id = 341
 range_left = -297
 range_right = 567
 
@@ -1196,7 +1196,7 @@ range_right = 567
 position = Vector2(-137, 700)
 spawn_id = 20
 spawn_y = 683
-foothold_id = 223
+foothold_id = 218
 range_left = -297
 range_right = 567
 
@@ -1204,7 +1204,7 @@ range_right = 567
 position = Vector2(-151, 349)
 spawn_id = 21
 spawn_y = 335
-foothold_id = 192
+foothold_id = 187
 range_left = -297
 range_right = 567
 
@@ -1212,7 +1212,7 @@ range_right = 567
 position = Vector2(-29, 1046)
 spawn_id = 22
 spawn_y = 1033
-foothold_id = 265
+foothold_id = 260
 range_left = -297
 range_right = 567
 
@@ -1228,7 +1228,7 @@ range_right = 567
 position = Vector2(-37, 1551)
 spawn_id = 24
 spawn_y = 1533
-foothold_id = 318
+foothold_id = 313
 range_left = -297
 range_right = 567
 

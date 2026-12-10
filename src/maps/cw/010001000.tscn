@@ -21,7 +21,7 @@
 [ext_resource type="PackedScene" path="res://npcs/cw/0000231.tscn" id="19_fq1ui"]
 [ext_resource type="PackedScene" path="res://npcs/cw/9010000.tscn" id="20_5kq5u"]
 [ext_resource type="PackedScene" path="res://npcs/cw/0000236.tscn" id="21_knghw"]
-[ext_resource type="PackedScene" path="res://npcs/cw/0900026.tscn" id="22_badqd"]
+[ext_resource type="PackedScene" path="res://npcs/cw/0900028.tscn" id="26_9t44p"]
 [ext_resource type="Script" uid="uid://c8psyvn1e3qqe" path="res://field/map/map_portal.gd" id="23_j64k5"]
 [ext_resource type="Script" uid="uid://3uol2aryc6wt" path="res://field/map/map_foothold.gd" id="24_38t3j"]
 [ext_resource type="Script" uid="uid://rrmngmiohup8" path="res://field/map/map_ladder_rope.gd" id="25_wtgby"]
@@ -1790,12 +1790,12 @@ foothold_id = 163
 range_left = 3959
 range_right = 4059
 
-[node name="Npc11" parent="Layer1/Life" unique_id=2142593939 instance=ExtResource("22_badqd")]
+[node name="Npc11" parent="Layer1/Life" unique_id=2142593939 instance=ExtResource("26_9t44p")]
 visible = false
 position = Vector2(1121, 154)
 speeches = Array[String]([])
 spawn_id = 11
-spawn_y = 131
+spawn_y = 146
 foothold_id = 263
 range_left = 1071
 range_right = 1171

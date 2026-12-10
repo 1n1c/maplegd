@@ -833,7 +833,7 @@ rendering_quadrant_size = 1
 [node name="Mob0" parent="Layer3/Life" unique_id=1762867698 instance=ExtResource("11_bbxpq")]
 position = Vector2(75, -162)
 spawn_y = -176
-foothold_id = 42
+foothold_id = 32
 range_left = -543
 range_right = 1083
 
@@ -841,7 +841,7 @@ range_right = 1083
 position = Vector2(-95, -110)
 spawn_id = 1
 spawn_y = -118
-foothold_id = 44
+foothold_id = 34
 range_left = -543
 range_right = 1083
 
@@ -865,7 +865,7 @@ range_right = 1083
 position = Vector2(210, -68)
 spawn_id = 4
 spawn_y = -82
-foothold_id = 41
+foothold_id = 31
 range_left = -543
 range_right = 1083
 
@@ -873,7 +873,7 @@ range_right = 1083
 position = Vector2(312, -615)
 spawn_id = 5
 spawn_y = -625
-foothold_id = 82
+foothold_id = 72
 range_left = -543
 range_right = 1083
 
@@ -881,7 +881,7 @@ range_right = 1083
 position = Vector2(-42, -602)
 spawn_id = 6
 spawn_y = -606
-foothold_id = 75
+foothold_id = 65
 range_left = -543
 range_right = 1083
 
@@ -889,7 +889,7 @@ range_right = 1083
 position = Vector2(571, -754)
 spawn_id = 7
 spawn_y = -761
-foothold_id = 129
+foothold_id = 119
 range_left = -543
 range_right = 1083
 
@@ -897,7 +897,7 @@ range_right = 1083
 position = Vector2(710, -650)
 spawn_id = 8
 spawn_y = -671
-foothold_id = 90
+foothold_id = 80
 range_left = -543
 range_right = 1083
 
@@ -905,7 +905,7 @@ range_right = 1083
 position = Vector2(554, -203)
 spawn_id = 9
 spawn_y = -222
-foothold_id = 64
+foothold_id = 54
 range_left = -543
 range_right = 1083
 
@@ -913,7 +913,7 @@ range_right = 1083
 position = Vector2(788, -251)
 spawn_id = 10
 spawn_y = -264
-foothold_id = 70
+foothold_id = 60
 range_left = -543
 range_right = 1083
 
@@ -921,7 +921,7 @@ range_right = 1083
 position = Vector2(325, -259)
 spawn_id = 11
 spawn_y = -274
-foothold_id = 45
+foothold_id = 35
 range_left = -543
 range_right = 1083
 
@@ -929,7 +929,7 @@ range_right = 1083
 position = Vector2(167, -396)
 spawn_id = 12
 spawn_y = -410
-foothold_id = 46
+foothold_id = 36
 range_left = -543
 range_right = 1083
 
@@ -937,7 +937,7 @@ range_right = 1083
 position = Vector2(32, -812)
 spawn_id = 13
 spawn_y = -823
-foothold_id = 105
+foothold_id = 95
 range_left = -543
 range_right = 1083
 

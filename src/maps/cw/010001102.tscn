@@ -341,28 +341,20 @@ foothold_id = 96
 range_left = -47
 range_right = 557
 
-[node name="Mob11" parent="Layer2/Life" unique_id=1417353815 instance=ExtResource("11_m3lk1")]
-position = Vector2(77, -63)
-spawn_id = 11
-spawn_y = -98
-foothold_id = 102
+[node name="Mob15" parent="Layer2/Life" unique_id=1706222850 instance=ExtResource("12_b1afp")]
+position = Vector2(-39, -66)
+spawn_id = 15
+spawn_y = -86
+foothold_id = 100
 range_left = -47
 range_right = 557
+respawn_time = 180
 
 [node name="Mob21" parent="Layer2/Life" unique_id=1654857810 instance=ExtResource("12_b1afp")]
 position = Vector2(383, -68)
 spawn_id = 21
 spawn_y = -97
 foothold_id = 112
-range_left = -47
-range_right = 557
-respawn_time = 1800
-
-[node name="Mob22" parent="Layer2/Life" unique_id=1913903754 instance=ExtResource("12_b1afp")]
-position = Vector2(-39, -66)
-spawn_id = 22
-spawn_y = -86
-foothold_id = 100
 range_left = -47
 range_right = 557
 respawn_time = 180
@@ -477,6 +469,15 @@ foothold_id = 20
 range_left = -109
 range_right = 919
 
+[node name="Mob11" parent="Layer3/Life" unique_id=1417353815 instance=ExtResource("12_b1afp")]
+position = Vector2(286, 215)
+spawn_id = 11
+spawn_y = 167
+foothold_id = 10
+range_left = -109
+range_right = 919
+respawn_time = 180
+
 [node name="Mob12" parent="Layer3/Life" unique_id=1077117667 instance=ExtResource("11_m3lk1")]
 position = Vector2(639, 30)
 spawn_id = 12
@@ -501,14 +502,6 @@ foothold_id = 18
 range_left = -109
 range_right = 919
 
-[node name="Mob15" parent="Layer3/Life" unique_id=1706222850 instance=ExtResource("11_m3lk1")]
-position = Vector2(719, 215)
-spawn_id = 15
-spawn_y = 200
-foothold_id = 12
-range_left = -109
-range_right = 919
-
 [node name="Mob16" parent="Layer3/Life" unique_id=1515788726 instance=ExtResource("11_m3lk1")]
 position = Vector2(393, 215)
 spawn_id = 16
@@ -524,15 +517,6 @@ spawn_y = 185
 foothold_id = 4
 range_left = -109
 range_right = 919
-
-[node name="Mob23" parent="Layer3/Life" unique_id=296323266 instance=ExtResource("12_b1afp")]
-position = Vector2(286, 215)
-spawn_id = 23
-spawn_y = 167
-foothold_id = 10
-range_left = -109
-range_right = 919
-respawn_time = 180
 
 [node name="Layer4" type="Node2D" parent="." unique_id=1203900554]
 script = ExtResource("8_83mki")
