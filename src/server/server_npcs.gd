@@ -1,7 +1,8 @@
 ## The server's half of talking to NPCs (decomp/spec/npcs.md "Talking", "Script dialogs"): a talk request starts
 ## the NPC's script ([NpcScript], res://server/scripts/npc/<id>.gd) when the map places that NPC within reach, the
 ## character is alive and no conversation, shop or storage is open; dialog replies go to the running script. An
-## NPC without a script opens its shop ([ServerShops]) or storage ([ServerStorage]), or answers nothing.
+## NPC without a script opens its shop ([ServerShops]) or storage ([ServerStorage]); one whose data names a
+## script that isn't written yet answers with [TodoNpcScript], and one with none of these answers nothing.
 class_name ServerNpcs
 extends RefCounted
 
@@ -44,6 +45,14 @@ static func talk_anywhere(server: GameServer, session: ClientSession, npc_id: in
 		return true
 	if ServerStorage.is_keeper(npc_id):
 		ServerStorage.open(session, npc_id)
+		return true
+	# Its data names a script we haven't written: say so rather than leave the click unanswered.
+	var data: NpcData = Assets.npc(npc_id)
+	var named: String = str(data.info.get("script", "")) if data != null else ""
+	if not named.is_empty():
+		var stand_in := TodoNpcScript.new()
+		stand_in.script_name = named
+		run_script(server, session, stand_in, npc_id)
 		return true
 	return false
 
