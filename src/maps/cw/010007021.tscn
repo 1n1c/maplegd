@@ -21,6 +21,7 @@ script = ExtResource("2_gyswt")
 bgm = "Bgm03/Beachway"
 return_map = 10007000
 forced_return = 999999999
+mob_rate = 1.1
 view_range_edges = 15
 view_range_left = -530
 view_range_top = -1600

@@ -8658,7 +8658,7 @@ script = ExtResource("16_g0qt1")
 id = 323
 layer = 4
 group = 45
-end = Vector2i(32, -31)
+end = Vector2i(34, -31)
 prev_id = 322
 
 [node name="Foothold324" type="Node2D" parent="Footholds" unique_id=294463894]

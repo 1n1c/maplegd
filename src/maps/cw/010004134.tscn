@@ -44,6 +44,7 @@ properties = {
 "onFirstUserEnter": "",
 "onUserEnter": "",
 "partyStandAlone": 0,
+"personalShop": 1,
 "quarterView": 0,
 "standAlone": 0,
 "version": 10

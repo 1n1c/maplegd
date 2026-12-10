@@ -21,7 +21,7 @@ script = ExtResource("2_lwlng")
 bgm = "Bgm12/AcientRemain"
 return_map = 10004000
 forced_return = 999999999
-mob_rate = 0.6999999
+mob_rate = 0.9
 view_range_edges = 15
 view_range_left = -553
 view_range_top = -1408
@@ -44,6 +44,7 @@ properties = {
 "onFirstUserEnter": "",
 "onUserEnter": "",
 "partyStandAlone": 0,
+"personalShop": 1,
 "quarterView": 0,
 "standAlone": 0,
 "version": 10

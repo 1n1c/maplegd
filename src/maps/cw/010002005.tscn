@@ -993,7 +993,7 @@ position = Vector2(93, 113)
 script = ExtResource("11_dfim1")
 id = 20
 layer = 1
-group = 4
+group = 5
 end = Vector2i(112, 1)
 
 [node name="Foothold21" type="Node2D" parent="Footholds" unique_id=1215913613]
@@ -1001,7 +1001,7 @@ position = Vector2(109, -125)
 script = ExtResource("11_dfim1")
 id = 21
 layer = 1
-group = 7
+group = 9
 end = Vector2i(34, 0)
 
 [node name="Foothold22" type="Node2D" parent="Footholds" unique_id=309148915]
@@ -1009,70 +1009,95 @@ position = Vector2(66, -97)
 script = ExtResource("11_dfim1")
 id = 22
 layer = 1
-group = 7
+group = 9
 end = Vector2i(124, 0)
 
 [node name="Foothold23" type="Node2D" parent="Footholds" unique_id=1160349898]
-position = Vector2(-340, -255)
+position = Vector2(-90, 147)
 script = ExtResource("11_dfim1")
 id = 23
-layer = 2
-group = 1
-end = Vector2i(0, 438)
-next_id = 24
+layer = 1
+group = 4
+end = Vector2i(138, 0)
 
 [node name="Foothold24" type="Node2D" parent="Footholds" unique_id=276096205]
-position = Vector2(-340, 183)
+position = Vector2(-80, 103)
 script = ExtResource("11_dfim1")
 id = 24
-layer = 2
-group = 1
-end = Vector2i(679, 0)
-prev_id = 23
-next_id = 25
+layer = 1
+group = 4
+end = Vector2i(142, 0)
 
 [node name="Foothold25" type="Node2D" parent="Footholds" unique_id=922240751]
-position = Vector2(339, 183)
+position = Vector2(-66, 59)
 script = ExtResource("11_dfim1")
 id = 25
-layer = 2
-group = 1
-end = Vector2i(0, -435)
-prev_id = 24
+layer = 1
+group = 4
+end = Vector2i(90, 0)
 
 [node name="Foothold26" type="Node2D" parent="Footholds" unique_id=1023056784]
-position = Vector2(201, -1)
+position = Vector2(-340, -255)
 script = ExtResource("11_dfim1")
 id = 26
 layer = 2
 group = 1
-end = Vector2i(76, 0)
+end = Vector2i(0, 438)
 next_id = 27
 
 [node name="Foothold27" type="Node2D" parent="Footholds" unique_id=364770406]
-position = Vector2(277, -1)
+position = Vector2(-340, 183)
 script = ExtResource("11_dfim1")
 id = 27
 layer = 2
 group = 1
-end = Vector2i(17, 3)
+end = Vector2i(679, 0)
 prev_id = 26
+next_id = 28
 
 [node name="Foothold28" type="Node2D" parent="Footholds" unique_id=1816192255]
-position = Vector2(134, 114)
+position = Vector2(339, 183)
 script = ExtResource("11_dfim1")
 id = 28
 layer = 2
 group = 1
-end = Vector2i(73, 0)
+end = Vector2i(0, -435)
+prev_id = 27
 
 [node name="Foothold29" type="Node2D" parent="Footholds" unique_id=1752243411]
-position = Vector2(109, 62)
+position = Vector2(201, -1)
 script = ExtResource("11_dfim1")
 id = 29
 layer = 2
 group = 1
-end = Vector2i(81, 0)
+end = Vector2i(76, 0)
+next_id = 30
+
+[node name="Foothold30" type="Node2D" parent="Footholds" unique_id=1133150251]
+position = Vector2(277, -1)
+script = ExtResource("11_dfim1")
+id = 30
+layer = 2
+group = 1
+end = Vector2i(17, 3)
+prev_id = 29
+
+[node name="Foothold31" type="Node2D" parent="Footholds" unique_id=1792443395]
+position = Vector2(134, 114)
+script = ExtResource("11_dfim1")
+id = 31
+layer = 2
+group = 1
+end = Vector2i(73, 0)
+
+[node name="Foothold32" type="Node2D" parent="Footholds" unique_id=1516980125]
+position = Vector2(110, 62)
+script = ExtResource("11_dfim1")
+id = 32
+layer = 2
+group = 1
+end = Vector2i(80, 0)
+
 
 [node name="LadderRopes" type="Node2D" parent="." unique_id=1204921946]
 

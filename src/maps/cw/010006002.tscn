@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://npcs/cw/0000700.tscn" id="6_6q4ie"]
 [ext_resource type="Script" path="res://field/map/map_portal.gd" id="7_bmhlm"]
 [ext_resource type="Script" path="res://field/map/map_foothold.gd" id="8_spssv"]
+[ext_resource type="Script" path="res://field/map/map_ladder_rope.gd" id="9_36b30"]
 
 [sub_resource type="Resource" id="Resource_c85of"]
 script = ExtResource("2_4560b")
@@ -430,3 +431,12 @@ layer = 3
 end = Vector2i(963, 0)
 
 [node name="LadderRopes" type="Node2D" parent="." unique_id=423341650]
+
+[node name="Ladder1" type="Node2D" parent="LadderRopes" unique_id=772674332]
+position = Vector2(192, -12)
+script = ExtResource("9_36b30")
+id = 1
+is_ladder = true
+has_upper_foothold = true
+length = 206
+layer = 2

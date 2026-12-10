@@ -26,7 +26,7 @@ view_range_left = -749
 view_range_top = -477
 view_range_right = 659
 view_range_bottom = 465
-field_limit = 75326200
+field_limit = 75309688
 properties = {
 "AmbientBGM": "",
 "AmbientBGMv": 100,
