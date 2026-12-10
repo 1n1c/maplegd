@@ -319,18 +319,12 @@ func _show_result(message: Dictionary) -> void:
 ## declines, expiry sends nothing.
 func _show_invite(trade_id: int, inviter: String) -> void:
 	var decline: Dictionary = TradePackets.trade(TradePackets.DECLINE, { "trade_id": trade_id })
-	# Trade Requests off or a blacklisted inviter → not accepting (SP 457); already trading → busy (SP 455;
-	# ui-windows.md 73b).
-	if is_blacklisted(inviter) or not GameOptions.get_options().is_on(GameOptions.TRADE):
-		send(
-			TradePackets.trade(
-				TradePackets.DECLINE,
-				{ "trade_id": trade_id, "reason": TradePackets.REFUSED_NOT_ACCEPTING },
-			)
-		)
-		return
-	# Busy (SP 455) with any item dialog open: a trade or mini-game room, a shop, storage, a modal dialog.
-	if is_open() or hud.is_trade_window_open() or hud.is_modal_open():
+	# Every refusal the client makes on its own is the same one, and the inviter hears the busy line for all of
+	# them (social.md "Invite results": the client's own reason shares SP 451 with busy, and the not-accepting
+	# line is the server's to send). So are a blacklisted inviter and Trade Requests being off, which the server
+	# cannot see anyway, and any open item dialog: a trade or mini-game room, a shop, storage, a modal dialog.
+	var refuses: bool = is_blacklisted(inviter) or not GameOptions.get_options().is_on(GameOptions.TRADE)
+	if refuses or is_open() or hud.is_trade_window_open() or hud.is_modal_open():
 		send(TradePackets.trade(TradePackets.DECLINE, { "trade_id": trade_id, "reason": TradePackets.REFUSED_BUSY }))
 		return
 	var notice: RequestNotice = hud.show_request_notice(INVITE_FROM, INVITE_NAME % inviter, INVITE_ICON)
