@@ -50,8 +50,10 @@ const REQ_DIGIT_GAP: float = 1.0
 const ITEM_REQ_AT := Vector2(90, 32)
 const ITEM_REQ_DIGITS_X: float = 140.0
 const ITEM_REQ_DESCRIPTION_Y: float = 47.0
-## "Cooldown: %d sec" (SP 891) after the description of items with a use cooldown.
-const COOLDOWN_LINE: String = "Cooldown: %d sec"
+## "Cooldown: %s" after the description of items with a use cooldown, the duration formatted as
+## [method TextFormat.duration]. Live CW holds only two values, so a player sees "Cooldown: 30s" on the elixirs and
+## "Cooldown: 1h" on the Return Scroll to My Home and its cash twin.
+const COOLDOWN_LINE: String = "Cooldown: %s"
 const COOLDOWN_COLOR := UiColors.HIGHLIGHT
 ## A bought item's end (SP 887; its data's "expire", unix ms; the date format is M) and the ended one (SP 890). It is
 ## a centered header line under the name and the flags, before the icon block (ui-drawing.md "Expiry line"): white
@@ -679,7 +681,9 @@ func _lay_out_item(name_text: String) -> void:
 	var cooldown: int = int(item.info.get("useCooldown", 0))
 	if cooldown > 0:
 		# Its own line, in orange (live screenshot 2026-10-22: #FF9900).
-		_description.append_array(_wrap_item(COOLDOWN_LINE % cooldown, COOLDOWN_COLOR, _font, 12, wrap_width))
+		_description.append_array(
+			_wrap_item(COOLDOWN_LINE % TextFormat.duration(cooldown), COOLDOWN_COLOR, _font, 12, wrap_width)
+		)
 	var description_height: float = LINE_PITCH * _description.size()
 	# With the REQ LEV row the description starts lower, so it has that much less room (assumed).
 	var room: float = ITEM_DESCRIPTION_ROOM

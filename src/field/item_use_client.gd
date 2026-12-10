@@ -189,12 +189,10 @@ func _use_portable_storage(slot: int) -> void:
 	field.connection.send(InventoryPackets.portable_storage(slot))
 
 
-## [param ms] as the cooldown text (M: CW's time format isn't pinned): "N min" or, under a minute, "N sec".
+## [param ms] as the cooldown text, rounded up to the second and formatted by the client's shared duration
+## formatter ([method TextFormat.duration]): "30s", "1m30s", "1h".
 static func _format_wait(ms: int) -> String:
-	@warning_ignore("integer_division")
-	var seconds: int = ceili(ms / 1000.0)
-	@warning_ignore("integer_division")
-	return "%d min" % ceili(seconds / 60.0) if seconds >= 60 else "%d sec" % seconds
+	return TextFormat.duration(ceili(ms / 1000.0))
 
 
 ## An effect item (ui-windows.md item keys, 501): pressing the one that is on turns it off; refused while

@@ -59,6 +59,24 @@ static func cut_to_width_trimmed(
 	return shown
 
 
+## [param seconds] as the client's duration text (0x14096AAD0, shared by ten callers: the item tooltip's cooldown
+## line, both upgrade-scroll paths and seven more). The parts "%dh", "%dm" and "%ds" follow in that order, each only
+## when its value is above zero and with nothing between them, so 30 reads "30s", 90 "1m30s", 3600 "1h" and 3661
+## "1h1m1s". The callers split the seconds themselves and pass days as 0, so a day or more reads as hours: 86400 is
+## "24h", not "1d". Nothing left to show reads "0s".
+static func duration(seconds: int) -> String:
+	var left: int = maxi(seconds, 0)
+	var text: String = ""
+	for part: Array in [[3600, "h"], [60, "m"], [1, "s"]]:
+		var unit: int = int(part[0])
+		@warning_ignore("integer_division")
+		var value: int = left / unit
+		left -= value * unit
+		if value > 0:
+			text += "%d%s" % [value, part[1]]
+	return text if not text.is_empty() else "0s"
+
+
 ## [param unix_ms] (ms since the Unix epoch, UTC) as "YYYY-MM-DD hh:mm".
 static func date_time(unix_ms: int) -> String:
 	@warning_ignore("integer_division")

@@ -83,3 +83,16 @@ func test_date_time_is_utc_minutes() -> void:
 	# 2026-10-26 15:56:04 UTC, seconds dropped.
 	assert_eq(TextFormat.date_time(1793030164000), "2026-10-26 15:56")
 	assert_eq(TextFormat.date_time(1793030164999), "2026-10-26 15:56")
+
+
+## The client's shared duration formatter: the parts that are above zero, largest first, with nothing between
+## them, and no day part (the callers pass days as 0).
+func test_duration_drops_the_empty_parts() -> void:
+	assert_eq(TextFormat.duration(30), "30s")
+	assert_eq(TextFormat.duration(90), "1m30s")
+	assert_eq(TextFormat.duration(3600), "1h")
+	assert_eq(TextFormat.duration(3661), "1h1m1s")
+	assert_eq(TextFormat.duration(3600 + 5), "1h5s")
+	assert_eq(TextFormat.duration(86400), "24h")
+	assert_eq(TextFormat.duration(0), "0s")
+	assert_eq(TextFormat.duration(-5), "0s")
