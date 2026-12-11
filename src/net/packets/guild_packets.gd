@@ -30,27 +30,30 @@ const ACCEPT_CONTRACT: int = 18
 const PROMOTE: int = -1
 const DEMOTE: int = 1
 
-## The contract the server opens (guild.md 19's kinds), which the client never decides for itself.
+## The contract the server opens (guild.md 19's kinds, kept at the spec's numbers), which the client never
+## decides for itself. The invitation is a contract too, but the server opens it by itself through
+## [method guild_invite] rather than by kind, as the client's own result 13 does.
 const CONTRACT_FOUND: int = 0
 const CONTRACT_DISBAND: int = 1
 const CONTRACT_EXPAND: int = 2
 const CONTRACT_MASTER: int = 3
-const CONTRACT_INVITE: int = 4
-const CONTRACT_EMBLEM: int = 5
-const CONTRACT_EMBLEM_CLEAR: int = 6
-const CONTRACT_EMBLEM_RANDOM: int = 7
-const CONTRACT_TAG: int = 8
+const CONTRACT_EMBLEM: int = 4
+const CONTRACT_EMBLEM_CLEAR: int = 5
+const CONTRACT_EMBLEM_RANDOM: int = 6
+const CONTRACT_TAG: int = 7
 
-## A result line's "result" (guild.md 16's error codes, which the clone keeps in the spec's order).
-const RESULT_NO_PERMISSION: int = 0
-const RESULT_FULL: int = 1
-const RESULT_NOT_ONLINE: int = 2
-const RESULT_ALREADY_IN_GUILD: int = 3
-const RESULT_LEVEL_TOO_LOW: int = 4
-const RESULT_REFUSES_INVITES: int = 5
-const RESULT_NAME_IN_USE: int = 6
-const RESULT_NAME_NOT_ALLOWED: int = 7
-const RESULT_TEXT_NOT_ALLOWED: int = 8
+## A result line's "result" (guild.md 16's error codes, at the numbers the client's own jump table gives them:
+## it decrements before the switch, so they start at 1, and the text refusal sits apart at 21. Code 20 has no
+## case of its own and falls to the unknown line with 0, which is what [constant RESULT_UNKNOWN] is).
+const RESULT_UNKNOWN: int = 0
+const RESULT_NO_PERMISSION: int = 1
+const RESULT_FULL: int = 2
+const RESULT_NOT_ONLINE: int = 3
+const RESULT_ALREADY_IN_GUILD: int = 4
+const RESULT_LEVEL_TOO_LOW: int = 5
+const RESULT_REFUSES_INVITES: int = 6
+const RESULT_NAME_IN_USE: int = 7
+const RESULT_NAME_NOT_ALLOWED: int = 8
 const RESULT_NOT_ENOUGH_MESOS: int = 9
 const RESULT_MASTER_ONLY: int = 10
 const RESULT_HAS_MEMBERS: int = 11
@@ -62,7 +65,7 @@ const RESULT_NOT_IN_GUILD: int = 16
 const RESULT_NOT_THIS_MEMBER: int = 17
 const RESULT_RANK_NAME_IN_USE: int = 18
 const RESULT_UNDERAGE: int = 19
-const RESULT_UNKNOWN: int = 20
+const RESULT_TEXT_NOT_ALLOWED: int = 21
 
 ## A line the guild prints for everyone (guild.md 14), which the clone sends as a notice rather than a string id,
 ## since the pool's numbers move with every patch.
@@ -115,16 +118,13 @@ static func guild_invite(guild_id: int, guild_name: String, inviter: String) -> 
 	return { "op": Packet.GUILD_INVITE, "guild_id": guild_id, "name": guild_name, "inviter": inviter }
 
 
-## The contract the server wants sealed: its kind, the fee it charges and the two member counts an expansion moves
-## between (guild.md 19). Closing it without sealing is itself a request ([constant CLOSE_CONTRACT]).
-static func guild_contract(kind: int, fee: int = 0, from_members: int = 0, to_members: int = 0) -> Dictionary:
-	return {
-		"op": Packet.GUILD_CONTRACT,
-		"kind": kind,
-		"fee": fee,
-		"from_members": from_members,
-		"to_members": to_members,
-	}
+## The contract the server wants sealed: its kind, the guild's name for the heading, the fee it charges and the
+## kind's own extras (an expansion's two member counts, the Guild Tag's days; guild.md 19). Closing it without
+## sealing is itself a request ([constant CLOSE_CONTRACT]).
+static func guild_contract(kind: int, name: String, fee: int, extra: Dictionary = { }) -> Dictionary:
+	var message: Dictionary = { "op": Packet.GUILD_CONTRACT, "kind": kind, "name": name, "fee": fee }
+	message.merge(extra)
+	return message
 
 
 ## The guild system's own settings, which the server owns and the client needs before any guild window is useful

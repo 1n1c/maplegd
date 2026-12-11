@@ -5,6 +5,12 @@ extends "res://test/fixtures/cw_test.gd"
 
 const Social = preload("res://test/integration/social/social_helpers.gd")
 const Harness = preload("res://test/fixtures/server_harness.gd")
+const FieldHelpers = preload("res://test/integration/field/field_helpers.gd")
+## Mariel, the Guild Manager, and Inky beside her in the Harbor Registry Office off Lith Harbour.
+const HEADQUARTERS: int = 10000004
+const LITH_HARBOUR: int = 10000000
+const MARIEL: int = 113
+const INKY: int = 114
 
 var harness: Harness
 var master: ClientSession
@@ -30,12 +36,12 @@ func taken(session: ClientSession) -> Array[Dictionary]:
 
 
 func get_guilds() -> ServerGuilds:
-	return harness.server.get_guilds()
+	return harness.world.guilds
 
 
 ## A guild of all three, the Master first and the others at ranks 2 and 5.
-func make_guild(name: String = "Cosmic") -> ServerGuild:
-	var guild := ServerGuild.new(0, name)
+func make_guild(guild_name: String = "Cosmic") -> ServerGuild:
+	var guild := ServerGuild.new(0, guild_name)
 	guild.master_id = master.character.id
 	guild.set_member(master.character, master.channel, Guilds.MASTER_RANK)
 	guild.set_member(officer.character, officer.channel, 2)
@@ -133,7 +139,7 @@ func test_the_registry_finds_a_guild_by_member_and_by_name() -> void:
 
 
 func test_the_channels_of_a_world_share_one_registry() -> void:
-	assert_eq(harness.world.channels[1].get_guilds(), get_guilds(), "a guild's members may be on any channel")
+	assert_eq(harness.world.channels[1].world.guilds, get_guilds(), "a guild's members may be on any channel")
 
 
 func test_everyone_in_the_guild_is_sent_each_change() -> void:
@@ -262,3 +268,389 @@ func test_the_emblem_catalogue_holds_what_the_client_draws() -> void:
 	assert_true(Guilds.has_mark(5035), "the last letter")
 	assert_false(Guilds.has_mark(5036), "nothing past it")
 	assert_false(Guilds.has_mark(1004), "and a background is not a mark")
+
+
+## Sends [param action] from [param from] and returns what it got back.
+func ask(from: ClientSession, action: int, extra: Dictionary = { }) -> Array[Dictionary]:
+	harness.send(from, GuildPackets.guild_request(action, extra))
+	harness.tick()
+	return taken(from)
+
+
+## The error code [param got] carries, or −1 when it refused nothing.
+func refusal(got: Array[Dictionary]) -> int:
+	var results: Array[Dictionary] = Social.events(got, Packet.GUILD_RESULT)
+	return int(results[0]["result"]) if not results.is_empty() else -1
+
+
+## Makes [param session] able to found a guild: the level and the fee, and the contract open.
+func ready_to_found(session: ClientSession, mesos: int = ServerGuilds.FOUND_PRICE) -> void:
+	session.character.stats.level = ServerGuilds.FOUND_LEVEL
+	session.character.add_mesos(mesos - session.character.stats.meso)
+	get_guilds().offer_found(session)
+	Social.drain(harness, everyone())
+
+
+## Founds [param guild_name] for [param session] the way a player does, through Mariel's contract.
+func found(session: ClientSession, guild_name: String = "Cosmic") -> ServerGuild:
+	ready_to_found(session)
+	ask(session, GuildPackets.CREATE, { "name": guild_name })
+	return get_guilds().find_guild_of(session.character.id)
+
+
+## Puts [param joining] in [param master]'s guild by invitation.
+func join(master_session: ClientSession, joining: ClientSession) -> void:
+	joining.character.stats.level = ServerGuilds.JOIN_LEVEL
+	ask(master_session, GuildPackets.INVITE, { "name": joining.character.stats.character_name })
+	var guild: ServerGuild = get_guilds().find_guild_of(master_session.character.id)
+	harness.send(joining, GuildPackets.guild_reply(guild.id, true))
+	harness.tick()
+	Social.drain(harness, everyone())
+
+
+func test_founding_a_guild_takes_the_fee_and_makes_the_founder_its_master() -> void:
+	var guild: ServerGuild = found(master, "Cosmic")
+	assert_not_null(guild, "the guild stands")
+	assert_eq(guild.name, "Cosmic")
+	assert_eq(guild.master_id, master.character.id)
+	assert_eq(guild.get_rank(master.character.id), Guilds.MASTER_RANK, "its founder leads it")
+	assert_eq(guild.capacity, Guilds.CAPACITY_MIN)
+	assert_gt(guild.founded, 0, "and it is dated")
+	assert_eq(master.character.stats.meso, 0, "the 500,000 mesos are gone")
+	assert_eq(get_guilds().get_contract(master), { }, "and the contract is closed")
+
+
+func test_founding_is_refused_to_a_character_who_is_not_ready() -> void:
+	ready_to_found(master)
+	master.character.stats.level = ServerGuilds.FOUND_LEVEL - 1
+	assert_eq(refusal(ask(master, GuildPackets.CREATE, { "name": "Cosmic" })), GuildPackets.RESULT_LEVEL_TOO_LOW)
+	ready_to_found(master, 0)
+	assert_eq(refusal(ask(master, GuildPackets.CREATE, { "name": "Cosmic" })), GuildPackets.RESULT_NOT_ENOUGH_MESOS)
+	assert_null(get_guilds().find_guild_of(master.character.id), "and no guild was founded either way")
+
+
+func test_founding_is_refused_over_a_name_that_is_taken_or_cannot_be_used() -> void:
+	found(master, "Cosmic")
+	ready_to_found(officer)
+	assert_eq(refusal(ask(officer, GuildPackets.CREATE, { "name": "cosmic" })), GuildPackets.RESULT_NAME_IN_USE)
+	ready_to_found(officer)
+	assert_eq(refusal(ask(officer, GuildPackets.CREATE, { "name": "  " })), GuildPackets.RESULT_NAME_NOT_ALLOWED)
+	ready_to_found(officer)
+	var long_name: String = "A".repeat(ServerGuilds.NAME_MAX_LENGTH + 1)
+	assert_eq(refusal(ask(officer, GuildPackets.CREATE, { "name": long_name })), GuildPackets.RESULT_NAME_NOT_ALLOWED)
+	assert_eq(ServerGuilds.FOUND_PRICE, officer.character.stats.meso, "and the fee was never taken")
+
+
+func test_founding_is_refused_to_someone_who_already_has_a_guild() -> void:
+	found(master, "Cosmic")
+	ready_to_found(master)
+	assert_eq(refusal(ask(master, GuildPackets.CREATE, { "name": "Nautilus" })), GuildPackets.RESULT_ALREADY_IN_GUILD)
+
+
+func test_nothing_is_founded_without_the_contract_the_window_opened() -> void:
+	master.character.stats.level = ServerGuilds.FOUND_LEVEL
+	master.character.add_mesos(ServerGuilds.FOUND_PRICE)
+	Social.drain(harness, everyone())
+	assert_eq(refusal(ask(master, GuildPackets.CREATE, { "name": "Cosmic" })), GuildPackets.RESULT_CANNOT_PROCESS)
+	assert_null(get_guilds().find_guild_of(master.character.id))
+
+
+func test_a_contract_closed_without_sealing_leaves_none_open() -> void:
+	ready_to_found(master)
+	ask(master, GuildPackets.CLOSE_CONTRACT, { "kind": GuildPackets.CONTRACT_DISBAND })
+	assert_false(get_guilds().get_contract(master).is_empty(), "a close naming another kind is not this one")
+	ask(master, GuildPackets.CLOSE_CONTRACT, { "kind": GuildPackets.CONTRACT_FOUND })
+	assert_eq(get_guilds().get_contract(master), { }, "its own kind closes it")
+
+
+func test_an_invitation_accepted_joins_at_the_lowest_rank() -> void:
+	var guild: ServerGuild = found(master, "Cosmic")
+	officer.character.stats.level = ServerGuilds.JOIN_LEVEL
+	var sent: Array[Dictionary] = ask(master, GuildPackets.INVITE, { "name": "Officer" })
+	assert_eq(int(Social.events(sent, Packet.GUILD_NOTICE)[0]["notice"]), GuildPackets.NOTICE_INVITE_SENT)
+	var invite: Array[Dictionary] = Social.events(taken(officer), Packet.GUILD_INVITE)
+	assert_eq(invite.size(), 1, "the invitation reaches them")
+	assert_eq(invite[0]["name"], "Cosmic")
+	assert_eq(invite[0]["inviter"], "Master")
+	harness.send(officer, GuildPackets.guild_reply(guild.id, true))
+	harness.tick()
+	assert_eq(guild.get_rank(officer.character.id), Guilds.JOIN_RANK, "and they join at the bottom")
+	assert_eq(get_guilds().find_guild_of(officer.character.id), guild)
+	assert_eq(int(Social.events(taken(master), Packet.GUILD_NOTICE)[0]["notice"]), GuildPackets.NOTICE_JOINED)
+
+
+func test_an_invitation_declined_tells_whoever_sent_it() -> void:
+	var guild: ServerGuild = found(master, "Cosmic")
+	officer.character.stats.level = ServerGuilds.JOIN_LEVEL
+	ask(master, GuildPackets.INVITE, { "name": "Officer" })
+	Social.drain(harness, everyone())
+	harness.send(officer, GuildPackets.guild_reply(guild.id, false))
+	harness.tick()
+	var told: Array[Dictionary] = Social.events(taken(master), Packet.GUILD_NOTICE)
+	assert_eq(int(told[0]["notice"]), GuildPackets.NOTICE_INVITE_DECLINED)
+	assert_eq(told[0]["name"], "Officer")
+	assert_false(guild.has_member(officer.character.id), "and nobody joined")
+
+
+func test_an_answer_to_an_invitation_that_ran_out_changes_nothing() -> void:
+	var guild: ServerGuild = found(master, "Cosmic")
+	officer.character.stats.level = ServerGuilds.JOIN_LEVEL
+	ask(master, GuildPackets.INVITE, { "name": "Officer" })
+	get_guilds().tick(ServerGuilds.INVITE_TIMEOUT_MS)
+	Social.drain(harness, everyone())
+	harness.send(officer, GuildPackets.guild_reply(guild.id, true))
+	harness.tick()
+	assert_false(guild.has_member(officer.character.id), "the invitation is gone, so the answer means nothing")
+
+
+func test_an_invitation_is_refused_without_the_bit_or_to_the_wrong_character() -> void:
+	var guild: ServerGuild = found(master, "Cosmic")
+	join(master, officer)
+	assert_eq(refusal(ask(recruit, GuildPackets.INVITE, { "name": "Master" })), GuildPackets.RESULT_NOT_IN_GUILD)
+	guild.rank_masks[Guilds.JOIN_RANK - 1] = 0
+	assert_eq(refusal(ask(officer, GuildPackets.INVITE, { "name": "Recruit" })), GuildPackets.RESULT_NO_PERMISSION)
+	assert_eq(refusal(ask(master, GuildPackets.INVITE, { "name": "Nobody" })), GuildPackets.RESULT_NOT_ONLINE)
+	assert_eq(refusal(ask(master, GuildPackets.INVITE, { "name": "Master" })), GuildPackets.RESULT_NOT_ONLINE)
+	assert_eq(refusal(ask(master, GuildPackets.INVITE, { "name": "Officer" })), GuildPackets.RESULT_ALREADY_IN_GUILD)
+	recruit.character.stats.level = ServerGuilds.JOIN_LEVEL - 1
+	assert_eq(refusal(ask(master, GuildPackets.INVITE, { "name": "Recruit" })), GuildPackets.RESULT_LEVEL_TOO_LOW)
+	guild.capacity = 2
+	recruit.character.stats.level = ServerGuilds.JOIN_LEVEL
+	assert_eq(refusal(ask(master, GuildPackets.INVITE, { "name": "Recruit" })), GuildPackets.RESULT_FULL)
+
+
+func test_a_member_may_leave_but_the_guild_master_may_not() -> void:
+	var guild: ServerGuild = found(master, "Cosmic")
+	join(master, officer)
+	assert_eq(refusal(ask(master, GuildPackets.LEAVE)), GuildPackets.RESULT_CANNOT_PROCESS, "it is theirs to pass on")
+	ask(officer, GuildPackets.LEAVE)
+	assert_false(guild.has_member(officer.character.id))
+	assert_null(get_guilds().find_guild_of(officer.character.id), "and they have no guild again")
+	assert_eq(refusal(ask(recruit, GuildPackets.LEAVE)), GuildPackets.RESULT_NOT_IN_GUILD)
+
+
+func test_expelling_needs_the_bit_and_reaches_only_a_lower_rank() -> void:
+	var guild: ServerGuild = found(master, "Cosmic")
+	join(master, officer)
+	join(master, recruit)
+	guild.set_member_rank(officer.character.id, 2)
+	assert_eq(
+		refusal(ask(recruit, GuildPackets.EXPEL, { "character_id": officer.character.id })),
+		GuildPackets.RESULT_NO_PERMISSION,
+		"the lowest rank holds nothing",
+	)
+	assert_eq(
+		refusal(ask(officer, GuildPackets.EXPEL, { "character_id": master.character.id })),
+		GuildPackets.RESULT_NOT_THIS_MEMBER,
+		"and nobody expels the rank above their own",
+	)
+	assert_eq(
+		refusal(ask(officer, GuildPackets.EXPEL, { "character_id": officer.character.id })),
+		GuildPackets.RESULT_NOT_THIS_MEMBER,
+		"nor themselves",
+	)
+	ask(officer, GuildPackets.EXPEL, { "character_id": recruit.character.id })
+	assert_false(guild.has_member(recruit.character.id), "a member below them goes")
+	var told: Array[Dictionary] = Social.events(taken(recruit), Packet.GUILD_DATA)
+	assert_eq(told[told.size() - 1]["guild"], { }, "and their own window empties")
+
+
+func test_a_rank_moves_one_step_and_never_into_the_masters() -> void:
+	var guild: ServerGuild = found(master, "Cosmic")
+	join(master, officer)
+	ask(master, GuildPackets.CHANGE_RANK, { "character_id": officer.character.id, "step": GuildPackets.PROMOTE })
+	assert_eq(guild.get_rank(officer.character.id), Guilds.JOIN_RANK - 1, "a promotion is one step up")
+	ask(master, GuildPackets.CHANGE_RANK, { "character_id": officer.character.id, "step": GuildPackets.DEMOTE })
+	assert_eq(guild.get_rank(officer.character.id), Guilds.JOIN_RANK, "and a demotion one step down")
+	guild.set_member_rank(officer.character.id, 2)
+	assert_eq(
+		refusal(ask(master, GuildPackets.CHANGE_RANK, { "character_id": officer.character.id, "step": -1 })),
+		GuildPackets.RESULT_NOT_THIS_MEMBER,
+		"the Master's own rank is reached by handing the guild over, not by a step",
+	)
+	assert_eq(
+		refusal(ask(master, GuildPackets.CHANGE_RANK, { "character_id": master.character.id, "step": 1 })),
+		GuildPackets.RESULT_NOT_THIS_MEMBER,
+		"and the Master does not step down either",
+	)
+
+
+func test_the_guild_passes_to_the_member_who_seals_the_contract() -> void:
+	var guild: ServerGuild = found(master, "Cosmic")
+	join(master, officer)
+	guild.set_member_rank(officer.character.id, 3)
+	ask(master, GuildPackets.TRANSFER_MASTER, { "character_id": officer.character.id })
+	var offered: Array[Dictionary] = Social.events(taken(officer), Packet.GUILD_CONTRACT)
+	assert_eq(int(offered[0]["kind"]), GuildPackets.CONTRACT_MASTER, "they are asked to take it on")
+	assert_eq(guild.master_id, master.character.id, "and nothing moves until they do")
+	ask(officer, GuildPackets.ACCEPT_MASTER)
+	assert_eq(guild.master_id, officer.character.id)
+	assert_eq(guild.get_rank(officer.character.id), Guilds.MASTER_RANK)
+	assert_eq(guild.get_rank(master.character.id), 3, "the two trade ranks")
+	assert_true(guild.can(officer.character.id, Guilds.CAN_MANAGE), "the authority goes with it")
+
+
+func test_the_master_only_may_offer_the_guild_and_only_to_a_member_here() -> void:
+	found(master, "Cosmic")
+	join(master, officer)
+	assert_eq(
+		refusal(ask(officer, GuildPackets.TRANSFER_MASTER, { "character_id": master.character.id })),
+		GuildPackets.RESULT_MASTER_ONLY,
+	)
+	assert_eq(
+		refusal(ask(master, GuildPackets.TRANSFER_MASTER, { "character_id": recruit.character.id })),
+		GuildPackets.RESULT_NOT_THIS_MEMBER,
+		"someone outside the guild cannot be handed it",
+	)
+	assert_eq(refusal(ask(officer, GuildPackets.ACCEPT_MASTER)), GuildPackets.RESULT_CANNOT_PROCESS, "nor take it")
+
+
+func test_saving_the_ranks_keeps_the_masters_authority_and_refuses_two_of_one_name() -> void:
+	var guild: ServerGuild = found(master, "Cosmic")
+	var names: Array = ["Captain", "Mate", "Mate", "Hand", "Boy"]
+	var masks: Array = [0, Guilds.CAN_INVITE, 0, 0, 0]
+	assert_eq(
+		refusal(ask(master, GuildPackets.SAVE_RANKS, { "rank_names": names, "rank_masks": masks })),
+		GuildPackets.RESULT_RANK_NAME_IN_USE,
+	)
+	names[2] = "Veteran"
+	ask(master, GuildPackets.SAVE_RANKS, { "rank_names": names, "rank_masks": masks })
+	assert_eq(Array(guild.rank_names), ["Captain", "Mate", "Veteran", "Hand", "Boy"])
+	assert_eq(guild.rank_masks[0], Guilds.ALL_PERMISSIONS, "the Master keeps everything whatever arrives")
+	assert_eq(guild.rank_masks[1], Guilds.CAN_INVITE)
+	Social.drain(harness, everyone())
+	ask(master, GuildPackets.SAVE_RANKS, { "rank_names": names, "rank_masks": masks })
+	assert_eq(Social.events(taken(master), Packet.GUILD_DATA), [], "saving the same thing sends nothing")
+
+
+func test_saving_the_ranks_needs_the_management_bit() -> void:
+	found(master, "Cosmic")
+	join(master, officer)
+	assert_eq(
+		refusal(
+			ask(
+				officer,
+				GuildPackets.SAVE_RANKS,
+				{ "rank_names": Guilds.DEFAULT_RANK_NAMES, "rank_masks": Guilds.DEFAULT_MASKS },
+			)
+		),
+		GuildPackets.RESULT_NO_PERMISSION,
+	)
+
+
+func test_saving_the_notice_cuts_each_line_and_needs_the_bit() -> void:
+	var guild: ServerGuild = found(master, "Cosmic")
+	join(master, officer)
+	var long_line: String = "n".repeat(Guilds.NOTICE_MAX_LENGTH + 10)
+	ask(
+		master,
+		GuildPackets.SAVE_NOTICE,
+		{ "notices": [long_line, "Second", "Third"], "description": "A guild of two" },
+	)
+	assert_eq(guild.notices[0].length(), Guilds.NOTICE_MAX_LENGTH, "a line is cut to what its box takes")
+	assert_eq(guild.notices[2], "Third")
+	assert_eq(guild.description, "A guild of two")
+	Social.drain(harness, everyone())
+	assert_eq(
+		refusal(ask(officer, GuildPackets.SAVE_NOTICE, { "notices": ["Mine"], "description": "" })),
+		GuildPackets.RESULT_NO_PERMISSION,
+		"the lowest rank does not write the notice",
+	)
+
+
+func test_growing_the_guild_charges_the_step_and_tells_its_members() -> void:
+	var guild: ServerGuild = found(master, "Cosmic")
+	join(master, officer)
+	var price: int = ServerGuilds.get_expand_price(Guilds.CAPACITY_MIN + Guilds.CAPACITY_STEP)
+	master.character.add_mesos(price)
+	get_guilds().offer_expand(master, guild)
+	Social.drain(harness, everyone())
+	ask(master, GuildPackets.ACCEPT_CONTRACT)
+	assert_eq(guild.capacity, Guilds.CAPACITY_MIN, "the expansion's own request is what seals it, not a bare accept")
+	ask(master, GuildPackets.EXPAND)
+	assert_eq(guild.capacity, Guilds.CAPACITY_MIN + Guilds.CAPACITY_STEP, "five more members")
+	assert_eq(master.character.stats.meso, 0, "at 10,000 a member of the new capacity")
+	var told: Array[Dictionary] = Social.events(taken(officer), Packet.GUILD_NOTICE)
+	assert_eq(int(told[0]["notice"]), GuildPackets.NOTICE_CAPACITY)
+	assert_eq(int(told[0]["count"]), Guilds.CAPACITY_MIN + Guilds.CAPACITY_STEP)
+
+
+func test_growing_the_guild_is_refused_without_the_fee_or_the_bit() -> void:
+	var guild: ServerGuild = found(master, "Cosmic")
+	join(master, officer)
+	get_guilds().offer_expand(master, guild)
+	assert_eq(refusal(ask(master, GuildPackets.EXPAND)), GuildPackets.RESULT_NOT_ENOUGH_MESOS)
+	assert_eq(guild.capacity, Guilds.CAPACITY_MIN, "and it stays as it was")
+	get_guilds().offer_expand(officer, guild)
+	assert_eq(refusal(ask(officer, GuildPackets.EXPAND)), GuildPackets.RESULT_NO_PERMISSION)
+
+
+func test_dissolving_needs_the_master_and_a_guild_of_one() -> void:
+	var guild: ServerGuild = found(master, "Cosmic")
+	join(master, officer)
+	get_guilds().offer_disband(master)
+	assert_eq(refusal(ask(master, GuildPackets.DISBAND)), GuildPackets.RESULT_HAS_MEMBERS)
+	get_guilds().offer_disband(officer)
+	assert_eq(refusal(ask(officer, GuildPackets.DISBAND)), GuildPackets.RESULT_MASTER_ONLY)
+	ask(officer, GuildPackets.LEAVE)
+	get_guilds().offer_disband(master)
+	Social.drain(harness, everyone())
+	var left: Array[Dictionary] = ask(master, GuildPackets.DISBAND)
+	assert_null(get_guilds().find_guild(guild.id), "the guild is gone")
+	assert_null(get_guilds().find_guild_of(master.character.id))
+	var told: Array[Dictionary] = Social.events(left, Packet.GUILD_DATA)
+	assert_eq(told[told.size() - 1]["guild"], { }, "and its last member has no guild")
+
+
+func test_mariel_offers_the_contract_that_suits_the_caller() -> void:
+	var visitor: ClientSession = harness.join("Visitor", HEADQUARTERS)
+	harness.send(visitor, FieldHelpers.talk(HEADQUARTERS, MARIEL))
+	var said: Array[Dictionary] = harness.step(visitor)
+	assert_eq(int(said[0]["type"]), NpcDialogs.ASK_MENU, "she asks what one wants")
+	assert_true(str(said[0]["text"]).contains("found a guild"), "with founding on offer to someone with no guild")
+	harness.send(visitor, NpcPackets.npc_dialog_reply(NpcDialogs.ASK_MENU, 0))
+	var offered: Array[Dictionary] = Social.events(harness.step(visitor), Packet.GUILD_CONTRACT)
+	assert_eq(int(offered[0]["kind"]), GuildPackets.CONTRACT_FOUND)
+	assert_eq(int(offered[0]["fee"]), ServerGuilds.FOUND_PRICE, "and the fee the server charges")
+
+
+func test_mariel_offers_a_member_the_guilds_own_business() -> void:
+	var visitor: ClientSession = harness.join("Visitor", HEADQUARTERS)
+	var guild := ServerGuild.new(0, "Cosmic")
+	guild.master_id = visitor.character.id
+	guild.set_member(visitor.character, visitor.channel, Guilds.MASTER_RANK)
+	get_guilds().save(guild)
+	harness.send(visitor, FieldHelpers.talk(HEADQUARTERS, MARIEL))
+	var said: Array[Dictionary] = harness.step(visitor)
+	assert_true(str(said[0]["text"]).contains("more members"), "growing the guild")
+	assert_true(str(said[0]["text"]).contains("dissolve"), "and dissolving it")
+	harness.send(visitor, NpcPackets.npc_dialog_reply(NpcDialogs.ASK_MENU, 0))
+	var offered: Array[Dictionary] = Social.events(harness.step(visitor), Packet.GUILD_CONTRACT)
+	assert_eq(int(offered[0]["kind"]), GuildPackets.CONTRACT_EXPAND)
+	assert_eq(int(offered[0]["from_members"]), Guilds.CAPACITY_MIN)
+	assert_eq(int(offered[0]["to_members"]), Guilds.CAPACITY_MIN + Guilds.CAPACITY_STEP)
+	assert_eq(int(offered[0]["fee"]), ServerGuilds.get_expand_price(Guilds.CAPACITY_MIN + Guilds.CAPACITY_STEP))
+
+
+func test_inky_says_his_own_line() -> void:
+	var visitor: ClientSession = harness.join("Visitor", HEADQUARTERS)
+	harness.send(visitor, FieldHelpers.talk(HEADQUARTERS, INKY))
+	var said: Array[Dictionary] = harness.step(visitor)
+	assert_eq(int(said[0]["type"]), NpcDialogs.SAY)
+	assert_true(str(said[0]["text"]).contains("Best artist in Lith Harbor"), "the client's own words for him")
+
+
+func test_both_doors_of_the_registry_office_lead_to_the_headquarters() -> void:
+	# The two doors are hidden script portals, so each is entered by running its script where it stands.
+	for door: String in ["in03", "in04"]:
+		var visitor: ClientSession = harness.join("Visitor%s" % door, LITH_HARBOUR)
+		var portal: PortalData = Assets.map(LITH_HARBOUR).find_portal(door)
+		harness.send(visitor, TransferPackets.script_portal(door, portal.x, portal.y))
+		harness.step(visitor)
+		assert_eq(visitor.pending_map_id, HEADQUARTERS, "the %s door" % door)
+	var back: ClientSession = harness.join("Leaving", HEADQUARTERS)
+	for way_out: String in ["out00", "out01"]:
+		harness.send(back, FieldHelpers.through_portal(HEADQUARTERS, way_out))
+		harness.step(back)
+		assert_eq(back.pending_map_id, LITH_HARBOUR, "and %s leads back out" % way_out)
+		back = harness.join("Leaving%s" % way_out, HEADQUARTERS)

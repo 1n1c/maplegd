@@ -69,7 +69,6 @@ var _empty_since_ms: Dictionary[int, int] = { }
 var house_instances: Dictionary = { }
 ## The houses without a world (a lone channel).
 var _own_housing: ServerHousing
-var _own_guilds: ServerGuilds
 var sessions: Array[ClientSession] = []
 var exp_table: ExpTableData
 var drop_table: DropTableData
@@ -436,18 +435,6 @@ func get_world_sessions() -> Array[ClientSession]:
 
 
 ## The world's housing registry (this channel's own without a world).
-## The world's guilds, with the store this channel saves to ([ServerGuilds] keeps one registry per world).
-func get_guilds() -> ServerGuilds:
-	var guilds: ServerGuilds = world.guilds if world != null else _own_guilds
-	if guilds == null:
-		_own_guilds = ServerGuilds.new()
-		guilds = _own_guilds
-	if guilds.store == null and store != null:
-		guilds.store = store
-		guilds.world_id = world.id if world != null else 0
-	return guilds
-
-
 func get_housing() -> ServerHousing:
 	var housing: ServerHousing = world.housing if world != null else _own_housing
 	if housing == null:
@@ -1006,6 +993,12 @@ func _handle(session: ClientSession, message: Dictionary) -> void:
 		Packet.PARTY_REPLY:
 			if world != null:
 				world.parties.handle_reply(session, message)
+		Packet.GUILD_REQUEST:
+			if world != null:
+				world.guilds.handle_request(session, message)
+		Packet.GUILD_REPLY:
+			if world != null:
+				world.guilds.handle_reply(session, message)
 		Packet.MEGAPHONE:
 			ServerMegaphones.use(self, session, message)
 		Packet.WEATHER_USE:

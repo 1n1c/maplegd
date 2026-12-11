@@ -42,6 +42,8 @@ var guilds := ServerGuilds.new(self)
 var store: CharacterStore:
 	set(value):
 		store = value
+		guilds.store = value
+		guilds.world_id = id
 		for channel: GameServer in channels:
 			channel.store = value
 

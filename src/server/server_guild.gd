@@ -54,6 +54,12 @@ func set_member(character: ServerCharacter, channel: int, rank: int = 0, joined:
 	}
 
 
+## Puts [param character_id] at rank [param rank] (1-5), leaving the rest of their record as it was.
+func set_member_rank(character_id: int, rank: int) -> void:
+	if members.has(character_id):
+		members[character_id]["rank"] = clampi(rank, Guilds.MASTER_RANK, Guilds.RANKS)
+
+
 func remove_member(character_id: int) -> void:
 	members.erase(character_id)
 
