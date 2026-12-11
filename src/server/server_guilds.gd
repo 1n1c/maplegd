@@ -331,6 +331,9 @@ func offer_disband(session: ClientSession) -> void:
 
 ## Offers the contract that grows the guild by one step, which the window draws as the two member counts.
 func offer_expand(session: ClientSession, guild: ServerGuild) -> void:
+	if guild == null:
+		_refuse(session, GuildPackets.RESULT_NOT_IN_GUILD)
+		return
 	var to_members: int = get_next_capacity(guild.capacity)
 	open_contract(
 		session,
@@ -612,24 +615,51 @@ func _save_notice(session: ClientSession, guild: ServerGuild, lines: Array, desc
 
 ## Offers the emblem builder, which charges for a picked emblem (Inky).
 func offer_emblem(session: ClientSession, guild: ServerGuild) -> void:
+	if not _has_guild(session, guild):
+		return
 	open_contract(session, GuildPackets.CONTRACT_EMBLEM, CUSTOM_EMBLEM_PRICE, { "guild_id": guild.id })
 
 
 ## Offers to take the emblem away again, which costs nothing (M: the live box has a with-fee and a without-fee
 ## form and no source says this one is charged, so the clone does not charge it).
 func offer_emblem_clear(session: ClientSession, guild: ServerGuild) -> void:
+	if not _has_guild(session, guild):
+		return
 	open_contract(session, GuildPackets.CONTRACT_EMBLEM_CLEAR, 0, { "guild_id": guild.id })
 
 
 ## Offers a rolled emblem, which costs less than a picked one and is the only way to the parts held back from
 ## the spinners.
 func offer_emblem_random(session: ClientSession, guild: ServerGuild) -> void:
+	if not _has_guild(session, guild):
+		return
 	open_contract(session, GuildPackets.CONTRACT_EMBLEM_RANDOM, RANDOM_EMBLEM_PRICE, { "guild_id": guild.id })
 
 
-## Offers the Guild Tag, priced by the capacity it covers and lasting its days.
+## Offers the Guild Tag, priced by the capacity it covers and lasting its days (Mariel, live CW 2026-12-11:
+## "I would like to display my guild tag").
 func offer_tag(session: ClientSession, guild: ServerGuild) -> void:
+	if not _has_guild(session, guild):
+		return
 	open_contract(session, GuildPackets.CONTRACT_TAG, get_tag_price(guild.capacity), { "days": TAG_DAYS })
+
+
+## Puts the hand-over contract back in front of [param session] (Mariel, "I would like to take over as Guild
+## Master"): the Master names their successor through the window, and the successor seals it at her.
+func offer_master(session: ClientSession) -> void:
+	var contract: Dictionary = get_contract(session)
+	if int(contract.get("kind", -1)) != GuildPackets.CONTRACT_MASTER:
+		_refuse(session, GuildPackets.RESULT_CANNOT_PROCESS)
+		return
+	open_contract(session, GuildPackets.CONTRACT_MASTER, 0, { "master_id": int(contract.get("master_id", 0)) })
+
+
+## Whether [param session] has a guild at all, answering the refusal itself when it has none.
+func _has_guild(session: ClientSession, guild: ServerGuild) -> bool:
+	if guild != null:
+		return true
+	_refuse(session, GuildPackets.RESULT_NOT_IN_GUILD)
+	return false
 
 
 ## Gives the guild the emblem [param fields] names: the builder's Accept. Needs the emblem bit and the fee, and

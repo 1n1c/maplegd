@@ -615,13 +615,13 @@ func test_dissolving_needs_the_master_and_a_guild_of_one() -> void:
 	assert_eq(told[told.size() - 1]["guild"], { }, "and its last member has no guild")
 
 
-func test_mariel_offers_the_contract_that_suits_the_caller() -> void:
+func test_mariel_offers_the_contract_that_founds_a_guild() -> void:
 	var visitor: ClientSession = harness.join("Visitor", HEADQUARTERS)
 	harness.send(visitor, FieldHelpers.talk(HEADQUARTERS, MARIEL))
 	var said: Array[Dictionary] = harness.step(visitor)
 	assert_eq(int(said[0]["type"]), NpcDialogs.ASK_MENU, "she asks what one wants")
-	assert_true(str(said[0]["text"]).contains("found a guild"), "with founding on offer to someone with no guild")
-	harness.send(visitor, NpcPackets.npc_dialog_reply(NpcDialogs.ASK_MENU, 0))
+	assert_true(str(said[0]["text"]).contains("create a guild now"), "with founding among her entries")
+	harness.send(visitor, NpcPackets.npc_dialog_reply(NpcDialogs.ASK_MENU, 2))
 	var offered: Array[Dictionary] = Social.events(harness.step(visitor), Packet.GUILD_CONTRACT)
 	assert_eq(int(offered[0]["kind"]), GuildPackets.CONTRACT_FOUND)
 	assert_eq(int(offered[0]["fee"]), ServerGuilds.FOUND_PRICE, "and the fee the server charges")
@@ -635,9 +635,9 @@ func test_mariel_offers_a_member_the_guilds_own_business() -> void:
 	get_guilds().save(guild)
 	harness.send(visitor, FieldHelpers.talk(HEADQUARTERS, MARIEL))
 	var said: Array[Dictionary] = harness.step(visitor)
-	assert_true(str(said[0]["text"]).contains("more members"), "growing the guild")
-	assert_true(str(said[0]["text"]).contains("dissolve"), "and dissolving it")
-	harness.send(visitor, NpcPackets.npc_dialog_reply(NpcDialogs.ASK_MENU, 0))
+	assert_true(str(said[0]["text"]).contains("expand my guild's capacity"), "growing the guild")
+	assert_true(str(said[0]["text"]).contains("disband my guild"), "and dissolving it")
+	harness.send(visitor, NpcPackets.npc_dialog_reply(NpcDialogs.ASK_MENU, 3))
 	var offered: Array[Dictionary] = Social.events(harness.step(visitor), Packet.GUILD_CONTRACT)
 	assert_eq(int(offered[0]["kind"]), GuildPackets.CONTRACT_EXPAND)
 	assert_eq(int(offered[0]["from_members"]), Guilds.CAPACITY_MIN)
@@ -645,12 +645,16 @@ func test_mariel_offers_a_member_the_guilds_own_business() -> void:
 	assert_eq(int(offered[0]["fee"]), ServerGuilds.get_expand_price(Guilds.CAPACITY_MIN + Guilds.CAPACITY_STEP))
 
 
-func test_inky_says_his_own_line() -> void:
+func test_inky_greets_the_caller_with_his_own_line_and_his_three_jobs() -> void:
 	var visitor: ClientSession = harness.join("Visitor", HEADQUARTERS)
 	harness.send(visitor, FieldHelpers.talk(HEADQUARTERS, INKY))
 	var said: Array[Dictionary] = harness.step(visitor)
-	assert_eq(int(said[0]["type"]), NpcDialogs.SAY)
-	assert_true(str(said[0]["text"]).contains("Best artist in Lith Harbor"), "the client's own words for him")
+	assert_eq(int(said[0]["type"]), NpcDialogs.ASK_MENU)
+	var text: String = str(said[0]["text"])
+	assert_true(text.contains("finest artist around"), "live CW's own words for him")
+	assert_true(text.contains("of my own design"), "designing an emblem")
+	assert_true(text.contains("the guild emblem you recommend"), "leaving it to him")
+	assert_true(text.contains("remove our guild emblem"), "and taking it off")
 
 
 func test_both_doors_of_the_registry_office_lead_to_the_headquarters() -> void:
@@ -898,12 +902,17 @@ func test_a_guild_that_has_been_grown_may_lie_quiet_twice_as_long() -> void:
 	assert_true(guild.dormant, "sixty is")
 
 
-func test_inky_offers_the_emblem_only_to_a_guild() -> void:
+func test_inky_turns_down_someone_with_no_guild_to_put_an_emblem_on() -> void:
 	var visitor: ClientSession = harness.join("Visitor", HEADQUARTERS)
 	harness.send(visitor, FieldHelpers.talk(HEADQUARTERS, INKY))
-	assert_eq(int(harness.step(visitor)[0]["type"]), NpcDialogs.SAY, "someone with no guild only hears him out")
-	harness.send(visitor, NpcPackets.npc_dialog_reply(NpcDialogs.SAY, null))
-	harness.step(visitor)
+	assert_eq(int(harness.step(visitor)[0]["type"]), NpcDialogs.ASK_MENU, "he offers everyone the whole list")
+	harness.send(visitor, NpcPackets.npc_dialog_reply(NpcDialogs.ASK_MENU, 1))
+	var refused: Array[Dictionary] = Social.events(harness.step(visitor), Packet.GUILD_RESULT)
+	assert_eq(int(refused[0]["result"]), GuildPackets.RESULT_NOT_IN_GUILD)
+
+
+func test_inky_rolls_an_emblem_for_the_guild_he_is_asked_by() -> void:
+	var visitor: ClientSession = harness.join("Visitor", HEADQUARTERS)
 	var guild := ServerGuild.new(0, "Cosmic")
 	guild.master_id = visitor.character.id
 	guild.set_member(visitor.character, visitor.channel, Guilds.MASTER_RANK)
@@ -911,9 +920,9 @@ func test_inky_offers_the_emblem_only_to_a_guild() -> void:
 	harness.send(visitor, FieldHelpers.talk(HEADQUARTERS, INKY))
 	var said: Array[Dictionary] = harness.step(visitor)
 	assert_eq(int(said[0]["type"]), NpcDialogs.ASK_MENU)
-	harness.send(visitor, NpcPackets.npc_dialog_reply(NpcDialogs.ASK_MENU, 1))
+	harness.send(visitor, NpcPackets.npc_dialog_reply(NpcDialogs.ASK_MENU, 2))
 	var offered: Array[Dictionary] = Social.events(harness.step(visitor), Packet.GUILD_CONTRACT)
-	assert_eq(int(offered[0]["kind"]), GuildPackets.CONTRACT_EMBLEM_RANDOM, "the second entry rolls one")
+	assert_eq(int(offered[0]["kind"]), GuildPackets.CONTRACT_EMBLEM_RANDOM, "the emblem he recommends is a roll")
 	assert_eq(int(offered[0]["fee"]), ServerGuilds.RANDOM_EMBLEM_PRICE)
 
 
@@ -925,7 +934,7 @@ func test_mariel_offers_the_guild_tag() -> void:
 	get_guilds().save(guild)
 	harness.send(visitor, FieldHelpers.talk(HEADQUARTERS, MARIEL))
 	harness.step(visitor)
-	harness.send(visitor, NpcPackets.npc_dialog_reply(NpcDialogs.ASK_MENU, 1))
+	harness.send(visitor, NpcPackets.npc_dialog_reply(NpcDialogs.ASK_MENU, 6))
 	var offered: Array[Dictionary] = Social.events(harness.step(visitor), Packet.GUILD_CONTRACT)
 	assert_eq(int(offered[0]["kind"]), GuildPackets.CONTRACT_TAG)
 	assert_eq(int(offered[0]["fee"]), ServerGuilds.get_tag_price(Guilds.CAPACITY_MIN))
@@ -945,3 +954,27 @@ func test_the_tag_price_reproduces_every_published_tier() -> void:
 	# The six prices CW published, each against the capacity it covers.
 	for tier: Array in [[20, 500000], [40, 700000], [60, 900000], [80, 1100000], [100, 1300000], [200, 2300000]]:
 		assert_eq(ServerGuilds.get_tag_price(int(tier[0])), int(tier[1]), "a guild with room for %d" % tier[0])
+
+
+func test_the_successor_seals_the_hand_over_at_mariel() -> void:
+	var guild: ServerGuild = found(master, "Cosmic")
+	join(master, officer)
+	ask(master, GuildPackets.TRANSFER_MASTER, { "character_id": officer.character.id })
+	Social.drain(harness, everyone())
+	# Live puts the taking over in her own menu, so she hands the waiting contract back to whoever was named.
+	get_guilds().offer_master(officer)
+	harness.tick()
+	var offered: Array[Dictionary] = Social.events(taken(officer), Packet.GUILD_CONTRACT)
+	assert_eq(int(offered[0]["kind"]), GuildPackets.CONTRACT_MASTER)
+	ask(officer, GuildPackets.ACCEPT_MASTER)
+	assert_eq(guild.master_id, officer.character.id, "and sealing it hands the guild over")
+	assert_eq(guild.get_rank(master.character.id), Guilds.JOIN_RANK, "and the two of them swap ranks")
+
+
+func test_mariel_has_nothing_to_hand_over_to_someone_nobody_named() -> void:
+	found(master, "Cosmic")
+	Social.drain(harness, everyone())
+	get_guilds().offer_master(master)
+	harness.tick()
+	var refused: Array[Dictionary] = Social.events(taken(master), Packet.GUILD_RESULT)
+	assert_eq(int(refused[0]["result"]), GuildPackets.RESULT_CANNOT_PROCESS)
