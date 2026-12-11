@@ -243,3 +243,41 @@ func _count(session: ClientSession, item_id: int) -> int:
 		if int(entry[0]) == item_id:
 			count += int(entry[1])
 	return count
+
+
+## Stage 4's monsters carry the dust: the guide has one full wave, the flower included, giving about 41 of the 50,
+## so a wave is 36 and the stage needs one respawn. Two from a Myewood and one from a Rotten Mushroom come to
+## exactly that over the stage's 8 and 20 of them.
+func test_the_stage_four_monsters_drop_the_dust() -> void:
+	var members: Array[ClientSession] = _party(3)
+	var run: RoadHomePartyQuest = _start(members)
+	for stage: int in [1, 2, 3]:
+		run.clear(stage)
+	_goto(members[0], run.get_map(4))
+	var field: ServerField = harness.server.get_field(run.get_map(4))
+	var table: DropTableData = harness.server.drop_table
+	var wave: int = 0
+	for mob_id: int in [RoadHomePartyQuest.MYEWOOD, RoadHomePartyQuest.ROTTEN_MUSHROOM]:
+		var drops: MobDropsData = table.get_drops(mob_id)
+		assert_not_null(drops, "mob %d has a table" % mob_id)
+		var dust: DropEntryData = null
+		for entry: DropEntryData in drops.items:
+			if entry.item_id == RoadHomePartyQuest.DUST:
+				dust = entry
+		assert_not_null(dust, "mob %d carries the dust" % mob_id)
+		assert_eq(dust.chance, 1.0, "every one of them has it")
+		wave += dust.max_count * (8 if mob_id == RoadHomePartyQuest.MYEWOOD else 20)
+	assert_eq(wave + RoadHomePartyQuest.FLOWER_DUST, 41, "a wave and the flower, as the guide counts them")
+	assert_lt(wave + RoadHomePartyQuest.FLOWER_DUST, RoadHomePartyQuest.DUST_NEEDED, "one respawn short of 50")
+	# And it really falls: a dropped item is gated on quests that want it, which this one is not.
+	var mob: ServerMob = null
+	for candidate: ServerMob in field.mobs.values():
+		if candidate.data.id == RoadHomePartyQuest.ROTTEN_MUSHROOM:
+			mob = candidate
+	assert_not_null(mob, "a Rotten Mushroom is on the map")
+	field.kill(mob, members[0], 0)
+	var dropped: int = 0
+	for drop: ServerDrop in field.drops.values():
+		if drop.item_id == RoadHomePartyQuest.DUST:
+			dropped += drop.count
+	assert_eq(dropped, 1, "its dust is on the floor")

@@ -49,6 +49,10 @@ const DOORS: int = 4
 const STUMP_SETS: int = 3
 const STUMP_COLORS: int = 3
 const DUST: int = 4001024
+## The two monsters of the Dimlit Path that carry the dust: 8 Myewood of 2 each and 20 Rotten Mushrooms of 1
+## come to the 36 a full wave gives in the guide's count, 41 with the flower's 5.
+const MYEWOOD: int = 800032
+const ROTTEN_MUSHROOM: int = 800033
 const DUST_NEEDED: int = 50
 ## The glowing flower on the Dimlit Path's bottom floor, and the dust it gives (player reports in the guide). It
 ## does not grow back, so it is worth taking the long way for.
