@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://life/npc.gd" id="1_sjb4i"]
+[ext_resource type="Texture2D" path="res://assets_cw/npc/0900019.png" id="2_u21js"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("2_u21js")
+region = Rect2(1, 1, 47, 71)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2"]
+atlas = ExtResource("2_u21js")
+region = Rect2(1, 74, 47, 71)
+
+[sub_resource type="Animation" id="Animation_p47g0"]
+length = 0.36
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.18),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [SubResource("AtlasTexture_1"), SubResource("AtlasTexture_2")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.18),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(-23, -71), Vector2(-23, -71)]
+}
+metadata/properties = {}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ecfwm"]
+_data = {
+&"stand": SubResource("Animation_p47g0")
+}
+
+[node name="Npc0900019" type="Node2D" unique_id=2108634045]
+script = ExtResource("1_sjb4i")
+speeches = Array[String](["Looking for ornaments? Look no further!", "My ornaments are the best~!"])
+info = {
+"speak": {
+"0": "n0",
+"1": "n1"
+}
+}
+template_id = 900019
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1175096365]
+texture = SubResource("AtlasTexture_1")
+centered = false
+offset = Vector2(-23, -71)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1728225635]
+libraries/ = SubResource("AnimationLibrary_ecfwm")

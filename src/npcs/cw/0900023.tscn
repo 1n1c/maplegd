@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://life/npc.gd" id="1_fnuss"]
+[ext_resource type="Texture2D" path="res://assets_cw/npc/0900023.png" id="2_tgp2u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("2_tgp2u")
+region = Rect2(1, 1, 57, 76)
+
+[sub_resource type="Animation" id="Animation_y21v8"]
+length = 0.18
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("AtlasTexture_1")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(-28, -76)]
+}
+metadata/properties = {}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_10581"]
+_data = {
+&"stand": SubResource("Animation_y21v8")
+}
+
+[node name="Npc0900023" type="Node2D" unique_id=709243319]
+script = ExtResource("1_fnuss")
+speeches = Array[String](["Want to decorate a Maplemas Trees? Come talk to me!", "Please hurry! There aren't many rooms left."])
+info = {
+"script": {
+"0": {
+"script": "straw_hat_snowman_900023"
+}
+},
+"speak": {
+"0": "n0",
+"1": "n1"
+}
+}
+template_id = 900023
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1325449101]
+texture = SubResource("AtlasTexture_1")
+centered = false
+offset = Vector2(-28, -76)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=929358112]
+libraries/ = SubResource("AnimationLibrary_10581")
