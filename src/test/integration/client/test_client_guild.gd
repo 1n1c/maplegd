@@ -277,7 +277,10 @@ func test_a_guild_line_from_another_member_is_logged_in_the_guilds_own_color() -
 	client.step(2)
 	var entries: Array = HudHelpers.chat_entries(client, from)
 	assert_eq(entries, [[ChatType.GUILD, "Third : Raid at eight."]])
-	assert_eq(ChatLog.TEXT_COLORS[ChatType.GUILD], Color(0x7DFFEEFF), "SP: FF7DFFEE")
+	# Live's own violet, read off a guild line in a 2026-12-09 capture and hard-coded in the client's color table
+	# rather than taken from the chat palette, whose three settings skip this type.
+	assert_eq(ChatLog.TEXT_COLORS[ChatType.GUILD], Color(0xE1ACFEFF), "FFE1ACFE")
+	assert_false(ChatLog.PALETTE.has(ChatLog.TEXT_COLORS[ChatType.GUILD]), "and not one of the palette's eight")
 
 
 func test_the_guild_name_draws_under_a_name_tag_only_while_the_tag_is_live() -> void:

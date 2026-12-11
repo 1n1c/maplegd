@@ -140,10 +140,13 @@ func _repaint() -> void:
 func _add_emblem(left: int, top: int, height: int) -> void:
 	if emblem.is_empty():
 		return
+	# Each part's last path step is one of sixteen colors, not a frame, so a missing one falls back to the first.
 	var background: Texture2D = GuildEmblem.get_background(
-		int(emblem.get("background", 0)), int(emblem.get("background_color", 0))
+		int(emblem.get("background", 0)), int(emblem.get("background_color", Guilds.FIRST_COLOR))
 	)
-	var mark: Texture2D = GuildEmblem.get_mark(int(emblem.get("mark", 0)), int(emblem.get("mark_color", 0)))
+	var mark: Texture2D = GuildEmblem.get_mark(
+		int(emblem.get("mark", 0)), int(emblem.get("mark_color", Guilds.FIRST_COLOR))
+	)
 	@warning_ignore("integer_division")
 	var at := Vector2(
 		left - EMBLEM_GAP - GuildEmblem.PART_SIZE.x, top + (height - int(GuildEmblem.PART_SIZE.y)) / 2
