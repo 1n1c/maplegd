@@ -621,6 +621,10 @@ Differences that are **deliberate** are in `intentional-differences.md` instead.
   client/server rule itself isn't traced (M).
 - **Cash Shop preview attack key:** the swing shows no weapon afterimage, and its sound plays as the swing starts, not
   with the afterimage at hit time (login-and-channels.md Preview pane "Attack key").
+- **Guild contract wrapping:** the scroll wraps at the box's own 178 px, as the client's own rects give it, but
+  the clone's Arial 13 measures a few pixels wider than live's, so a line can break one word earlier: live's
+  invitation reads "you have been invited to / join the guild" where the clone reads "...to join / the guild".
+  Both fill the box's three lines; the string itself carries one break (SP 6155, read from the pool's bytes).
 - **Shortcut menu's Guild entry:** shown since v3.0.0 turned guilds on, in the data's own place. CW's key config
   names no guild function, so the entry carries no key of its own (`MenuActions.GUILD`, M).
 - **Character Info house name (v2.0.0):** every character of the account that owns a house shows its name in the

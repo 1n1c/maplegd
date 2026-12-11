@@ -9,7 +9,8 @@
 ## server's rule to enforce (guild.md 19).
 ## The live invitation scroll (2026-12-09 21:11, measured against the name box) pins the drawing: Arial 13 in
 ## #583327, left-aligned at the box's own left, 16 px a line, the first line's top at the box's top, and the
-## guild's name centered in its box in the same font, with no brackets. Assumed: the window closes on Esc.
+## guild's name centered in its box in the same font, with no brackets. The boxes are all 178 px wide and differ
+## only in height, which is why each kind names its own vector set. Assumed: the window closes on Esc.
 ## Its scene (res://ui/<client>/GuildContractWindow.tscn, made by [method build_extras]) holds a group per
 ## picture with its background, every title, the name box and edit, the text groups and the two buttons.
 class_name GuildContractWindow
@@ -57,10 +58,7 @@ const INTROS: Dictionary[int, String] = {
 	GuildPackets.CONTRACT_DISBAND: "Let it be known:\\nyou are about to dissolve the guild",
 	GuildPackets.CONTRACT_MASTER: "Let it be known:\\nyou are about to receive the title of Guild Master of",
 	GuildPackets.CONTRACT_TAG: "Let it be known:\\nthe name and emblem of",
-	# The live scroll breaks this one twice, which the string pool's own copy does not account for (it reads
-	# "Let it be known:\\nyou have been invited to join the guild"): at the box's 178 px the second break would
-	# fall after "the", and the terms line beside it proves the box is not narrower. Drawn as live draws it.
-	GuildPackets.CONTRACT_INVITE: "Let it be known:\\nyou have been invited to\\njoin the guild",
+	GuildPackets.CONTRACT_INVITE: "Let it be known:\\nyou have been invited to join the guild",
 	GuildPackets.CONTRACT_EXPAND: "You wish to expand the guild",
 }
 ## SP 6148 / 6150 / 6152 / 6154 / 6156 / 6158: the terms, with the fee (and the expansion's two sizes, and the
