@@ -50,7 +50,7 @@ const MAILBOXES: Array[int] = [237, 433]
 const HOUSE_FIELD_TYPE: int = 10
 
 ## The house the character is in ({} elsewhere): "owner", "home_name", "resident_name", "town", "access", "likes",
-## "is_owner", "limits", "pet".
+## "is_owner", "limits", "pet", "notice".
 var house: Dictionary = { }
 var pieces: Array = []
 var _layer: Node2D

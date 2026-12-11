@@ -31,6 +31,7 @@ const LABELS: Array[Array] = [
 	["RESIDENT", "vector:posLabelResident"],
 	["START DATE", "vector:posLabelStartDate"],
 	["ACCESS SETTING", "vector:posLabelAccessType"],
+	["NOTICE", "vector:posLabelNotice"],
 	["PET BEHAVIOR", "vector:posLabelPet"],
 	["FURNITURE & DECOR", "vector:posLabelFurniture"],
 	["STORAGE", "vector:posLabelStorage"],
@@ -48,6 +49,11 @@ const PET_NAMES: Array[String] = ["Default", "Roam Freely"]
 const COMBO_FONT_SIZE: int = 11
 const NAME_LIMIT: int = 20
 const NO_PASSWORD: String = "Password must be 4 characters using 0-9 or *."
+## SP 5968, shown when Confirm finds a notice live would not take; the window stays open. The clone leaves the
+## banned-word list the message also names to live, as it leaves the chat filter.
+const BAD_NOTICE: String = (
+	"Please check the notice again. It can be up to 60 characters and cannot contain banned words."
+)
 const BUTTON_NAMES: Array[String] = [
 	"editHomeName",
 	"editResident",
@@ -57,6 +63,14 @@ const BUTTON_NAMES: Array[String] = [
 	"confirm",
 	"cancel",
 ]
+## The notice box ("mledit:notice" with its own scroll bar), whose rows are drawn over a caret-only [TextEdit]
+## as the Guild Info window's description is, since a TextEdit's own rows clip the glyphs.
+const NOTICE_EDIT: NodePath = ^"NoticeEdit"
+const NOTICE_ROWS_NODE: NodePath = ^"NoticeRows"
+const NOTICE_SCROLL: NodePath = ^"NoticeScroll"
+const NOTICE_SIZE: int = 12
+const NOTICE_ROW: float = 13.0
+const SCROLL_WIDTH: float = 8.0
 const HOME_NAME: NodePath = ^"Content/HomeName"
 const RESIDENT_NAME: NodePath = ^"Content/ResidentName"
 const START_DATE: NodePath = ^"Content/StartDate"
@@ -160,6 +174,7 @@ func build_extras() -> void:
 	field.position = name_lt - name_edit.position
 	field.size = Vector2(layout.get_vector(ROOT + "edit:homeName/rb")) - name_lt
 	name_edit.add_child(field)
+	_add_notice(layout)
 	for entry: Array in [[RESIDENT, "combo:resident"], [ACCESS, "combo:accessType"], [PET, "combo:pet"]]:
 		add_child(_make_combo(layout, String(entry[0]), str(entry[1])))
 	(get_node(RESIDENT) as CanvasItem).visible = false
@@ -169,10 +184,60 @@ func build_extras() -> void:
 		add_child(button)
 
 
+## The notice box over the rect the data gives it, with the rows drawn above it and its scroll bar beside it.
+func _add_notice(layout: UiLayoutData) -> void:
+	var left_top := Vector2(layout.get_vector(ROOT + "mledit:notice/lt"))
+	var edit := TextEdit.new()
+	edit.name = String(NOTICE_EDIT)
+	UiTheme.apply(edit, UiTheme.CARET_ONLY_TEXT_EDIT)
+	edit.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	edit.scroll_fit_content_height = false
+	edit.position = left_top
+	edit.size = Vector2(layout.get_vector(ROOT + "mledit:notice/rb")) - left_top
+	add_child(edit)
+	var rows := Control.new()
+	rows.name = String(NOTICE_ROWS_NODE)
+	rows.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rows.position = left_top
+	add_child(rows)
+	var scroll := UiScrollBar.new()
+	scroll.name = String(NOTICE_SCROLL)
+	scroll.pieces = "VScr%d" % int(layout.get_value(ROOT + "scroll:notice/type", 4))
+	scroll.position = Vector2(layout.get_vector(ROOT + "scroll:notice/lt"))
+	scroll.size = Vector2(SCROLL_WIDTH, float(layout.get_value(ROOT + "scroll:notice/length", 38)))
+	add_child(scroll)
+
+
+## The notice as its wrapped rows, drawn over the edit; made again on every change.
+func _show_notice() -> void:
+	var edit: TextEdit = get_node(NOTICE_EDIT)
+	var holder: Control = get_node(NOTICE_ROWS_NODE)
+	UiNodeCanvas.clear(holder)
+	var font: Font = Assets.ui_font(NOTICE_SIZE)
+	var layout: UiLayoutData = Assets.ui_layout(UI_NAME)
+	if font == null:
+		return
+	var row: int = 0
+	var most: int = int(layout.get_value(ROOT + "mledit:notice/maxRow", 3)) if layout != null else 3
+	for line: int in edit.get_line_count():
+		for part: String in edit.get_line_wrapped_text(line):
+			if row >= most:
+				return
+			var baseline := Vector2(0, NOTICE_ROW * row + font.get_ascent(NOTICE_SIZE))
+			UiNodeCanvas.text(holder, font, baseline, part, NOTICE_SIZE, Color.BLACK)
+			row += 1
+
+
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	if not has_node(NAME_EDIT):
 		return
+	if has_node(NOTICE_EDIT):
+		var notice: TextEdit = get_node(NOTICE_EDIT)
+		TextFilter.guard(notice)
+		notice.text = str(data.get("notice", ""))
+		notice.text_changed.connect(_show_notice)
+		_show_notice()
 	_name_edit = get_node(NAME_EDIT)
 	TextFilter.guard(_name_edit)
 	_name_edit.text = str(data.get("home_name", ""))
@@ -292,6 +357,14 @@ func _confirm() -> void:
 		get_parent().add_child(notice)
 		return
 	var fields: Dictionary = { "access": access, "pet": _pet.selected }
+	if has_node(NOTICE_EDIT):
+		# Live checks the notice on Confirm and keeps the window open when it fails, rather than cutting it to
+		# fit; the box's own maxlen says 60 as well, but the refusal is what the client acts on.
+		var notice: String = (get_node(NOTICE_EDIT) as TextEdit).text
+		if not Housing.notice_is_valid(notice):
+			get_parent().add_child(NoticeDialog.show_text(BAD_NOTICE))
+			return
+		fields["notice"] = notice
 	# The name goes only when edited: the box holds 20 bytes, and the default (the house map's name) can be longer.
 	if _name_edit.visible:
 		fields["home_name"] = _name_edit.text.strip_edges()

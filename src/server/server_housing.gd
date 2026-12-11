@@ -280,7 +280,8 @@ func on_enter(session: ClientSession) -> void:
 
 
 ## The house info a character in [param house] gets ([param is_owner]: whether it is the owner's): the names, town,
-## access, likes, badge, limits and the pets' behavior (Roam Freely lets the pets in it wander).
+## access, likes, badge, limits, the pets' behavior (Roam Freely lets the pets in it wander) and the notice the
+## mailbox shows.
 func get_info(house: Dictionary, is_owner: bool) -> Dictionary:
 	return {
 		"owner": house["owner"],
@@ -293,6 +294,7 @@ func get_info(house: Dictionary, is_owner: bool) -> Dictionary:
 		"is_owner": is_owner,
 		"limits": Housing.get_limits(house),
 		"pet": int(house.get("pet", Housing.PET_DEFAULT)),
+		"notice": str(house.get("notice", "")),
 	}
 
 
@@ -388,6 +390,7 @@ func show_management(session: ClientSession) -> void:
 				"access": house["access"],
 				"has_password": not str(house["password"]).is_empty(),
 				"pet": house["pet"],
+				"notice": str(house.get("notice", "")),
 				"counts": counts,
 				"limits": Housing.get_limits(house),
 				"characters": characters,
@@ -455,6 +458,11 @@ func _save_management(session: ClientSession, message: Dictionary) -> void:
 	house["resident_id"] = resident_id
 	house["resident_name"] = resident_name
 	house["pet"] = clampi(int(message.get("pet", house["pet"])), Housing.PET_DEFAULT, Housing.PET_ROAM)
+	# Live refuses a bad notice in the client, before the packet exists, so there is no code to answer one with
+	# here: a notice that could not have come from the window leaves the saved one alone.
+	var notice: String = str(message.get("notice", house.get("notice", "")))
+	if Housing.notice_is_valid(notice):
+		house["notice"] = notice
 	save(int(house["owner"]))
 	_result(session, Housing.RESULT_OK)
 	if changed:

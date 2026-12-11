@@ -11,6 +11,7 @@ const UiFixtures: GDScript = preload("res://test/ui/ui_fixtures.gd")
 ## How the plain (unfiltered) edits are made.
 const PLAIN: String = " (RoomChatLog.make_plain_input)"
 const Checks: GDScript = preload("res://test/ui/input_b_checks.gd")
+const Typing := preload("res://test/ui/typing_helpers.gd")
 const SCENES: Array[String] = [
 	"res://ui/cw/HomeManagementWindow.tscn",
 	"res://ui/cw/VisitNeighborsWindow.tscn",
@@ -38,6 +39,45 @@ func test_housing_scenes_have_only_the_tested_line_edits() -> void:
 		for edit: Node in scene.find_children("*", "LineEdit", true, false):
 			found.append(str(scene.get_path_to(edit)))
 		assert_eq(found, [TESTED_EDITS[index]] as Array[String], "%s's LineEdits" % SCENES[index])
+
+
+## The house notice is the one TextEdit among these scenes, and takes the same characters as every other input.
+func test_home_management_notice_accepts_only_ascii() -> void:
+	var where: String = "HomeManagementWindow notice (NoticeEdit, ui/home_management_window.gd:_add_notice)"
+	var window: HomeManagementWindow = HomeManagementWindow.create(
+		{ "characters": [{ "id": 1, "name": "Tester" }], "resident_id": 1, "access": Housing.ACCESS_OPEN }
+	)
+	await UiFixtures.show(self, window)
+	var notice: TextEdit = window.get_node(HomeManagementWindow.NOTICE_EDIT)
+	var read := func() -> String:
+		return notice.text
+	var typed: String = await Typing.type_mixed_into(self, notice, read, Typing.MIXED_TEXT)
+	assert_eq(typed, Typing.MIXED_ASCII, where + ": typing keeps printable ASCII only")
+	notice.clear()
+	notice.insert_text_at_caret(Typing.MIXED_TEXT)
+	await wait_process_frames(2)
+	assert_eq(notice.text, Typing.MIXED_ASCII, where + ": pasting keeps printable ASCII only")
+	# Confirm refuses a notice live would refuse, and keeps the window open instead of saving a cut one.
+	notice.clear()
+	notice.insert_text_at_caret("x".repeat(Housing.NOTICE_MAX + 1))
+	await wait_process_frames(1)
+	var sent: Array[Dictionary] = []
+	window.save_requested.connect(
+		func(fields: Dictionary) -> void:
+			sent.append(fields),
+	)
+	(window.get_node(^"confirm") as TextureButton).pressed.emit()
+	await wait_process_frames(1)
+	assert_eq(sent, [] as Array[Dictionary], where + ": too long, so nothing is saved")
+	notice.text = "Tea at eight."
+	(window.get_node(^"confirm") as TextureButton).pressed.emit()
+	await wait_process_frames(1)
+	assert_eq(sent.size(), 1, where + ": a notice it takes is saved")
+	assert_eq(str(sent[0]["notice"]), "Tea at eight.")
+	var others: Array[String] = []
+	for edit: Node in window.find_children("*", "TextEdit", true, false):
+		others.append(str(window.get_path_to(edit)))
+	assert_eq(others, [String(HomeManagementWindow.NOTICE_EDIT)] as Array[String], "the window's TextEdits")
 
 
 ## The name edit opens with the edit button by the home name.

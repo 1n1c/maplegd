@@ -181,6 +181,29 @@ func test_home_management_saves_the_settings() -> void:
 	assert_eq(str(Social.event(replies, EVENT, Housing.EVENT_HOUSE_INFO)["house"]["home_name"]), "Cozy")
 
 
+## The notice the owner types in Home Management rides with the house info, so everyone who walks past the
+## mailbox reads it (housing.md 7a). It is cut to what the box can hold rather than refused, since that path has
+## no error code of its own.
+func test_the_notice_is_saved_with_the_house_and_told_to_everyone() -> void:
+	buy_house()
+	go_in(owner_session, owner_key())
+	var replies: Array[Dictionary] = request(owner_session, Housing.MANAGE_SAVE, { "notice": "Tea at eight." })
+	assert_eq(result_code(replies), Housing.RESULT_OK)
+	assert_eq(str(housing().get_house(owner_key())["notice"]), "Tea at eight.")
+	assert_eq(str(Social.event(replies, EVENT, Housing.EVENT_HOUSE_INFO)["house"]["notice"]), "Tea at eight.")
+	var seen: Array[Dictionary] = go_in(guest, owner_key())
+	var told: Dictionary = Social.event(seen, EVENT, Housing.EVENT_HOUSE_INFO)["house"]
+	assert_eq(str(told["notice"]), "Tea at eight.", "a visitor is told it too")
+	# Live's own check is in the client, on Confirm, so a notice that could not have come from the window leaves
+	# the saved one where it was rather than being cut down to fit.
+	for refused: String in ["x".repeat(Housing.NOTICE_MAX + 1), "Tea\nat eight."]:
+		request(owner_session, Housing.MANAGE_SAVE, { "notice": refused })
+		assert_eq(str(housing().get_house(owner_key())["notice"]), "Tea at eight.", "kept, not cut")
+	# A save that says nothing about the notice keeps it: the window sends every field, but a script need not.
+	request(owner_session, Housing.MANAGE_SAVE, { "home_name": "Cozy" })
+	assert_eq(str(housing().get_house(owner_key())["notice"]), "Tea at eight.", "kept")
+
+
 ## The Character Info reply names the house in its town's citizenship record (characters.md "Citizenship" 6,
 ## v2.0.0), and the owner's client hears its home's town and name on a purchase and a rename.
 func test_character_info_carries_the_home_name() -> void:

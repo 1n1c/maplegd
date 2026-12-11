@@ -9,48 +9,64 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1"]
 atlas = ExtResource("2_5jryr")
-region = Rect2(728, 1, 6, 36)
+region = Rect2(511, 479, 6, 36)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2"]
 atlas = ExtResource("2_5jryr")
-region = Rect2(744, 1, 2, 36)
+region = Rect2(763, 1, 2, 36)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3"]
 atlas = ExtResource("2_5jryr")
-region = Rect2(713, 1, 13, 41)
+region = Rect2(748, 1, 13, 41)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4"]
 atlas = ExtResource("2_5jryr")
-region = Rect2(736, 1, 6, 36)
+region = Rect2(519, 479, 6, 36)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5"]
 atlas = ExtResource("2_5jryr")
-region = Rect2(578, 942, 11, 9)
+region = Rect2(672, 1, 6, 77)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6"]
 atlas = ExtResource("2_5jryr")
-region = Rect2(701, 806, 20, 15)
+region = Rect2(688, 1, 2, 77)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7"]
 atlas = ExtResource("2_5jryr")
-region = Rect2(723, 806, 20, 15)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_9"]
-atlas = ExtResource("2_5jryr")
-region = Rect2(715, 882, 20, 15)
+region = Rect2(657, 1, 13, 82)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8"]
 atlas = ExtResource("2_5jryr")
+region = Rect2(680, 1, 6, 77)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_9"]
+atlas = ExtResource("2_5jryr")
+region = Rect2(458, 942, 11, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10"]
+atlas = ExtResource("2_5jryr")
 region = Rect2(722, 838, 20, 15)
 
-[node name="PostBoxBalloon" type="Control" unique_id=558339927]
+[sub_resource type="AtlasTexture" id="AtlasTexture_11"]
+atlas = ExtResource("2_5jryr")
+region = Rect2(744, 838, 20, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13"]
+atlas = ExtResource("2_5jryr")
+region = Rect2(373, 924, 20, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12"]
+atlas = ExtResource("2_5jryr")
+region = Rect2(738, 861, 20, 15)
+
+[node name="PostBoxBalloon" type="Control" unique_id=888415084]
 z_index = 20
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("1_q5wql")
 
-[node name="W" type="TextureRect" parent="." unique_id=1592100537]
+[node name="W" type="TextureRect" parent="." unique_id=57743542]
 layout_mode = 0
 offset_top = -41.0
 offset_right = 6.0
@@ -59,7 +75,7 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_1")
 expand_mode = 1
 
-[node name="LeftFill" type="Control" parent="." unique_id=2100178537]
+[node name="LeftFill" type="Control" parent="." unique_id=937731984]
 anchors_preset = 0
 offset_top = -41.0
 offset_right = 2.0
@@ -68,7 +84,7 @@ mouse_filter = 2
 script = ExtResource("3_nlw0j")
 texture = SubResource("AtlasTexture_2")
 
-[node name="Tail" type="TextureRect" parent="." unique_id=2047500647]
+[node name="Tail" type="TextureRect" parent="." unique_id=1590876382]
 layout_mode = 0
 offset_top = -41.0
 offset_right = 13.0
@@ -76,7 +92,7 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_3")
 expand_mode = 1
 
-[node name="RightFill" type="Control" parent="." unique_id=2006538700]
+[node name="RightFill" type="Control" parent="." unique_id=852570747]
 anchors_preset = 0
 offset_top = -41.0
 offset_right = 2.0
@@ -85,7 +101,7 @@ mouse_filter = 2
 script = ExtResource("3_nlw0j")
 texture = SubResource("AtlasTexture_2")
 
-[node name="E" type="TextureRect" parent="." unique_id=38740214]
+[node name="E" type="TextureRect" parent="." unique_id=509508598]
 layout_mode = 0
 offset_top = -41.0
 offset_right = 6.0
@@ -94,11 +110,55 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_4")
 expand_mode = 1
 
-[node name="Badge" type="TextureRect" parent="." unique_id=1055145033]
+[node name="W2" type="TextureRect" parent="." unique_id=1549278480]
+layout_mode = 0
+offset_top = -82.0
+offset_right = 6.0
+offset_bottom = -5.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_5")
+expand_mode = 1
+
+[node name="LeftFill2" type="Control" parent="." unique_id=368219848]
+anchors_preset = 0
+offset_top = -82.0
+offset_right = 2.0
+offset_bottom = -5.0
+mouse_filter = 2
+script = ExtResource("3_nlw0j")
+texture = SubResource("AtlasTexture_6")
+
+[node name="Tail2" type="TextureRect" parent="." unique_id=2146102640]
+layout_mode = 0
+offset_top = -82.0
+offset_right = 13.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_7")
+expand_mode = 1
+
+[node name="RightFill2" type="Control" parent="." unique_id=1162710758]
+anchors_preset = 0
+offset_top = -82.0
+offset_right = 2.0
+offset_bottom = -5.0
+mouse_filter = 2
+script = ExtResource("3_nlw0j")
+texture = SubResource("AtlasTexture_6")
+
+[node name="E2" type="TextureRect" parent="." unique_id=1420192463]
+layout_mode = 0
+offset_top = -82.0
+offset_right = 6.0
+offset_bottom = -5.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_8")
+expand_mode = 1
+
+[node name="Badge" type="TextureRect" parent="." unique_id=891218134]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="HomeName" type="Control" parent="." unique_id=745352540]
+[node name="HomeName" type="Control" parent="." unique_id=778243608]
 anchors_preset = 0
 offset_top = -36.0
 offset_bottom = -36.0
@@ -106,7 +166,7 @@ mouse_filter = 2
 script = ExtResource("4_02tq1")
 font = ExtResource("5_kf3x8")
 
-[node name="Resident" type="Control" parent="." unique_id=1166650098]
+[node name="Resident" type="Control" parent="." unique_id=849108612]
 anchors_preset = 0
 offset_top = -20.0
 offset_bottom = -20.0
@@ -116,16 +176,16 @@ font = ExtResource("6_ch82s")
 font_size = 11
 color = Color(0.2509804, 0.6745098, 0.95686275, 1)
 
-[node name="Heart" type="TextureRect" parent="." unique_id=1847582693]
+[node name="Heart" type="TextureRect" parent="." unique_id=725509431]
 layout_mode = 0
 offset_top = -19.0
 offset_right = 11.0
 offset_bottom = -10.0
 mouse_filter = 2
-texture = SubResource("AtlasTexture_5")
+texture = SubResource("AtlasTexture_9")
 expand_mode = 1
 
-[node name="Likes" type="Control" parent="." unique_id=2104277822]
+[node name="Likes" type="Control" parent="." unique_id=36598021]
 anchors_preset = 0
 offset_top = -20.0
 offset_bottom = -20.0
@@ -134,14 +194,18 @@ script = ExtResource("4_02tq1")
 font = ExtResource("6_ch82s")
 font_size = 11
 
-[node name="Like" type="TextureButton" parent="." unique_id=605112941]
+[node name="Like" type="TextureButton" parent="." unique_id=289503994]
 layout_mode = 0
 offset_top = -36.0
 offset_right = 20.0
 offset_bottom = -21.0
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_6")
-texture_pressed = SubResource("AtlasTexture_7")
-texture_hover = SubResource("AtlasTexture_9")
-texture_disabled = SubResource("AtlasTexture_8")
+texture_normal = SubResource("AtlasTexture_10")
+texture_pressed = SubResource("AtlasTexture_11")
+texture_hover = SubResource("AtlasTexture_13")
+texture_disabled = SubResource("AtlasTexture_12")
 metadata/id = 0
+
+[node name="Notice" type="Control" parent="." unique_id=1949772533]
+anchors_preset = 0
+mouse_filter = 2
