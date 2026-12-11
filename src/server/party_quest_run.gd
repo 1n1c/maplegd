@@ -79,6 +79,11 @@ func on_reactor_fed(_field: ServerField, _reactor: Dictionary) -> void:
 	pass
 
 
+## Mob [param mob] of [param field] was killed by [param session]'s character.
+func on_mob_killed(_field: ServerField, _mob: ServerMob, _session: ClientSession) -> void:
+	pass
+
+
 ## Friendly mob [param mob] of [param field] took a mob's hit (mobs.md 16g).
 func on_friendly_mob_damaged(_field: ServerField, _mob: ServerMob) -> void:
 	pass

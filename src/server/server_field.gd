@@ -1120,6 +1120,7 @@ func kill(mob: ServerMob, killer: ClientSession, delay_ms: int) -> void:
 	_give_exp(mob)
 	# The killer's quests count the kill (assumed: CW's rule for who gets the credit isn't specified).
 	ServerQuests.count_kill(killer, mob.data.id)
+	_server.party_quests.on_mob_killed(self, mob, killer)
 	drop_loot(mob, killer.character, delay_ms)
 
 

@@ -133,3 +133,27 @@ func test_run_ends_when_time_is_up() -> void:
 	for member: ClientSession in members:
 		assert_eq(member.pending_map_id, KerningPartyQuest.EXIT_MAP)
 	assert_null(harness.server.party_quests.get_run_of_map(KerningPartyQuest.STAGE_MAPS[0]))
+
+
+## A puzzle stage's spots are the map's own areas, which a map with a scene has to be given from its converted
+## data: nothing in a scene draws them, so a scene-built map used to arrive with none and no combination could
+## ever be right.
+func test_a_puzzle_stage_reads_its_spots() -> void:
+	var members: Array[ClientSession] = _party(4)
+	var run: KerningPartyQuest = _start(members)
+	var stage: int = 2
+	var field: ServerField = harness.server.get_field(run.get_map(stage))
+	assert_false(field.data.areas.is_empty(), "the stage knows where its spots are")
+	for member: ClientSession in members:
+		harness.server.set_field(member, run.get_map(stage))
+		harness.tick()
+		Helpers.follow(harness, member, Harness.take(member))
+	assert_eq(run.check_spots(stage), KerningPartyQuest.SpotResult.TOO_FEW, "nobody is on a spot yet")
+	var answer: Array = run.answers[stage]
+	for index: int in answer.size():
+		var spot: Rect2i = field.data.areas[int(answer[index])]
+		members[index].character.x = spot.position.x + spot.size.x / 2
+		members[index].character.y = spot.position.y + spot.size.y / 2
+	assert_eq(run.check_spots(stage), KerningPartyQuest.SpotResult.RIGHT, "three members on the right spots")
+	members[0].character.x = field.data.areas[int(answer[0])].position.x - 500
+	assert_eq(run.check_spots(stage), KerningPartyQuest.SpotResult.TOO_FEW, "one steps off and it is short again")

@@ -1,0 +1,245 @@
+## The Road Home's run on the server (party_quests.gd, road_home_party_quest.gd): what the Moss Firefly asks of a
+## party before it starts, the three hollows of stage 1 and the shortcut that follows them, the four doors of
+## stage 2, the Tricolor Halls' stumps, the Dimlit Path's dust, Darkwood's death, Zelya's Magic Box and the clock.
+extends "res://test/fixtures/cw_test.gd"
+
+const Helpers = preload("res://test/integration/field/field_helpers.gd")
+const Harness = preload("res://test/fixtures/server_harness.gd")
+## The Faded Threshold, where the Moss Firefly stands.
+const THRESHOLD: int = 10006003
+const FIREFLY: int = 800101
+
+var harness: Harness
+
+
+func before_each() -> void:
+	seed(41)
+	harness = Harness.new()
+
+
+## [param count] characters of [param level] in The Faded Threshold, the first leading a party of all of them,
+## every one past "Light for the Road" unless [param with_quest] says otherwise.
+func _party(
+	count: int, level: int = RoadHomePartyQuest.MIN_LEVEL, with_quest: bool = true
+) -> Array[ClientSession]:
+	var members: Array[ClientSession] = []
+	for index: int in count:
+		var character_name: String = "Member%d" % index
+		var stats: CharacterStats = Helpers.make_stats(character_name, level)
+		var member: ClientSession = harness.join(character_name, THRESHOLD, stats)
+		if with_quest:
+			member.character.quests.apply(RoadHomePartyQuest.ENTRY_QUEST, QuestRecords.State.COMPLETED, 0)
+		members.append(member)
+	harness.send(members[0], PartyPackets.party_request(PartyPackets.CREATE))
+	harness.tick()
+	for index: int in range(1, count):
+		harness.send(members[0], PartyPackets.party_request(PartyPackets.INVITE_PLAYER, { "name": "Member%d" % index }))
+		harness.tick()
+		harness.send(members[index], PartyPackets.party_reply(members[0].character.id, PartyPackets.INVITE_ACCEPTED))
+		harness.tick()
+	for member: ClientSession in members:
+		Harness.take(member)
+	return members
+
+
+## Starts the run through the Moss Firefly and moves everyone into stage 1.
+func _start(members: Array[ClientSession]) -> RoadHomePartyQuest:
+	assert_true(ServerNpcs.talk_anywhere(harness.server, members[0], FIREFLY), "the firefly answered")
+	var run: RoadHomePartyQuest = null
+	for member: ClientSession in members:
+		Helpers.follow(harness, member, Harness.take(member))
+		run = harness.server.party_quests.get_road_home_run(member.field.map_id)
+	return run
+
+
+## Moves [param session]'s character to [param map_id], following the transfer as its client would.
+func _goto(session: ClientSession, map_id: int) -> void:
+	harness.server.set_field(session, map_id)
+	harness.tick()
+	Helpers.follow(harness, session, Harness.take(session))
+
+
+## Walks [param session]'s character to the script portal [param portal_name] of its map, uses it and follows
+## wherever it leads. The server refuses a portal the character is not standing near.
+func _use(session: ClientSession, portal_name: String) -> void:
+	for portal: PortalData in session.field.data.portals:
+		if portal.portal_name == portal_name:
+			session.character.x = portal.x
+			session.character.y = portal.y
+	harness.send(session, TransferPackets.script_portal(portal_name, session.character.x, session.character.y))
+	harness.tick()
+	Helpers.follow(harness, session, Harness.take(session))
+
+
+func test_the_firefly_asks_for_a_party_of_three_past_light_for_the_road() -> void:
+	var alone: Array[ClientSession] = _party(1)
+	assert_eq(
+		harness.server.party_quests.start_road_home(alone[0]),
+		PartyQuests.StartResult.MEMBER_COUNT,
+		"a party of one is too few",
+	)
+	harness = Harness.new()
+	var low: Array[ClientSession] = _party(3, RoadHomePartyQuest.MIN_LEVEL - 1)
+	assert_eq(harness.server.party_quests.start_road_home(low[0]), PartyQuests.StartResult.LEVEL, "level 40 is short")
+	harness = Harness.new()
+	var unqualified: Array[ClientSession] = _party(3, RoadHomePartyQuest.MIN_LEVEL, false)
+	assert_eq(
+		harness.server.party_quests.start_road_home(unqualified[0]),
+		PartyQuests.StartResult.QUEST,
+		"Light for the Road comes first",
+	)
+	harness = Harness.new()
+	var members: Array[ClientSession] = _party(3)
+	assert_eq(
+		harness.server.party_quests.start_road_home(members[1]),
+		PartyQuests.StartResult.NOT_LEADER,
+		"the leader asks",
+	)
+	assert_eq(harness.server.party_quests.start_road_home(members[0]), PartyQuests.StartResult.STARTED)
+
+
+## Four may go as well as three, and everyone lands in the run's own copy of Down and Down.
+func test_a_party_of_four_enters_stage_one_together() -> void:
+	var members: Array[ClientSession] = _party(4)
+	var run: RoadHomePartyQuest = _start(members)
+	assert_not_null(run, "the run started")
+	for member: ClientSession in members:
+		assert_eq(member.field.map_id, run.get_map(1), "%s is in stage 1" % member.character.stats.character_name)
+	assert_eq(run.members.size(), 4)
+
+
+## Stage 1: a hollow that isn't the run's comes out in its own dead end, whose portal leads back to the start; the
+## run's own hollow comes out beside Zelya and clears the stage, and then the shortcut carries the rest down.
+func test_only_one_hollow_comes_out_beside_zelya() -> void:
+	var members: Array[ClientSession] = _party(3)
+	var run: RoadHomePartyQuest = _start(members)
+	var wrong: int = (run.hollow + 1) % RoadHomePartyQuest.HOLLOWS
+	_use(members[0], RoadHomePartyQuest.HOLLOW_PORTAL % wrong)
+	assert_eq(members[0].field.map_id, run.get_side_map(RoadHomePartyQuest.BURROW_MAP), "into the maze")
+	_use(members[0], RoadHomePartyQuest.BURROW_EXIT_PORTAL % wrong)
+	assert_eq(members[0].field.map_id, run.get_map(1), "and back out")
+	assert_false(run.cleared.get(1, false), "the wrong maze clears nothing")
+	_use(members[0], RoadHomePartyQuest.HOLLOW_PORTAL % run.hollow)
+	_use(members[0], RoadHomePartyQuest.BURROW_EXIT_PORTAL % run.hollow)
+	assert_true(run.cleared.get(1, false), "the right maze clears stage 1")
+	_use(members[1], "shortcut00")
+	assert_eq(members[1].field.map_id, run.get_map(1), "the shortcut keeps you in the map")
+	_use(members[0], "next00")
+	assert_eq(members[0].field.map_id, run.get_map(2), "the way out leads to the Crossroads")
+
+
+## Stage 2: only the run's own door leads on, and once it is open the others follow it.
+func test_one_of_the_four_doors_leads_on() -> void:
+	var members: Array[ClientSession] = _party(3)
+	var run: RoadHomePartyQuest = _start(members)
+	run.clear(1)
+	_use(members[0], "next00")
+	_use(members[1], "shortcut00")
+	_use(members[1], "next00")
+	var wrong: int = (run.door + 1) % RoadHomePartyQuest.DOORS
+	_use(members[0], RoadHomePartyQuest.DOOR_PORTALS[wrong])
+	assert_eq(members[0].field.map_id, run.get_map(2), "a wrong door goes nowhere")
+	assert_false(run.cleared.get(2, false))
+	_use(members[0], RoadHomePartyQuest.DOOR_PORTALS[run.door])
+	assert_eq(members[0].field.map_id, run.get_map(3), "the right door leads to the Tricolor Halls")
+	assert_true(run.cleared.get(2, false))
+	_use(members[1], RoadHomePartyQuest.DOOR_PORTALS[wrong])
+	assert_eq(members[1].field.map_id, run.get_map(3), "and now the others follow through any of them")
+
+
+## Stage 3: the door opens only while a member stands on each set's right stump.
+func test_the_tricolor_halls_need_the_right_three_stumps() -> void:
+	var members: Array[ClientSession] = _party(3)
+	var run: RoadHomePartyQuest = _start(members)
+	run.clear(1)
+	run.clear(2)
+	for member: ClientSession in members:
+		_goto(member, run.get_map(3))
+	var sets: Array = RoadHomePartyQuest.get_stump_sets(harness.server.get_field(run.get_map(3)).data)
+	assert_eq(sets.size(), RoadHomePartyQuest.STUMP_SETS, "nine stumps in three sets")
+	assert_false(run.check_stumps(), "nobody is standing on one yet")
+	for set_index: int in RoadHomePartyQuest.STUMP_SETS:
+		var wrong: int = (run.stumps[set_index] + 1) % RoadHomePartyQuest.STUMP_COLORS
+		_stand(members[set_index], (sets[set_index] as Array)[wrong])
+	assert_false(run.check_stumps(), "the wrong colors answer nothing")
+	for set_index: int in RoadHomePartyQuest.STUMP_SETS:
+		_stand(members[set_index], (sets[set_index] as Array)[run.stumps[set_index]])
+	assert_true(run.check_stumps(), "one member on each right stump")
+	harness.tick()
+	assert_true(run.cleared.get(3, false), "which opens the door where they stand")
+	_use(members[0], "next00")
+	assert_eq(members[0].field.map_id, run.get_map(4), "and opens the way to the Dimlit Path")
+
+
+## Stage 4: the way out waits for the party's 50 Glowing Dust, and takes it.
+func test_the_dimlit_path_wants_fifty_glowing_dust() -> void:
+	var members: Array[ClientSession] = _party(3)
+	var run: RoadHomePartyQuest = _start(members)
+	for stage: int in [1, 2, 3]:
+		run.clear(stage)
+	for member: ClientSession in members:
+		_goto(member, run.get_map(4))
+	assert_eq(run.count_dust(), 0)
+	GameServer.give_item(members[0], RoadHomePartyQuest.DUST, 20)
+	GameServer.give_item(members[1], RoadHomePartyQuest.DUST, 20)
+	assert_eq(run.count_dust(), 40, "the party's dust counts together")
+	_use(members[0], "next00")
+	assert_eq(members[0].field.map_id, run.get_map(4), "40 is not enough")
+	GameServer.give_item(members[2], RoadHomePartyQuest.DUST, RoadHomePartyQuest.DUST_NEEDED - 40)
+	_use(members[0], "next00")
+	assert_true(run.cleared.get(4, false), "50 clears the stage")
+	assert_eq(run.count_dust(), 0, "and the stage takes the dust")
+	assert_eq(members[0].field.map_id, run.get_map(5), "on to The Abandoned House")
+
+
+## Stage 5: Darkwood's death clears the stage, and Zelya's Home hands over one Magic Box each.
+func test_darkwood_clears_the_last_stage_and_zelya_gives_her_box() -> void:
+	var members: Array[ClientSession] = _party(3)
+	var run: RoadHomePartyQuest = _start(members)
+	for stage: int in [1, 2, 3, 4]:
+		run.clear(stage)
+	_goto(members[0], run.get_map(5))
+	for _step: int in 5:
+		harness.tick()
+	var field: ServerField = harness.server.get_field(run.get_map(5))
+	var darkwood: ServerMob = null
+	for mob: ServerMob in field.mobs.values():
+		if mob.data.id == RoadHomePartyQuest.DARKWOOD:
+			darkwood = mob
+	assert_not_null(darkwood, "Darkwood is on the map")
+	field.kill(darkwood, members[0], 0)
+	assert_true(run.cleared.get(5, false), "its death clears the stage")
+	_use(members[0], "next00")
+	assert_eq(members[0].field.map_id, run.get_side_map(RoadHomePartyQuest.HOUSE_MAP), "into Zelya's Home")
+	assert_eq(_count(members[0], RoadHomePartyQuest.MAGIC_BOX), 1, "with her Magic Box")
+	_goto(members[0], run.get_map(5))
+	_use(members[0], "next00")
+	assert_eq(_count(members[0], RoadHomePartyQuest.MAGIC_BOX), 1, "walking back in gives no second box")
+	_use(members[0], "bonus00")
+	assert_eq(members[0].field.map_id, run.get_side_map(RoadHomePartyQuest.BONUS_MAP), "and on to the bonus map")
+
+
+## The run's clock sends everyone to Road's End when it is up.
+func test_the_clock_sends_everyone_to_roads_end() -> void:
+	var members: Array[ClientSession] = _party(3)
+	var run: RoadHomePartyQuest = _start(members)
+	run.end_ms = harness.server.now_ms
+	harness.tick()
+	assert_true(run.ended, "the run is over")
+	for member: ClientSession in members:
+		Helpers.follow(harness, member, Harness.take(member))
+		assert_eq(member.field.map_id, run.get_side_map(RoadHomePartyQuest.EXIT_MAP))
+
+
+## Puts [param session]'s character in the middle of [param stump].
+func _stand(session: ClientSession, stump: Rect2i) -> void:
+	session.character.x = stump.position.x + stump.size.x / 2
+	session.character.y = stump.position.y + stump.size.y / 2
+
+
+func _count(session: ClientSession, item_id: int) -> int:
+	var count: int = 0
+	for entry: Array in session.character.inventory.tabs.get(ItemData.get_tab(item_id), { }).values():
+		if int(entry[0]) == item_id:
+			count += int(entry[1])
+	return count

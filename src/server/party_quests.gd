@@ -12,6 +12,7 @@ enum StartResult {
 	NOT_LEADER,
 	MEMBER_COUNT,
 	LEVEL,
+	QUEST,
 	FULL,
 }
 
@@ -27,7 +28,9 @@ func _init(server: GameServer) -> void:
 ## here, all level 21+ (on any channel). Everyone's coupons and passes are taken and they enter Stage 1.
 func start_kpq(session: ClientSession) -> StartResult:
 	var here: Array[ClientSession] = []
-	var result: StartResult = _check_party(session, KerningPartyQuest.MEMBERS, KerningPartyQuest.MIN_LEVEL, here)
+	var result: StartResult = _check_party(
+		session, KerningPartyQuest.MEMBERS, KerningPartyQuest.MEMBERS, KerningPartyQuest.MIN_LEVEL, here
+	)
 	if result != StartResult.STARTED:
 		return result
 	var instance: int = _find_free_instance(KerningPartyQuest.STAGE_MAPS)
@@ -43,6 +46,33 @@ func start_kpq(session: ClientSession) -> StartResult:
 	return StartResult.STARTED
 
 
+## Starts a Road Home run for [param session]'s party (Nexon's December 2026 notes): the leader, with 3 or 4
+## members, every one of them level 41 or higher and past "Light for the Road". Everyone enters stage 1.
+func start_road_home(session: ClientSession) -> StartResult:
+	var here: Array[ClientSession] = []
+	var result: StartResult = _check_party(
+		session,
+		RoadHomePartyQuest.MEMBERS_MIN,
+		RoadHomePartyQuest.MEMBERS_MAX,
+		RoadHomePartyQuest.MIN_LEVEL,
+		here,
+	)
+	if result != StartResult.STARTED:
+		return result
+	for member: ClientSession in here:
+		if member.character.quests.get_state(RoadHomePartyQuest.ENTRY_QUEST) != QuestRecords.State.COMPLETED:
+			return StartResult.QUEST
+	var instance: int = _find_free_instance(RoadHomePartyQuest.STAGE_MAPS)
+	if instance < 0:
+		return StartResult.FULL
+	var party: ServerParty = _server.world.parties.get_party(session.character.id)
+	var run := RoadHomePartyQuest.new(_server, party, instance)
+	_runs.append(run)
+	for member: ClientSession in here:
+		_server.set_field(member, run.get_map(1))
+	return StartResult.STARTED
+
+
 ## The run one of whose map copies is [param map_id], or null.
 func find_run(map_id: int) -> PartyQuestRun:
 	for run: PartyQuestRun in _runs:
@@ -54,6 +84,11 @@ func find_run(map_id: int) -> PartyQuestRun:
 ## The Kerning run whose stage map is [param map_id], or null.
 func get_run_of_map(map_id: int) -> KerningPartyQuest:
 	return find_run(map_id) as KerningPartyQuest
+
+
+## The Road Home run one of whose maps is [param map_id], or null.
+func get_road_home_run(map_id: int) -> RoadHomePartyQuest:
+	return find_run(map_id) as RoadHomePartyQuest
 
 
 func on_field_entered(session: ClientSession) -> void:
@@ -74,6 +109,13 @@ func on_reactor_fed(field: ServerField, reactor: Dictionary) -> void:
 	var run: PartyQuestRun = find_run(field.map_id)
 	if run != null:
 		run.on_reactor_fed(field, reactor)
+
+
+## A mob of [param field] was killed: the map's run hears of it.
+func on_mob_killed(field: ServerField, mob: ServerMob, session: ClientSession) -> void:
+	var run: PartyQuestRun = find_run(field.map_id)
+	if run != null:
+		run.on_mob_killed(field, mob, session)
 
 
 ## A friendly mob of [param field] took a mob's hit: the map's run hears of it.
@@ -110,9 +152,12 @@ static func take_all(session: ClientSession, item_id: int) -> void:
 		session.send_to_client(InventoryPackets.inventory_operation(ItemData.get_tab(item_id), changed))
 
 
-## Whether [param session]'s party may start a run: it is the party's leader, the party has exactly [param size]
-## members, all of them on this map, all of level [param min_level] or higher. [param here] gets the members' sessions.
-func _check_party(session: ClientSession, size: int, min_level: int, here: Array[ClientSession]) -> StartResult:
+## Whether [param session]'s party may start a run: it is the party's leader, the party has [param min_size] to
+## [param max_size] members, all of them on this map, all of level [param min_level] or higher. [param here] gets
+## the members' sessions.
+func _check_party(
+	session: ClientSession, min_size: int, max_size: int, min_level: int, here: Array[ClientSession]
+) -> StartResult:
 	var parties: ServerParties = _server.world.parties if _server.world != null else null
 	var party: ServerParty = parties.get_party(session.character.id) if parties != null else null
 	if party == null:
@@ -121,7 +166,8 @@ func _check_party(session: ClientSession, size: int, min_level: int, here: Array
 		return StartResult.NOT_LEADER
 	here.append(session)
 	here.append_array(parties.get_members_in_field(session))
-	if party.member_ids.size() != size or here.size() != size:
+	var size: int = party.member_ids.size()
+	if size < min_size or size > max_size or here.size() != size:
 		return StartResult.MEMBER_COUNT
 	for member: ClientSession in here:
 		if member.character.stats.level < min_level:

@@ -72,7 +72,15 @@ static func map(map_id: int) -> MapData:
 	_used[key] = _generation
 	if not _cache.has(key):
 		var scene: MapScene = instantiate_map(map_id)
-		_cache[key] = scene.to_data()
+		var from_scene: MapData = scene.to_data()
+		# A scene holds what a map looks like, so the rules with nothing to draw are not in it: the areas a party
+		# quest reads to see who stands where (KPQ's spots, the Tricolor Halls' stumps) come from the converted
+		# data, which is still their source.
+		if from_scene.areas.is_empty():
+			var converted: MapData = map_data(map_id)
+			if converted != null:
+				from_scene.areas = converted.areas
+		_cache[key] = from_scene
 		scene.free()
 	return _cache[key]
 
