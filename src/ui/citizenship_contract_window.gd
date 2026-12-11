@@ -1,10 +1,11 @@
 ## The citizenship contract (characters.md "Citizenship" 5, 9; UI/Citizenship.img/contract, 434 × 350): the clerk's oath
 ## (67), transfer (68), reactivation (69), renunciation (70) and grade update (71). The background unrolls (8 frames),
 ## then shows the kind's title art at −origin, the town (Arial 20 bold #54280E) centered on (216, 66) over its
-## "villageLine", the headline (SP 6085-6089; Arial 12, "#e" runs in Arial 14 bold) centered in (54, 72)-(378, 164)
-## around y 113, and the terms (SP 6090-6093; Arial 13) in (65, 180)-(370, 264), 5 rows with a VScr4 bar at (366, 174).
-## A grade update (characters.md 5 "Grade update (71) layout") has no town line or terms: its body (SP 6089) starts at
-## (64, 72), wrapped at 324, 15 px a line, Arial 13 (its "#e" names Arial 13 bold, antialiased); the new badge at 2× on
+## "villageLine", the headline (SP 5874-5878; Arial 12, "#e" runs in Arial 14 bold) centered in (54, 72)-(378, 164)
+## around y 113, and the terms (SP 5879-5882; Arial 13) in (65, 180)-(370, 264), 5 rows with a VScr4 bar at (366, 174).
+## A grade update (characters.md 5 "Grade update (71) layout") has no town line or terms: its body
+## (SP 5878, "Under the protection and authority of #e%s#n") starts at (64, 72), wrapped at 324, 15 px a line,
+## Arial 13 (its "#e" names Arial 13 bold, antialiased); the new badge at 2× on
 ## (102, 225), and beside it at x 155 "Citizen", "Appointed by" and "New rank assigned" (y 180, 208, 236), each over its
 ## value 13 px lower in Arial 13 bold: the town, the clerk and the grade. OK answers yes (both buttons disable), Cancel / Esc no. On a success the
 ## stamp plays at (312, 120) ((312, 213) for a grade update), and the window closes 2 s later. Its scene

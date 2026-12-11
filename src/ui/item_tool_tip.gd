@@ -55,14 +55,16 @@ const ITEM_REQ_DESCRIPTION_Y: float = 47.0
 ## "Cooldown: 1h" on the Return Scroll to My Home and its cash twin.
 const COOLDOWN_LINE: String = "Cooldown: %s"
 const COOLDOWN_COLOR := UiColors.HIGHLIGHT
-## A bought item's end (SP 887; its data's "expire", unix ms; the date format is M) and the ended one (SP 890). It is
+## A bought item's end (SP 785 "Usable Until: %s UTC"; its data's "expire", unix ms; the date format is M) and the
+## ended one (SP 788 "The time limit has expired."). It is
 ## a centered header line under the name and the flags, before the icon block (ui-drawing.md "Expiry line"): white
 ## for items, 16 px down (the REQ LEV row 20); #FFEFCE for equips.
 const USABLE_UNTIL: String = "Usable Until: %s UTC"
 const EXPIRY_PITCH: float = 16.0
 const EXPIRY_REQ_PITCH: float = 20.0
 const EQUIP_EXPIRY := Color8(0xFF, 0xEF, 0xCE)
-## A pet's lines (pets.md "The pet tooltip"; SP 957, 943, 941, 942, 944-947).
+## A pet's lines (pets.md "The pet tooltip"): SP 855 "Untradable", 841 "This miraculous pet will never expire!",
+## 839 "The water of life has dried up.", 840 "Water of Life Dries Up: %s UTC", 842-845 the command block.
 const PET_NAME_LINE: String = "%s (%s)"
 const PET_ORANGE := Color8(0xFF, 0x8A, 0x18)
 const PET_FOREVER: String = "This miraculous pet will never expire!"
@@ -150,7 +152,7 @@ const CATEGORIES: Dictionary[int, String] = {
 	147: "Claw",
 	180: "Pet Equipment",
 }
-## Attack speed words by "attackSpeed" (SP 873-882).
+## Attack speed words by "attackSpeed" (SP 771-780, "Super Fast" through "Super Slow").
 const SPEEDS: Array[String] = [
 	"Super Fast",
 	"Super Fast",
@@ -186,7 +188,8 @@ const STAT_LINES: Array[Array] = [
 	["incSpeed", "Speed"],
 	["incJump", "Jump"],
 ]
-## Flag lines by info key (SP 954, 955, 957, 962, 3253; joined with ", "; the trade-once variants aren't mapped).
+## Flag lines by info key (SP 852 "One-of-a-kind Item", 853 "Quest Item", 855 "Untradable", 860 "Unique Equipped
+## Item", 3253; joined with ", "; the trade-once variants aren't mapped).
 const FLAGS: Array[Array] = [
 	["only", "One-of-a-kind Item"],
 	["quest", "Quest Item"],
@@ -197,7 +200,7 @@ const FLAGS: Array[Array] = [
 const UNTRADABLE: String = "Untradable"
 ## A Cash Shop sale entry's tooltip (its data's [constant SALE_KEY]; login-and-channels.md 7 "Hover"): the trade line
 ## after the description, SP 3235 for cashTradeBlock items and the permits, else SP 3233; a pet shows its magic
-## duration (SP 939) instead of its life.
+## duration (SP 837 "Magic Duration: %d days") instead of its life.
 const SALE_KEY: String = "cash_shop_sale"
 const SALE_TRADABLE: String = "#Tradable once before it is used if purchased with NX.#"
 const SALE_UNTRADABLE: String = "#Untradable even if purchased with NX.#"

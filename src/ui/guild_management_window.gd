@@ -195,9 +195,9 @@ func _rename_rank(renamed_rank: int) -> void:
 	window.confirmed.connect(
 		func(rank: int, new_name: String) -> void:
 			rank_names[rank - 1] = new_name
-			var renamed: UiText = get_node("Rank%dName" % rank)
-			renamed.text = new_name
-			_center_text(renamed)
+			var name_text: UiText = get_node("Rank%dName" % rank)
+			name_text.text = new_name
+			_center_text(name_text)
 			_show_confirm(),
 	)
 	add_sibling(window)

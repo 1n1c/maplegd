@@ -5,7 +5,7 @@
 ## "title_blacklist", "[n/100]" right-aligned at (272, 5), "list_head", then rows of 18 in two columns (entries 2k at
 ## x 2 and 2k + 1 at x 141), each over "list_body", the highlight "Member/selected" (136 × 18) on the selected entry
 ## and its name at (column + 7, y + 2) cut to 130 px, then "list_tail". A right-click opens MEMO. Assumed: rows start
-## under the head at y 51. Hovering an entry shows the "Blacklist Information" tooltip (SP 953) with its name and
+## under the head at y 51. Hovering an entry shows the "Blacklist Information" tooltip (SP 851) with its name and
 ## memo. The list's nodes are saved on its "Rows" layer (made by [method build_extras]) and filled per refresh; only
 ## the rows the list's height shows have nodes (the list doesn't scroll).
 class_name BlacklistTab
@@ -28,7 +28,7 @@ const COLUMNS: Array[float] = [2.0, 141.0]
 const NAME_X: float = 7.0
 const NAME_TOP: float = 2.0
 const NAME_WIDTH: float = 130.0
-## SP 953, over the hovered entry's name and memo (social.md 8; the line order is assumed, M).
+## SP 851, over the hovered entry's name and memo (social.md 8; the line order is assumed, M).
 const TIP_TITLE: String = "Blacklist Information"
 const FONT_SIZE: int = 12
 const BUTTONS: Array[String] = ["add", "delete"]
