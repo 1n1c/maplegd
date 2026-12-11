@@ -24,6 +24,9 @@ const MENU_WORLD_MAP: int = 5
 ## The user list on its Buddy and Party tabs (ui-windows.md 51).
 const MENU_BUDDY: int = 4
 const MENU_PARTY: int = 19
+## The user list on its Guild tab, which the key config offers (icon 17 reads GUILD, and the palette carries 17
+## between Buddy and MapleChat) while no default map binds it: the player drags the tile onto a key themselves.
+const MENU_GUILD: int = 17
 ## MapleChat (default key "["; social.md "MapleChat" 6).
 const MENU_MAPLE_CHAT: int = 6
 ## The Mailbox (default key ";"; ui-windows.md 28).

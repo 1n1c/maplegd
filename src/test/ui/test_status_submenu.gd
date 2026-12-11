@@ -70,7 +70,11 @@ func test_every_shown_entry_runs_a_menu_function() -> void:
 	for entry_name: String in SHOWN:
 		assert_has(MenuActions.ENTRY_MENUS, "shortcut/" + entry_name)
 	assert_eq(MenuActions.ENTRY_MENUS["shortcut/CharacterInfo"], MenuActions.CHARACTER_INFO)
-	assert_eq(MenuActions.ENTRY_MENUS["shortcut/Guild"], MenuActions.GUILD, "and it has no key of its own")
+	assert_eq(
+		MenuActions.ENTRY_MENUS["shortcut/Guild"],
+		KeyMapData.MENU_GUILD,
+		"and the Guild entry runs the key config's own guild function, which no default map binds",
+	)
 
 
 func test_the_keys_walk_every_entry() -> void:

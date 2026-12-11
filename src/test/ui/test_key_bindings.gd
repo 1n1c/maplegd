@@ -45,6 +45,28 @@ func test_controller_view_look() -> void:
 	assert_snapshot("ui/key_bindings/controller", UiHelpers.summarize(window))
 
 
+## The guild is a bindable action that nothing binds: the client's palette carries its function between Buddy
+## and MapleChat, and no preset gives it a key, so a player drags the tile onto one themselves.
+func test_the_guild_is_offered_by_the_palette_and_bound_by_nothing() -> void:
+	var window: KeyBindingWindow = await _open_bindings()
+	var offered: bool = false
+	for index: int in KeyBindingWindow.PALETTE_SIZE:
+		var slot: Array = window.call(&"_get_palette_function", index)
+		if slot == [KeyMapData.Type.MENU, KeyMapData.MENU_GUILD]:
+			offered = true
+	assert_true(offered, "the palette offers the guild")
+	var bound: int = 0
+	for preset: int in window.settings.presets.size():
+		for scan: int in window.settings.presets[preset].bindings.keys():
+			bound += 1
+			assert_ne(
+				Array(window.settings.presets[preset].bindings[scan]),
+				[KeyMapData.Type.MENU, KeyMapData.MENU_GUILD],
+				"no preset binds it",
+			)
+	assert_gt(bound, 50, "over maps that bind plenty of other things")
+
+
 func test_other_preset_shows_its_map() -> void:
 	var window: KeyBindingWindow = await _open_bindings()
 	window.show_preset(1)
