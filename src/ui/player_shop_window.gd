@@ -125,6 +125,9 @@ func build_extras() -> void:
 	add_child(_make_text("Meso", Color.BLACK, Vector2(MESO_RIGHT, _vector("vector:mesoText").y)))
 	_add_fee()
 	var list_scroll := UiScrollBar.new()
+	# The listing seeks to where its track is clicked instead of paging; the shop's chat bar below pages as usual
+	# (ui.md "Scroll bars": only the two shop item lists seek).
+	list_scroll.seeks_on_track_click = true
 	list_scroll.name = "ListScroll"
 	list_scroll.pieces = "VScr4"
 	list_scroll.position = _vector("scroll:itemListScroll/lt")

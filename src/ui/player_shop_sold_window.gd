@@ -78,6 +78,8 @@ func build_extras() -> void:
 			text.position = Vector2(_layout.get_vector(ROOT + "entity/line%d" % line))
 			holder.add_child(text)
 	var scroll := UiScrollBar.new()
+	# The sold-items list seeks to where its track is clicked instead of paging (ui.md "Scroll bars").
+	scroll.seeks_on_track_click = true
 	scroll.name = "Scroll"
 	scroll.pieces = "VScr4"
 	scroll.position = Vector2(_layout.get_vector(ROOT + "scroll:itemListScroll/lt"))

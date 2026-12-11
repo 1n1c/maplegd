@@ -1,8 +1,11 @@
 ## A vertical scroll bar from a "VScr" set of UI/Basic.img (e.g. "VScr4"), or with [member horizontal] an "HScr" one
 ## (the Cash Shop beauty preview's ratio slider): the prev and next arrows at its ends, the base tiled between them
 ## and the thumb over it. While everything fits it shows the disabled pieces and no thumb.
-## Piece states: 0 normal, 1 pressed, 2 mouse over. Arrows step one row and a click on the base jumps a page
-## (assumed, as are the thumb's proportional travel and the disabled look).
+## Piece states: 0 normal, 1 pressed, 2 mouse over. Arrows step one row; a click on the track moves
+## [code]max(rows / 16, 2)[/code] rows (ui.md "Scroll bars": `CCtrlScrollBar__StepPage_q`), a sixteenth of the whole
+## range rather than a visible page, which is what makes a long list feel the way it does. Two windows seek instead
+## of paging, both player-shop item lists ([member seeks_on_track_click]). The thumb's proportional travel and the
+## disabled look are still assumptions.
 class_name UiScrollBar
 extends NodeCanvasControl
 
@@ -19,9 +22,17 @@ const DISABLED: String = "disabled"
 ## The thumb's button sounds: over on hover, click on press and release (audio.md 10).
 const OVER_SOUND: String = "UI/BtMouseOver"
 const CLICK_SOUND: String = "UI/BtMouseClick"
+## A track click moves the range over this, at least [constant TRACK_STEP_MIN] rows.
+const TRACK_STEP_DIVISOR: int = 16
+const TRACK_STEP_MIN: int = 2
 
-## A track click's jump in rows (0: a page), and the hold repeat of the arrows and the track (0 ms: none).
+## A track click's jump in rows (0: [constant TRACK_STEP_DIVISOR] of the range, as the client does), and the hold
+## repeat of the arrows and the track (0 ms: none).
 var page_step: int = 0
+## The track click jumps to where it was clicked instead of paging: the player shop's sold-items list and the
+## personal shop's listing do this and nothing else does (`+0x7E`, set in those two constructors; new in v2.0.0,
+## which is patch note 34's "clicking a shop's scroll bar jumped to the middle").
+var seeks_on_track_click: bool = false
 var repeat_ms: int = 0
 var _repeat_left_ms: float = 0.0
 
@@ -194,7 +205,10 @@ func _gui_input(event: InputEvent) -> void:
 		"next":
 			_scroll_to(first + 1)
 		"above", "below":
-			_step_held(piece)
+			if seeks_on_track_click:
+				_seek_to(button.position.x if horizontal else button.position.y)
+			else:
+				_step_held(piece)
 		"thumb":
 			_drag_from_y = button.position.x if horizontal else button.position.y
 			_drag_from_first = first
@@ -206,9 +220,17 @@ func _gui_input(event: InputEvent) -> void:
 	accept_event()
 
 
+## The rows a track click or hold moves: a sixteenth of the range, at least two, unless a caller sets its own.
+func get_page_step() -> int:
+	if page_step > 0:
+		return page_step
+	@warning_ignore("integer_division")
+	return maxi((get_last_first() + 1) / TRACK_STEP_DIVISOR, TRACK_STEP_MIN)
+
+
 ## One step of held piece [param piece]: an arrow a row, the track a jump.
 func _step_held(piece: String) -> void:
-	var jump: int = page_step if page_step > 0 else page
+	var jump: int = get_page_step()
 	match piece:
 		"prev":
 			_scroll_to(first - 1)
@@ -237,6 +259,16 @@ func _drag(y: float) -> void:
 	if travel <= 0.0:
 		return
 	_scroll_to(_drag_from_first + roundi((y - _drag_from_y) / travel * get_last_first()))
+
+
+## A track click on a seeking bar goes straight to where it was clicked: the clicked point's share of the track,
+## taken over the range (0x1415A3B33). The point is measured from the track's start, as the client measures it.
+func _seek_to(along: float) -> void:
+	var track: Vector2 = _get_track()
+	var length: float = track.y - track.x
+	if length <= 0.0:
+		return
+	_scroll_to(int((along - track.x) * (get_last_first() + 1) / length))
 
 
 func _scroll_to(row: int) -> void:

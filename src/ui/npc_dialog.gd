@@ -82,8 +82,6 @@ const MIN_TEXT_HEIGHT: int = 110
 const MAX_TEXT_HEIGHT: int = 240
 const SCROLL_STEP: int = 8
 const SCROLL_REPEAT_MS: int = 50
-const TRACK_STEP_DIVISOR: int = 16
-const TRACK_STEP_MIN: int = 2
 ## The wheel scrolls over this part of the dialog (x).
 const WHEEL_AREA := Vector2(155, 510)
 ## AskMenu's param that hides its Next button.
@@ -403,8 +401,7 @@ func set_up(npc_id: int, dialog_type: int, text: String, extra: Dictionary, cont
 		@warning_ignore("integer_division")
 		var page: int = visible_height / SCROLL_STEP
 		bar.set_range(last + page, page, 0)
-		@warning_ignore("integer_division")
-		bar.page_step = maxi((last + 1) / TRACK_STEP_DIVISOR, TRACK_STEP_MIN)
+		# The track's jump is every bar's now ([method UiScrollBar.get_page_step]).
 		bar.repeat_ms = SCROLL_REPEAT_MS
 	_portrait_mirrored = int(extra.get("param", 0)) & PARAM_MIRRORED != 0
 	var player_speaks: int = NpcDialogs.PARAM_PLAYER_LEFT | NpcDialogs.PARAM_PLAYER_RIGHT
