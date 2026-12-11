@@ -626,9 +626,12 @@ Differences that are **deliberate** are in `intentional-differences.md` instead.
   guild". The string holds one break, read out of the exe (SP 6155: a single `0d 0a` after "known:"), so live's
   third line is made rather than stored, and the client's effective width is some 15 px short of the box: live's
   own pixels put "...to join" at 163.5 px and the terms line, which does not wrap, at 162.0, which brackets it
-  between them. Whether that is a margin the client keeps (the Guild Journal also wraps short of its own text
-  rect) or a break the draw path inserts is unread, and 1.5 px is under this font's own error, so the clone wraps
-  at the rect and takes the one-word difference rather than guessing a width.
+  between them. It is a margin rather than a break: the contract's draw calls one text helper for both boxes
+  with no per-kind case, and the width it passes is the rect's own right minus left, so the shortfall belongs to
+  the client's shared rich-text layout. That makes this a general difference rather than a scroll's own: wherever
+  the clone wraps rich text it keeps about one more word per line than live, the Guild Journal included. The
+  clone wraps at the stated rect everywhere rather than fit a margin per window, since 1.5 px is under this
+  font's own error and two fudge factors would be worse than one honest gap. Reading that layout would close it.
 - **Character Info house name (v2.0.0):** every character of the account that owns a house shows its name in the
   home town's record (assumed; the clone's houses belong to accounts).
 - **Effects Settings (v2.0.0; avatar.md 33a):** the five flags are stored (QuestEx 90013), sent in every look and

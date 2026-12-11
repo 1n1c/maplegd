@@ -42,8 +42,12 @@ const DATE_TEXT_AT := Vector2(18, 2)
 ## How far into a row its line starts, leaving the time its own column (M: the guide's capture puts the lines of
 ## a day in one column, so the time is not simply a prefix).
 const TIME_COLUMN: float = 38.0
-## How far short of the text area's own right edge a line stops. Live carries "%s increased the guild capacity to
-## %d members." over at "capacity", which pins this between 8 and 54 px; 8 mirrors the area's own left inset (M).
+## How far short of the text area's own right edge a line stops. Live carries "%s increased the guild capacity
+## to %d members." over at "capacity", which pins this between 8 and 54 px; 8 mirrors the area's own left inset.
+## It is not this window's own number: the shortfall sits in the client's shared rich-text layout, which takes
+## the rect's full width from the window and then keeps something back, so every box that wraps comes up short
+## by the same amount. The guild contract brackets it at 14.5-16 px, which this bound contains. Whoever reads
+## that layout should settle both at once rather than fit a second number here (M).
 const RIGHT_MARGIN: float = 8.0
 ## What a drawn line is: the day's plate, a row with its time, or the rest of a row that did not fit.
 const DATE_LINE: int = 0
