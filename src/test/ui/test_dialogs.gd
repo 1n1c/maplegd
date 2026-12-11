@@ -225,3 +225,20 @@ func test_guild_journal_window() -> void:
 		{ "kind": GuildPackets.JOURNAL_JOINED, "name": "Second", "at": 1796774400 },
 	]
 	await _pin("guild_journal_window", window)
+
+
+## The emblem builder (guild.md 25): four spinners over the emblem they make, with the mark's category beside them.
+func test_guild_emblem_window() -> void:
+	var window: GuildEmblemWindow = GuildEmblemWindow.create({ "fee": 1000000 })
+	window.emblem = Guilds.describe_emblem(1000, 1, 2000, 2)
+	await _pin("guild_emblem_window", window)
+
+
+## The new-emblem window (guild.md 22): the old emblem, a ">" and the new one, over the server's own line.
+func test_guild_emblem_compare_window() -> void:
+	var window: GuildEmblemCompareWindow = GuildEmblemCompareWindow.create(
+		PackedStringArray([GuildEmblemCompareWindow.CREATED]),
+		Guilds.describe_emblem(1000, 1, 2000, 1),
+		Guilds.describe_emblem(1005, 4, 2017, 9),
+	)
+	await _pin("guild_emblem_compare", window)

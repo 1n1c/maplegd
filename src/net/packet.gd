@@ -430,7 +430,7 @@ const PLAYER_SHOP_EVENT: int = CLONE_OP_BASE + 140
 ## INVITE "name", EXPEL / CHANGE_RANK "character_id" (CHANGE_RANK also "step"), TRANSFER_MASTER "character_id",
 ## SAVE_RANKS "rank_names" "rank_masks", SAVE_NOTICE "notices" "description", SET_EMBLEM "background"
 ## "background_color" "mark" "mark_color", ASK_JOURNAL "cursor", CLOSE_CONTRACT "kind", and the bare DISBAND,
-## EXPAND, ACCEPT_MASTER, LEAVE, CLEAR_EMBLEM, RANDOM_EMBLEM, BUY_TAG, ACCEPT_CONTRACT), an answer to an
+## EXPAND, ACCEPT_MASTER, LEAVE, CLEAR_EMBLEM, RANDOM_EMBLEM, BUY_TAG, ACKNOWLEDGE), an answer to an
 ## invitation ("guild_id" "accepted"), the whole record ("guild", {} for no guild), a refusal or outcome
 ## ("result" "name"), a line for the guild's log ("notice" "name" "count"), an invitation ("guild_id" "name"
 ## "inviter"), the contract to seal ("kind" "fee" "from_members" "to_members") and the system's settings
@@ -448,6 +448,9 @@ const GUILD_JOURNAL: int = CLONE_OP_BASE + 203
 const GUILD_DORMANT: int = CLONE_OP_BASE + 204
 ## The guild name drawn under a character's own name ("character_id" "guild"), which only a live Guild Tag puts
 ## there (guild.md 9).
+## A rolled emblem beside the one it replaces ("before" "after" "message"), which opens its own window and is
+## acknowledged when that window closes (guild.md 22).
+const GUILD_NEW_EMBLEM: int = CLONE_OP_BASE + 206
 const USER_GUILD: int = CLONE_OP_BASE + 205
 const CHANNEL_CHANGE_REFUSED: int = CLONE_OP_BASE + 89
 const CHANNEL_CHANGED: int = CLONE_OP_BASE + 90

@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/guild_emblem_compare_window.gd" id="1_ypak4"]
+[ext_resource type="Texture2D" path="res://assets_cw/ui/Guild.png" id="2_6tbhr"]
+[ext_resource type="Script" path="res://ui/ui_text.gd" id="3_3mwxr"]
+[ext_resource type="FontFile" path="res://assets_cw/ui/fonts/arial_12.fnt" id="4_6qot1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2347"]
+atlas = ExtResource("2_6tbhr")
+region = Rect2(505, 696, 250, 260)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2346"]
+atlas = ExtResource("2_6tbhr")
+region = Rect2(613, 1090, 175, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2348"]
+atlas = ExtResource("2_6tbhr")
+region = Rect2(262, 1090, 85, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2349"]
+atlas = ExtResource("2_6tbhr")
+region = Rect2(1453, 696, 94, 87)
+
+[node name="GuildEmblemCompareWindow" type="Control" unique_id=349379742]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 250.0
+offset_bottom = 260.0
+script = ExtResource("1_ypak4")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1459672568]
+layout_mode = 0
+offset_right = 250.0
+offset_bottom = 260.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_2347")
+expand_mode = 1
+
+[node name="Title" type="TextureRect" parent="." unique_id=1605451429]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 40.0
+offset_right = 211.0
+offset_bottom = 68.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_2346")
+expand_mode = 1
+
+[node name="BeforeBackground" type="TextureRect" parent="." unique_id=832257196]
+layout_mode = 0
+offset_right = 17.0
+offset_bottom = 17.0
+mouse_filter = 2
+
+[node name="BeforeMark" type="TextureRect" parent="." unique_id=1285072717]
+layout_mode = 0
+offset_right = 17.0
+offset_bottom = 17.0
+mouse_filter = 2
+
+[node name="AfterBackground" type="TextureRect" parent="." unique_id=1731796658]
+layout_mode = 0
+offset_right = 17.0
+offset_bottom = 17.0
+mouse_filter = 2
+
+[node name="AfterMark" type="TextureRect" parent="." unique_id=2121304306]
+layout_mode = 0
+offset_right = 17.0
+offset_bottom = 17.0
+mouse_filter = 2
+
+[node name="Arrow" type="Control" parent="." unique_id=1738142074]
+anchors_preset = 0
+offset_left = 116.0
+offset_top = 104.0
+offset_right = 116.0
+offset_bottom = 104.0
+mouse_filter = 2
+script = ExtResource("3_3mwxr")
+text = ">"
+font = ExtResource("4_6qot1")
+color = Color(0, 0, 0, 1)
+
+[node name="Message" type="Control" parent="." unique_id=742449533]
+clip_contents = true
+anchors_preset = 0
+offset_left = 25.0
+offset_top = 145.0
+offset_right = 225.0
+offset_bottom = 180.0
+mouse_filter = 2
+
+[node name="Confirm" type="TextureButton" parent="." unique_id=146909195]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 184.0
+offset_right = 77.0
+offset_bottom = 184.0
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_2348")
+texture_pressed = SubResource("AtlasTexture_2348")
+texture_hover = SubResource("AtlasTexture_2349")
+texture_disabled = SubResource("AtlasTexture_2348")
+metadata/id = 0

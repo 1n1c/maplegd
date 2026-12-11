@@ -421,6 +421,88 @@ func test_the_tabs_talk_button_points_the_chat_box_at_the_guild() -> void:
 	assert_eq(client.field.hud.status_bar.chat_input.target, ChatInput.GUILD_TARGET)
 
 
+func test_the_emblem_builder_steps_past_the_parts_held_back_for_a_roll() -> void:
+	await client.start("Hero", ServerHarness.HENESYS)
+	var guild: ServerGuild = make_guild()
+	client.own_session().character.add_mesos(ServerGuilds.CUSTOM_EMBLEM_PRICE)
+	guilds().offer_emblem(client.own_session(), guild)
+	client.step(3)
+	var window: GuildEmblemWindow = HudHelpers.hud_nodes(client, "GuildEmblemWindow")[0]
+	# A blocked mark is never stood on, going either way around its category.
+	window.emblem["mark"] = Guilds.RANDOM_ONLY_MARKS[0] - 1
+	for _step: int in 4:
+		window.call(&"_step", GuildEmblemWindow.MARK_SPINNER, 1)
+		assert_false(int(window.emblem["mark"]) in Guilds.RANDOM_ONLY_MARKS, "a random-only mark was skipped")
+	# The colors wrap at their own ends.
+	window.emblem["background_color"] = Guilds.FIRST_COLOR
+	window.call(&"_step", GuildEmblemWindow.BACKGROUND_COLOR_SPINNER, -1)
+	assert_false(int(window.emblem["background_color"]) in Guilds.RANDOM_ONLY_COLORS, "and so are the colors")
+	assert_true(Guilds.has_color(int(window.emblem["background_color"])), "it wrapped to a color that exists")
+	# Another category moves the mark to that category's own first pick.
+	window.call(&"_on_category", 1)
+	assert_eq(int(window.emblem["mark"]), int(Guilds.MARK_CATEGORIES[1][0]), "the first of the Plant marks")
+
+
+func test_the_emblem_builder_seals_the_contract_with_what_it_picked() -> void:
+	await client.start("Hero", ServerHarness.HENESYS)
+	var guild: ServerGuild = make_guild()
+	client.own_session().character.add_mesos(ServerGuilds.CUSTOM_EMBLEM_PRICE)
+	guilds().offer_emblem(client.own_session(), guild)
+	client.step(3)
+	var window: GuildEmblemWindow = HudHelpers.hud_nodes(client, "GuildEmblemWindow")[0]
+	window.emblem = Guilds.describe_emblem(1004, 3, 4002, 5)
+	window.picked.emit(window.emblem)
+	client.step(3)
+	assert_eq(guild.background, 1004)
+	assert_eq(guild.background_color, 3)
+	assert_eq(guild.mark, 4002)
+	assert_eq(guild.mark_color, 5)
+
+
+func test_the_other_two_emblem_kinds_ask_in_their_own_boxes() -> void:
+	await client.start("Hero", ServerHarness.HENESYS)
+	var guild: ServerGuild = make_guild()
+	guilds().offer_emblem_clear(client.own_session(), guild)
+	client.step(3)
+	var asked: String = " ".join(HudHelpers.texts_of(HudHelpers.hud_nodes(client, "NoticeDialog")[0]))
+	assert_true(asked.contains("Delete the guild emblem?"), "SP 6162: deleting costs nothing here")
+	client.field.guild_client.close_contract()
+	client.step(2)
+	# A guild that already wears one is asked about replacing it, not about registering one. The question reads
+	# the guild the client holds, so the record has to reach it first.
+	guild.mark = 2001
+	guilds().send_guild_data(guild)
+	client.step(2)
+	client.own_session().character.add_mesos(ServerGuilds.RANDOM_EMBLEM_PRICE)
+	guilds().offer_emblem_random(client.own_session(), guild)
+	client.step(3)
+	var boxes: Array[Node] = HudHelpers.hud_nodes(client, "NoticeDialog")
+	var rolled: String = " ".join(HudHelpers.texts_of(boxes[-1] as CanvasItem))
+	assert_true(rolled.contains("Replace the current guild emblem"), "SP 6164")
+
+
+func test_a_rolled_emblem_opens_the_window_that_shows_both() -> void:
+	await client.start("Hero", ServerHarness.HENESYS)
+	var guild: ServerGuild = make_guild()
+	guild.background = 1002
+	guild.mark = 2001
+	client.own_session().character.add_mesos(ServerGuilds.RANDOM_EMBLEM_PRICE)
+	guilds().offer_emblem_random(client.own_session(), guild)
+	client.step(2)
+	client.field.guild_client.accept_contract()
+	client.step(3)
+	var found: Array[Node] = HudHelpers.hud_nodes(client, "GuildEmblemCompareWindow")
+	assert_false(found.is_empty(), "the new emblem is shown beside the old one")
+	var window: GuildEmblemCompareWindow = found[0]
+	assert_eq(int(window.before.get("background", 0)), 1002, "the emblem the guild had")
+	assert_eq(int(window.after.get("background", 0)), guild.background, "and the one it rolled")
+	assert_true(" ".join(HudHelpers.texts_of(window)).contains("created"), "SP 6105")
+	window.call(&"_close")
+	client.step(2)
+	var sent: Array[Dictionary] = client.sent_with_op(Packet.GUILD_REQUEST)
+	assert_eq(int(sent[-1].get("action", -1)), GuildPackets.ACKNOWLEDGE, "closing it is acknowledged")
+
+
 func test_guild_chat_goes_to_every_member_who_is_online() -> void:
 	await client.start("Hero", ServerHarness.HENESYS)
 	make_guild(Guilds.MASTER_RANK, ["Second"])

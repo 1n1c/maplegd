@@ -747,6 +747,9 @@ func _random_emblem(session: ClientSession, guild: ServerGuild) -> void:
 	for category: Array in Guilds.MARK_CATEGORIES:
 		for mark: int in range(int(category[0]), int(category[1]) + 1):
 			marks.append(mark)
+	var before: Dictionary = Guilds.describe_emblem(
+		guild.background, guild.background_color, guild.mark, guild.mark_color
+	)
 	var random: RandomNumberGenerator = world.channels[0].random if not world.channels.is_empty() else null
 	var roll: Callable = (
 		func(low: int, high: int) -> int:
@@ -759,6 +762,15 @@ func _random_emblem(session: ClientSession, guild: ServerGuild) -> void:
 		roll.call(Guilds.FIRST_COLOR, Guilds.FIRST_COLOR + Guilds.COLORS - 1),
 		marks[roll.call(0, marks.size() - 1)],
 		roll.call(Guilds.FIRST_COLOR, Guilds.FIRST_COLOR + Guilds.COLORS - 1),
+	)
+	# Only a roll shows the two side by side; the window's own line is the client's (M: the pool holds one line
+	# for it, so anything else here would be the server's own words).
+	session.send_to_client(
+		GuildPackets.guild_new_emblem(
+			before,
+			Guilds.describe_emblem(guild.background, guild.background_color, guild.mark, guild.mark_color),
+			PackedStringArray(),
+		)
 	)
 
 

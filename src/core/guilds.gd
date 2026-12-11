@@ -100,6 +100,16 @@ static func has_color(color: int) -> bool:
 	return color >= FIRST_COLOR and color < FIRST_COLOR + COLORS
 
 
+## The four numbers an emblem is, as the record keeps them and the packets pass them around.
+static func describe_emblem(background: int, background_color: int, mark: int, mark_color: int) -> Dictionary:
+	return {
+		"background": background,
+		"background_color": background_color,
+		"mark": mark,
+		"mark_color": mark_color,
+	}
+
+
 ## Whether an emblem of these four parts may be picked by hand, which the random-only ones may not be.
 static func is_emblem_allowed(background: int, background_color: int, mark: int, mark_color: int) -> bool:
 	if not has_background(background) or not has_mark(mark):

@@ -100,6 +100,8 @@ const WINDOW_SCRIPTS: Dictionary = {
 	"GuildInfoWindow": "res://ui/guild_info_window.gd",
 	"GuildManagementWindow": "res://ui/guild_management_window.gd",
 	"GuildRenameRankWindow": "res://ui/guild_rename_rank_window.gd",
+	"GuildEmblemWindow": "res://ui/guild_emblem_window.gd",
+	"GuildEmblemCompareWindow": "res://ui/guild_emblem_compare_window.gd",
 	"Options": "res://ui/options_window.gd",
 	"SideMessages": "res://ui/side_messages.gd",
 }

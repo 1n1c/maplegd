@@ -24,7 +24,8 @@ const RANDOM_EMBLEM: int = 14
 const BUY_TAG: int = 15
 const ASK_JOURNAL: int = 16
 const CLOSE_CONTRACT: int = 17
-const ACCEPT_CONTRACT: int = 18
+## Not a decision: the client sends this when the new-emblem window closes, whatever was done in it (guild.md 22).
+const ACKNOWLEDGE: int = 18
 
 ## A rank change's "step": the client sends a change, never a rank number (guild.md 1).
 const PROMOTE: int = -1
@@ -148,6 +149,11 @@ static func guild_contract(kind: int, name: String, fee: int, extra: Dictionary 
 	var message: Dictionary = { "op": Packet.GUILD_CONTRACT, "kind": kind, "name": name, "fee": fee }
 	message.merge(extra)
 	return message
+
+
+## A rolled emblem shown beside the one it replaces, with the line the server wants under them (guild.md 22).
+static func guild_new_emblem(before: Dictionary, after: Dictionary, message: PackedStringArray) -> Dictionary:
+	return { "op": Packet.GUILD_NEW_EMBLEM, "before": before, "after": after, "message": message }
 
 
 ## The guild system's own settings, which the server owns and the client needs before any guild window is useful

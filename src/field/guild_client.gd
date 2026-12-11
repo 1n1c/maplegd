@@ -83,6 +83,16 @@ const MASTER_CONFIRM: String = "Are you sure you want to make %s the Guild Maste
 const INVITE_PROMPT: String = "Enter the name of the character to invite."
 ## A guild chat line, as a buddy's own line reads.
 const CHAT_LINE: String = "%s : %s"
+## What each emblem box asks before anything is sent (SP 6159-6164). Registering and deleting ask the shorter
+## line when there is nothing to pay; the random one asks by whether the guild already wears an emblem.
+const ASK_EMBLEM: String = "Register this guild emblem? A fee of %s mesos will be charged."
+const ASK_EMBLEM_FREE: String = "Change the current guild emblem?"
+const ASK_EMBLEM_CLEAR: String = "Delete the guild emblem? A fee of %s mesos will be charged."
+const ASK_EMBLEM_CLEAR_FREE: String = "Delete the guild emblem?"
+const ASK_EMBLEM_RANDOM: String = "Register a random guild emblem? A fee of %s mesos will be charged."
+const ASK_EMBLEM_RANDOM_AGAIN: String = (
+	"Replace the current guild emblem with a random one? A fee of %s mesos will be charged."
+)
 ## The invitation notice's two halves (SP 6195 / 6196), which read as one line.
 const INVITE_FROM: String = "Guild invite from"
 const INVITE_TO_JOIN: String = "%s to join %s."
@@ -171,6 +181,7 @@ func register(router: MessageRouter) -> void:
 	router.on(Packet.GUILD_CONTRACT, _on_guild_contract)
 	router.on(Packet.GUILD_JOURNAL, _on_guild_journal)
 	router.on(Packet.GUILD_DORMANT, _on_guild_dormant)
+	router.on(Packet.GUILD_NEW_EMBLEM, _on_new_emblem)
 
 
 func _on_guild_config(message: Dictionary) -> void:
@@ -276,9 +287,17 @@ func _on_guild_contract(message: Dictionary) -> void:
 	changed.emit()
 
 
-## Opens the contract's own scroll, whose Accept seals it with whatever it took and whose Decline closes it.
+## Opens whatever the contract's kind is shown in: the builder for a picked emblem, a box for the other two
+## emblem kinds, and the contract's own scroll for the rest (guild.md 19).
 func _show_contract() -> void:
-	if not GuildContractWindow.PICTURES.has(int(contract.get("kind", -1))):
+	var kind: int = int(contract.get("kind", -1))
+	if kind == GuildPackets.CONTRACT_EMBLEM:
+		_show_emblem_builder()
+		return
+	if kind == GuildPackets.CONTRACT_EMBLEM_CLEAR or kind == GuildPackets.CONTRACT_EMBLEM_RANDOM:
+		_ask_emblem_box(kind)
+		return
+	if not GuildContractWindow.PICTURES.has(kind):
 		return
 	var window: GuildContractWindow = GuildContractWindow.create(contract)
 	window.answered.connect(
@@ -287,6 +306,47 @@ func _show_contract() -> void:
 				close_contract()
 				return
 			accept_contract({ "name": guild_name } if not guild_name.is_empty() else { }),
+	)
+	hud.show_dialog(window)
+
+
+## The emblem builder, whose Accept asks for the fee itself and then seals the contract with the four numbers.
+func _show_emblem_builder() -> void:
+	var window: GuildEmblemWindow = GuildEmblemWindow.create(contract)
+	window.guild_client = self
+	window.picked.connect(
+		func(emblem: Dictionary) -> void:
+			accept_contract(emblem),
+	)
+	window.declined.connect(close_contract)
+	hud.show_dialog(window)
+
+
+## The box behind the other two emblem kinds: deleting one, or rolling one.
+func _ask_emblem_box(kind: int) -> void:
+	var fee: int = int(contract.get("fee", 0))
+	var money: String = TextFormat.group_digits(fee)
+	var wears_one: bool = has_guild() and int(guild.get("mark", 0)) != 0
+	var ask: String = ""
+	if kind == GuildPackets.CONTRACT_EMBLEM_CLEAR:
+		ask = ASK_EMBLEM_CLEAR % money if fee > 0 else ASK_EMBLEM_CLEAR_FREE
+	else:
+		ask = (ASK_EMBLEM_RANDOM_AGAIN if wears_one else ASK_EMBLEM_RANDOM) % money
+	hud.ask_yes_no(ask, accept_contract, close_contract)
+
+
+## A rolled emblem beside the one it replaces (guild.md 22): the window stands on its own, and closing it is
+## acknowledged whatever was done in it.
+func _on_new_emblem(message: Dictionary) -> void:
+	var lines := PackedStringArray(message.get("message", []))
+	if lines.is_empty():
+		lines = PackedStringArray([GuildEmblemCompareWindow.CREATED])
+	var window: GuildEmblemCompareWindow = GuildEmblemCompareWindow.create(
+		lines, message.get("before", { }), message.get("after", { })
+	)
+	window.closed.connect(
+		func() -> void:
+			request(GuildPackets.ACKNOWLEDGE),
 	)
 	hud.show_dialog(window)
 

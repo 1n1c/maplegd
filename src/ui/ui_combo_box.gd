@@ -23,6 +23,10 @@ var options: Array[String] = []:
 		_show_chosen()
 ## Whether the chosen option is centered (the mini-game boards) or starts at x 6 (the buddy groups).
 @export var centered: bool = false
+## The image and node its three pieces come from, for a window that ships its own box (the emblem builder's
+## category); Basic.img's own ComboBox by default.
+@export var pieces_ui: String = BASIC_UI
+@export var pieces: String = PIECES
 ## The text's size and left inset (a combo's fType and textLeft; Arial 12 and 6 px by default).
 @export var font_size: int = FONT_SIZE
 @export var text_left: float = TEXT_LEFT
@@ -47,11 +51,11 @@ func _init(combo_options: Array[String] = [], combo_size: Vector2 = Vector2.ZERO
 
 
 func _ready() -> void:
-	var basic: UiLayoutData = Assets.ui_layout(BASIC_UI)
+	var basic: UiLayoutData = Assets.ui_layout(pieces_ui)
 	if basic != null:
-		var left: TextureRect = UiSceneBuilder.make_canvas(basic, PIECES + "0")
-		var right: TextureRect = UiSceneBuilder.make_canvas(basic, PIECES + "2")
-		var middle: TextureRect = UiSceneBuilder.make_canvas(basic, PIECES + "1")
+		var left: TextureRect = UiSceneBuilder.make_canvas(basic, pieces + "0")
+		var right: TextureRect = UiSceneBuilder.make_canvas(basic, pieces + "2")
+		var middle: TextureRect = UiSceneBuilder.make_canvas(basic, pieces + "1")
 		middle.position = Vector2(left.size.x, 0)
 		middle.size = Vector2(size.x - left.size.x - right.size.x, right.size.y)
 		right.position = Vector2(size.x - right.size.x, 0)

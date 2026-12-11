@@ -578,7 +578,7 @@ func test_growing_the_guild_charges_the_step_and_tells_its_members() -> void:
 	master.character.add_mesos(price)
 	get_guilds().offer_expand(master, guild)
 	Social.drain(harness, everyone())
-	ask(master, GuildPackets.ACCEPT_CONTRACT)
+	ask(master, GuildPackets.ACKNOWLEDGE)
 	assert_eq(guild.capacity, Guilds.CAPACITY_MIN, "the expansion's own request is what seals it, not a bare accept")
 	ask(master, GuildPackets.EXPAND)
 	assert_eq(guild.capacity, Guilds.CAPACITY_MIN + Guilds.CAPACITY_STEP, "five more members")
