@@ -24,7 +24,7 @@ param(
 	# Skip rebuilding and restarting the server container.
 	[switch]$NoDocker,
 	# The Godot console executable (Godot 4.8 by default).
-	[string]$Godot = "$env:APPDATA\Godot\app_userdata\Godots\versions\Godot_v4_8-rc1_win64_exe\Godot_v4.8-rc1_win64_console.exe"
+	[string]$Godot = "$env:APPDATA\Godot\app_userdata\Godots\versions\Godot_v4_8-stable_win64_exe\Godot_v4.8-stable_win64_console.exe"
 )
 
 $ErrorActionPreference = "Stop"
