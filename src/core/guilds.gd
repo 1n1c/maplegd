@@ -31,14 +31,15 @@ const CAN_MANAGE: int = 0x2000
 const PERMISSION_BITS: Array[int] = [CAN_INVITE, CAN_CHANGE_RANK, CAN_EXPEL, CAN_NOTICE, CAN_EMBLEM, CAN_MANAGE]
 ## Every bit a rank can hold, for the Master.
 const ALL_PERMISSIONS: int = CAN_INVITE | CAN_CHANGE_RANK | CAN_EXPEL | CAN_NOTICE | CAN_EMBLEM | CAN_MANAGE
-## The masks the five ranks start with (M: no source gives them, and every account of the live game says only that
-## the Master picks who may do what, so the Master holds everything, an Officer runs the roster and the notices,
-## and the three below start with nothing).
+## The masks the five ranks start with, as a guild founded in live CW holds them (the Guild Management window
+## of a new guild, 2026-12-09): the Master and the Officer may do everything, a Veteran invites and moves other
+## members' ranks, a Member only invites, and a Recruit does nothing. The Master picks what each rank may do
+## from there; the window's rows are in [constant PERMISSION_BITS]' order, which is this table's order too.
 const DEFAULT_MASKS: Array[int] = [
 	ALL_PERMISSIONS,
-	CAN_INVITE | CAN_EXPEL | CAN_NOTICE,
-	0,
-	0,
+	ALL_PERMISSIONS,
+	CAN_INVITE | CAN_CHANGE_RANK,
+	CAN_INVITE,
 	0,
 ]
 

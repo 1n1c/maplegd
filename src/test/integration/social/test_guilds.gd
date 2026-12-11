@@ -54,8 +54,10 @@ func test_a_new_guild_starts_with_the_five_ranks_and_their_masks() -> void:
 	var guild := ServerGuild.new(0, "Cosmic")
 	assert_eq(Array(guild.rank_names), ["Master", "Officer", "Veteran", "Member", "Recruit"], "the five names")
 	assert_eq(guild.rank_masks[0], Guilds.ALL_PERMISSIONS, "the Master may do everything")
-	assert_eq(guild.rank_masks[1], Guilds.CAN_INVITE | Guilds.CAN_EXPEL | Guilds.CAN_NOTICE, "an Officer's own")
-	assert_eq(guild.rank_masks[4], 0, "the lowest rank starts with nothing")
+	assert_eq(guild.rank_masks[1], Guilds.ALL_PERMISSIONS, "an Officer may do everything too")
+	assert_eq(guild.rank_masks[2], Guilds.CAN_INVITE | Guilds.CAN_CHANGE_RANK, "a Veteran invites and moves ranks")
+	assert_eq(guild.rank_masks[3], Guilds.CAN_INVITE, "a Member only invites")
+	assert_eq(guild.rank_masks[4], 0, "and a Recruit does nothing")
 	assert_eq(guild.capacity, 20, "a new guild holds twenty")
 	assert_false(guild.tag_live, "and has no Guild Tag")
 
@@ -63,7 +65,7 @@ func test_a_new_guild_starts_with_the_five_ranks_and_their_masks() -> void:
 func test_a_rank_may_only_do_what_its_mask_holds() -> void:
 	var guild: ServerGuild = make_guild()
 	assert_true(guild.can(officer.character.id, Guilds.CAN_INVITE), "an Officer invites")
-	assert_false(guild.can(officer.character.id, Guilds.CAN_EMBLEM), "but does not touch the emblem")
+	assert_true(guild.can(officer.character.id, Guilds.CAN_EMBLEM), "and holds the rest of it as well")
 	assert_false(guild.can(recruit.character.id, Guilds.CAN_INVITE), "the lowest rank does nothing")
 	assert_false(guild.can(0, Guilds.CAN_INVITE), "and someone outside the guild nothing at all")
 	for permission: int in Guilds.PERMISSION_BITS:
@@ -336,6 +338,11 @@ func test_founding_is_refused_over_a_name_that_is_taken_or_cannot_be_used() -> v
 	ready_to_found(officer)
 	assert_eq(refusal(ask(officer, GuildPackets.CREATE, { "name": "  " })), GuildPackets.RESULT_NAME_NOT_ALLOWED)
 	ready_to_found(officer)
+	assert_eq(refusal(ask(officer, GuildPackets.CREATE, { "name": "Sun" })), GuildPackets.RESULT_NAME_NOT_ALLOWED)
+	ready_to_found(officer)
+	var spaced: Dictionary = { "name": "Dawn Patrol" }
+	assert_eq(refusal(ask(officer, GuildPackets.CREATE, spaced)), GuildPackets.RESULT_NAME_NOT_ALLOWED)
+	ready_to_found(officer)
 	var long_name: String = "A".repeat(ServerGuilds.NAME_MAX_LENGTH + 1)
 	assert_eq(refusal(ask(officer, GuildPackets.CREATE, { "name": long_name })), GuildPackets.RESULT_NAME_NOT_ALLOWED)
 	assert_eq(ServerGuilds.FOUND_PRICE, officer.character.stats.meso, "and the fee was never taken")
@@ -407,8 +414,9 @@ func test_an_invitation_is_refused_without_the_bit_or_to_the_wrong_character() -
 	var guild: ServerGuild = found(master, "Cosmic")
 	join(master, officer)
 	assert_eq(refusal(ask(recruit, GuildPackets.INVITE, { "name": "Master" })), GuildPackets.RESULT_NOT_IN_GUILD)
-	guild.rank_masks[Guilds.JOIN_RANK - 1] = 0
+	guild.set_member_rank(officer.character.id, Guilds.RANKS)
 	assert_eq(refusal(ask(officer, GuildPackets.INVITE, { "name": "Recruit" })), GuildPackets.RESULT_NO_PERMISSION)
+	guild.set_member_rank(officer.character.id, Guilds.JOIN_RANK - 1)
 	assert_eq(refusal(ask(master, GuildPackets.INVITE, { "name": "Nobody" })), GuildPackets.RESULT_NOT_ONLINE)
 	assert_eq(refusal(ask(master, GuildPackets.INVITE, { "name": "Master" })), GuildPackets.RESULT_NOT_ONLINE)
 	assert_eq(refusal(ask(master, GuildPackets.INVITE, { "name": "Officer" })), GuildPackets.RESULT_ALREADY_IN_GUILD)

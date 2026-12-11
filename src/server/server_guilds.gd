@@ -37,8 +37,10 @@ const INVITE_SECONDS: int = 180
 const INVITE_TIMEOUT_MS: int = INVITE_SECONDS * 1000
 ## How early the client is told the Guild Tag is running out.
 const TAG_WARNING_DAYS: int = 7
-## A guild's name, as the contract's own edit box takes it, and a rank's as its rename box does (M: no source
-## gives either length, and all the client checks is the box; the server answers a refused name with a code).
+## A guild's name is 4 to 12 characters and holds no space (live CW). What else it may hold is not published,
+## so the clone takes letters and digits (M); the client checks nothing but its own box, and the server answers
+## a refused name with a result code. A rank's name is capped at the same length as a guild's (M).
+const NAME_MIN_LENGTH: int = 4
 const NAME_MAX_LENGTH: int = 12
 const RANK_NAME_MAX_LENGTH: int = 12
 
@@ -64,13 +66,13 @@ func _init(owner_world: WorldServer = null) -> void:
 	world = owner_world
 
 
-## Whether [param name] may be a guild's: something other than blank, within the box's length, and letters,
-## digits and spaces only (M, as above; the live game's own rules are not published).
+## Whether [param name] may be a guild's: within the two lengths above, and letters and digits only, which
+## leaves out the space live CW refuses.
 static func is_name_allowed(name: String) -> bool:
-	if name.is_empty() or name.length() > NAME_MAX_LENGTH:
+	if name.length() < NAME_MIN_LENGTH or name.length() > NAME_MAX_LENGTH:
 		return false
 	for character: String in name:
-		if not (character.is_valid_identifier() or character.is_valid_int() or character == " "):
+		if not (character.is_valid_identifier() or character.is_valid_int()):
 			return false
 	return true
 
