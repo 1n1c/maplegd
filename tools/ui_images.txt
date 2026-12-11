@@ -1,5 +1,6 @@
 AreaCode
 Basic
+BossMobHP
 BuffIcon
 CashShopUI
 ChannelChange
@@ -23,9 +24,9 @@ MapClock
 MapHelper
 MapleChat
 Megaphone
+Minigame
 MiniMap
 MiniRoomBalloon
-Minigame
 NameTag
 Options
 PartyHP

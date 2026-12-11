@@ -285,6 +285,10 @@ static func get_field_cases() -> Dictionary:
 			build("field_effect", [code("FIELD_EFFECT_SOUND"), { "name": "Party1/Clear", "volume": 100 }]),
 			Packet.FIELD_EFFECT,
 		],
+		"boss_hp_gauge": [
+			build("boss_hp_gauge", [800003, 2400, 4200, 1, 5, "King Slime"]),
+			Packet.FIELD_EFFECT,
+		],
 		"weather_use": [build("weather_use", [4, 5120000, "Snow!"]), Packet.WEATHER_USE],
 		"weather": [build("weather", [5120000, "Tester", "Snow!", 30]), Packet.WEATHER],
 		"user_enter": [

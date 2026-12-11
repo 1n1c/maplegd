@@ -35,6 +35,16 @@
 "id": 5
 }]
 }, 224],
+"boss_hp_gauge": [{
+"bg_color": 5,
+"color": 1,
+"hp": 2400,
+"max_hp": 4200,
+"name": "King Slime",
+"op": 100058,
+"subtype": 8,
+"template": 800003
+}, 100058],
 "chat": [{
 "flags": 3,
 "op": 231,

@@ -35,6 +35,17 @@ class IconView:
 			digit.visible = false
 
 
+## How far the icons are pushed down, 0 normally: the boss HP gauge sets its own height here while it shows
+## (ui-drawing.md "Buff icon tray": top = the tag canvas's height, and the icons go 13 to a row), and clears
+## it when it hides.
+var top_offset: float = 0.0:
+	set(value):
+		if is_equal_approx(top_offset, value):
+			return
+		top_offset = value
+		queue_repaint()
+
+
 ## Right-clicked: cancel the buff [param skill_id].
 signal cancel_requested(skill_id: int)
 
@@ -50,6 +61,8 @@ const PER_ROW_BY_WIDTH: Array[Vector2i] = [
 	Vector2i(1920, 42),
 ]
 const WIDE_PER_ROW: int = 59
+## Icons per row while something sets [member top_offset] - the boss HP gauge does (ui-drawing.md "Buff icon tray").
+const OFFSET_PER_ROW: int = 13
 const ICON_ALPHA: float = 210.0 / 255.0
 const BLINK_ALPHA: float = 64.0 / 255.0
 const BLINK_FROM_MS: int = 3000
@@ -135,6 +148,8 @@ func _get_shown() -> Array[int]:
 
 
 func _get_per_row() -> int:
+	if top_offset > 0.0:
+		return OFFSET_PER_ROW
 	for entry: Vector2i in PER_ROW_BY_WIDTH:
 		if size.x < entry.x:
 			return entry.y
@@ -144,7 +159,10 @@ func _get_per_row() -> int:
 func _get_icon_position(index: int) -> Vector2:
 	var per_row: int = _get_per_row()
 	@warning_ignore("integer_division")
-	return Vector2(size.x - FROM_RIGHT - ICON_SIZE * (index % per_row), TOP + ICON_SIZE * (index / per_row))
+	return Vector2(
+		size.x - FROM_RIGHT - ICON_SIZE * (index % per_row),
+		top_offset + TOP + ICON_SIZE * (index / per_row),
+	)
 
 
 ## Fills the icons' nodes (the unused ones hidden).
@@ -288,9 +306,9 @@ func _show_seconds(view: IconView, text: String, at: Vector2) -> void:
 ## so the area sits 1 px right of the art.
 func _get_reason_at(at: Vector2) -> int:
 	var column: int = floori((size.x - HIT_FROM_RIGHT - at.x) / ICON_SIZE)
-	var row: int = floori((at.y - TOP) / ICON_SIZE)
+	var row: int = floori((at.y - top_offset - TOP) / ICON_SIZE)
 	var per_row: int = _get_per_row()
-	if at.x > size.x - HIT_FROM_RIGHT or at.y < TOP or column >= per_row:
+	if at.x > size.x - HIT_FROM_RIGHT or at.y < top_offset + TOP or column >= per_row:
 		return 0
 	var index: int = column + per_row * row
 	var shown: Array[int] = _get_shown()

@@ -8,6 +8,11 @@ extends FieldClient
 const SUMMON_EFFECT: String = "Summon"
 ## The field effect screens (Map/Effect.img).
 const MAP_EFFECT: String = "map_effect"
+## The mob data the boss HP bar needs, and the two flags that refuse it (mobs.md 15).
+const BOSS_TAG_COLOR: String = "hpTagColor"
+const BOSS_TAG_BG_COLOR: String = "hpTagBgcolor"
+const HIDE_HP: String = "hideHP"
+const HIDE_FIELD_GAUGE: String = "HPFieldGaugeHide"
 ## A field sound's volume: 100 is full, at most 128 (field.md "Field effects" 1).
 const FIELD_SOUND_FULL: int = 100
 const FIELD_SOUND_MAX: int = 128
@@ -54,6 +59,35 @@ func add_map_effects() -> void:
 		field.content.add_child(_map_clock)
 
 
+## The boss HP bar (mobs.md 15): the first boss mob on the field with that template carries it, and the client
+## checks the template's own data before drawing (0x14170192D) - both tag colors present and neither hide flag set -
+## so a bar asked for a mob without the keys draws nothing. With no such mob on the field nothing happens, and HP at
+## or below zero hides the bar instead.
+func _show_boss_hp_gauge(message: Dictionary) -> void:
+	var template_id: int = int(message.get("template", 0))
+	var hp: int = int(message.get("hp", 0))
+	if hp <= 0:
+		hud.hide_boss_hp_gauge()
+		return
+	var boss: Mob = null
+	for mob: Mob in field.mobs:
+		if mob.template_id == template_id and mob.data != null and mob.data.is_boss():
+			boss = mob
+			break
+	if boss == null:
+		return
+	var color: int = int(boss.data.get_info(BOSS_TAG_COLOR, 0))
+	var bg_color: int = int(boss.data.get_info(BOSS_TAG_BG_COLOR, 0))
+	var hidden: bool = (
+		int(boss.data.get_info(HIDE_HP, 0)) != 0 or int(boss.data.get_info(HIDE_FIELD_GAUGE, 0)) != 0
+	)
+	if color == 0 or bg_color == 0 or hidden:
+		return
+	hud.show_boss_hp_gauge(
+		template_id, hp, int(message.get("max_hp", hp)), color, bg_color, boss.data.mob_name
+	)
+
+
 ## A map with a ship asks the server where it is (once the map is entered).
 func request_ship() -> void:
 	if _ship != null:
@@ -94,6 +128,8 @@ func _show_field_effect(message: Dictionary) -> void:
 					effects.get_animation(str(message.get("n", 0))),
 					Vector2(int(message["x"]), int(message["y"])),
 				)
+		FieldEffectPackets.BOSS_HP_GAUGE:
+			_show_boss_hp_gauge(message)
 		FieldEffectPackets.TREMBLE:
 			if field.camera != null:
 				field.camera.tremble(bool(message.get("heavy", false)), int(message.get("delay_ms", 0)))

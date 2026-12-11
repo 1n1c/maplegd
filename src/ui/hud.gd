@@ -73,6 +73,8 @@ var side_messages := SideMessages.create()
 var buff_tray := BuffTray.new()
 ## The map's item weather and its floating notice.
 var weather_view := WeatherView.new()
+## The boss HP bar across the top of the screen, hidden until a field effect asks for it.
+var boss_hp_gauge := BossHpGauge.new()
 var float_notice := FloatNotice.new()
 ## The quest progress lines over the field ("Maple Leaf 2 / 30").
 var quest_notices := QuestProgressNotices.new()
@@ -277,6 +279,11 @@ func _take_layers() -> void:
 	# Item weather: a screen layer over the field's effects, under the buff icons (field.md "Weather" 3).
 	weather_view.name = "Weather"
 	_overlay_layer.add_child(weather_view)
+	# The gauge sits over the weather and under the buff icons, which it pushes down while it shows (mobs.md 15).
+	boss_hp_gauge.name = "BossHpGauge"
+	boss_hp_gauge.visible = false
+	boss_hp_gauge.shown_changed.connect(_on_boss_gauge_shown)
+	_overlay_layer.add_child(boss_hp_gauge)
 	_overlay_layer.add_child(buff_tray)
 	float_notice.name = "FloatNotice"
 	_overlay_layer.add_child(float_notice)
@@ -610,6 +617,24 @@ func close_npc_dialog() -> void:
 	dialogs.close_npc_dialog()
 
 
+## The boss HP bar for [param template_id] at [param hp] of [param max_hp], in the mob's two `Gage` colors and
+## under its [param boss_name] (mobs.md 15). HP at or below zero hides it.
+func show_boss_hp_gauge(
+	template_id: int, hp: int, max_hp: int, color: int, bg_color: int, boss_name: String
+) -> void:
+	boss_hp_gauge.show_boss(template_id, hp, max_hp, color, bg_color, boss_name)
+
+
+## Takes the boss HP bar off the screen.
+func hide_boss_hp_gauge() -> void:
+	boss_hp_gauge.hide_boss()
+
+
+## The buff icons move down by the gauge's height while it shows, and back when it hides.
+func _on_boss_gauge_shown(shown: bool) -> void:
+	buff_tray.top_offset = boss_hp_gauge.get_band_height() if shown else 0.0
+
+
 ## Plays a field effect screen ([param shown], Map/Effect.img) once at the screen center + (0, −40), under the buff
 ## icons (field.md "Field effects and KPQ" 1).
 func play_screen_effect(shown: SpriteAnimationData) -> void:
@@ -871,6 +896,7 @@ func _fit() -> void:
 	_root.size = logical
 	buff_tray.size = _root.size
 	weather_view.size = _root.size
+	boss_hp_gauge.size = _root.size
 	# The layers span the HUD (anchored), so tooltips placed in Popups can be kept on screen.
 	var bar_top: float = _root.size.y - StatusBar.SIZE.y
 	if status_bar != null:

@@ -7,6 +7,9 @@ extends RefCounted
 
 ## Auto screenshot delays: live Maple_A_ shots of the 2026-10-21 patch show LevelUp frame 14 (1680–1800 ms in) and
 ## JobChanged frame 10 (1000–1100 ms in), so the middle of each (M: CW's own values aren't known).
+## The mob data the boss HP bar needs (mobs.md 15); without both colors there is no bar.
+const BOSS_TAG_COLOR: String = "hpTagColor"
+const BOSS_TAG_BG_COLOR: String = "hpTagBgcolor"
 const LEVEL_UP_SHOT_MS: int = 1740
 const JOB_CHANGED_SHOT_MS: int = 1050
 ## Spawn points refill on a global check this often (cw-systems.md §18, a fan model).
@@ -578,6 +581,8 @@ func handle_attack(session: ClientSession, message: Dictionary) -> void:
 		# A miss shows nothing until the attacker has landed a hit on the mob (live, 2026-10-30).
 		if int(mob.damage_by.get(character.id, 0)) > 0 and not mob.data.is_boss():
 			session.send_to_client(MobPackets.mob_hp_indicator(mob.id, mob.get_hp_percent()))
+		if landed and mob.data.is_boss():
+			show_boss_gauge(mob)
 	# A critical line can trigger Critical Recovery (the flag is the client's).
 	if critical:
 		ServerPassives.on_critical(_server, session)
@@ -1448,6 +1453,8 @@ func apply_reflect(session: ClientSession, message: Dictionary) -> void:
 		kill(mob, session, 0)
 	elif not mob.data.is_boss():
 		session.send_to_client(MobPackets.mob_hp_indicator(mob.id, mob.get_hp_percent()))
+	else:
+		show_boss_gauge(mob)
 
 
 ## A mob attack that hit [param session]'s character: an attack with a "disease" (and "level") gives it that
@@ -1875,6 +1882,24 @@ func _tick_dots(now_ms: int) -> void:
 			if mob.damage(int(dot["damage"]), caster.character.id) and mobs.has(mob.id):
 				kill(mob, caster, 0)
 				break
+			if mob.data.is_boss():
+				show_boss_gauge(mob)
+
+
+## Shows [param mob]'s HP on the boss bar to everyone in the map, for a boss whose data carries the two tag colors
+## (mobs.md 15: only King Slime and Darkwood do). Every other mob is left alone, and the clients draw nothing for a
+## mob without the colors even if this is sent. The bar is rebuilt per message and the client hides it once the HP
+## reaches zero, so a kill needs no message of its own. [M]: how often live sends it, and that it goes to the whole
+## map rather than the attacker - the over-head gauge of rule 16 goes to the attacker alone, but a party quest's
+## boss bar is of no use to one member.
+func show_boss_gauge(mob: ServerMob) -> void:
+	var color: int = int(mob.data.get_info(BOSS_TAG_COLOR, 0))
+	var bg_color: int = int(mob.data.get_info(BOSS_TAG_BG_COLOR, 0))
+	if color == 0 or bg_color == 0:
+		return
+	_broadcast(
+		FieldEffectPackets.boss_hp_gauge(mob.data.id, mob.hp, mob.max_hp, color, bg_color, mob.data.mob_name)
+	)
 
 
 ## Shows field effect [param subtype] ([constant FieldEffectPackets.SUMMON] …) with [param fields] to everyone in
