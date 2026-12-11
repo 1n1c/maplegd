@@ -36,7 +36,6 @@ func test_the_track_moves_a_sixteenth_of_the_range() -> void:
 	var bar: ProbeBar = _bar(MANY_ROWS)
 	# 200 rows with 10 showing leaves 190 to scroll through, so a sixteenth is 11.
 	assert_eq(bar.get_last_first(), MANY_ROWS - PAGE)
-	assert_eq(bar.get_page_step(), (MANY_ROWS - PAGE + 1) / UiScrollBar.TRACK_STEP_DIVISOR)
 	assert_eq(bar.get_page_step(), 11, "a sixteenth of the range, not the ten rows on show")
 	bar.free()
 

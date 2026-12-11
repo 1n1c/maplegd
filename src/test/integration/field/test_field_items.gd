@@ -16,7 +16,8 @@ const ATTACK_PILL: int = 2002000
 const NEAREST_TOWN_SCROLL: int = 2030000
 const LITH_SCROLL: int = 2030001
 ## A box with one random jewel ore (a script item: Zelya's Magic Box).
-const JEWEL_BOX: int = 2430002
+const MAGIC_BOX: int = 2430002
+const ORANGE_POTION: int = 2000001
 ## The Kerning party quest's reward box.
 const KPQ_BOX: int = 2430000
 const AP_RESET: int = 5050100
@@ -188,17 +189,25 @@ func test_return_scrolls_refused_where_the_map_blocks_them() -> void:
 	assert_eq(harness.step(session), _refused())
 
 
-func test_script_item_gives_a_random_jewel() -> void:
-	var session: ClientSession = harness.join("Opener", Helpers.HENESYS, null, [], { JEWEL_BOX: 2 })
-	harness.send(session, InventoryPackets.script_item(ItemData.Tab.USE, 1, JEWEL_BOX))
+## Zelya's Magic Box hands over its five Orange Potions and one weighted prize beside them.
+func test_script_item_gives_the_magic_boxs_potions_and_a_prize() -> void:
+	var session: ClientSession = harness.join("Opener", Helpers.HENESYS, null, [], { MAGIC_BOX: 2 })
+	harness.send(session, InventoryPackets.script_item(ItemData.Tab.USE, 1, MAGIC_BOX))
 	var replies: Array[Dictionary] = harness.step(session)
 	assert_eq(replies[0], CharacterPackets.stat_changed({ }, true))
-	assert_eq(replies[1], InventoryPackets.inventory_operation(ItemData.Tab.USE, { 1: [JEWEL_BOX, 1] }))
+	assert_eq(replies[1], InventoryPackets.inventory_operation(ItemData.Tab.USE, { 1: [MAGIC_BOX, 1] }))
 	var gained: Dictionary = Harness.first_op(replies, Packet.USER_EFFECT)
-	var jewel: int = int(gained["entries"][0][0])
-	assert_between(jewel, 4020000, 4020008)
-	assert_eq(session.character.inventory.count_item(jewel), 1)
-	assert_snapshot("field/items_jewel_box_seeded", Harness.ops(replies) + [jewel])
+	var entries: Array = gained["entries"]
+	var prize: int = int(entries[0][0])
+	var pool: Array = (ScriptItemTable.ZELYA_BOX as Array).map(
+		func(row: Array) -> int:
+			return int(row[0]),
+	)
+	assert_has(pool, prize, "the prize is one of the box's")
+	assert_eq(int(entries[-1][0]), ORANGE_POTION, "with the potions every box holds")
+	assert_eq(session.character.inventory.count_item(ORANGE_POTION), 5)
+	assert_eq(session.character.inventory.count_item(prize), int(entries[0][1]))
+	assert_snapshot("field/items_magic_box_seeded", Harness.ops(replies) + [prize])
 	assert_null(session.character.conversation, "the script ended")
 
 
@@ -226,10 +235,10 @@ func test_kpq_box_gives_a_listed_reward() -> void:
 
 
 func test_script_item_refused_from_the_wrong_slot() -> void:
-	var session: ClientSession = harness.join("Wrong", Helpers.HENESYS, null, [], { JEWEL_BOX: 1 })
-	harness.send(session, InventoryPackets.script_item(ItemData.Tab.USE, 2, JEWEL_BOX))
+	var session: ClientSession = harness.join("Wrong", Helpers.HENESYS, null, [], { MAGIC_BOX: 1 })
+	harness.send(session, InventoryPackets.script_item(ItemData.Tab.USE, 2, MAGIC_BOX))
 	assert_eq(harness.step(session), _refused())
-	assert_eq(session.character.inventory.count_item(JEWEL_BOX), 1)
+	assert_eq(session.character.inventory.count_item(MAGIC_BOX), 1)
 
 
 func test_ap_reset_frees_the_spent_stats() -> void:

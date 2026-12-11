@@ -4,7 +4,7 @@ extends "res://test/fixtures/cw_test.gd"
 
 const ClientFixture := preload("res://test/integration/client/client_helpers.gd")
 const Social := preload("res://test/integration/social/social_helpers.gd")
-const Hud := preload("res://test/integration/client/hud_helpers.gd")
+const HudHelpers := preload("res://test/integration/client/hud_helpers.gd")
 ## Brown Kitty.
 const KITTY: int = 5000000
 ## Maple Snail: thirty days of magic and `noRevive`, so its expiry is the one that drops the Water of Life line.
@@ -106,7 +106,7 @@ func test_an_unrevivable_pet_is_not_told_to_use_water_of_life() -> void:
 			),
 			"the pet turned into a doll",
 		)
-		var said: String = "\n".join(Hud.chat_texts(client, from))
+		var said: String = "\n".join(HudHelpers.chat_texts(client, from))
 		assert_string_contains(said, "turned into a doll", "the log says what happened to %d" % pet_item)
 		if pet_item == KITTY:
 			assert_string_contains(said, "Water of Life", "a revivable pet's owner is told how to bring it back")

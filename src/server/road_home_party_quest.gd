@@ -294,9 +294,9 @@ func _give_box(session: ClientSession) -> void:
 
 ## The hollow or maze exit [param portal_name] is, or -1: in00 and down00 are the first, and so on.
 static func get_hollow_index(portal_name: String) -> int:
-	for index: int in HOLLOWS:
-		if portal_name in [HOLLOW_PORTAL % index, BURROW_EXIT_PORTAL % index]:
-			return index
+	for hollow_index: int in HOLLOWS:
+		if portal_name in [HOLLOW_PORTAL % hollow_index, BURROW_EXIT_PORTAL % hollow_index]:
+			return hollow_index
 	return -1
 
 

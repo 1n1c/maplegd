@@ -152,8 +152,8 @@ func test_a_puzzle_stage_reads_its_spots() -> void:
 	var answer: Array = run.answers[stage]
 	for index: int in answer.size():
 		var spot: Rect2i = field.data.areas[int(answer[index])]
-		members[index].character.x = spot.position.x + spot.size.x / 2
-		members[index].character.y = spot.position.y + spot.size.y / 2
+		members[index].character.x = spot.get_center().x
+		members[index].character.y = spot.get_center().y
 	assert_eq(run.check_spots(stage), KerningPartyQuest.SpotResult.RIGHT, "three members on the right spots")
 	members[0].character.x = field.data.areas[int(answer[0])].position.x - 500
 	assert_eq(run.check_spots(stage), KerningPartyQuest.SpotResult.TOO_FEW, "one steps off and it is short again")

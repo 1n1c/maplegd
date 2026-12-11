@@ -7,7 +7,7 @@
 ## - "points": "amount" Maple Points (CW's Leaf Points, renamed in the clone).
 ## - "storage": 5 more storage slots, up to 150. "slots": 5 more slots in a chosen tab (Equip, Use, Set-up, Etc).
 ## - "random": one of the "pool" entries ("pool_female" for a female character, when present); an entry may carry a
-##   fourth value, its weight (1 when left out).
+##   fourth value, its weight (1 when left out). With "items", those are given as well, as a box with a fixed part.
 ## - "read": shows "text" and keeps the item.
 ## - "journal": an Adventurer's Journal page: reading it starts "quest" (the next mark) when it can start, and shows
 ##   that quest's in-progress line; the page is kept (M: CW's "consume_24300xx" scripts are server-side).
@@ -27,16 +27,39 @@ const FOUNDER_ZAKUM: Array[Array] = [
 	[2430027, 1, 30],
 	[2430025, 1, 30],
 ]
-const JEWEL_ORES: Array[Array] = [
-	[4020000, 1, 0],
-	[4020001, 1, 0],
-	[4020002, 1, 0],
-	[4020003, 1, 0],
-	[4020004, 1, 0],
-	[4020005, 1, 0],
-	[4020006, 1, 0],
-	[4020007, 1, 0],
-	[4020008, 1, 0],
+## The five Orange Potions in every one of Zelya's Magic Boxes, and the prize beside them. NiaMeowDB's guide has
+## each box holding the potions plus one random pull, and its item page lists what players pulled with their votes
+## (item-db/219, 2026-12-11), which the weights are: the pulls players report most weigh most. CW gives two ids to
+## some of these, alike but for `accountSharable`, which is what the page's "(Alt)" rows are; each pair is the
+## ordinary item here, carrying its Alt's votes too. Nexon's notes name all four antennae, so the Blossom pair that
+## nobody has reported weighs what its siblings do (M), and Pure Water, reported as a 1-10 spread, takes the top of
+## it (M) since an entry holds one count.
+const ZELYA_POTIONS: Array[Array] = [[2000001, 5, 0]]
+const ZELYA_BOX: Array[Array] = [
+	[2022003, 10, 0, 41],
+	[2000003, 15, 0, 39],
+	[2022000, 10, 0, 35],
+	[2000004, 5, 0, 34],
+	[2000002, 15, 0, 28],
+	[2040508, 1, 0, 23],
+	[2040516, 1, 0, 22],
+	[2040800, 1, 0, 18],
+	[2040804, 1, 0, 14],
+	[2040504, 1, 0, 14],
+	[2040512, 1, 0, 12],
+	[2040406, 1, 0, 9],
+	[2040410, 1, 0, 9],
+	[2040606, 1, 0, 7],
+	[2040610, 1, 0, 7],
+	[2040608, 1, 0, 2],
+	[2040602, 1, 0, 1],
+	[1002215, 1, 0, 5],
+	[1002214, 1, 0, 2],
+	[1002216, 1, 0, 2],
+	[1002213, 1, 0, 2],
+	[3000069, 1, 0, 3],
+	[3000070, 1, 0, 1],
+	[3000071, 1, 0, 2],
 ]
 ## The weight of a Black Sack in the Companion's Magic Box (M: the other rewards weigh 5).
 const KPQ_BOX_SACK: int = 1
@@ -122,8 +145,10 @@ const ITEMS: Dictionary[int, Dictionary] = {
 			[3000079, 1, 0],
 		],
 	},
-	# Zelya's Magic Box (CW v2.0.0), with the Magic Box's description and icon: M, the same jewel ores.
-	2430002: { "kind": "random", "pool": JEWEL_ORES },
+	# Zelya's Magic Box, The Road Home's reward for walking Zelya home (CW v3.0; the item is v2.0.0's renamed
+	# Natalie's Fashion Box, and kept that box's "there are jewels inside" description, which its rewards are not).
+	# Zelya herself speaks, from the item's own "npc".
+	2430002: { "kind": "random", "pool": ZELYA_BOX, "items": ZELYA_POTIONS },
 	# The Hired Merchants Box isn't given: hired merchants aren't live in CW.
 	2430003: {
 		"kind": "give",

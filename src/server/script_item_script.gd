@@ -49,7 +49,8 @@ func talk() -> void:
 				if get_character().stats.gender == 1
 				else entry["pool"]
 			)
-			_give([pick_weighted(pool, server.random)] if not pool.is_empty() else [null])
+			var pulled: Array = [pick_weighted(pool, server.random)] if not pool.is_empty() else [null]
+			_give(pulled + (entry.get("items", []) as Array))
 		"choose":
 			await _choose()
 		"points":

@@ -233,8 +233,8 @@ func test_the_clock_sends_everyone_to_roads_end() -> void:
 
 ## Puts [param session]'s character in the middle of [param stump].
 func _stand(session: ClientSession, stump: Rect2i) -> void:
-	session.character.x = stump.position.x + stump.size.x / 2
-	session.character.y = stump.position.y + stump.size.y / 2
+	session.character.x = stump.get_center().x
+	session.character.y = stump.get_center().y
 
 
 func _count(session: ClientSession, item_id: int) -> int:
@@ -281,3 +281,38 @@ func test_the_stage_four_monsters_drop_the_dust() -> void:
 		if drop.item_id == RoadHomePartyQuest.DUST:
 			dropped += drop.count
 	assert_eq(dropped, 1, "its dust is on the floor")
+
+
+## Opening the box: five Orange Potions every time, and one weighted pull beside them.
+func test_the_magic_box_opens_into_its_potions_and_one_prize() -> void:
+	var entry: Dictionary = ScriptItemTable.ITEMS[RoadHomePartyQuest.MAGIC_BOX]
+	assert_eq(entry["kind"], "random")
+	assert_eq(entry["items"], ScriptItemTable.ZELYA_POTIONS, "the potions every box holds")
+	for row: Array in (entry["pool"] as Array) + (entry["items"] as Array):
+		assert_not_null(Assets.item(int(row[0])), "item %d is in the client" % int(row[0]))
+		assert_gt(int(row[3]) if row.size() > 3 else 1, 0, "item %d has a weight" % int(row[0]))
+	var pool: Array = (entry["pool"] as Array).map(
+		func(row: Array) -> int:
+			return int(row[0]),
+	)
+	assert_does_not_have(pool, 2000001, "the fixed potions are not pulled a second time")
+	for item_id: int in [1002213, 1002214, 1002215, 1002216, 3000069, 3000070, 3000071]:
+		assert_has(pool, item_id, "Nexon's notes name item %d" % item_id)
+	var session: ClientSession = harness.join("Opener", THRESHOLD)
+	GameServer.give_item(session, RoadHomePartyQuest.MAGIC_BOX, 1)
+	var slot: int = 0
+	for key: int in session.character.inventory.tabs[ItemData.Tab.USE]:
+		if int(session.character.inventory.tabs[ItemData.Tab.USE][key][0]) == RoadHomePartyQuest.MAGIC_BOX:
+			slot = key
+	ServerScriptItems.use(
+		harness.server,
+		session,
+		{ "tab": ItemData.Tab.USE, "slot": slot, "item_id": RoadHomePartyQuest.MAGIC_BOX },
+	)
+	harness.tick(100)
+	assert_eq(_count(session, 2000001), 5, "five Orange Potions")
+	var prizes: int = 0
+	for row: Array in entry["pool"] as Array:
+		prizes += _count(session, int(row[0]))
+	assert_gt(prizes, 0, "and one prize")
+	assert_eq(_count(session, RoadHomePartyQuest.MAGIC_BOX), 0, "the box is used up")
