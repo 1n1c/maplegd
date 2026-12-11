@@ -1,0 +1,19 @@
+"size 276x297
+0,0 276x297 texture res://assets_cw/ui/UserList.png@570,1,276x297
+258,7 12x12 texture_button res://assets_cw/ui/UserList.png@1023,923,12x12 enabled
+10,33 0x0 text 'Master' arial_12.fnt 12 #000000
+10,52 0x0 text 'Founded' arial_12.fnt 12 #000000
+10,71 0x0 text 'Guild Tag Expires' arial_12.fnt 12 #000000
+248,123 15x13 texture res://assets_cw/ui/Basic.png@1,403,15x13
+102,125 159x32 edit arial_11.fnt 11 #ffffff00
+10,126 0x0 text 'Description' arial_12.fnt 12 #000000
+248,136 15x10 texture res://assets_cw/ui/Basic.png@35,403,15x10
+248,146 15x13 texture res://assets_cw/ui/Basic.png@18,403,15x13
+10,176 0x0 text 'Notice 1' arial_12.fnt 12 #000000
+102,180 159x15 edit arial_12.fnt 12 #000000 max 150
+10,205 0x0 text 'Notice 2' arial_12.fnt 12 #000000
+102,209 159x15 edit arial_12.fnt 12 #000000 max 150
+10,234 0x0 text 'Notice 3' arial_12.fnt 12 #000000
+102,238 159x15 edit arial_12.fnt 12 #000000 max 150
+136,270 65x19 texture_button res://assets_cw/ui/UserList.png@336,946,65x19 enabled
+204,270 65x19 texture_button res://assets_cw/ui/UserList.png@604,946,65x19 enabled"

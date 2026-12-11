@@ -47,6 +47,7 @@
 "character_id": 2,
 "citizenship": "town=1",
 "fame": 12,
+"guild": "",
 "home_names": Array[String](["", ""]),
 "items": [[1302000, 1, {
 "PAD": 17
@@ -108,6 +109,114 @@
 "op": 100111,
 "text": "hi"
 }, 100111],
+"guild_config": [{
+"config": {
+"colors": 16,
+"journal_page": 20
+},
+"op": 100202
+}, 100202],
+"guild_contract": [{
+"fee": 500000,
+"guild_id": 1,
+"kind": 0,
+"name": "Cosmic",
+"op": 100201
+}, 100201],
+"guild_data": [{
+"guild": {
+"background": 1000,
+"background_color": 1,
+"capacity": 20,
+"description": "A quiet guild.",
+"dormant": 0,
+"founded": 1796774400,
+"guild_id": 1,
+"mark": 2000,
+"mark_color": 2,
+"master_id": 2,
+"members": [{
+"at": 0,
+"character_id": 2,
+"job": 100,
+"level": 30,
+"name": "Tester",
+"online": true,
+"rank": 1
+}],
+"name": "Cosmic",
+"notices": ["Raid at eight.", "", ""],
+"rank_masks": Array[int]([8253, 8253, 5, 1, 0]),
+"rank_names": Array[String](["Master", "Officer", "Veteran", "Member", "Recruit"]),
+"tag_expires": 0,
+"tag_live": false
+},
+"op": 100197
+}, 100197],
+"guild_dormant": [{
+"at": 1796774400,
+"level": 25,
+"op": 100204
+}, 100204],
+"guild_effect": [{
+"op": 100029,
+"type": 85
+}, 100029],
+"guild_invite": [{
+"guild_id": 1,
+"inviter": "Tester",
+"name": "Cosmic",
+"op": 100200
+}, 100200],
+"guild_journal": [{
+"cursor": 7,
+"op": 100203,
+"rows": [{
+"at": 1796774400,
+"count": 0,
+"kind": 1,
+"name": "Tester",
+"party": "",
+"subject": ""
+}]
+}, 100203],
+"guild_new_emblem": [{
+"after": {
+"background": 1004,
+"background_color": 3,
+"mark": 4002,
+"mark_color": 5
+},
+"before": {
+"background": 1000,
+"background_color": 1,
+"mark": 2000,
+"mark_color": 2
+},
+"message": PackedStringArray("Your guild\'s new emblem has been created!"),
+"op": 100206
+}, 100206],
+"guild_notice": [{
+"count": 0,
+"name": "Other",
+"notice": 1,
+"op": 100199
+}, 100199],
+"guild_reply": [{
+"accepted": true,
+"guild_id": 1,
+"op": 100196
+}, 100196],
+"guild_request": [{
+"action": 4,
+"name": "Other",
+"op": 100195
+}, 100195],
+"guild_result": [{
+"name": "Other",
+"op": 100198,
+"result": 2
+}, 100198],
 "item_megaphone": [{
 "item_id": 5076000,
 "lines": ["first line", "second line"],
@@ -210,6 +319,10 @@
 "x": 7,
 "y": 7
 }, 100137],
+"no_guild": [{
+"guild": {},
+"op": 100197
+}, 100197],
 "notice": [{
 "op": 100164,
 "text": "Notice text"
@@ -309,6 +422,11 @@
 "op": 100189,
 "until": 1795000000
 }, 100189],
+"user_guild": [{
+"character_id": 2,
+"guild": "Cosmic",
+"op": 100205
+}, 100205],
 "whisper": [{
 "op": 100112,
 "target": "Other",

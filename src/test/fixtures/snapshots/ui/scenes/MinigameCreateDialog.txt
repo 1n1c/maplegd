@@ -5,8 +5,8 @@
 24,50 219x15 edit arial_12.fnt 12 #000000 max 30
 16,92 43x40 texture res://assets_cw/ui/Minigame.png@307,1228,43x40
 60,93 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
-117,112 130x17 texture res://assets_cw/ui/Minigame.png@724,1316,130x17
+117,112 130x17 texture res://assets_cw/ui/Minigame.png@856,1316,130x17
 118,113 128x15 edit arial_12.fnt 12 #000000 max 12 secret readonly
-60,117 49x7 texture res://assets_cw/ui/Minigame.png@735,1337,49x7
+64,117 49x7 texture res://assets_cw/ui/Minigame.png@735,1337,49x7
 160,151 47x18 texture_button res://assets_cw/ui/Basic.png@228,325,47x18 disabled
 210,151 47x18 texture_button res://assets_cw/ui/Basic.png@326,325,47x18 enabled"

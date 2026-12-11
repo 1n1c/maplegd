@@ -625,8 +625,11 @@ Differences that are **deliberate** are in `intentional-differences.md` instead.
   the clone's Arial 13 measures a few pixels wider than live's, so a line can break one word earlier: live's
   invitation reads "you have been invited to / join the guild" where the clone reads "...to join / the guild".
   Both fill the box's three lines; the string itself carries one break (SP 6155, read from the pool's bytes).
-- **Shortcut menu's Guild entry:** shown since v3.0.0 turned guilds on, in the data's own place. CW's key config
-  names no guild function, so the entry carries no key of its own (`MenuActions.GUILD`, M).
+- **Shortcut menu's Guild entry:** shown since v3.0.0 turned guilds on, in the data's own place, and carrying no
+  key of its own (`MenuActions.GUILD`). None of CW's three default key maps binds a guild action, and there is no
+  guild window for one to open in any case - the guild is tab 2 of the User List. Seven of the 48 bindable icons
+  are unidentified and unbound by default, so a player could in principle bind one; nothing is bound out of the
+  box either way.
 - **Character Info house name (v2.0.0):** every character of the account that owns a house shows its name in the
   home town's record (assumed; the clone's houses belong to accounts).
 - **Effects Settings (v2.0.0; avatar.md 33a):** the five flags are stored (QuestEx 90013), sent in every look and

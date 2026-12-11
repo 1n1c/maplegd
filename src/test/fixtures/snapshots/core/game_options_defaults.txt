@@ -41,6 +41,7 @@
 "friend_chat": [1, 0, 1],
 "friend_login": [1, 0, 1],
 "friend_request": [1, 0, 1],
+"guild_invite": [1, 0, 1],
 "hp_warning": [10, 0, 19],
 "mp_warning": [10, 0, 19],
 "party_invite": [1, 0, 1],

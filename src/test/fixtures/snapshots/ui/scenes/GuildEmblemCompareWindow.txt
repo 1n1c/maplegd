@@ -1,0 +1,5 @@
+"size 250x260
+0,0 250x260 texture res://assets_cw/ui/Guild.png@505,696,250x260
+36,40 175x28 texture res://assets_cw/ui/Guild.png@613,1090,175x28
+116,104 0x0 text '>' arial_12.fnt 12 #000000
+77,184 85x48 texture_button res://assets_cw/ui/Guild.png@262,1090,85x48 enabled"

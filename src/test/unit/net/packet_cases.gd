@@ -489,6 +489,27 @@ static func get_social_cases() -> Dictionary:
 	var lines := PackedStringArray(["first line", "second line"])
 	var item_lines: Array[Dictionary] = [{ "text": "Tester : look", "item": { "item_id": 1302000, "data": { } } }]
 	var mails: Array[Dictionary] = [{ "id": 1, "sender": "Maple Admin", "item_id": 2000000, "count": 5 }]
+	var guild: Dictionary = {
+		"guild_id": 1,
+		"name": "Cosmic",
+		"master_id": 2,
+		"capacity": 20,
+		"background": 1000,
+		"background_color": 1,
+		"mark": 2000,
+		"mark_color": 2,
+		"notices": ["Raid at eight.", "", ""],
+		"description": "A quiet guild.",
+		"founded": 1796774400,
+		"tag_expires": 0,
+		"tag_live": false,
+		"dormant": 0,
+		"rank_names": Array(Guilds.DEFAULT_RANK_NAMES),
+		"rank_masks": Array(Guilds.DEFAULT_MASKS),
+		"members": [
+			{ "character_id": 2, "name": "Tester", "job": 100, "level": 30, "rank": 1, "online": true, "at": 0 }
+		],
+	}
 	return {
 		"party_request": [
 			build("party_request", [code("PARTY_INVITE_PLAYER"), { "name": "Other" }]),
@@ -546,6 +567,42 @@ static func get_social_cases() -> Dictionary:
 			build("buddy_location", [2, code("FIND_OTHER_CHANNEL"), 0, "Windia-3"]),
 			Packet.BUDDY_LOCATION,
 		],
+		"guild_request": [
+			build("guild_request", [GuildPackets.INVITE, { "name": "Other" }]),
+			Packet.GUILD_REQUEST,
+		],
+		"guild_reply": [build("guild_reply", [1, true]), Packet.GUILD_REPLY],
+		"guild_data": [build("guild_data", [guild]), Packet.GUILD_DATA],
+		"no_guild": [build("no_guild", []), Packet.GUILD_DATA],
+		"guild_result": [build("guild_result", [GuildPackets.RESULT_FULL, "Other"]), Packet.GUILD_RESULT],
+		"guild_notice": [build("guild_notice", [GuildPackets.NOTICE_JOINED, "Other", 0]), Packet.GUILD_NOTICE],
+		"guild_invite": [build("guild_invite", [1, "Cosmic", "Tester"]), Packet.GUILD_INVITE],
+		"guild_contract": [
+			build("guild_contract", [GuildPackets.CONTRACT_FOUND, "Cosmic", 500000, { "guild_id": 1 }]),
+			Packet.GUILD_CONTRACT,
+		],
+		"guild_new_emblem": [
+			build(
+				"guild_new_emblem",
+				[
+					Guilds.describe_emblem(1000, 1, 2000, 2),
+					Guilds.describe_emblem(1004, 3, 4002, 5),
+					PackedStringArray(["Your guild's new emblem has been created!"]),
+				],
+			),
+			Packet.GUILD_NEW_EMBLEM,
+		],
+		"guild_config": [build("guild_config", [{ "colors": 16, "journal_page": 20 }]), Packet.GUILD_CONFIG],
+		"guild_journal": [
+			build(
+				"guild_journal",
+				[[{ "kind": 1, "name": "Tester", "count": 0, "subject": "", "party": "", "at": 1796774400 }], 7],
+			),
+			Packet.GUILD_JOURNAL,
+		],
+		"guild_dormant": [build("guild_dormant", [1796774400, 25]), Packet.GUILD_DORMANT],
+		"user_guild": [build("user_guild", [2, "Cosmic"]), Packet.USER_GUILD],
+		"guild_effect": [build("guild_effect", [UserEffectPackets.GUILD_CREATE]), Packet.USER_EFFECT],
 		"character_info_request": [build("character_info_request", [2, true]), Packet.CHARACTER_INFO_REQUEST],
 		"character_info": [
 			build(
