@@ -627,9 +627,8 @@ Differences that are **deliberate** are in `intentional-differences.md` instead.
   Both fill the box's three lines; the string itself carries one break (SP 6155, read from the pool's bytes).
 - **Shortcut menu's Guild entry:** shown since v3.0.0 turned guilds on, in the data's own place, and carrying no
   key of its own (`MenuActions.GUILD`), so the clone binds nothing. The guild *is* a bindable action in this
-  build: `UI/KeyBindings.img/icon` grew from 47 children to 48 on 2026-12-09, and the new one, 17, is appended
-  after 401 rather than in numeric order, which makes it the action that build added. What no reading has
-  settled is whether any default map binds it: the maps are built in code, not stored as data, and the three
+  build: the key icon 17 has "GUILD" drawn on its own tile, and it is new in 2026-12-09 (the icon list grew from
+  47 entries to 48, with 17 appended last). What no reading has settled is whether any default map binds it: the maps are built in code, not stored as data, and the three
   that were read predate the build that shipped guilds. NiaMeowDB's guild guide says twice that the G key (scan
   code 34, which no recorded map uses) opens the guild window. One keypress in the live client would settle it.
 - **Character Info house name (v2.0.0):** every character of the account that owns a house shows its name in the
