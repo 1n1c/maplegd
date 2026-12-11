@@ -651,6 +651,9 @@ func toggle_user_list(tab: UserListWindow.Tab) -> void:
 		buddy_tab.question_wanted.connect(_hud.ask_yes_no)
 		buddy_tab.dialog_wanted.connect(_hud.show_dialog)
 		buddy_tab.add_wanted.connect(open_buddy_add)
+		var guild_tab: GuildTab = user_list_window.get_node(UserListWindow.GUILD)
+		guild_tab.guild_client = _hud.guild_client
+		guild_tab.question_wanted.connect(_hud.ask_yes_no)
 		blacklist_tab.buddy_client = _hud.buddy_client
 		blacklist_tab.context_menu_wanted.connect(_hud.show_context_menu)
 		blacklist_tab.dialog_wanted.connect(_hud.show_dialog)

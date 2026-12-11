@@ -32,9 +32,9 @@ const CUSTOM_EMBLEM_PRICE: int = 1000000
 const DORMANT_LEVEL: int = 25
 const DORMANT_DAYS: int = 30
 const DORMANT_DAYS_GROWN: int = 60
-## A day, and the days a year is counted as, for the Guild Tag, the guild's own milestones and the quiet that
-## makes a guild dormant.
-const DAY_SECONDS: int = 86400
+## A day ([constant Guilds.DAY_SECONDS], shared with the client) and the days a year is counted as, for the
+## Guild Tag, the guild's own milestones and the quiet that makes a guild dormant.
+const DAY_SECONDS: int = Guilds.DAY_SECONDS
 const DAYS_IN_YEAR: int = 365
 ## The day count a guild's history marks before its first anniversary (M).
 const DAYS_MILESTONE: int = 100
@@ -194,8 +194,11 @@ func remove(guild: ServerGuild) -> void:
 
 ## Sends [param message] to every member who is online, wherever they are: a guild's members may be on any
 ## channel, so the sessions come from the world, not a field (as [ServerParties] sends to a party).
-func send_to_guild(guild: ServerGuild, message: Dictionary) -> void:
+## [param except] (0: nobody) is left out, for the lines a member hears in their own words.
+func send_to_guild(guild: ServerGuild, message: Dictionary, except: int = 0) -> void:
 	for character_id: int in guild.members:
+		if character_id == except:
+			continue
 		var member: ClientSession = world.find_session_by_id(character_id)
 		if member != null:
 			member.send_to_client(message)
@@ -316,7 +319,13 @@ func handle_reply(session: ClientSession, message: Dictionary) -> void:
 	guild.record(GuildPackets.JOURNAL_JOINED, character.stats.character_name)
 	save(guild)
 	send_guild_data(guild)
-	send_to_guild(guild, GuildPackets.guild_notice(GuildPackets.NOTICE_JOINED, character.stats.character_name))
+	# The guild hears who joined; the one who joined hears which guild they are in now.
+	send_to_guild(
+		guild,
+		GuildPackets.guild_notice(GuildPackets.NOTICE_JOINED, character.stats.character_name),
+		character.id,
+	)
+	session.send_to_client(GuildPackets.guild_notice(GuildPackets.NOTICE_YOU_JOINED, guild.name))
 
 
 ## Offers [param session] the contract that founds a guild (Mariel), with the fee it charges.
@@ -514,6 +523,10 @@ func _change_rank(session: ClientSession, guild: ServerGuild, target_id: int, st
 	guild.set_member_rank(target_id, moved)
 	save(guild)
 	send_guild_data(guild)
+	send_to_guild(
+		guild,
+		GuildPackets.guild_notice(GuildPackets.NOTICE_RANK_CHANGED, str(guild.members[target_id]["name"]), moved),
+	)
 
 
 ## Offers [param target_id] the guild: the Guild Master's own request, which opens the contract that hands it

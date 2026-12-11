@@ -27,12 +27,14 @@ const WHISPER: int = ChatType.WHISPER
 const SYSTEM: int = ChatType.SYSTEM
 
 ## Text color by type (ChatLine__GetFont_q, decomp/spec/ui-drawing.md "Chat"; ARGB there); types missing here are
-## white. 1 (whisper) and 3 (buddy) come from the user palette, here its defaults; 4 and 5 too (their palette
-## entries aren't known, white is assumed). Types from [constant SYSTEM_VARIANT] up are system lines.
+## white. 1 (whisper) and 3 (buddy) come from the user palette, here its defaults, and so do 4 (guild) and 5
+## (alliance), whose own palette entries aren't known. Types from [constant SYSTEM_VARIANT] up are system lines.
 const TEXT_COLORS: Dictionary[int, Color] = {
 	1: Color(0x00FF00FF),
 	2: Color(0xFF99CCFF),
 	3: UiColors.HIGHLIGHT,
+	4: Color(0x7DFFEEFF),
+	5: Color(0xCC99FFFF),
 	6: Color(0xBBBBBBFF),
 	20: Color(0xBBBBBBFF),
 	7: Color(0xFFFF00FF),

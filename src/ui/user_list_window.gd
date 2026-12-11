@@ -1,10 +1,10 @@
 ## The User List window "MAPLE SOCIAL" (ui-drawing.md "User List"; ui-windows.md 51-56 for the rows and rules;
 ## UI/UserList.img): 312 × 389, window id 7, Basic's BtClose at (291, 8), dragged by its top 24 px. Its tabs are
 ## "tab:mainTab" frames 0 Buddy, 1 Party, 2 Guild and 3 Blacklist, 73 px apart from x 10 (a normal tab 73 × 20 at
-## y 24, the selected one 73 × 21 at y 23). The Guild tab shows in its slot but is off (live, CW v2.0.0): its normal
-## picture ([constant GUILD_TAB]) takes no click, it can't be selected and Tab / Shift+Tab skip it; the Blacklist
-## tab keeps its own slot ([constant BLACKLIST_SLOT]). The Buddy and Blacklist tabs are [BuddyTab] and
-## [BlacklistTab]. Each tab page owns its bottom panel, buttons and footer, so they always show with the page.
+## y 24, the selected one 73 × 21 at y 23). The Guild tab went live with the guild system (CW v3.0, 2026-12-09)
+## and is a tab like the rest; the Blacklist tab keeps its own slot ([constant BLACKLIST_SLOT]), which is also its
+## data position. The Buddy, Guild and Blacklist tabs are [BuddyTab], [GuildTab] and [BlacklistTab]. Each tab
+## page owns its bottom panel, buttons and footer, so they always show with the page.
 ## The Party tab (every position in window coordinates):
 ## - the bottom panel "layer:back_partry" (308 × 57) at (2, 330);
 ## - the list from (8, 57): "title" at (0, 0), "list_head" at (0, 30), one 18 px row per member from y 51 over
@@ -40,11 +40,13 @@ enum Tab {
 
 const UI_NAME: String = "UserList"
 const SCENE_NAME: String = "UserListWindow"
-## The tabs shown, in Tab / Shift+Tab order: the Guild tab is off in CW's client (ui-drawing.md "User List").
-const SHOWN_TABS: Array[Tab] = [Tab.BUDDY, Tab.PARTY, Tab.BLACKLIST]
-## The strip slot the Blacklist tab draws in: its data position, after the Guild tab's slot 2.
+## The tabs shown, in Tab / Shift+Tab order.
+const SHOWN_TABS: Array[Tab] = [Tab.BUDDY, Tab.PARTY, Tab.GUILD, Tab.BLACKLIST]
+## The strip slot the Blacklist tab draws in, which is its data position.
 const BLACKLIST_SLOT: int = 3
-const TAB_SLOTS: Dictionary[Tab, int] = { Tab.BUDDY: 0, Tab.PARTY: 1, Tab.BLACKLIST: BLACKLIST_SLOT }
+const TAB_SLOTS: Dictionary[Tab, int] = {
+	Tab.BUDDY: 0, Tab.PARTY: 1, Tab.GUILD: 2, Tab.BLACKLIST: BLACKLIST_SLOT
+}
 const TAB_LEFT: int = 10
 const TAB_TOP: int = 24
 const SELECTED_TAB_TOP: int = 23
@@ -91,13 +93,12 @@ const SCROLL_LENGTH: int = 270
 const PARTY: NodePath = ^"Party"
 const BUDDY: NodePath = ^"Buddy"
 const BLACKLIST: NodePath = ^"Blacklist"
+const GUILD: NodePath = ^"Guild"
 const ROWS: NodePath = ^"Party/Rows"
 const PICKUP_LABEL: NodePath = ^"Party/PickUpRights"
 const SHOW_HP_LABEL: NodePath = ^"Party/DisplayHp"
 const SHOW_HP_BOX: NodePath = ^"Party/DisplayHpBox"
 const TAB_NODE: String = "Tab%d"
-## The Guild tab's picture: shown, never selected (it swallows the clicks on it).
-const GUILD_TAB: NodePath = ^"GuildTab"
 const CLOSE: NodePath = ^"BtClose"
 const BUTTONS: Array[String] = ["create", "invite", "expel", "leave", "pickup", "leader", "whisper", "talk"]
 
@@ -154,11 +155,6 @@ func build_extras() -> void:
 		add_child(tab_button)
 		tabs.append(tab_button)
 	UiTab.group(tabs)
-	var guild: TextureRect = UiSceneBuilder.make_canvas(layout, "tab:mainTab/normal/%d" % Tab.GUILD)
-	guild.name = String(GUILD_TAB)
-	guild.position = Vector2(TAB_LEFT + TAB_SIZE.x * Tab.GUILD, TAB_TOP)
-	guild.mouse_filter = Control.MOUSE_FILTER_STOP
-	add_child(guild)
 	var close: TextureButton = UiSceneBuilder.make_state_button(basic, "BtClose")
 	close.name = String(CLOSE)
 	close.position = Vector2(size.x - CLOSE_FROM_RIGHT.x, CLOSE_FROM_RIGHT.y)
@@ -167,6 +163,10 @@ func build_extras() -> void:
 	buddy.name = String(BUDDY)
 	add_child(buddy)
 	buddy.build_extras(layout)
+	var guild := GuildTab.new()
+	guild.name = String(GUILD)
+	add_child(guild)
+	guild.build_extras(layout)
 	var blacklist := BlacklistTab.new()
 	blacklist.name = String(BLACKLIST)
 	add_child(blacklist)
@@ -262,7 +262,7 @@ func cycle_tab(step: int) -> void:
 	select_tab(SHOWN_TABS[posmod(SHOWN_TABS.find(tab) + step, SHOWN_TABS.size())])
 
 
-## Shows [param new_tab]; a tab that isn't shown (Guild) is ignored.
+## Shows [param new_tab]; a tab that isn't shown is ignored.
 func select_tab(new_tab: Tab) -> void:
 	if new_tab not in SHOWN_TABS:
 		return
@@ -278,10 +278,13 @@ func refresh() -> void:
 		(get_node(TAB_NODE % shown) as UiTab).show_selected(shown == tab)
 	(get_node(PARTY) as CanvasItem).visible = tab == Tab.PARTY
 	var buddy: BuddyTab = get_node(BUDDY)
+	var guild: GuildTab = get_node(GUILD)
 	var blacklist: BlacklistTab = get_node(BLACKLIST)
 	buddy.visible = tab == Tab.BUDDY
+	guild.visible = tab == Tab.GUILD
 	blacklist.visible = tab == Tab.BLACKLIST
 	buddy.refresh()
+	guild.refresh()
 	blacklist.refresh()
 	var in_party: bool = party_client != null and party_client.is_in_party()
 	var leader: bool = in_party and party_client.is_leader()

@@ -8,9 +8,10 @@ extends RefCounted
 ## client always sends both; the server sends both for normal chat.
 const LOG: int = 1
 const BALLOON: int = 2
-## Group chat's "kind" ([constant Packet.GROUP_CHAT]): the buddies or the party.
+## Group chat's "kind" ([constant Packet.GROUP_CHAT]): the buddies, the party or the guild.
 const GROUP_BUDDY: int = 0
 const GROUP_PARTY: int = 1
+const GROUP_GUILD: int = 2
 
 
 static func notice_line(text: String) -> Dictionary:

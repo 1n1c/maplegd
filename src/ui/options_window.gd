@@ -153,6 +153,7 @@ const CONTROL_KEYS: Dictionary[String, String] = {
 	"social/check:inviteTalk": "chat_invite",
 	"social/check:talkFriend": "friend_chat",
 	"social/check:inviteParty": "party_invite",
+	"social/check:inviteGuild": "guild_invite",
 	"social/check:trade": "trade",
 	"social/check:inviteFriend": "friend_request",
 	"social/check:friendLoginAlarm": "friend_login",
@@ -180,7 +181,7 @@ const DISPLAY_KEYS: Array[String] = ["resolution", "fullscreen", "vsync", "ui_si
 const COMBO_OFFSETS: Dictionary[String, int] = { "game/combo:filetype": 1 }
 ## Controls drawn disabled (the item-name check needs a language other than English, 73c; the language combo, with
 ## its one entry, isn't, live). Guild Invites (CW v2.0.0) is disabled while guilds are out of the clone, by choice.
-const DISABLED: Array[String] = ["game/check:itemNameEnglish", "social/check:inviteGuild"]
+const DISABLED: Array[String] = ["game/check:itemNameEnglish"]
 ## SP 5447 / 5448.
 const NOT_RECOMMENDED: String = " ( Not Recommended )"
 const FULL_SCREEN: String = " ( Full Screen )"

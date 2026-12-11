@@ -164,6 +164,7 @@ var party_client: PartyClient
 var whisper_client: WhisperClient
 ## The character's buddy list and blacklist.
 var buddy_client: BuddyClient
+var guild_client: GuildClient
 ## MapleChat: the room, its window and invites.
 var maple_chat_client: MapleChatClient
 ## Trade: the room, its window and invites.
@@ -879,6 +880,7 @@ func _add_hud() -> void:
 		mini_room_client,
 		player_shop_client,
 		buddy_client,
+		guild_client,
 	]
 	_clients.append_array(_components)
 	# Each part connects to the HUD's windows (all made by now), in message order.
@@ -895,6 +897,7 @@ func _make_clients() -> void:
 	party_client = PartyClient.new(self)
 	whisper_client = WhisperClient.new(self)
 	buddy_client = BuddyClient.new(self)
+	guild_client = GuildClient.new(self)
 	maple_chat_client = MapleChatClient.new(self)
 	trade_client = TradeClient.new(self)
 	mail_client = MailClient.new(self)
@@ -1056,6 +1059,7 @@ func _register_handlers() -> void:
 	mini_room_client.register(router)
 	player_shop_client.register(router)
 	buddy_client.register(router)
+	guild_client.register(router)
 	for component: FieldClient in _components:
 		component.register(router)
 	var handlers: Dictionary[int, Callable] = {

@@ -70,6 +70,7 @@ const PARTY_INVITE: StringName = &"party_invite"
 const TRADE: StringName = &"trade"
 const FRIEND_REQUEST: StringName = &"friend_request"
 const FRIEND_LOGIN: StringName = &"friend_login"
+const GUILD_INVITE: StringName = &"guild_invite"
 const CHAT_TIMESTAMP: StringName = &"chat_timestamp"
 const CHAT_FONT: StringName = &"chat_font"
 const HP_WARNING: StringName = &"hp_warning"
@@ -131,6 +132,7 @@ const SOCIAL_DEFAULTS: Dictionary[String, Array] = {
 	TRADE: [1, 0, 1],
 	FRIEND_REQUEST: [1, 0, 1],
 	FRIEND_LOGIN: [1, 0, 1],
+	GUILD_INVITE: [1, 0, 1],
 	CHAT_TIMESTAMP: [0, 0, 1],
 	CHAT_FONT: [0, 0, 3],
 	# The HP / MP warning thresholds (soHPFlash / soMPFlash, per character; ui-windows.md 73b).

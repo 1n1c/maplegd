@@ -26,7 +26,7 @@
 133,142 12x12 texture res://assets_cw/ui/Basic.png@415,418,12x12
 12,161 105x22 text 'Guild Invites' arial_12.fnt 12 #ffffff align 2,1 glow #0000330a
 148,161 218x22 text 'Allow Guild Invites' arial_11.fnt 11 #24476b align 0,1
-133,167 12x12 texture res://assets_cw/ui/Basic.png@429,418,12x12
+133,167 12x12 texture res://assets_cw/ui/Basic.png@415,418,12x12
 12,186 105x22 text 'Trade Requests' arial_12.fnt 12 #ffffff align 2,1 glow #0000330a
 148,186 218x22 text 'Allow Trade Requests' arial_11.fnt 11 #24476b align 0,1
 133,192 12x12 texture res://assets_cw/ui/Basic.png@415,418,12x12

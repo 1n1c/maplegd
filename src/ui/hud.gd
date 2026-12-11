@@ -113,6 +113,8 @@ var get_world_transform: Callable
 var party_client: PartyClient
 ## The buddy list and blacklist, for the user list (set by the field).
 var buddy_client: BuddyClient
+## The guild, for the user list's Guild tab (set by the field).
+var guild_client: GuildClient
 ## The character's items and stats the link tooltip compares with (set by the field).
 var inventory_view: Dictionary:
 	get:

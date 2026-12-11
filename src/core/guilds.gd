@@ -6,6 +6,8 @@ extends RefCounted
 
 ## A member's channel while offline, as parties count it ([constant Parties.OFFLINE]).
 const OFFLINE: int = -2
+## A day, which the Guild Tag, the dormancy warning and the guild's own milestones are all counted in.
+const DAY_SECONDS: int = 86400
 
 ## The ranks a guild always has (guild.md 3: five names and five authority masks, the client draws no more).
 const RANKS: int = 5

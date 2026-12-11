@@ -41,6 +41,9 @@ const CONTRACT_EMBLEM: int = 4
 const CONTRACT_EMBLEM_CLEAR: int = 5
 const CONTRACT_EMBLEM_RANDOM: int = 6
 const CONTRACT_TAG: int = 7
+## The invitation, which is a contract of the client's own windows (type 4, guild.md 19) but never a kind the
+## server opens by number: the invitation itself carries it ([method guild_invite]).
+const CONTRACT_INVITE: int = 8
 
 ## A result line's "result" (guild.md 16's error codes, at the numbers the client's own jump table gives them:
 ## it decrements before the switch, so they start at 1, and the text refusal sits apart at 21. Code 20 has no
@@ -81,6 +84,10 @@ const NOTICE_TAG_ON: int = 8
 const NOTICE_TAG_OFF: int = 9
 const NOTICE_INVITE_SENT: int = 10
 const NOTICE_INVITE_DECLINED: int = 11
+## The joiner's own line, which reads differently from the one the rest of the guild gets (SP 6101 against 6091).
+const NOTICE_YOU_JOINED: int = 12
+## A member's rank changed: the count carries the rank they now hold, which the window names (SP 6094).
+const NOTICE_RANK_CHANGED: int = 13
 
 
 ## A line of the guild's own history (guild.md 21, re-read on this build): nine kinds over the texts the client

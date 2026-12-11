@@ -82,11 +82,18 @@ static func duration(seconds: int) -> String:
 	return text if not text.is_empty() else "0s"
 
 
+## [param unix] (seconds since the Unix epoch, UTC) as "MM/DD/YYYY", which is the date the guild's own
+## lines and its journal are drawn in (live CW, 2026-12-09).
+static func date(unix: int) -> String:
+	var parts: Dictionary = Time.get_datetime_dict_from_unix_time(unix)
+	return "%02d/%02d/%d" % [parts["month"], parts["day"], parts["year"]]
+
+
 ## [param unix_ms] (ms since the Unix epoch, UTC) as "YYYY-MM-DD hh:mm".
 static func date_time(unix_ms: int) -> String:
 	@warning_ignore("integer_division")
-	var date: Dictionary = Time.get_datetime_dict_from_unix_time(unix_ms / 1000)
-	return "%d-%02d-%02d %02d:%02d" % [date["year"], date["month"], date["day"], date["hour"], date["minute"]]
+	var at: Dictionary = Time.get_datetime_dict_from_unix_time(unix_ms / 1000)
+	return "%d-%02d-%02d %02d:%02d" % [at["year"], at["month"], at["day"], at["hour"], at["minute"]]
 
 
 ## How wide [param text] is in [param font] at [param font_size] (0 without a font).
