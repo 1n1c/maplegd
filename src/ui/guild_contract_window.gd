@@ -58,7 +58,7 @@ const INTROS: Dictionary[int, String] = {
 	GuildPackets.CONTRACT_DISBAND: "Let it be known:\\nyou are about to dissolve the guild",
 	GuildPackets.CONTRACT_MASTER: "Let it be known:\\nyou are about to receive the title of Guild Master of",
 	GuildPackets.CONTRACT_TAG: "Let it be known:\\nthe name and emblem of",
-	GuildPackets.CONTRACT_INVITE: "Let it be known:\\nyou have been invited to\\njoin the guild",
+	GuildPackets.CONTRACT_INVITE: "Let it be known:\\nyou have been invited to join the guild",
 	GuildPackets.CONTRACT_EXPAND: "You wish to expand the guild",
 }
 ## SP 6148 / 6150 / 6152 / 6154 / 6156 / 6158: the terms, with the fee (and the expansion's two sizes, and the

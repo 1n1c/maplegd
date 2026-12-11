@@ -621,6 +621,14 @@ Differences that are **deliberate** are in `intentional-differences.md` instead.
   client/server rule itself isn't traced (M).
 - **Cash Shop preview attack key:** the swing shows no weapon afterimage, and its sound plays as the swing starts, not
   with the afterimage at hit time (login-and-channels.md Preview pane "Attack key").
+- **Guild contract wrapping:** the scroll wraps at the box's own 178 px, as the client's own rects give it, so
+  live's invitation reads "you have been invited to / join the guild" where the clone reads "...to join / the
+  guild". The string holds one break, read out of the exe (SP 6155: a single `0d 0a` after "known:"), so live's
+  third line is made rather than stored, and the client's effective width is some 15 px short of the box: live's
+  own pixels put "...to join" at 163.5 px and the terms line, which does not wrap, at 162.0, which brackets it
+  between them. Whether that is a margin the client keeps (the Guild Journal also wraps short of its own text
+  rect) or a break the draw path inserts is unread, and 1.5 px is under this font's own error, so the clone wraps
+  at the rect and takes the one-word difference rather than guessing a width.
 - **Character Info house name (v2.0.0):** every character of the account that owns a house shows its name in the
   home town's record (assumed; the clone's houses belong to accounts).
 - **Effects Settings (v2.0.0; avatar.md 33a):** the five flags are stored (QuestEx 90013), sent in every look and
