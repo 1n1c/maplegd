@@ -316,3 +316,40 @@ func test_the_magic_box_opens_into_its_potions_and_one_prize() -> void:
 		prizes += _count(session, int(row[0]))
 	assert_gt(prizes, 0, "and one prize")
 	assert_eq(_count(session, RoadHomePartyQuest.MAGIC_BOX), 0, "the box is used up")
+
+
+## The four boxes in Zelya's Home: NiaMeowDB's breakable page is the only account of what they hold, so their
+## chances are the shares of its votes, which come to one item a box.
+func test_the_boxes_in_zelyas_home_hold_what_players_report() -> void:
+	var rated: Array[int] = [2000004, 4003006, 4003005, 4003008, 4003007, 3000064, 3000066]
+	var table: MobDropsData = harness.server.drop_table.get_reactor_drops(1000015)
+	assert_not_null(table, "Zelya's Box has a table")
+	var chances: float = 0.0
+	for entry: DropEntryData in table.items:
+		assert_not_null(Assets.item(entry.item_id), "item %d is in the client" % entry.item_id)
+		chances += entry.chance
+		if entry.chance == 0.0:
+			assert_does_not_have(rated, entry.item_id, "item %d waits for a rate" % entry.item_id)
+		else:
+			assert_has(rated, entry.item_id, "item %d is one players report" % entry.item_id)
+	assert_almost_eq(chances, 1.0, 0.001, "one item a box, since each rolls on its own chance")
+	var members: Array[ClientSession] = _party(3)
+	var run: RoadHomePartyQuest = _start(members)
+	for stage: int in [1, 2, 3, 4, 5]:
+		run.clear(stage)
+	_goto(members[0], run.get_side_map(RoadHomePartyQuest.HOUSE_MAP))
+	harness.tick(5000)
+	Harness.take(members[0])
+	var field: ServerField = members[0].field
+	assert_eq(field.reactors.size(), 4, "four boxes to break")
+	for box: int in field.reactors.keys():
+		for _hit: int in 10:
+			harness.send(members[0], ReactorPackets.reactor_hit(box, 0, 0, 0))
+			harness.step(members[0], 1000)
+			if not field.reactors[box]["alive"]:
+				break
+		assert_false(field.reactors[box]["alive"], "box %d breaks in ten hits" % box)
+	harness.tick(4000)
+	for drop: ServerDrop in field.drops.values():
+		assert_has(rated, drop.item_id, "a broken box gives one of the reported items")
+	assert_gt(field.drops.size(), 0, "and the four of them give something")

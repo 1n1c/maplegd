@@ -21426,33 +21426,72 @@ items = Array[ExtResource("1_entry")]([SubResource("Resource_sf7q1")])
 
 [sub_resource type="Resource" id="Resource_wns0t"]
 script = ExtResource("1_entry")
-item_id = 3000064
+item_id = 2000004
+chance = 0.263158
 item_map = "name"
+community_up = 5
 
 [sub_resource type="Resource" id="Resource_m6t28"]
+script = ExtResource("1_entry")
+item_id = 4003006
+chance = 0.210526
+item_map = "name"
+community_up = 4
+
+[sub_resource type="Resource" id="Resource_01bni"]
+script = ExtResource("1_entry")
+item_id = 4003005
+chance = 0.105263
+item_map = "name"
+community_up = 2
+
+[sub_resource type="Resource" id="Resource_vr0on"]
+script = ExtResource("1_entry")
+item_id = 4003008
+chance = 0.105263
+item_map = "name"
+community_up = 2
+
+[sub_resource type="Resource" id="Resource_d60ct"]
+script = ExtResource("1_entry")
+item_id = 4003007
+chance = 0.105263
+item_map = "name"
+community_up = 2
+
+[sub_resource type="Resource" id="Resource_mb6f9"]
+script = ExtResource("1_entry")
+item_id = 3000064
+chance = 0.105263
+item_map = "name"
+community_up = 2
+
+[sub_resource type="Resource" id="Resource_52rpd"]
+script = ExtResource("1_entry")
+item_id = 3000066
+chance = 0.105263
+item_map = "name"
+community_up = 2
+
+[sub_resource type="Resource" id="Resource_em3y6"]
 script = ExtResource("1_entry")
 item_id = 3000065
 item_map = "name"
 
-[sub_resource type="Resource" id="Resource_01bni"]
-script = ExtResource("1_entry")
-item_id = 3000066
-item_map = "name"
-
-[sub_resource type="Resource" id="Resource_vr0on"]
+[sub_resource type="Resource" id="Resource_u3q1g"]
 script = ExtResource("1_entry")
 item_id = 3000067
 item_map = "name"
 
-[sub_resource type="Resource" id="Resource_d60ct"]
+[sub_resource type="Resource" id="Resource_fxl2r"]
 script = ExtResource("1_entry")
 item_id = 3000068
 item_map = "name"
 
-[sub_resource type="Resource" id="Resource_mb6f9"]
+[sub_resource type="Resource" id="Resource_85wpx"]
 script = ExtResource("2_mob")
 mob_id = 1000015
-items = Array[ExtResource("1_entry")]([SubResource("Resource_wns0t"), SubResource("Resource_m6t28"), SubResource("Resource_01bni"), SubResource("Resource_vr0on"), SubResource("Resource_d60ct")])
+items = Array[ExtResource("1_entry")]([SubResource("Resource_wns0t"), SubResource("Resource_m6t28"), SubResource("Resource_01bni"), SubResource("Resource_vr0on"), SubResource("Resource_d60ct"), SubResource("Resource_mb6f9"), SubResource("Resource_52rpd"), SubResource("Resource_em3y6"), SubResource("Resource_u3q1g"), SubResource("Resource_fxl2r")])
 
 [resource]
 script = ExtResource("3_table")
@@ -21567,5 +21606,5 @@ reactors = Dictionary[int, ExtResource("2_mob")]({
 5: SubResource("Resource_uo5xt"),
 6: SubResource("Resource_4s9sq"),
 7: SubResource("Resource_yi0yo"),
-1000015: SubResource("Resource_mb6f9")
+1000015: SubResource("Resource_85wpx")
 })
