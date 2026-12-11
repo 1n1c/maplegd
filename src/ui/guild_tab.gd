@@ -126,8 +126,10 @@ func build_extras(layout: UiLayoutData) -> void:
 	guild_name.font = Assets.ui_font(NAME_FONT_SIZE)
 	guild_name.font_size = NAME_FONT_SIZE
 	guild_name.color = Color.BLACK
-	# The plate carries the name and nothing else: "guild_name_lt" is a lone anchor where its neighbours carry
-	# both corners, and the Guild tree holds no node for an emblem or mark. Live draws the name hard against it.
+	# The plate carries the name and nothing else, and the patch says so rather than merely failing to say
+	# otherwise: v2.0.0 anchored the name centered at "guild_name_center" (120, 58), and v3.0 deleted that node
+	# and put "guild_name_lt" (13, 58) in its place. So live moved the name to the plate's left on purpose, and
+	# the Guild tree holds no node for an emblem or mark beside it.
 	guild_name.position = Vector2(layout.get_vector(ROOT + "guild_name_lt"))
 	guild_name.size = Vector2(
 		layout.get_vector(ROOT + "member_count_lt").x - layout.get_vector(ROOT + "guild_name_lt").x,
