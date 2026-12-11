@@ -455,6 +455,8 @@ func _on_user_effect(message: Dictionary) -> void:
 		field.player.play_quest_clear()
 	if int(message["type"]) in [UserEffectPackets.CITIZENSHIP_GET, UserEffectPackets.CITIZENSHIP_GRADE_UP]:
 		_show_citizenship_effect(message)
+	if int(message["type"]) in [UserEffectPackets.GUILD_CREATE, UserEffectPackets.GUILD_JOIN]:
+		_show_guild_effect(int(message["type"]))
 	if int(message["type"]) == UserEffectPackets.HEAL and field.player != null:
 		# A character's heal never takes the damage style.
 		field.show_damage(
@@ -489,6 +491,16 @@ func _show_citizenship_effect(message: Dictionary) -> void:
 			CONTRIBUTION_LINE % [Citizenship.TOWN_NAMES.get(int(message.get("town", 0)), ""), amount],
 			ChatType.GRAY,
 		)
+
+
+## The guild effects 85 / 86 (guild.md "Effects"): BasicEff's GuildCreate or GuildJoin on the character with the
+## sound of the same name. Live the client drops both while the UI is hidden; the clone has no hidden-UI mode of
+## its own yet, so this follows the HUD's own visibility and will do the right thing when one arrives.
+func _show_guild_effect(type: int) -> void:
+	if field.player == null or hud == null or not hud.visible:
+		return
+	var effect_name: String = "GuildCreate" if type == UserEffectPackets.GUILD_CREATE else "GuildJoin"
+	field.player.play_basic_effect(effect_name, "Game/" + effect_name)
 
 
 func _on_skill_cooldown(message: Dictionary) -> void:

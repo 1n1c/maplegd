@@ -362,6 +362,7 @@ func handle_reply(session: ClientSession, message: Dictionary) -> void:
 		character.id,
 	)
 	session.send_to_client(GuildPackets.guild_notice(GuildPackets.NOTICE_YOU_JOINED, guild.name))
+	session.send_to_client(UserEffectPackets.guild_effect(UserEffectPackets.GUILD_JOIN))
 
 
 ## Offers [param session] the contract that founds a guild (Mariel), with the fee it charges.
@@ -423,6 +424,7 @@ func _create(session: ClientSession, guild_name: String) -> void:
 	save(guild)
 	send_guild_data(guild)
 	session.send_to_client(GuildPackets.guild_notice(GuildPackets.NOTICE_FOUNDED, name))
+	session.send_to_client(UserEffectPackets.guild_effect(UserEffectPackets.GUILD_CREATE))
 
 
 ## Dissolves the guild: the Guild Master only, and never while anyone else is still in it.

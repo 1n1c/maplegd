@@ -20,9 +20,19 @@ const AFFECTED: int = 4
 ## when the amount isn't 0) and a promotion (84; "town").
 const CITIZENSHIP_GET: int = 83
 const CITIZENSHIP_GRADE_UP: int = 84
+## The guild effects (guild.md "Effects"): founding one (85) and joining one (86), each BasicEff's own 17-frame
+## animation with the sound of the same name. The client plays both and shows neither while the UI is hidden, so
+## the server sends nothing but the number.
+const GUILD_CREATE: int = 85
+const GUILD_JOIN: int = 86
 ## The portal sound a server portal script plays as it sends the character on (v83's PlayPortalSE, user effect 7;
 ## the client's script-portal request plays none: field.md Portals 8).
 const PORTAL_SOUND: int = 7
+
+
+## The effect shown on the character who founded or joined a guild.
+static func guild_effect(type: int) -> Dictionary:
+	return { "op": Packet.USER_EFFECT, "type": type }
 
 
 static func portal_sound_effect() -> Dictionary:

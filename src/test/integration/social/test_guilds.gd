@@ -327,6 +327,24 @@ func test_founding_a_guild_takes_the_fee_and_makes_the_founder_its_master() -> v
 	assert_eq(get_guilds().get_contract(master), { }, "and the contract is closed")
 
 
+## guild.md "Effects": the server sends nothing but the number, and the client owns the animation and its sound.
+func test_founding_and_joining_are_each_shown_on_the_character() -> void:
+	ready_to_found(master)
+	var founded: Array[Dictionary] = Social.events(
+		ask(master, GuildPackets.CREATE, { "name": "Cosmic" }), Packet.USER_EFFECT
+	)
+	assert_eq(founded.size(), 1, "founding is shown on the founder")
+	assert_eq(int(founded[0].get("type", 0)), UserEffectPackets.GUILD_CREATE)
+	officer.character.stats.level = ServerGuilds.JOIN_LEVEL
+	ask(master, GuildPackets.INVITE, { "name": officer.character.stats.character_name })
+	var guild: ServerGuild = get_guilds().find_guild_of(master.character.id)
+	harness.send(officer, GuildPackets.guild_reply(guild.id, true))
+	harness.tick()
+	var joined: Array[Dictionary] = Social.events(taken(officer), Packet.USER_EFFECT)
+	assert_eq(joined.size(), 1, "and joining on whoever joined")
+	assert_eq(int(joined[0].get("type", 0)), UserEffectPackets.GUILD_JOIN)
+
+
 func test_founding_is_refused_to_a_character_who_is_not_ready() -> void:
 	ready_to_found(master)
 	master.character.stats.level = ServerGuilds.FOUND_LEVEL - 1
