@@ -342,6 +342,22 @@ func test_the_journal_button_opens_the_history_and_asks_for_its_first_page() -> 
 	assert_true(text.contains(TextFormat.date(int(GameServer.get_unix_time()))), "under today's own date plate")
 
 
+## Live CW's own journal (2026-12-09) carries "Relleke increased the guild capacity to 35 members." over at
+## "capacity", the rest of it starting back under the time rather than beside it.
+func test_a_row_too_long_for_its_width_carries_the_rest_under_its_time() -> void:
+	var font: Font = Assets.ui_font(GuildJournalWindow.FONT_SIZE)
+	var line: String = GuildJournalWindow.get_line(
+		{ "kind": GuildPackets.JOURNAL_CAPACITY, "name": "Relleke", "count": 35 }
+	)
+	assert_eq(line, "Relleke increased the guild capacity to 35 members.", "the line live prints")
+	var carried: PackedStringArray = GuildJournalWindow.wrap_line(line, font, 196.0, 234.0)
+	assert_eq(carried.size(), 2, "it takes two lines")
+	assert_eq(carried[0], "Relleke increased the guild", "breaking where live breaks")
+	assert_eq(carried[1], "capacity to 35 members.", "and carrying the rest whole")
+	var short: PackedStringArray = GuildJournalWindow.wrap_line("Hero founded the guild.", font, 196.0, 234.0)
+	assert_eq(short.size(), 1, "a line that fits stays one")
+
+
 func test_the_journal_tells_leaving_from_being_expelled_by_the_rows_own_flag() -> void:
 	assert_eq(
 		GuildJournalWindow.get_line(

@@ -223,6 +223,8 @@ func test_guild_journal_window() -> void:
 	window.rows = [
 		{ "kind": GuildPackets.JOURNAL_FOUNDED, "name": "Hero", "at": 1796774400 },
 		{ "kind": GuildPackets.JOURNAL_JOINED, "name": "Second", "at": 1796774400 },
+		# Live carries this one over at "capacity", which is what the second line under it is.
+		{ "kind": GuildPackets.JOURNAL_CAPACITY, "name": "Relleke", "count": 35, "at": 1796774400 },
 	]
 	await _pin("guild_journal_window", window)
 

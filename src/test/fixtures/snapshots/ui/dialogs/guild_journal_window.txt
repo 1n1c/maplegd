@@ -9,5 +9,8 @@
 46,50 0x0 text 'Hero founded the guild.' arial_12.fnt 12 #000000
 8,66 0x0 text '00:00' arial_12.fnt 12 #a5a5a5
 46,66 0x0 text 'Second joined the guild.' arial_12.fnt 12 #000000
+8,82 0x0 text '00:00' arial_12.fnt 12 #a5a5a5
+46,82 0x0 text 'Relleke increased the guild' arial_12.fnt 12 #000000
+8,98 0x0 text 'capacity to 35 members.' arial_12.fnt 12 #000000
 254,255 15x5 texture res://assets_cw/ui/Basic.png@35,403,15x5
 254,260 15x13 texture res://assets_cw/ui/Basic.png@18,403,15x13"

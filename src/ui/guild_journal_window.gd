@@ -42,6 +42,13 @@ const DATE_TEXT_AT := Vector2(18, 2)
 ## How far into a row its line starts, leaving the time its own column (M: the guide's capture puts the lines of
 ## a day in one column, so the time is not simply a prefix).
 const TIME_COLUMN: float = 38.0
+## How far short of the text area's own right edge a line stops. Live carries "%s increased the guild capacity to
+## %d members." over at "capacity", which pins this between 8 and 54 px; 8 mirrors the area's own left inset (M).
+const RIGHT_MARGIN: float = 8.0
+## What a drawn line is: the day's plate, a row with its time, or the rest of a row that did not fit.
+const DATE_LINE: int = 0
+const ROW_LINE: int = 1
+const CARRIED_LINE: int = 2
 const WINDOW_SIZE := Vector2(276, 297)
 const SCROLL_WIDTH: float = 15.0
 const BACKGROUND: NodePath = ^"Background"
@@ -134,19 +141,48 @@ func refresh() -> void:
 	_show_rows()
 
 
-## The lines to draw, each [is a date, time, text]: a date plate before each day's own rows, and every row under
-## it carrying the time it happened.
+## The lines to draw, each [kind, time, text]: a date plate before each day's own rows, every row under it
+## carrying the time it happened, and a row too long for its width going on over as many lines as it needs.
 func _get_lines() -> Array:
 	var lines: Array = []
 	var day: String = ""
+	var font: Font = Assets.ui_font(FONT_SIZE)
+	var width: float = (get_node(ROWS) as Control).size.x - RIGHT_MARGIN if is_inside_tree() else 0.0
 	for row: Variant in rows:
 		var record: Dictionary = row
 		var at: int = int(record.get("at", 0))
 		var date: String = TextFormat.date(at)
 		if date != day:
 			day = date
-			lines.append([true, "", date])
-		lines.append([false, TextFormat.clock(at), get_line(record)])
+			lines.append([DATE_LINE, "", date])
+		var carried: PackedStringArray = wrap_line(get_line(record), font, width - TIME_COLUMN, width)
+		for index: int in carried.size():
+			lines.append([ROW_LINE if index == 0 else CARRIED_LINE, TextFormat.clock(at) if index == 0 else "",
+				carried[index]])
+	return lines
+
+
+## [param text] broken into the lines it takes: the first fits [param first] (the time holds the rest of its row),
+## the ones after it [param rest], since a carried line starts back at the row's own left. Whole words, and a word
+## too long for a line of its own still takes one.
+static func wrap_line(text: String, font: Font, first: float, rest: float) -> PackedStringArray:
+	if font == null or first <= 0.0:
+		return PackedStringArray([text])
+	var lines := PackedStringArray()
+	var left: String = text
+	while not left.is_empty():
+		var width: float = first if lines.is_empty() else rest
+		if TextFormat.text_width(font, left, FONT_SIZE) <= width:
+			lines.append(left)
+			break
+		var cut: int = left.length()
+		while cut > 1 and TextFormat.text_width(font, left.left(cut), FONT_SIZE) > width:
+			cut -= 1
+		var space: int = left.left(cut).rfind(" ")
+		if space > 0:
+			cut = space
+		lines.append(left.left(cut).strip_edges(false, true))
+		left = left.substr(cut).strip_edges(true, false)
 	return lines
 
 
@@ -206,22 +242,26 @@ func _show_rows() -> void:
 			text.visible = false
 			continue
 		var line: Array = lines[line_index]
-		var is_date: bool = bool(line[0])
+		var kind: int = int(line[0])
 		var at := Vector2(0, index * LINE_PITCH)
 		var baseline: float = font.get_ascent(FONT_SIZE)
-		picture.visible = is_date and plate != null
+		picture.visible = kind == DATE_LINE and plate != null
 		if picture.visible:
 			UiNodeCanvas.show_texture(picture, plate.texture, at)
-		time.visible = not is_date
+		time.visible = kind == ROW_LINE
 		if time.visible:
 			UiNodeCanvas.show_text(time, font, at + Vector2(0, baseline), str(line[1]), FONT_SIZE, TIME_COLOR)
+		# A carried line starts back at the row's own left, under its time.
+		var text_at: Vector2 = DATE_TEXT_AT if kind == DATE_LINE else Vector2(
+			TIME_COLUMN if kind == ROW_LINE else 0.0, 0.0
+		)
 		UiNodeCanvas.show_text(
 			text,
 			font,
-			at + (DATE_TEXT_AT + Vector2(0, baseline) if is_date else Vector2(TIME_COLUMN, baseline)),
+			at + text_at + Vector2(0, baseline),
 			str(line[2]),
 			FONT_SIZE,
-			DATE_COLOR if is_date else TEXT_COLOR,
+			DATE_COLOR if kind == DATE_LINE else TEXT_COLOR,
 		)
 	# The end of what is held is where the next page is asked for.
 	if cursor > 0 and _first + page >= lines.size():
