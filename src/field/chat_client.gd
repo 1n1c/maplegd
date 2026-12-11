@@ -17,10 +17,11 @@ const DEFAULT_BALLOON_STYLE: String = "0"
 ## An item megaphone's linked item, drawn faux-bold in the chat log.
 const ITEM_SPAN: String = "[%s]"
 const ITEM_MEGAPHONE_GAP_MS: int = 500
-## The chat input's buddy, group and party targets.
+## The chat input's buddy, group, party and guild targets.
 const BUDDY_TARGET: int = 1
 const GROUP_TARGET: int = 2
 const PARTY_TARGET: int = 3
+const GUILD_TARGET: int = ChatInput.GUILD_TARGET
 
 ## The balloon over the local character, replaced by its next line.
 var player_balloon: ChatBalloon
@@ -56,6 +57,8 @@ func bind_hud() -> void:
 				return not field.whisper_client.partner.is_empty()
 			GROUP_TARGET:
 				return false
+			GUILD_TARGET:
+				return field.guild_client.has_guild()
 		return true
 	chat_input.command_entered.connect(_on_command_entered)
 	chat_input.group_submitted.connect(_on_group_chat_submitted)
@@ -121,6 +124,9 @@ func _on_group_chat_submitted(to_target: int, text: String) -> void:
 		return
 	if to_target == PARTY_TARGET:
 		field.party_client.send_chat(text)
+		return
+	if to_target == GUILD_TARGET:
+		field.guild_client.send_chat(text)
 
 
 ## The client's own commands: /help (GM commands too for admins) and /trade <name> or /tr <name>, the user menu's
@@ -349,6 +355,14 @@ func _on_group_chat_line(message: Dictionary) -> void:
 		var line: String = PartyClient.CHAT_LINE % [message["name"], message["text"]]
 		hud.chat_log.add_chat_line(line, ChatType.PARTY, str(message["name"]), str(message["text"]))
 		show_balloon(int(message["character_id"]), line)
+	# A guild line reads as a buddy's does and is logged in the guild's own color, without a balloon.
+	if int(message["kind"]) == ChatPackets.GROUP_GUILD:
+		hud.chat_log.add_chat_line(
+			GuildClient.CHAT_LINE % [message["name"], message["text"]],
+			ChatType.GUILD,
+			str(message["name"]),
+			str(message["text"]),
+		)
 
 
 func _on_notice_line(message: Dictionary) -> void:

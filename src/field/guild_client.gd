@@ -81,6 +81,8 @@ const LEAVE_CONFIRM: String = 'Are you sure you want to leave the guild "%s"?'
 const EXPEL_CONFIRM: String = "Are you sure you want to expel %s from the guild?"
 const MASTER_CONFIRM: String = "Are you sure you want to make %s the Guild Master?"
 const INVITE_PROMPT: String = "Enter the name of the character to invite."
+## A guild chat line, as a buddy's own line reads.
+const CHAT_LINE: String = "%s : %s"
 ## The invitation notice's two halves (SP 6195 / 6196), which read as one line.
 const INVITE_FROM: String = "Guild invite from"
 const INVITE_TO_JOIN: String = "%s to join %s."
@@ -185,7 +187,21 @@ func _on_guild_data(message: Dictionary) -> void:
 			if not str(line).is_empty():
 				_log(NOTICE_LINE % str(line))
 		_warn_about_the_tag()
+	_show_own_tag()
 	changed.emit()
+
+
+## The guild name that belongs under the local character's own name: its own, while the Guild Tag is live.
+func get_tag_name() -> String:
+	return get_guild_name() if bool(guild.get("tag_live", false)) else ""
+
+
+## The guild's name under the local character's own name, which a live Guild Tag is what puts there
+## (guild.md 9). The others' tags come with them, from the server.
+func _show_own_tag() -> void:
+	if field.player_tag == null:
+		return
+	field.player_tag.lines = NameTag.character_lines(field.player_stats.character_name, get_tag_name())
 
 
 func _on_guild_result(message: Dictionary) -> void:

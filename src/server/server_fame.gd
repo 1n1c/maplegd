@@ -27,10 +27,19 @@ static func request_info(server: GameServer, session: ClientSession, message: Di
 		ServerCitizenship.is_account_citizen(server, target),
 		ServerPets.get_info(target.character),
 		_get_home_names(server, target),
+		_get_guild_name(server, target),
 	)
 	# The pet's double-click opens the pet panel (echoed).
 	reply["show_pet"] = bool(message.get("show_pet", false))
 	session.send_to_client(reply)
+
+
+## The name of [param target]'s guild, empty when it has none or the channel has no world (the harness).
+static func _get_guild_name(server: GameServer, target: ClientSession) -> String:
+	if server.world == null:
+		return ""
+	var guild: ServerGuild = server.world.guilds.find_guild_of(target.character.id)
+	return guild.name if guild != null else ""
 
 
 ## The home name per citizenship record: the house of [param target]'s account, in its town's record (assumed: every

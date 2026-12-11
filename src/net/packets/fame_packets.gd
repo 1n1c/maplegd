@@ -21,7 +21,8 @@ static func character_info_request(character_id: int, show_pet: bool = false) ->
 ## [param citizenship]: the character's citizenship record text ([constant Citizenship.RECORD]);
 ## [param account_citizen]: whether any character of its account has citizenship; [param pet_info]: the summoned pet
 ## ({"item_id", "name", "level", "closeness", "fullness", "equip"}; empty without one; ui-windows.md 846);
-## [param home_names]: each citizenship record's home name ([method Citizenship.get_home_names]).
+## [param home_names]: each citizenship record's home name ([method Citizenship.get_home_names]);
+## [param guild_name]: the character's guild, empty for none (the window draws "-" then).
 static func character_info(
 	character_id: int,
 	character_name: String,
@@ -34,6 +35,7 @@ static func character_info(
 	account_citizen: bool = false,
 	pet_info: Dictionary = { },
 	home_names: Array[String] = Citizenship.get_home_names(0, ""),
+	guild_name: String = "",
 ) -> Dictionary:
 	return {
 		"op": Packet.CHARACTER_INFO,
@@ -48,6 +50,7 @@ static func character_info(
 		"account_citizen": account_citizen,
 		"pet": pet_info,
 		"home_names": home_names,
+		"guild": guild_name,
 	}
 
 

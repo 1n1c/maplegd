@@ -1,6 +1,6 @@
 ## The Character Info window (ui-windows.md 35-36; UI/CharacterInfo.img/RemoteInfo, window 17): 320 × 183 with
 ## "backgrnd_detail" at (8, 25); the character's avatar at (68, 119); its name centered on x 67 at y 129 (Arial 12
-## white, cut to 84 px); level, job, fame and guild ("-": no guilds) at x 208 on rows 55 / 74 / 93 / 112 (Arial 12
+## white, cut to 84 px); level, job, fame and guild ("-" for none) at x 208 on rows 55 / 74 / 93 / 112 (Arial 12
 ## black) with labels centered on x 165 ("labelOffset" −43; "LEVEL", "JOB", "FAME" in Arial 11 white; "GUILD" Arial 12
 ## #E5A7C1). Basic's BtClose at (300, 7) closes it (measured from live screenshots). Buttons:
 ## party (130, 133), trade (223, 133), item list (214, 26), citizenship (130, 26), fame up / down (285, 94) /
@@ -50,6 +50,8 @@ var character_name: String = ""
 var level: int = 0
 var job: int = 0
 var fame: int = 0
+## The character's guild, empty for none.
+var guild_name: String = ""
 var look: Array = []
 ## The character's equipped item ids, in slot order.
 var items: Array = []
@@ -104,6 +106,7 @@ func show_info(info: Dictionary, is_own: bool) -> void:
 	level = int(info["level"])
 	job = int(info["job"])
 	fame = int(info["fame"])
+	guild_name = str(info.get("guild", ""))
 	look = info.get("look", [])
 	items = info.get("items", [])
 	citizenship = str(info.get("citizenship", ""))
@@ -288,7 +291,10 @@ func _show_texts() -> void:
 	var badge: TextureRect = get_node(BADGE)
 	badge.texture = badge_art.texture if badge_art != null else null
 	badge.size = badge_art.texture.get_size() if badge_art != null else Vector2.ZERO
-	var values: Array[String] = [str(level), str(CharacterStats.JOB_NAMES.get(job, "")), str(fame), NO_GUILD]
+	var guild_text: String = guild_name if not guild_name.is_empty() else NO_GUILD
+	var values: Array[String] = [
+		str(level), str(CharacterStats.JOB_NAMES.get(job, "")), str(fame), guild_text
+	]
 	for index: int in values.size():
 		(get_node("Value%d" % index) as UiText).text = values[index]
 

@@ -1,5 +1,5 @@
 ## The status bar's Shortcut popup (ui/status_submenu.gd; ui-windows.md 71, v2.0.0): CW's 12 entries with Character
-## Info first, Guild hidden with its gap closed (assumed), and the keys skipping it.
+## Info first and, since v3.0.0 turned guilds on, Guild among them in the data's own place.
 extends "res://test/fixtures/cw_test.gd"
 
 const UiFixtures: GDScript = preload("res://test/ui/ui_fixtures.gd")
@@ -11,6 +11,7 @@ const SHOWN: Array[String] = [
 	"Stat",
 	"Skill",
 	"Party",
+	"Guild",
 	"Quest",
 	"Crafting",
 	"Messenger",
@@ -50,37 +51,34 @@ func test_the_data_holds_cws_twelve_entries_in_order() -> void:
 	for path: String in bar.layout.order:
 		if path.begins_with("submenu/shortcut/button:"):
 			names.append(path.get_slice(":", 1))
-	var expected: Array[String] = SHOWN.duplicate()
-	expected.insert(6, "Guild")
-	assert_eq(names, expected)
+	assert_eq(names, SHOWN)
 
 
-func test_guild_is_hidden_and_the_rest_close_the_gap() -> void:
-	assert_true(StatusSubmenu.CLOSE_HIDDEN_ENTRY_GAPS, "the assumed layout")
+func test_every_entry_shows_in_the_datas_own_place() -> void:
+	assert_true(StatusSubmenu.HIDDEN_ENTRIES.is_empty(), "nothing is held back now")
 	submenu.open("shortcut")
-	assert_false(entry_button("Guild").is_visible_in_tree(), "guilds are off in CW's client")
 	for index: int in SHOWN.size():
 		var button: TextureButton = entry_button(SHOWN[index])
 		assert_true(button.is_visible_in_tree(), SHOWN[index])
 		assert_eq(button.position, Vector2(6, 24 + 26 * index), SHOWN[index])
 	var root: Control = bar.get_piece("submenu")
 	var bottom: TextureRect = root.get_node(^"Bottom")
-	assert_eq(bottom.position.y + bottom.size.y, 26.0 * SHOWN.size() + 37.0, "a pitch shorter than the data's 349")
+	assert_eq(bottom.position.y + bottom.size.y, 26.0 * SHOWN.size() + 37.0, "the data's own 349")
 
 
 func test_every_shown_entry_runs_a_menu_function() -> void:
 	for entry_name: String in SHOWN:
 		assert_has(MenuActions.ENTRY_MENUS, "shortcut/" + entry_name)
-	assert_does_not_have(MenuActions.ENTRY_MENUS, "shortcut/Guild")
 	assert_eq(MenuActions.ENTRY_MENUS["shortcut/CharacterInfo"], MenuActions.CHARACTER_INFO)
+	assert_eq(MenuActions.ENTRY_MENUS["shortcut/Guild"], MenuActions.GUILD, "and it has no key of its own")
 
 
-func test_the_keys_skip_the_hidden_entry() -> void:
+func test_the_keys_walk_every_entry() -> void:
 	submenu.open("shortcut")
 	for step: int in 6:
 		press(KEY_DOWN)
 	press(KEY_ENTER)
-	assert_eq(chosen, ["shortcut/Quest"] as Array[String], "Party's next entry is Quest")
+	assert_eq(chosen, ["shortcut/Guild"] as Array[String], "Party's next entry is Guild")
 	submenu.open("shortcut")
 	press(KEY_UP)
 	press(KEY_ENTER)
@@ -90,7 +88,6 @@ func test_the_keys_skip_the_hidden_entry() -> void:
 		press(KEY_DOWN)
 	press(KEY_ENTER)
 	assert_eq(chosen.back(), "shortcut/CharacterInfo", "a full round: back on the first entry")
-	assert_does_not_have(chosen, "shortcut/Guild")
 
 
 func test_left_and_right_switch_popups_at_the_first_entry() -> void:

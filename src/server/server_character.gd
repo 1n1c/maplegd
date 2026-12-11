@@ -16,6 +16,9 @@ var inventory := Inventory.new()
 var cooldowns: Dictionary[int, int] = { }
 ## Running skill cooldowns: skill id → when it ends (server ms).
 var skill_cooldowns: Dictionary[int, int] = { }
+## The guild name that draws under the character's own name, which a live Guild Tag is what puts there
+## ([ServerGuilds] keeps it; never saved, since it is the guild's record that holds the tag).
+var guild_tag_name: String = ""
 ## The NPC conversation going on, or null.
 var conversation: NpcScript
 ## The quest records (the server's copy).
@@ -192,6 +195,7 @@ func get_user_info() -> Dictionary:
 		"pet": ServerPets.get_remote_info(self),
 		"effect_item": effect_item,
 		"rings": get_ring_values(),
+		"guild": guild_tag_name,
 	}
 
 

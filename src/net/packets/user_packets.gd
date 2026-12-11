@@ -30,6 +30,11 @@ static func user_enter(info: Dictionary) -> Dictionary:
 	return message
 
 
+## The guild name under [param character_id]'s name tag, empty to take it away.
+static func user_guild(character_id: int, guild_name: String) -> Dictionary:
+	return { "op": Packet.USER_GUILD, "character_id": character_id, "guild": guild_name }
+
+
 static func user_leave(character_id: int) -> Dictionary:
 	return { "op": Packet.USER_LEAVE, "character_id": character_id }
 

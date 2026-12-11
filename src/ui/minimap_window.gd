@@ -118,7 +118,7 @@ var map_data: MapData
 var get_user_position: Callable = func() -> Vector2i:
 	return Vector2i.ZERO
 ## The other characters in the map: [marker name, world position] each, "another" or a class ("partymaster",
-## "party", "friend"; no guilds in CW yet) (ui-drawing.md "Minimap" markers 1 and 3; audit P56-02).
+## "party", "guildmaster", "guild", "friend") (ui-drawing.md "Minimap" markers 1 and 3; audit P56-02).
 var get_others: Callable = func() -> Array:
 	return []
 var quests: ClientQuests

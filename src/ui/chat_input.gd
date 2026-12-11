@@ -38,9 +38,11 @@ const FONT_SIZE: int = 11
 const TEXT_COLOR := Color.BLACK
 const CARET_BLINK_MS: int = 500
 const SLASH: int = 47
-## The chat-target slash commands and the target each picks (social.md "Slash commands").
-const TARGET_COUNT: int = 5
+## The chat-target slash commands and the target each picks (social.md "Slash commands"; the guild's own is
+## guild.md 6).
+const TARGET_COUNT: int = 6
 const WHISPER_TARGET: int = 4
+const GUILD_TARGET: int = 5
 const TARGET_COMMANDS: Dictionary[String, int] = {
 	"/all": 0,
 	"/say": 0,
@@ -54,10 +56,12 @@ const TARGET_COMMANDS: Dictionary[String, int] = {
 	"/gr": 2,
 	"/party": 3,
 	"/p": 3,
+	"/guild": GUILD_TARGET,
+	"/g": GUILD_TARGET,
 }
 
 var typing: bool = false
-## The chat target: 0 All, 1 Buddy, 2 Group, 3 Party, 4 Whisper (kept across opening and closing).
+## The chat target: 0 All, 1 Buddy, 2 Group, 3 Party, 4 Whisper, 5 Guild (kept across opening and closing).
 var target: int = 0
 ## The whisper partner shown on the button while the target is Whisper.
 var whisper_name: String = ""
@@ -242,7 +246,7 @@ func _handle_key(key: InputEventKey) -> void:
 		KEY_DOWN:
 			_browse_history(1)
 		KEY_TAB:
-			# Tab cycles All → Buddy → Group → Party → Whisper, skipping the ones not available (ui.md 46).
+			# Tab cycles All → Buddy → Group → Party → Whisper → Guild, skipping the ones not available (ui.md 46).
 			for step: int in range(1, TARGET_COUNT + 1):
 				var candidate: int = (target + step) % TARGET_COUNT
 				if is_target_enabled.call(candidate):

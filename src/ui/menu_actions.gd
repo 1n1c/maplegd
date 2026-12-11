@@ -34,6 +34,9 @@ const QUIT: int = -3
 const REPORT: int = -4
 ## Shortcut's Character Info entry (v2.0.0; ui-windows.md 71): it has no key function.
 const CHARACTER_INFO: int = -5
+## Shortcut's Guild entry (v3.0.0; ui-windows.md 760 and 766: the user list's tab 2). CW's key config names
+## no guild function, so, like Character Info, the entry carries no key of its own.
+const GUILD: int = -6
 ## The status bar's buttons and the Menu / Shortcut submenus' entries ("menu/entry"), as menu functions.
 const BUTTON_MENUS: Dictionary[String, int] = {
 	"Inven": KeyMapData.MENU_ITEM,
@@ -54,6 +57,7 @@ const ENTRY_MENUS: Dictionary[String, int] = {
 	"shortcut/Skill": KeyMapData.MENU_SKILL,
 	"shortcut/Comm": KeyMapData.MENU_BUDDY,
 	"shortcut/Party": KeyMapData.MENU_PARTY,
+	"shortcut/Guild": GUILD,
 	"shortcut/Quest": KeyMapData.MENU_QUEST,
 	"shortcut/Messenger": KeyMapData.MENU_MAPLE_CHAT,
 	"shortcut/Mailbox": KeyMapData.MENU_MAILBOX,
@@ -266,6 +270,8 @@ func run_menu_function(id: int) -> void:
 			_hud.report_wanted.emit()
 		CHARACTER_INFO:
 			_hud.toggle_own_character_info()
+		GUILD:
+			_hud.toggle_user_list(UserListWindow.Tab.GUILD)
 
 
 ## Starts or ends Picture Mode: every window and bar hides (the world overlay's effects stay, being the field's),

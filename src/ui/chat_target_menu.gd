@@ -1,16 +1,19 @@
 ## The chat target dropdown (decomp/spec/ui-drawing.md "Chat target dropdown"): a modal 82 × 82 list straight above the
 ## target button, from UI/StatusBar.img's "chat/targetSelect" head (82 × 5), four bodies (82 × 18) and tail (82 × 5),
-## the entries "/To All(/s)", "/To Buddy(/b)", "/To Group(/gr)", "/To Party(/p)" (SP 5953-5956) in Arial 12 white at
+## the entries "/To All(/s)", "/To Buddy(/b)", "/To Group(/gr)", "/To Party(/p)" (SP 5953-5956) and, since the
+## guild system went live, "/To Guild(/g)" (SP 5745) in Arial 12 white at
 ## (4, 9 + 18i), no hover highlight, all always shown. A left press in row i (y 5 + 18i, 18 tall) picks that target;
 ## a press outside, Esc or Enter closes it unchanged.
 class_name ChatTargetMenu
 extends NodeCanvasControl
 
-## Target [param target] (0 All, 1 Buddy, 2 Group, 3 Party) was picked.
+## Target [param target] (0 All, 1 Buddy, 2 Group, 3 Party, 5 Guild) was picked.
 signal chosen(target: int)
 
 const PIECES: String = "chat/targetSelect/%s"
-const ENTRIES: Array[String] = ["/To All(/s)", "/To Buddy(/b)", "/To Group(/gr)", "/To Party(/p)"]
+const ENTRIES: Array[String] = [
+	"/To All(/s)", "/To Buddy(/b)", "/To Group(/gr)", "/To Party(/p)", "/To Guild(/g)"
+]
 const HEAD_HEIGHT: float = 5.0
 const ROW_HEIGHT: float = 18.0
 const WIDTH: float = 82.0

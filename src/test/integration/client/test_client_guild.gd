@@ -203,6 +203,65 @@ func test_the_dormancy_warning_carries_its_date_and_its_level() -> void:
 	assert_true(text.contains("level 25 or higher"), "and the level that prevents it")
 
 
+func test_a_guild_line_from_another_member_is_logged_in_the_guilds_own_color() -> void:
+	await client.start("Hero", ServerHarness.HENESYS)
+	make_guild(Guilds.MASTER_RANK, ["Second"])
+	var from: int = client.field.hud.chat_log.lines.size()
+	var other: ClientSession = client.join_other("Third", ServerHarness.HENESYS)
+	guilds().guild_of[other.character.id] = guilds().find_guild_of(client.own_session().character.id).id
+	guilds().relay_chat(other, { "text": "Raid at eight." })
+	client.step(2)
+	var entries: Array = HudHelpers.chat_entries(client, from)
+	assert_eq(entries, [[ChatType.GUILD, "Third : Raid at eight."]])
+	assert_eq(ChatLog.TEXT_COLORS[ChatType.GUILD], Color(0x7DFFEEFF), "SP: FF7DFFEE")
+
+
+func test_the_guild_name_draws_under_a_name_tag_only_while_the_tag_is_live() -> void:
+	await client.start("Hero", ServerHarness.HENESYS)
+	var guild: ServerGuild = make_guild(Guilds.MASTER_RANK, ["Second"])
+	var own_lines: Callable = func() -> Array:
+		return client.field.player_tag.lines
+	assert_eq(str((own_lines.call()[1] as Array)[0]), "", "no tag bought, no guild under the name")
+	guild.tag_live = true
+	guilds().send_guild_data(guild)
+	client.step(2)
+	assert_eq(str((own_lines.call()[1] as Array)[0]), "Cosmic", "the guild's name, once the tag is live")
+	var other_id: int = 0
+	for member: Dictionary in client.field.guild_client.get_members():
+		if str(member["name"]) == "Second":
+			other_id = int(member["character_id"])
+	var remote: RemoteCharacter = client.field.remote_characters.get(other_id)
+	assert_not_null(remote, "the other member stands in the same map")
+	assert_eq(str((remote.name_tag.lines[1] as Array)[0]), "Cosmic", "and under theirs too")
+	guild.tag_live = false
+	guilds().send_guild_data(guild)
+	client.step(2)
+	assert_eq(str((own_lines.call()[1] as Array)[0]), "", "the tag running out takes it away again")
+	assert_eq(str((remote.name_tag.lines[1] as Array)[0]), "")
+
+
+func test_the_minimap_marks_the_guild_master_and_the_members() -> void:
+	await client.start("Hero", ServerHarness.HENESYS)
+	make_guild(Guilds.RANKS, ["Boss", "Mate"])
+	client.step(2)
+	var markers: PackedStringArray = []
+	for other: Array in client.field.remotes.get_minimap_others():
+		markers.append(str(other[0]))
+	markers.sort()
+	assert_eq(markers, PackedStringArray(["guild", "guildmaster"]), "its own dot for each")
+
+
+func test_the_character_card_shows_the_guild_it_is_in() -> void:
+	await client.start("Hero", ServerHarness.HENESYS)
+	make_guild()
+	client.field.hud.windows.toggle_own_character_info()
+	client.step(3)
+	var card: CharacterInfoWindow = client.field.hud.windows.character_info_window
+	assert_not_null(card, "the card opened")
+	assert_eq(card.guild_name, "Cosmic")
+	assert_true(" ".join(HudHelpers.texts_of(card)).contains("Cosmic"), "in the GUILD row")
+
+
 func test_guild_chat_goes_to_every_member_who_is_online() -> void:
 	await client.start("Hero", ServerHarness.HENESYS)
 	make_guild(Guilds.MASTER_RANK, ["Second"])

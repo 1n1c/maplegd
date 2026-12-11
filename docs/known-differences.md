@@ -621,9 +621,8 @@ Differences that are **deliberate** are in `intentional-differences.md` instead.
   client/server rule itself isn't traced (M).
 - **Cash Shop preview attack key:** the swing shows no weapon afterimage, and its sound plays as the swing starts, not
   with the afterimage at hit time (login-and-channels.md Preview pane "Attack key").
-- **Shortcut menu's Guild entry (v2.0.0):** hidden, guilds being disabled in CW's client. How live lays the popup out
-  around it isn't known: the clone closes the gap (the entries after Party move up 26 px, the popup is 323 px tall
-  instead of the data's 349; `StatusSubmenu.CLOSE_HIDDEN_ENTRY_GAPS`, assumed).
+- **Shortcut menu's Guild entry:** shown since v3.0.0 turned guilds on, in the data's own place. CW's key config
+  names no guild function, so the entry carries no key of its own (`MenuActions.GUILD`, M).
 - **Character Info house name (v2.0.0):** every character of the account that owns a house shows its name in the
   home town's record (assumed; the clone's houses belong to accounts).
 - **Effects Settings (v2.0.0; avatar.md 33a):** the five flags are stored (QuestEx 90013), sent in every look and

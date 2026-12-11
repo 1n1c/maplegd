@@ -63,7 +63,8 @@ func setup(info: Dictionary, space: PhysicalSpace) -> void:
 	set_effect_item(int(info.get("effect_item", 0)))
 	# Already set on entry: no transformation puff, no Final Attack effect.
 	set_temporary_stats(info.get("temporary", { }), true)
-	name_tag = NameTag.for_character(character_name)
+	# A guild name only comes with the character while its Guild Tag is live (guild.md 9).
+	name_tag = NameTag.for_character(character_name, str(info.get("guild", "")))
 	add_child(name_tag)
 	set_rings(info.get("rings", { }))
 	_track(playback)
@@ -87,6 +88,12 @@ func get_layer() -> int:
 
 
 ## Takes the worn rings' styles [param new_rings]: the name tag's at once, the balloon's on the next line.
+## The guild name under the character's own name, empty to take it away.
+func set_guild_name(guild_name: String) -> void:
+	if name_tag != null:
+		name_tag.lines = NameTag.character_lines(character_name, guild_name)
+
+
 func set_rings(new_rings: Dictionary) -> void:
 	rings = new_rings
 	if name_tag != null:

@@ -24,9 +24,9 @@ const BOTTOM: String = "submenu/backgrnd/2"
 const ENTRY_PITCH: int = 26
 const EXTRA_HEIGHT: int = 37
 const FADE_MS: float = 250.0
-## Entries of the data ("menu/entry") that never show and can't be used: Shortcut's Guild (v2.0.0, ui-windows.md 71),
-## guilds being disabled in CW's client.
-const HIDDEN_ENTRIES: Array[String] = ["shortcut/Guild"]
+## Entries of the data ("menu/entry") that never show and can't be used. Shortcut's Guild sat here while guilds
+## were disabled in CW's client; v3.0.0 turned them on, so nothing is hidden now.
+const HIDDEN_ENTRIES: Array[String] = []
 ## Assumed (how live lays the popup out around a hidden entry isn't known): the entries after a hidden one move up
 ## a pitch each and the popup is that much shorter. False keeps the data's places and height, leaving the hidden
 ## entry's slot empty.

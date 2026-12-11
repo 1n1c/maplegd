@@ -23,6 +23,7 @@ var _party_hp: Dictionary[int, Array] = { }
 func register(router: MessageRouter) -> void:
 	router.on(Packet.MINI_ROOM_BALLOON, _on_mini_room_balloon)
 	router.on(Packet.USER_ENTER, _add_remote_character)
+	router.on(Packet.USER_GUILD, _on_user_guild)
 	router.on(Packet.USER_LEAVE, _on_user_leave)
 	router.on(Packet.USER_MOVED, _on_user_moved)
 	router.on(Packet.USER_EFFECT_REMOTE, _on_user_effect_remote)
@@ -61,7 +62,7 @@ func bind_hud() -> void:
 				)
 				hud.show_user_menu(items, at),
 	)
-	hud.minimap.get_others = _get_minimap_others
+	hud.minimap.get_others = get_minimap_others
 
 
 ## A map change: the room balloons go, and the party members' HP comes again on entering the next map.
@@ -98,6 +99,14 @@ func _on_mini_room_balloon(message: Dictionary) -> void:
 
 ## Another player entering the map (field.md "Other players entering and leaving"): ignored for the local
 ## character or one already shown; it stands in its foothold's layer, drawn as other players are.
+## The guild name under a character's name tag changed: its Guild Tag was bought, ran out, or the character
+## left the guild. The local character's own tag is the guild client's to set.
+func _on_user_guild(message: Dictionary) -> void:
+	var character: RemoteCharacter = characters.get(int(message["character_id"]))
+	if character != null:
+		character.set_guild_name(str(message["guild"]))
+
+
 func _add_remote_character(info: Dictionary) -> void:
 	var character_id: int = int(info.get("character_id", 0))
 	if (field.space == null or field.is_own(character_id) or characters.has(character_id)):
@@ -349,15 +358,21 @@ func _get_user_menu_items(target_id: int, target_name: String) -> Array[Array]:
 	return items
 
 
-## The other characters for the minimap: the party leader, party members and online buddies classed (that priority),
-## the rest "another".
-func _get_minimap_others() -> Array:
+## The other characters for the minimap: the party leader, party members, the Guild Master, guild members and
+## online buddies classed in that priority (ui-drawing.md "Minimap" draw order 3), the rest "another".
+func get_minimap_others() -> Array:
 	var party_ids: Dictionary[int, bool] = { }
 	var leader_id: int = 0
 	if field.party_client != null and field.party_client.is_in_party():
 		leader_id = int(field.party_client.party.get("leader_id", 0))
 		for member: Variant in field.party_client.get_members():
 			party_ids[int((member as Dictionary)["character_id"])] = true
+	var guild_ids: Dictionary[int, bool] = { }
+	var guild_master_id: int = 0
+	if field.guild_client != null and field.guild_client.has_guild():
+		guild_master_id = int(field.guild_client.guild.get("master_id", 0))
+		for member: Dictionary in field.guild_client.get_members():
+			guild_ids[int(member["character_id"])] = true
 	var buddy_ids: Dictionary[int, bool] = { }
 	if field.buddy_client != null:
 		for entry: Dictionary in field.buddy_client.entries:
@@ -371,6 +386,10 @@ func _get_minimap_others() -> Array:
 			marker = "partymaster"
 		elif party_ids.has(character_id):
 			marker = "party"
+		elif character_id == guild_master_id:
+			marker = "guildmaster"
+		elif guild_ids.has(character_id):
+			marker = "guild"
 		elif buddy_ids.has(character_id):
 			marker = "friend"
 		others.append([marker, Vector2i(int(remote_character.playback.x), int(remote_character.playback.y))])

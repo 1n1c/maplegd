@@ -38,6 +38,8 @@ const DAY_SECONDS: int = Guilds.DAY_SECONDS
 const DAYS_IN_YEAR: int = 365
 ## The day count a guild's history marks before its first anniversary (M).
 const DAYS_MILESTONE: int = 100
+## How long a chat line may be, as a buddy's is ([constant ServerBuddies.CHAT_LIMIT]).
+const CHAT_LIMIT: int = ServerBuddies.CHAT_LIMIT
 ## How many lines of history a page holds (M: the server owns the page size, and the window draws about ten).
 const JOURNAL_PAGE: int = 20
 
@@ -204,9 +206,43 @@ func send_to_guild(guild: ServerGuild, message: Dictionary, except: int = 0) -> 
 			member.send_to_client(message)
 
 
-## Re-sends the whole record to every member, which is how any change reaches them.
+## A guild chat line from [param session]: to every member of its guild who is online, wherever they are, and
+## back to the sender, whose client logs its own line only from this (social.md "Group chat"). The recipients the
+## client lists are ignored: the guild's own roster is what decides who hears it.
+func relay_chat(session: ClientSession, message: Dictionary) -> void:
+	var guild: ServerGuild = find_guild_of(session.character.id)
+	if guild == null:
+		return
+	var line: Dictionary = ChatPackets.group_chat_line(
+		ChatPackets.GROUP_GUILD,
+		session.character.id,
+		session.character.stats.character_name,
+		TextFilter.keep_typable(str(message.get("text", ""))).left(CHAT_LIMIT),
+	)
+	send_to_guild(guild, line)
+
+
+## Re-sends the whole record to every member, which is how any change reaches them, and puts the guild's name
+## under their tags (or takes it away) wherever they are standing.
 func send_guild_data(guild: ServerGuild) -> void:
 	send_to_guild(guild, GuildPackets.guild_data(guild.describe()))
+	refresh_tags(guild)
+
+
+## The guild's name under each of its online members' name tags, which only a live Guild Tag puts there
+## (guild.md 9). Everyone in that member's map is told, since they are the ones who draw it.
+func refresh_tags(guild: ServerGuild) -> void:
+	for character_id: int in guild.members:
+		set_tag_name(world.find_session_by_id(character_id), guild.name if guild.tag_live else "")
+
+
+## The name under [param session]'s own tag, telling its map when it changes. A null session is away.
+func set_tag_name(session: ClientSession, tag_name: String) -> void:
+	if session == null or session.character.guild_tag_name == tag_name:
+		return
+	session.character.guild_tag_name = tag_name
+	if session.field != null:
+		session.field.broadcast(UserPackets.user_guild(session.character.id, tag_name))
 
 
 ## Sends [param session] its own guild, or the empty state, with the settings the windows need first.
@@ -406,6 +442,8 @@ func _disband(session: ClientSession, guild: ServerGuild) -> void:
 		return
 	send_to_guild(guild, GuildPackets.guild_notice(GuildPackets.NOTICE_DISBANDED, guild.name))
 	send_to_guild(guild, GuildPackets.no_guild())
+	guild.tag_live = false
+	refresh_tags(guild)
 	remove(guild)
 
 
@@ -891,6 +929,7 @@ func _drop_member(guild: ServerGuild, character_id: int, notice: int) -> void:
 	if gone != null:
 		gone.send_to_client(GuildPackets.guild_notice(notice, name))
 		gone.send_to_client(GuildPackets.no_guild())
+		set_tag_name(gone, "")
 
 
 ## Answers [param session] with error [param result] and changes nothing.
