@@ -4,7 +4,8 @@
 ## - its bottom panel "layer:back_guild" (308 × 57) at (2, 330) under the two button rows: talk (24, 345),
 ##   journal (24, 364), invite (88, 345), leave (88, 364), promote (152, 345), demote (152, 364),
 ##   expel (216, 345) and transfer (216, 364), each taking its own place from its art;
-## - the name plate "guild_name" at (8, 53) with the guild's name at "guild_name_lt" (13, 58), the member count
+## - the name plate "guild_name" at (8, 53) with the guild's own emblem at "guild_name_lt" (13, 58) and its name
+##   19 px past that, the member count
 ##   "n/capacity" in the number font right-aligned at "member_count_rb" (259, 72) — no brackets, which the party
 ##   and buddy counts have — and the management button at the plate's right end;
 ## - the first notice line in its box "notice_lt"–"notice_rb" (12, 84)–(281, 97), with the notice button (the
@@ -78,6 +79,11 @@ const BUTTONS: Array[String] = [
 	"guild_notice",
 ]
 const NAME_LABEL: NodePath = ^"GuildName"
+const EMBLEM_BACKGROUND: String = "EmblemBackground"
+const EMBLEM_MARK: String = "EmblemMark"
+## How far past the plate's own origin the name starts, leaving the emblem its square (M: 19 px, measured on the
+## guild guide's capture of the live tab; the data carries no vector of its own for either).
+const EMBLEM_GAP: float = 19.0
 const NOTICE_LABEL: NodePath = ^"NoticeLine"
 const NO_GUILD_LABEL: NodePath = ^"NoGuildText"
 const ROWS: NodePath = ^"Rows"
@@ -121,14 +127,23 @@ func build_extras(layout: UiLayoutData) -> void:
 		var button: TextureButton = UiSceneBuilder.make_button(layout, ROOT + "button:" + button_name)
 		button.name = button_name.capitalize()
 		add_child(button)
+	var plate_at := Vector2(layout.get_vector(ROOT + "guild_name_lt"))
+	# The guild wears its own emblem at the head of its plate, with the name beside it.
+	for part_name: String in [EMBLEM_BACKGROUND, EMBLEM_MARK]:
+		var part := TextureRect.new()
+		part.name = part_name
+		part.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		part.position = plate_at
+		part.size = GuildEmblem.PART_SIZE
+		add_child(part)
 	var guild_name := UiText.new()
 	guild_name.name = String(NAME_LABEL)
 	guild_name.font = Assets.ui_font(NAME_FONT_SIZE)
 	guild_name.font_size = NAME_FONT_SIZE
 	guild_name.color = Color.BLACK
-	guild_name.position = Vector2(layout.get_vector(ROOT + "guild_name_lt"))
+	guild_name.position = plate_at + Vector2(EMBLEM_GAP, 0)
 	guild_name.size = Vector2(
-		layout.get_vector(ROOT + "member_count_lt").x - layout.get_vector(ROOT + "guild_name_lt").x,
+		layout.get_vector(ROOT + "member_count_lt").x - plate_at.x - EMBLEM_GAP,
 		NAME_FONT_SIZE,
 	)
 	guild_name.max_width = int(guild_name.size.x)
@@ -181,6 +196,12 @@ func refresh() -> void:
 	(get_node(NAME_LABEL) as UiText).text = guild_client.get_guild_name() if in_guild else ""
 	(get_node(NAME_LABEL) as UiText).visible = in_guild
 	(get_node("NamePlate") as TextureRect).visible = in_guild
+	GuildEmblem.show_on(
+		get_node(EMBLEM_BACKGROUND),
+		get_node(EMBLEM_MARK),
+		guild_client.guild if in_guild else {},
+		Vector2(_layout.get_vector(ROOT + "guild_name_lt")),
+	)
 	var notices: Array = guild_client.guild.get("notices", []) as Array
 	var notice: UiText = get_node(NOTICE_LABEL)
 	notice.text = str(notices[0]) if in_guild and not notices.is_empty() else ""
