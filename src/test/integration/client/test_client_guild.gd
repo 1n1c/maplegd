@@ -396,6 +396,25 @@ func test_the_notice_page_shows_the_guild_and_saves_all_four_lines_together() ->
 	assert_eq(Array(guild.notices), ["Raid at eight.", "Bring potions.", ""], "saved in one go")
 
 
+## Live showed an Officer of a guild whose Officers hold the Management right every cell and button of the grid
+## in its disabled faces (2026-12-09), so the right opens the window and the Master alone changes it.
+func test_the_grid_is_the_masters_to_change_and_everyone_elses_to_read() -> void:
+	await client.start("Hero", ServerHarness.HENESYS)
+	var guild: ServerGuild = make_guild(Guilds.MASTER_RANK + 1, ["Boss"])
+	guild.rank_masks[Guilds.MASTER_RANK] = Guilds.ALL_PERMISSIONS
+	guilds().send_guild_data(guild)
+	client.step(2)
+	var tab: GuildTab = open_tab()
+	assert_false(button(tab, "guild_management").disabled, "an Officer still opens the grid")
+	tab.management_wanted.emit()
+	client.step(3)
+	var window: GuildManagementWindow = HudHelpers.hud_nodes(client, "GuildManagementWindow")[0]
+	assert_true(window.get_node("Rank3Right0").disabled, "but reads it rather than changes it")
+	assert_true((window.get_node("Edit3") as TextureButton).disabled, "renames nothing")
+	assert_true((window.get_node("Edit3") as CanvasItem).visible, "while the button is still drawn, greyed")
+	assert_true((window.get_node(window.CONFIRM) as TextureButton).disabled, "and confirms nothing")
+
+
 func test_the_authority_grid_sends_the_ranks_as_one() -> void:
 	await client.start("Hero", ServerHarness.HENESYS)
 	var guild: ServerGuild = make_guild()

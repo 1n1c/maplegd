@@ -154,7 +154,9 @@ func refresh() -> void:
 		return
 	rank_names = PackedStringArray(guild_client.guild.get("rank_names", []))
 	rank_masks = PackedInt32Array(guild_client.guild.get("rank_masks", []))
-	var may_manage: bool = guild_client.can(Guilds.CAN_MANAGE)
+	# The Management right opens the window; changing what it holds is the Master's alone. Live showed an Officer
+	# of a guild whose Officers hold that right the whole grid in its disabled faces, buttons included.
+	var may_change: bool = guild_client.is_master()
 	for rank: int in Guilds.RANKS:
 		var name_text: UiText = get_node("Rank%dName" % (rank + 1))
 		name_text.text = guild_client.get_rank_name(rank + 1)
@@ -163,10 +165,9 @@ func refresh() -> void:
 			var box: UiCheckBox = get_node("Rank%dRight%d" % [rank + 1, right])
 			box.checked = (int(rank_masks[rank]) & Guilds.PERMISSION_BITS[right]) != 0
 			# The Master holds everything, by the rule rather than by the record.
-			box.disabled = not may_manage or rank + 1 == Guilds.MASTER_RANK
+			box.disabled = not may_change or rank + 1 == Guilds.MASTER_RANK
 	for rank: int in Guilds.RANKS:
-		(get_node("Edit%d" % (rank + 1)) as CanvasItem).visible = may_manage
-	(get_node(CONFIRM) as CanvasItem).visible = may_manage
+		(get_node("Edit%d" % (rank + 1)) as TextureButton).disabled = not may_change
 	_show_confirm()
 
 
@@ -175,7 +176,8 @@ func refresh() -> void:
 func _show_confirm() -> void:
 	var held_names := PackedStringArray(guild_client.guild.get("rank_names", []))
 	var held_masks := PackedInt32Array(guild_client.guild.get("rank_masks", []))
-	(get_node(CONFIRM) as TextureButton).disabled = rank_names == held_names and rank_masks == held_masks
+	var unchanged: bool = rank_names == held_names and rank_masks == held_masks
+	(get_node(CONFIRM) as TextureButton).disabled = unchanged or not guild_client.is_master()
 
 
 ## A box clicked: the rank keeps or loses that right, in the window's own copy until Confirm sends it.
