@@ -5,6 +5,10 @@
 class_name ServerGuild
 extends RefCounted
 
+## How much history a guild keeps (M: live pages further back than the clone has reason to, and the record is
+## saved as one value).
+const JOURNAL_LIMIT: int = 200
+
 var id: int = 0
 var name: String = ""
 ## The Guild Master's character id (guild.md 17: the info panel resolves it through the member list).
@@ -24,12 +28,24 @@ var tag_expires: int = 0
 ## Whether the tag is live, which is what decides the expiry is shown at all (guild.md 17: a guild with no tag
 ## sends an expiry the client never draws).
 var tag_live: bool = false
+## The days the guild has stood that its history has already marked, so a milestone is written once.
+var marked_days: int = 0
+## Whether the guild has fallen quiet, which it never comes back from: its name was turned into a random one.
+var dormant: bool = false
 ## Rank 1-5's names and authority masks; an empty name means the client falls back to the default.
 var rank_names: PackedStringArray = PackedStringArray(["", "", "", "", ""])
 var rank_masks: PackedInt32Array = PackedInt32Array([0, 0, 0, 0, 0])
-## Character id → {"name", "job", "level", "rank", "channel", "joined"}: each member, online or not, so the roster
-## draws without them ([method set_member] refreshes the snapshot).
+## Character id → {"name", "job", "level", "rank", "channel", "joined", "seen"}: each member, online or not, so
+## the roster draws without them ([method set_member] refreshes the snapshot). "seen" is when they were last here,
+## which is what decides a guild has fallen quiet.
 var members: Dictionary[int, Dictionary] = { }
+## The guild's own history, newest first: {"id", "kind", "name", "count", "subject", "party", "at"} rows the
+## journal window draws, as guild.md 21 lays them out — "name" is the member the line is about, "subject" the
+## boss or party quest of the two lines that have one, and "party" their party. Kept to
+## [constant JOURNAL_LIMIT] rows, since the record travels whole.
+var journal: Array[Dictionary] = []
+## The id the next line is written with: the journal's own order, which is also the cursor a page asks from.
+var last_entry: int = 0
 
 
 func _init(guild_id: int = 0, guild_name: String = "") -> void:
@@ -43,14 +59,16 @@ func _init(guild_id: int = 0, guild_name: String = "") -> void:
 ## Takes [param character]'s name, job and level into the roster, keeping the rank it already had (a new member
 ## joins at [constant Guilds.JOIN_RANK]). [param channel] is [constant Guilds.OFFLINE] for a member who is away.
 func set_member(character: ServerCharacter, channel: int, rank: int = 0, joined: int = 0) -> void:
-	var record: Dictionary = members.get(character.id, { })
+	var held: Dictionary = members.get(character.id, { })
+	var here: bool = channel != Guilds.OFFLINE
 	members[character.id] = {
 		"name": character.stats.character_name,
 		"job": character.stats.job,
 		"level": character.stats.level,
-		"rank": rank if rank > 0 else int(record.get("rank", Guilds.JOIN_RANK)),
+		"rank": rank if rank > 0 else int(held.get("rank", Guilds.JOIN_RANK)),
 		"channel": channel,
-		"joined": joined if joined > 0 else int(record.get("joined", 0)),
+		"joined": joined if joined > 0 else int(held.get("joined", 0)),
+		"seen": int(GameServer.get_unix_time()) if here else int(held.get("seen", 0)),
 	}
 
 
@@ -108,9 +126,9 @@ func get_listed_ids() -> Array[int]:
 func describe() -> Dictionary:
 	var listed: Array = []
 	for character_id: int in get_listed_ids():
-		var record: Dictionary = members[character_id].duplicate()
-		record["character_id"] = character_id
-		listed.append(record)
+		var listing: Dictionary = members[character_id].duplicate()
+		listing["character_id"] = character_id
+		listed.append(listing)
 	return {
 		"guild_id": id,
 		"name": name,
@@ -125,16 +143,54 @@ func describe() -> Dictionary:
 		"founded": founded,
 		"tag_expires": tag_expires,
 		"tag_live": tag_live,
+		"dormant": dormant,
 		"rank_names": Array(rank_names),
 		"rank_masks": Array(rank_masks),
 		"members": listed,
 	}
 
 
+## A page of the guild's history, newest first: at most [param count] rows before entry [param before] (0: the
+## newest page). The window groups the rows under their own dates, and asks the next page by the last id it got.
+func get_journal_page(before: int, count: int) -> Array[Dictionary]:
+	var page: Array[Dictionary] = []
+	for row: Dictionary in journal:
+		if before > 0 and int(row["id"]) >= before:
+			continue
+		page.append(row)
+		if page.size() >= count:
+			break
+	return page
+
+
+## Writes a line into the guild's history: [param member] is the member it is about, [param count] the number the
+## line carries (a capacity, a day count, a number of times) and, for a member who left, 1 when they were thrown
+## out rather than leaving (guild.md 21: that one kind reads the same field as a reason). [param subject] and
+## [param party] are the boss or party quest and the party that took it, which only those two kinds carry.
+func record(kind: int, member: String, count: int = 0, subject: String = "", party: String = "") -> void:
+	last_entry += 1
+	journal.push_front(
+		{
+			"id": last_entry,
+			"kind": kind,
+			"name": member,
+			"count": count,
+			"subject": subject,
+			"party": party,
+			"at": int(GameServer.get_unix_time()),
+		}
+	)
+	if journal.size() > JOURNAL_LIMIT:
+		journal.resize(JOURNAL_LIMIT)
+
+
 ## The guild as the store keeps it.
 func to_data() -> Dictionary:
 	var data: Dictionary = describe()
 	data["members"] = members.duplicate(true)
+	data["journal"] = journal.duplicate(true)
+	data["last_entry"] = last_entry
+	data["marked_days"] = marked_days
 	return data
 
 
@@ -151,6 +207,9 @@ static func from_data(data: Dictionary) -> ServerGuild:
 	guild.founded = int(data.get("founded", 0))
 	guild.tag_expires = int(data.get("tag_expires", 0))
 	guild.tag_live = bool(data.get("tag_live", false))
+	guild.marked_days = int(data.get("marked_days", 0))
+	guild.last_entry = int(data.get("last_entry", 0))
+	guild.dormant = bool(data.get("dormant", false))
 	var lines: Array = data.get("notices", [])
 	for line: int in mini(lines.size(), Guilds.NOTICE_LINES):
 		guild.notices[line] = str(lines[line])
@@ -161,11 +220,13 @@ static func from_data(data: Dictionary) -> ServerGuild:
 			guild.rank_names[rank] = str(names[rank])
 		if rank < masks.size():
 			guild.rank_masks[rank] = int(masks[rank])
+	for row: Variant in (data.get("journal", []) as Array):
+		guild.journal.append(row as Dictionary)
 	# Every member is away until a session says otherwise, since the store keeps no channel.
 	for key: Variant in (data.get("members", { }) as Dictionary):
-		var record: Dictionary = (data["members"][key] as Dictionary).duplicate()
-		record["channel"] = Guilds.OFFLINE
-		guild.members[int(key)] = record
+		var held: Dictionary = (data["members"][key] as Dictionary).duplicate()
+		held["channel"] = Guilds.OFFLINE
+		guild.members[int(key)] = held
 	return guild
 
 

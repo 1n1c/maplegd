@@ -14,10 +14,15 @@ const GREETING: String = (
 )
 ## What she offers someone with no guild of their own, and what she offers a member.
 const FOUND_MENU: String = "#L0#I would like to found a guild.#l"
-const GUILD_MENU: String = "#L0#I would like to make room for more members.#l\r\n#L1#I wish to dissolve my guild.#l"
+const GUILD_MENU: String = (
+	"#L0#I would like to make room for more members.#l\r\n"
+	+ "#L1#I would like our name and emblem shown beneath our members' names.#l\r\n"
+	+ "#L2#I wish to dissolve my guild.#l"
+)
 const FOUND: int = 0
 const GROW: int = 0
-const DISSOLVE: int = 1
+const TAG: int = 1
+const DISSOLVE: int = 2
 
 
 func talk() -> void:
@@ -36,5 +41,9 @@ func talk() -> void:
 	match choice:
 		GROW:
 			guilds.offer_expand(session, guild)
+		TAG:
+			# Which of the two sells the Guild Tag is unknown (M): no capture shows the purchase and neither
+			# NPC's own lines mention it, so the clone puts it with Mariel, who holds the other contracts.
+			guilds.offer_tag(session, guild)
 		DISSOLVE:
 			guilds.offer_disband(session)

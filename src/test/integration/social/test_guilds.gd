@@ -26,6 +26,11 @@ func before_each() -> void:
 	recruit = joined[2]
 
 
+func after_each() -> void:
+	# The fixed clock some of these tests set is a static one, so it has to be put back for what follows.
+	GameServer.unix_time_override = -1.0
+
+
 func everyone() -> Array[ClientSession]:
 	return [master, officer, recruit]
 
@@ -662,3 +667,281 @@ func test_both_doors_of_the_registry_office_lead_to_the_headquarters() -> void:
 		harness.step(back)
 		assert_eq(back.pending_map_id, LITH_HARBOUR, "and %s leads back out" % way_out)
 		back = harness.join("Leaving%s" % way_out, HEADQUARTERS)
+
+
+## Opens [param kind]'s contract for [param session] through the registry, drained.
+func offer(session: ClientSession, kind: int, guild: ServerGuild) -> void:
+	match kind:
+		GuildPackets.CONTRACT_EMBLEM:
+			get_guilds().offer_emblem(session, guild)
+		GuildPackets.CONTRACT_EMBLEM_RANDOM:
+			get_guilds().offer_emblem_random(session, guild)
+		GuildPackets.CONTRACT_EMBLEM_CLEAR:
+			get_guilds().offer_emblem_clear(session, guild)
+		GuildPackets.CONTRACT_TAG:
+			get_guilds().offer_tag(session, guild)
+	Social.drain(harness, everyone())
+
+
+func test_an_emblem_is_worn_by_its_four_parts_for_the_fee() -> void:
+	var guild: ServerGuild = found(master, "Cosmic")
+	master.character.add_mesos(ServerGuilds.CUSTOM_EMBLEM_PRICE)
+	offer(master, GuildPackets.CONTRACT_EMBLEM, guild)
+	var worn: Dictionary = { "background": 1004, "background_color": 3, "mark": 5000, "mark_color": 8 }
+	var got: Array[Dictionary] = ask(master, GuildPackets.SET_EMBLEM, worn)
+	assert_eq(guild.background, 1004)
+	assert_eq(guild.background_color, 3)
+	assert_eq(guild.mark, 5000, "the letter A")
+	assert_eq(guild.mark_color, 8)
+	assert_eq(master.character.stats.meso, 0, "a picked emblem costs a million")
+	assert_eq(int(Social.events(got, Packet.GUILD_NOTICE)[0]["notice"]), GuildPackets.NOTICE_EMBLEM)
+
+
+func test_the_parts_held_back_for_a_roll_cannot_be_picked_by_hand() -> void:
+	var guild: ServerGuild = found(master, "Cosmic")
+	master.character.add_mesos(ServerGuilds.CUSTOM_EMBLEM_PRICE * 4)
+	for part: Dictionary in [
+		{ "background": 1004, "background_color": 3, "mark": 9023, "mark_color": 8 },
+		{ "background": 1004, "background_color": 3, "mark": 2020, "mark_color": 8 },
+		{ "background": 1004, "background_color": 14, "mark": 5000, "mark_color": 8 },
+		{ "background": 1004, "background_color": 3, "mark": 5000, "mark_color": 16 },
+	]:
+		offer(master, GuildPackets.CONTRACT_EMBLEM, guild)
+		assert_eq(refusal(ask(master, GuildPackets.SET_EMBLEM, part)), GuildPackets.RESULT_CANNOT_PROCESS)
+	assert_eq(guild.mark, 0, "the guild wears none of them")
+	assert_eq(master.character.stats.meso, ServerGuilds.CUSTOM_EMBLEM_PRICE * 4, "and paid for none of them")
+
+
+func test_an_emblem_off_the_catalogue_is_refused() -> void:
+	var guild: ServerGuild = found(master, "Cosmic")
+	master.character.add_mesos(ServerGuilds.CUSTOM_EMBLEM_PRICE)
+	offer(master, GuildPackets.CONTRACT_EMBLEM, guild)
+	var past_the_end: Dictionary = { "background": 1031, "background_color": 3, "mark": 5000, "mark_color": 8 }
+	assert_eq(refusal(ask(master, GuildPackets.SET_EMBLEM, past_the_end)), GuildPackets.RESULT_CANNOT_PROCESS)
+	offer(master, GuildPackets.CONTRACT_EMBLEM, guild)
+	var no_such_color: Dictionary = { "background": 1004, "background_color": 17, "mark": 5000, "mark_color": 8 }
+	assert_eq(refusal(ask(master, GuildPackets.SET_EMBLEM, no_such_color)), GuildPackets.RESULT_CANNOT_PROCESS)
+
+
+func test_a_rolled_emblem_costs_less_and_may_give_what_the_spinners_hold_back() -> void:
+	var guild: ServerGuild = found(master, "Cosmic")
+	master.character.add_mesos(ServerGuilds.RANDOM_EMBLEM_PRICE)
+	offer(master, GuildPackets.CONTRACT_EMBLEM_RANDOM, guild)
+	ask(master, GuildPackets.RANDOM_EMBLEM)
+	assert_true(Guilds.has_background(guild.background), "it lands on the catalogue")
+	assert_true(Guilds.has_mark(guild.mark))
+	assert_true(Guilds.has_color(guild.background_color))
+	assert_true(Guilds.has_color(guild.mark_color))
+	assert_eq(master.character.stats.meso, 0, "a roll costs a quarter of a picked one")
+	assert_lt(ServerGuilds.RANDOM_EMBLEM_PRICE, ServerGuilds.CUSTOM_EMBLEM_PRICE)
+
+
+func test_the_emblem_comes_off_again() -> void:
+	var guild: ServerGuild = found(master, "Cosmic")
+	guild.background = 1004
+	guild.mark = 5000
+	offer(master, GuildPackets.CONTRACT_EMBLEM_CLEAR, guild)
+	ask(master, GuildPackets.CLEAR_EMBLEM)
+	assert_eq(guild.background, 0)
+	assert_eq(guild.mark, 0, "nothing is left of it")
+	assert_eq(master.character.stats.meso, 0, "and taking it off is free")
+
+
+func test_the_emblem_needs_its_own_bit() -> void:
+	var guild: ServerGuild = found(master, "Cosmic")
+	join(master, officer)
+	guild.set_member_rank(officer.character.id, Guilds.JOIN_RANK)
+	officer.character.add_mesos(ServerGuilds.CUSTOM_EMBLEM_PRICE)
+	offer(officer, GuildPackets.CONTRACT_EMBLEM, guild)
+	var worn: Dictionary = { "background": 1004, "background_color": 3, "mark": 5000, "mark_color": 8 }
+	assert_eq(refusal(ask(officer, GuildPackets.SET_EMBLEM, worn)), GuildPackets.RESULT_NO_PERMISSION)
+
+
+func test_the_guild_tag_runs_its_days_and_costs_what_the_capacity_carries() -> void:
+	GameServer.unix_time_override = 1000000.0
+	var guild: ServerGuild = found(master, "Cosmic")
+	master.character.add_mesos(ServerGuilds.get_tag_price(guild.capacity))
+	offer(master, GuildPackets.CONTRACT_TAG, guild)
+	var got: Array[Dictionary] = ask(master, GuildPackets.BUY_TAG)
+	assert_true(guild.tag_live, "the name and emblem are shown")
+	assert_eq(guild.tag_expires, 1000000 + ServerGuilds.TAG_DAYS * ServerGuilds.DAY_SECONDS, "for thirty days")
+	assert_eq(master.character.stats.meso, 0, "at the price its twenty members carry")
+	assert_eq(int(Social.events(got, Packet.GUILD_NOTICE)[0]["notice"]), GuildPackets.NOTICE_TAG_ON)
+
+
+func test_the_guild_tag_is_extended_only_near_its_end() -> void:
+	GameServer.unix_time_override = 1000000.0
+	var guild: ServerGuild = found(master, "Cosmic")
+	var price: int = ServerGuilds.get_tag_price(guild.capacity)
+	master.character.add_mesos(price * 2)
+	offer(master, GuildPackets.CONTRACT_TAG, guild)
+	ask(master, GuildPackets.BUY_TAG)
+	offer(master, GuildPackets.CONTRACT_TAG, guild)
+	assert_eq(refusal(ask(master, GuildPackets.BUY_TAG)), GuildPackets.RESULT_CANNOT_PROCESS, "with 30 days left")
+	# Eight days before it runs out is still too early; seven is not.
+	GameServer.unix_time_override = float(guild.tag_expires - 8 * ServerGuilds.DAY_SECONDS)
+	offer(master, GuildPackets.CONTRACT_TAG, guild)
+	assert_eq(refusal(ask(master, GuildPackets.BUY_TAG)), GuildPackets.RESULT_CANNOT_PROCESS)
+	var ends: int = guild.tag_expires
+	GameServer.unix_time_override = float(ends - 6 * ServerGuilds.DAY_SECONDS)
+	offer(master, GuildPackets.CONTRACT_TAG, guild)
+	ask(master, GuildPackets.BUY_TAG)
+	assert_eq(guild.tag_expires, ends + ServerGuilds.TAG_DAYS * ServerGuilds.DAY_SECONDS, "another thirty days")
+	assert_eq(master.character.stats.meso, 0)
+
+
+func test_a_tag_that_runs_out_stops_being_shown() -> void:
+	GameServer.unix_time_override = 1000000.0
+	var guild: ServerGuild = found(master, "Cosmic")
+	master.character.add_mesos(ServerGuilds.get_tag_price(guild.capacity))
+	offer(master, GuildPackets.CONTRACT_TAG, guild)
+	ask(master, GuildPackets.BUY_TAG)
+	Social.drain(harness, everyone())
+	GameServer.unix_time_override = float(guild.tag_expires + 1)
+	get_guilds().tick(ServerGuilds.DAY_CHECK_SECONDS * 1000)
+	assert_false(guild.tag_live, "the tag has run out")
+	var told: Array[Dictionary] = Social.events(taken(master), Packet.GUILD_NOTICE)
+	assert_eq(int(told[0]["notice"]), GuildPackets.NOTICE_TAG_OFF)
+
+
+func test_the_history_writes_a_line_for_each_thing_that_happens() -> void:
+	var guild: ServerGuild = found(master, "Cosmic")
+	join(master, officer)
+	join(master, recruit)
+	ask(master, GuildPackets.EXPEL, { "character_id": recruit.character.id })
+	ask(officer, GuildPackets.LEAVE)
+	var kinds: Array[int] = []
+	for row: Dictionary in guild.journal:
+		kinds.append(int(row["kind"]))
+	assert_eq(
+		kinds,
+		[
+			GuildPackets.JOURNAL_GONE,
+			GuildPackets.JOURNAL_GONE,
+			GuildPackets.JOURNAL_JOINED,
+			GuildPackets.JOURNAL_JOINED,
+			GuildPackets.JOURNAL_FOUNDED,
+		] as Array[int],
+		"newest first, as the window draws them",
+	)
+	assert_eq(int(guild.journal[0]["count"]), GuildPackets.GONE_LEFT, "the Officer left of their own accord")
+	assert_eq(guild.journal[0]["name"], "Officer")
+	assert_eq(int(guild.journal[1]["count"]), GuildPackets.GONE_EXPELLED, "the Recruit was thrown out")
+	assert_eq(guild.journal[4]["name"], "Master", "and the founder opens it")
+
+
+func test_growing_the_guild_is_written_with_the_number_it_reached() -> void:
+	var guild: ServerGuild = found(master, "Cosmic")
+	master.character.add_mesos(ServerGuilds.get_expand_price(25))
+	get_guilds().offer_expand(master, guild)
+	Social.drain(harness, everyone())
+	ask(master, GuildPackets.EXPAND)
+	assert_eq(int(guild.journal[0]["kind"]), GuildPackets.JOURNAL_CAPACITY)
+	assert_eq(int(guild.journal[0]["count"]), 25, "live reads 'increased the guild capacity to 25 members'")
+	assert_eq(guild.journal[0]["name"], "Master")
+
+
+func test_the_history_is_asked_for_a_page_at_a_time() -> void:
+	var guild: ServerGuild = found(master, "Cosmic")
+	guild.journal.clear()
+	for line: int in ServerGuilds.JOURNAL_PAGE + 5:
+		guild.record(GuildPackets.JOURNAL_JOINED, "Member%d" % line)
+
+	Social.drain(harness, everyone())
+	var first: Dictionary = Social.events(ask(master, GuildPackets.ASK_JOURNAL), Packet.GUILD_JOURNAL)[0]
+	assert_eq((first["rows"] as Array).size(), ServerGuilds.JOURNAL_PAGE, "a page at a time")
+	assert_gt(int(first["cursor"]), 0, "with where the next one starts")
+	var next: Dictionary = Social.events(
+		ask(master, GuildPackets.ASK_JOURNAL, { "cursor": first["cursor"] }), Packet.GUILD_JOURNAL
+	)[0]
+	assert_eq((next["rows"] as Array).size(), 5, "and the rest of it")
+	assert_eq(int(next["cursor"]), 0, "and no page after that")
+
+
+func test_a_guild_nobody_comes_back_to_falls_quiet_and_is_renamed() -> void:
+	GameServer.unix_time_override = 1000000.0
+	var guild: ServerGuild = found(master, "Cosmic")
+	get_guilds().on_leave_game(master, false)
+	var quiet: int = ServerGuilds.get_dormant_days(guild.capacity) * ServerGuilds.DAY_SECONDS
+	GameServer.unix_time_override = float(1000000 + quiet - ServerGuilds.DAY_SECONDS)
+	get_guilds().tick(ServerGuilds.DAY_CHECK_SECONDS * 1000)
+	assert_false(guild.dormant, "a day short of it, the guild stands")
+	assert_eq(guild.name, "Cosmic")
+	GameServer.unix_time_override = float(1000000 + quiet)
+	get_guilds().tick(ServerGuilds.DAY_CHECK_SECONDS * 1000)
+	assert_true(guild.dormant, "and nobody of level 25 has been back")
+	assert_ne(guild.name, "Cosmic", "and its name is gone for good")
+
+
+func test_a_member_coming_back_keeps_the_guild_awake() -> void:
+	GameServer.unix_time_override = 1000000.0
+	var guild: ServerGuild = found(master, "Cosmic")
+	var quiet: int = ServerGuilds.get_dormant_days(guild.capacity) * ServerGuilds.DAY_SECONDS
+	GameServer.unix_time_override = float(1000000 + quiet - ServerGuilds.DAY_SECONDS)
+	get_guilds().on_enter_game(master)
+	GameServer.unix_time_override = float(1000000 + quiet + ServerGuilds.DAY_SECONDS)
+	get_guilds().tick(ServerGuilds.DAY_CHECK_SECONDS * 1000)
+	assert_false(guild.dormant, "someone of level 25 was here")
+	assert_eq(guild.name, "Cosmic")
+
+
+func test_a_guild_that_has_been_grown_may_lie_quiet_twice_as_long() -> void:
+	GameServer.unix_time_override = 1000000.0
+	var guild: ServerGuild = found(master, "Cosmic")
+	guild.capacity = Guilds.CAPACITY_MIN + Guilds.CAPACITY_STEP
+	get_guilds().on_leave_game(master, false)
+	GameServer.unix_time_override = float(1000000 + ServerGuilds.DORMANT_DAYS * ServerGuilds.DAY_SECONDS + 1)
+	get_guilds().tick(ServerGuilds.DAY_CHECK_SECONDS * 1000)
+	assert_false(guild.dormant, "thirty days is the smallest guild's reckoning, not this one's")
+	GameServer.unix_time_override = float(1000000 + ServerGuilds.DORMANT_DAYS_GROWN * ServerGuilds.DAY_SECONDS)
+	get_guilds().tick(ServerGuilds.DAY_CHECK_SECONDS * 1000)
+	assert_true(guild.dormant, "sixty is")
+
+
+func test_inky_offers_the_emblem_only_to_a_guild() -> void:
+	var visitor: ClientSession = harness.join("Visitor", HEADQUARTERS)
+	harness.send(visitor, FieldHelpers.talk(HEADQUARTERS, INKY))
+	assert_eq(int(harness.step(visitor)[0]["type"]), NpcDialogs.SAY, "someone with no guild only hears him out")
+	harness.send(visitor, NpcPackets.npc_dialog_reply(NpcDialogs.SAY, null))
+	harness.step(visitor)
+	var guild := ServerGuild.new(0, "Cosmic")
+	guild.master_id = visitor.character.id
+	guild.set_member(visitor.character, visitor.channel, Guilds.MASTER_RANK)
+	get_guilds().save(guild)
+	harness.send(visitor, FieldHelpers.talk(HEADQUARTERS, INKY))
+	var said: Array[Dictionary] = harness.step(visitor)
+	assert_eq(int(said[0]["type"]), NpcDialogs.ASK_MENU)
+	harness.send(visitor, NpcPackets.npc_dialog_reply(NpcDialogs.ASK_MENU, 1))
+	var offered: Array[Dictionary] = Social.events(harness.step(visitor), Packet.GUILD_CONTRACT)
+	assert_eq(int(offered[0]["kind"]), GuildPackets.CONTRACT_EMBLEM_RANDOM, "the second entry rolls one")
+	assert_eq(int(offered[0]["fee"]), ServerGuilds.RANDOM_EMBLEM_PRICE)
+
+
+func test_mariel_offers_the_guild_tag() -> void:
+	var visitor: ClientSession = harness.join("Visitor", HEADQUARTERS)
+	var guild := ServerGuild.new(0, "Cosmic")
+	guild.master_id = visitor.character.id
+	guild.set_member(visitor.character, visitor.channel, Guilds.MASTER_RANK)
+	get_guilds().save(guild)
+	harness.send(visitor, FieldHelpers.talk(HEADQUARTERS, MARIEL))
+	harness.step(visitor)
+	harness.send(visitor, NpcPackets.npc_dialog_reply(NpcDialogs.ASK_MENU, 1))
+	var offered: Array[Dictionary] = Social.events(harness.step(visitor), Packet.GUILD_CONTRACT)
+	assert_eq(int(offered[0]["kind"]), GuildPackets.CONTRACT_TAG)
+	assert_eq(int(offered[0]["fee"]), ServerGuilds.get_tag_price(Guilds.CAPACITY_MIN))
+	assert_eq(int(offered[0]["days"]), ServerGuilds.TAG_DAYS)
+
+
+func test_the_configuration_names_the_parts_the_spinners_leave_out() -> void:
+	var config: Dictionary = ServerGuilds.describe_config()
+	assert_eq(config["blocked_marks"], Guilds.RANDOM_ONLY_MARKS, "the seven a roll alone gives")
+	assert_eq((config["blocked_marks"] as Array).size(), 7)
+	assert_eq(config["blocked_colors"], Guilds.RANDOM_ONLY_COLORS, "plum, white and black")
+	assert_eq(config["random_emblem_price"], ServerGuilds.RANDOM_EMBLEM_PRICE)
+	assert_eq(config["tag_days"], ServerGuilds.TAG_DAYS)
+
+
+func test_the_tag_price_reproduces_every_published_tier() -> void:
+	# The six prices CW published, each against the capacity it covers.
+	for tier: Array in [[20, 500000], [40, 700000], [60, 900000], [80, 1100000], [100, 1300000], [200, 2300000]]:
+		assert_eq(ServerGuilds.get_tag_price(int(tier[0])), int(tier[1]), "a guild with room for %d" % tier[0])

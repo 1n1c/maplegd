@@ -443,6 +443,9 @@ const GUILD_NOTICE: int = CLONE_OP_BASE + 199
 const GUILD_INVITE: int = CLONE_OP_BASE + 200
 const GUILD_CONTRACT: int = CLONE_OP_BASE + 201
 const GUILD_CONFIG: int = CLONE_OP_BASE + 202
+## A page of the guild's history ("rows" "cursor") and the warning that it has gone quiet ("at" "level").
+const GUILD_JOURNAL: int = CLONE_OP_BASE + 203
+const GUILD_DORMANT: int = CLONE_OP_BASE + 204
 const CHANNEL_CHANGE_REFUSED: int = CLONE_OP_BASE + 89
 const CHANNEL_CHANGED: int = CLONE_OP_BASE + 90
 

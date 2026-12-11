@@ -32,6 +32,15 @@ const CUSTOM_EMBLEM_PRICE: int = 1000000
 const DORMANT_LEVEL: int = 25
 const DORMANT_DAYS: int = 30
 const DORMANT_DAYS_GROWN: int = 60
+## A day, and the days a year is counted as, for the Guild Tag, the guild's own milestones and the quiet that
+## makes a guild dormant.
+const DAY_SECONDS: int = 86400
+const DAYS_IN_YEAR: int = 365
+## The day count a guild's history marks before its first anniversary (M).
+const DAYS_MILESTONE: int = 100
+## How many lines of history a page holds (M: the server owns the page size, and the window draws about ten).
+const JOURNAL_PAGE: int = 20
+
 ## How long an invitation stands, as parties count theirs.
 const INVITE_SECONDS: int = 180
 const INVITE_TIMEOUT_MS: int = INVITE_SECONDS * 1000
@@ -56,7 +65,13 @@ var guild_of: Dictionary[int, int] = { }
 var contracts: Dictionary[int, Dictionary] = { }
 ## Invitee character id → {"guild_id", "inviter", "expires_ms"}.
 var invites: Dictionary[int, Dictionary] = { }
+## How often the day's own work runs: a tag running out, the guild's milestones and the quiet (M: an hour is
+## near enough for anything counted in days, and keeps the tick cheap).
+const DAY_CHECK_SECONDS: int = 3600
+
 var _loaded: bool = false
+## When that work last ran.
+var _day_checked: int = 0
 ## The last guild id this registry handed out, for a server keeping none.
 var _last_id: int = 0
 var _now_ms: int = 0
@@ -108,6 +123,13 @@ static func describe_config() -> Dictionary:
 		"background_last": Guilds.BACKGROUND_LAST,
 		"mark_categories": Guilds.MARK_CATEGORIES,
 		"colors": Guilds.COLORS,
+		# What the spinners must leave out, so a picked emblem draws from a smaller pool than a rolled one.
+		"blocked_marks": Guilds.RANDOM_ONLY_MARKS,
+		"blocked_colors": Guilds.RANDOM_ONLY_COLORS,
+		"emblem_price": CUSTOM_EMBLEM_PRICE,
+		"random_emblem_price": RANDOM_EMBLEM_PRICE,
+		"tag_days": TAG_DAYS,
+		"journal_page": JOURNAL_PAGE,
 		"invite_seconds": INVITE_SECONDS,
 		"tag_warning_days": TAG_WARNING_DAYS,
 		"notice_length": Guilds.NOTICE_MAX_LENGTH,
@@ -122,8 +144,8 @@ func load_all() -> void:
 	_loaded = true
 	if store == null:
 		return
-	for record: Dictionary in store.list_guilds(world_id):
-		_hold(ServerGuild.from_data(record))
+	for stored: Dictionary in store.list_guilds(world_id):
+		_hold(ServerGuild.from_data(stored))
 
 
 ## The guild [param character_id] belongs to, or null.
@@ -245,6 +267,16 @@ func handle_request(session: ClientSession, message: Dictionary) -> void:
 			_save_ranks(session, guild, message.get("rank_names", []), message.get("rank_masks", []))
 		GuildPackets.SAVE_NOTICE:
 			_save_notice(session, guild, message.get("notices", []), str(message.get("description", "")))
+		GuildPackets.SET_EMBLEM:
+			_set_emblem(session, guild, message)
+		GuildPackets.CLEAR_EMBLEM:
+			_clear_emblem(session, guild)
+		GuildPackets.RANDOM_EMBLEM:
+			_random_emblem(session, guild)
+		GuildPackets.BUY_TAG:
+			_buy_tag(session, guild)
+		GuildPackets.ASK_JOURNAL:
+			_send_journal(session, guild, int(message.get("cursor", 0)))
 		GuildPackets.CLOSE_CONTRACT:
 			# A contract closed without sealing: only the kind the player really has open is forgotten.
 			if int(get_contract(session).get("kind", -1)) == int(message.get("kind", -1)):
@@ -281,6 +313,7 @@ func handle_reply(session: ClientSession, message: Dictionary) -> void:
 		return
 	guild.set_member(character, session.channel, Guilds.JOIN_RANK, int(GameServer.get_unix_time()))
 	guild_of[character.id] = guild.id
+	guild.record(GuildPackets.JOURNAL_JOINED, character.stats.character_name)
 	save(guild)
 	send_guild_data(guild)
 	send_to_guild(guild, GuildPackets.guild_notice(GuildPackets.NOTICE_JOINED, character.stats.character_name))
@@ -338,6 +371,7 @@ func _create(session: ClientSession, guild_name: String) -> void:
 	guild.master_id = character.id
 	guild.founded = int(GameServer.get_unix_time())
 	guild.set_member(character, session.channel, Guilds.MASTER_RANK, guild.founded)
+	guild.record(GuildPackets.JOURNAL_FOUNDED, character.stats.character_name)
 	save(guild)
 	send_guild_data(guild)
 	session.send_to_client(GuildPackets.guild_notice(GuildPackets.NOTICE_FOUNDED, name))
@@ -385,6 +419,7 @@ func _expand(session: ClientSession, guild: ServerGuild) -> void:
 		return
 	_send_mesos(session)
 	guild.capacity = to_members
+	guild.record(GuildPackets.JOURNAL_CAPACITY, session.character.stats.character_name, to_members)
 	save(guild)
 	send_guild_data(guild)
 	send_to_guild(guild, GuildPackets.guild_notice(GuildPackets.NOTICE_CAPACITY, guild.name, to_members))
@@ -512,6 +547,7 @@ func _accept_master(session: ClientSession) -> void:
 	guild.set_member_rank(master_id, guild.get_rank(session.character.id))
 	guild.set_member_rank(session.character.id, Guilds.MASTER_RANK)
 	guild.master_id = session.character.id
+	guild.record(GuildPackets.JOURNAL_MASTER, session.character.stats.character_name)
 	save(guild)
 	send_guild_data(guild)
 	send_to_guild(
@@ -574,11 +610,237 @@ func _save_notice(session: ClientSession, guild: ServerGuild, lines: Array, desc
 	send_guild_data(guild)
 
 
+## Offers the emblem builder, which charges for a picked emblem (Inky).
+func offer_emblem(session: ClientSession, guild: ServerGuild) -> void:
+	open_contract(session, GuildPackets.CONTRACT_EMBLEM, CUSTOM_EMBLEM_PRICE, { "guild_id": guild.id })
+
+
+## Offers to take the emblem away again, which costs nothing (M: the live box has a with-fee and a without-fee
+## form and no source says this one is charged, so the clone does not charge it).
+func offer_emblem_clear(session: ClientSession, guild: ServerGuild) -> void:
+	open_contract(session, GuildPackets.CONTRACT_EMBLEM_CLEAR, 0, { "guild_id": guild.id })
+
+
+## Offers a rolled emblem, which costs less than a picked one and is the only way to the parts held back from
+## the spinners.
+func offer_emblem_random(session: ClientSession, guild: ServerGuild) -> void:
+	open_contract(session, GuildPackets.CONTRACT_EMBLEM_RANDOM, RANDOM_EMBLEM_PRICE, { "guild_id": guild.id })
+
+
+## Offers the Guild Tag, priced by the capacity it covers and lasting its days.
+func offer_tag(session: ClientSession, guild: ServerGuild) -> void:
+	open_contract(session, GuildPackets.CONTRACT_TAG, get_tag_price(guild.capacity), { "days": TAG_DAYS })
+
+
+## Gives the guild the emblem [param fields] names: the builder's Accept. Needs the emblem bit and the fee, and
+## refuses any part the spinners hold back, which only a roll may give.
+func _set_emblem(session: ClientSession, guild: ServerGuild, fields: Dictionary) -> void:
+	var background: int = int(fields.get("background", 0))
+	var background_color: int = int(fields.get("background_color", 0))
+	var mark: int = int(fields.get("mark", 0))
+	var mark_color: int = int(fields.get("mark_color", 0))
+	if not _may_change_emblem(session, guild, GuildPackets.CONTRACT_EMBLEM):
+		return
+	if not Guilds.is_emblem_allowed(background, background_color, mark, mark_color):
+		_refuse(session, GuildPackets.RESULT_CANNOT_PROCESS)
+		return
+	if not _charge(session, CUSTOM_EMBLEM_PRICE):
+		return
+	_wear_emblem(session, guild, background, background_color, mark, mark_color)
+
+
+## Takes the emblem off again.
+func _clear_emblem(session: ClientSession, guild: ServerGuild) -> void:
+	if not _may_change_emblem(session, guild, GuildPackets.CONTRACT_EMBLEM_CLEAR):
+		return
+	_wear_emblem(session, guild, 0, 0, 0, 0)
+
+
+## Rolls an emblem over the whole catalogue, the parts the spinners hold back included.
+func _random_emblem(session: ClientSession, guild: ServerGuild) -> void:
+	if not _may_change_emblem(session, guild, GuildPackets.CONTRACT_EMBLEM_RANDOM):
+		return
+	if not _charge(session, RANDOM_EMBLEM_PRICE):
+		return
+	var marks: Array[int] = []
+	for category: Array in Guilds.MARK_CATEGORIES:
+		for mark: int in range(int(category[0]), int(category[1]) + 1):
+			marks.append(mark)
+	var random: RandomNumberGenerator = world.channels[0].random if not world.channels.is_empty() else null
+	var roll: Callable = (
+		func(low: int, high: int) -> int:
+			return random.randi_range(low, high) if random != null else randi_range(low, high)
+	)
+	_wear_emblem(
+		session,
+		guild,
+		roll.call(Guilds.BACKGROUND_FIRST, Guilds.BACKGROUND_LAST),
+		roll.call(Guilds.FIRST_COLOR, Guilds.FIRST_COLOR + Guilds.COLORS - 1),
+		marks[roll.call(0, marks.size() - 1)],
+		roll.call(Guilds.FIRST_COLOR, Guilds.FIRST_COLOR + Guilds.COLORS - 1),
+	)
+
+
+## Buys the Guild Tag, or puts another spell of days on one that is nearly out: while it runs, the guild's name
+## and emblem draw under every member's own name. An extension is refused while more than
+## [constant TAG_EXTEND_WITHIN_DAYS] days are left, so it cannot be stacked indefinitely.
+func _buy_tag(session: ClientSession, guild: ServerGuild) -> void:
+	if int(get_contract(session).get("kind", -1)) != GuildPackets.CONTRACT_TAG:
+		_refuse(session, GuildPackets.RESULT_CANNOT_PROCESS)
+		return
+	close_contract(session)
+	if guild == null:
+		_refuse(session, GuildPackets.RESULT_NOT_IN_GUILD)
+		return
+	if not guild.can(session.character.id, Guilds.CAN_MANAGE):
+		_refuse(session, GuildPackets.RESULT_NO_PERMISSION)
+		return
+	var now: int = int(GameServer.get_unix_time())
+	var left: int = guild.tag_expires - now
+	if guild.tag_live and left > TAG_EXTEND_WITHIN_DAYS * DAY_SECONDS:
+		_refuse(session, GuildPackets.RESULT_CANNOT_PROCESS)
+		return
+	if not _charge(session, get_tag_price(guild.capacity)):
+		return
+	guild.tag_expires = maxi(guild.tag_expires, now) + TAG_DAYS * DAY_SECONDS
+	guild.tag_live = true
+	save(guild)
+	send_guild_data(guild)
+	send_to_guild(guild, GuildPackets.guild_notice(GuildPackets.NOTICE_TAG_ON, guild.name))
+
+
+## Sends [param session] a page of its guild's history, oldest end first asked for with the cursor the last page
+## gave back (guild.md 13's subtype 16 carries one number, which is where the next page starts).
+func _send_journal(session: ClientSession, guild: ServerGuild, before: int) -> void:
+	if guild == null:
+		_refuse(session, GuildPackets.RESULT_NOT_IN_GUILD)
+		return
+	var page: Array[Dictionary] = guild.get_journal_page(before, JOURNAL_PAGE)
+	var cursor: int = int(page[page.size() - 1]["id"]) if page.size() == JOURNAL_PAGE else 0
+	session.send_to_client(GuildPackets.guild_journal(page, cursor))
+
+
+## Whether [param session] may change the emblem at all: the contract of [param kind] has to be the one it has
+## open, and the emblem bit is what lets a rank touch it.
+func _may_change_emblem(session: ClientSession, guild: ServerGuild, kind: int) -> bool:
+	if int(get_contract(session).get("kind", -1)) != kind:
+		_refuse(session, GuildPackets.RESULT_CANNOT_PROCESS)
+		return false
+	close_contract(session)
+	if guild == null:
+		_refuse(session, GuildPackets.RESULT_NOT_IN_GUILD)
+		return false
+	if not guild.can(session.character.id, Guilds.CAN_EMBLEM):
+		_refuse(session, GuildPackets.RESULT_NO_PERMISSION)
+		return false
+	return true
+
+
+## Puts the four parts on the guild and tells its members, by the name of whoever changed it.
+func _wear_emblem(
+	session: ClientSession,
+	guild: ServerGuild,
+	background: int,
+	background_color: int,
+	mark: int,
+	mark_color: int,
+) -> void:
+	guild.background = background
+	guild.background_color = background_color
+	guild.mark = mark
+	guild.mark_color = mark_color
+	save(guild)
+	send_guild_data(guild)
+	send_to_guild(
+		guild,
+		GuildPackets.guild_notice(GuildPackets.NOTICE_EMBLEM, session.character.stats.character_name),
+	)
+
+
+## Takes [param fee] mesos, answering the refusal itself when there are not enough.
+func _charge(session: ClientSession, fee: int) -> bool:
+	if not session.character.add_mesos(-fee):
+		_refuse(session, GuildPackets.RESULT_NOT_ENOUGH_MESOS)
+		return false
+	_send_mesos(session)
+	return true
+
+
+## The day's own work on every guild: a Guild Tag that has run out, the days a guild has stood, and the guilds
+## nobody has come back to.
+func _pass_a_day(now: int) -> void:
+	for guild: ServerGuild in guilds.values():
+		if guild.tag_live and now >= guild.tag_expires:
+			guild.tag_live = false
+			save(guild)
+			send_guild_data(guild)
+			send_to_guild(guild, GuildPackets.guild_notice(GuildPackets.NOTICE_TAG_OFF, guild.name))
+		_mark_days(guild, now)
+		_check_dormant(guild, now)
+
+
+## Writes the guild's own milestones: every year since it was founded, and the day counts before the first one
+## (M: live names no other day, so the clone marks 100 days and then each year).
+func _mark_days(guild: ServerGuild, now: int) -> void:
+	if guild.founded <= 0:
+		return
+	@warning_ignore("integer_division")
+	var days: int = (now - guild.founded) / DAY_SECONDS
+	if days <= guild.marked_days:
+		return
+	guild.marked_days = days
+	if days > 0 and days % DAYS_IN_YEAR == 0:
+		@warning_ignore("integer_division")
+		var years: int = days / DAYS_IN_YEAR
+		guild.record(GuildPackets.JOURNAL_ANNIVERSARY, guild.name, years)
+		save(guild)
+	elif days == DAYS_MILESTONE:
+		guild.record(GuildPackets.JOURNAL_DAYS, guild.name, days)
+		save(guild)
+
+
+## A guild nobody of [constant DORMANT_LEVEL] or above has logged into for its own stretch of days falls quiet,
+## and its name turns into a random one for good. Its members are warned before the day comes.
+func _check_dormant(guild: ServerGuild, now: int) -> void:
+	if guild.dormant:
+		return
+	var deadline: int = _get_quiet_since(guild) + get_dormant_days(guild.capacity) * DAY_SECONDS
+	if now >= deadline:
+		guild.dormant = true
+		guild.name = get_random_name(guild.id)
+		save(guild)
+		send_guild_data(guild)
+		return
+	if now >= deadline - TAG_WARNING_DAYS * DAY_SECONDS:
+		send_to_guild(guild, GuildPackets.guild_dormant(deadline, DORMANT_LEVEL))
+
+
+## When a member of [constant DORMANT_LEVEL] or above was last here, which is what the quiet is counted from.
+func _get_quiet_since(guild: ServerGuild) -> int:
+	var latest: int = guild.founded
+	for member: Dictionary in guild.members.values():
+		if int(member.get("level", 0)) >= DORMANT_LEVEL:
+			latest = maxi(latest, int(member.get("seen", 0)))
+	return latest
+
+
+## The name a guild that has fallen quiet is left with: its own id, so no two of a world collide and the name
+## can never be taken by a guild that is still going (M: live gives a random name, and says nothing more).
+static func get_random_name(guild_id: int) -> String:
+	return "Guild%04d" % guild_id
+
+
 ## Takes [param character_id] out of [param guild] and tells everyone, the one who left included.
 func _drop_member(guild: ServerGuild, character_id: int, notice: int) -> void:
 	var name: String = str(guild.members.get(character_id, { }).get("name", ""))
 	guild.remove_member(character_id)
 	guild_of.erase(character_id)
+	# The one history line that reads its number as a reason rather than a count.
+	guild.record(
+		GuildPackets.JOURNAL_GONE,
+		name,
+		(GuildPackets.GONE_EXPELLED if notice == GuildPackets.NOTICE_EXPELLED else GuildPackets.GONE_LEFT),
+	)
 	save(guild)
 	send_guild_data(guild)
 	send_to_guild(guild, GuildPackets.guild_notice(notice, name))
@@ -623,6 +885,14 @@ func tick(elapsed_ms: int) -> void:
 	for invitee: int in invites.keys():
 		if _now_ms >= int(invites[invitee].get("expires_ms", 0)):
 			invites.erase(invitee)
+	var now: int = int(GameServer.get_unix_time())
+	if now < _day_checked:
+		# A clock that has been put back (an NTP correction) must not hold the day's work off for good.
+		_day_checked = now
+	if now - _day_checked < DAY_CHECK_SECONDS:
+		return
+	_day_checked = now
+	_pass_a_day(now)
 
 
 ## Holds [param guild] and indexes who belongs to it.

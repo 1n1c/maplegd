@@ -83,6 +83,22 @@ const NOTICE_INVITE_SENT: int = 10
 const NOTICE_INVITE_DECLINED: int = 11
 
 
+## A line of the guild's own history (guild.md 21, re-read on this build): nine kinds over the texts the client
+## formats, each with the member it is about and the number its own text carries. Kind 3 is the one that reads
+## its number as a reason instead: 1 for a member thrown out, anything else for one who left.
+const JOURNAL_FOUNDED: int = 1
+const JOURNAL_JOINED: int = 2
+const JOURNAL_GONE: int = 3
+const JOURNAL_MASTER: int = 4
+const JOURNAL_CAPACITY: int = 5
+const JOURNAL_DAYS: int = 6
+const JOURNAL_ANNIVERSARY: int = 7
+const JOURNAL_BOSS: int = 8
+const JOURNAL_PARTY_QUEST: int = 9
+## What kind 3 means by its number.
+const GONE_LEFT: int = 0
+const GONE_EXPELLED: int = 1
+
 ## A request from the client ([constant Packet.GUILD_REQUEST]).
 static func guild_request(action: int, extra: Dictionary = { }) -> Dictionary:
 	return _with_action(Packet.GUILD_REQUEST, action, extra)
@@ -132,3 +148,16 @@ static func guild_contract(kind: int, name: String, fee: int, extra: Dictionary 
 ## long an invitation lives and how early the Guild Tag's expiry is announced).
 static func guild_config(config: Dictionary) -> Dictionary:
 	return { "op": Packet.GUILD_CONFIG, "config": config }
+
+
+## A page of the guild's history, newest first (guild.md 21's rows), with the id the next page asks from
+## (0: there is no more). Kinds 8 and 9, a boss or a party quest the guild has taken, carry a subject and a
+## party of their own; nothing writes them yet, since neither a boss kill nor a party quest counts per guild.
+static func guild_journal(rows: Array, cursor: int) -> Dictionary:
+	return { "op": Packet.GUILD_JOURNAL, "rows": rows, "cursor": cursor }
+
+
+## The warning that the guild has gone quiet: when it falls dormant, and the level a member must reach to keep
+## it from happening (guild.md 14, result 25).
+static func guild_dormant(at: int, level: int) -> Dictionary:
+	return { "op": Packet.GUILD_DORMANT, "at": at, "level": level }

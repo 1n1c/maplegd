@@ -72,6 +72,41 @@ const MARK_CATEGORIES: Array[Array] = [
 ]
 
 
+## The marks a guild can only be given by a random roll, never picked by hand (the live game, through NiaMeowDB's
+## guild guide: a heart, the three cats, a rabbit, a rose and a Jolly Roger). The client holds no id for them,
+## but the catalogue names every part, and these are the seven whose names say so: 하트 heart, 귀처진 / 귀쫑긋 /
+## 귀둥근 고양이 the floppy-, pointy- and round-eared cats, 토끼 rabbit, 장미 rose, 해적 표시 pirate mark. The
+## guide names one rabbit while the catalogue holds two (토끼2 is 2009), so the plain one is taken (M).
+const RANDOM_ONLY_MARKS: Array[int] = [2017, 2018, 2019, 2020, 3006, 4019, 9023]
+## The colors that come only from a random roll, by the same account: plum, white and black. The client names no
+## color, so these are read off the swatches themselves — 15 is white and 16 black, and of the two purples 14 is
+## the plum one (its red and blue are equal with green below them, where 7 is a blue-violet).
+const RANDOM_ONLY_COLORS: Array[int] = [14, 15, 16]
+## The color numbers a part can take, which start at 1 as the catalogue's own children do.
+const FIRST_COLOR: int = 1
+
+
+## Whether [param background] is one the catalogue holds.
+static func has_background(background: int) -> bool:
+	return background >= BACKGROUND_FIRST and background <= BACKGROUND_LAST
+
+
+## Whether [param color] is one of the sixteen.
+static func has_color(color: int) -> bool:
+	return color >= FIRST_COLOR and color < FIRST_COLOR + COLORS
+
+
+## Whether an emblem of these four parts may be picked by hand, which the random-only ones may not be.
+static func is_emblem_allowed(background: int, background_color: int, mark: int, mark_color: int) -> bool:
+	if not has_background(background) or not has_mark(mark):
+		return false
+	if not has_color(background_color) or not has_color(mark_color):
+		return false
+	if mark in RANDOM_ONLY_MARKS:
+		return false
+	return not (background_color in RANDOM_ONLY_COLORS or mark_color in RANDOM_ONLY_COLORS)
+
+
 ## Whether [param mask] may do [param permission], which the Guild Master may always do.
 static func can(mask: int, permission: int, rank: int = 0) -> bool:
 	return rank == MASTER_RANK or mask & permission != 0
