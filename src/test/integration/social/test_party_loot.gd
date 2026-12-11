@@ -358,3 +358,46 @@ func test_the_member_list_decides_when_a_drop_has_one() -> void:
 	assert_true(rights.is_dimmed(party_kind, 9, 50, 3, 50))
 	assert_false(rights.is_dimmed(party_kind, 9, 50, 2, 50))
 	assert_true(rights.may_loot(party_kind, 0, 50, 3, 0, 0, false), "a drop without a source is free")
+
+
+## The leader rule without a member list, and the tail every party drop ends in (drops.md 20e): the leader itself
+## always may; a member may while the leader is off its map; and both the leader and the character have to be among
+## the party's own members, so a party list that is stale or still arriving refuses rather than lets a drop through.
+func test_the_leader_rule_needs_both_of_us_in_the_party() -> void:
+	var rights := DropRights.new()
+	var party_kind: int = DropPackets.OWN_PARTY
+	var party_id: int = 50
+	var leader_id: int = 1
+	var member_id: int = 2
+	var members: Array = [leader_id, member_id]
+	rights.loot_mode = Parties.LOOT_LEADER
+	rights.leader_ids.assign([leader_id])
+	assert_true(
+		rights.may_loot(party_kind, 9, party_id, leader_id, party_id, leader_id, true, members),
+		"the leader may take its own party's drop",
+	)
+	assert_false(
+		rights.may_loot(party_kind, 9, party_id, member_id, party_id, leader_id, true, members),
+		"a member may not while the leader is here",
+	)
+	assert_true(
+		rights.may_loot(party_kind, 9, party_id, member_id, party_id, leader_id, false, members),
+		"but may once the leader is elsewhere",
+	)
+	assert_false(
+		rights.may_loot(party_kind, 9, party_id, member_id, party_id, leader_id, false, [member_id]),
+		"the leader missing from the party's members refuses",
+	)
+	assert_false(
+		rights.may_loot(party_kind, 9, party_id, member_id, party_id, leader_id, false, [leader_id]),
+		"and so does the character missing from them",
+	)
+	assert_false(
+		rights.may_loot(party_kind, 9, party_id, member_id, party_id, leader_id, false),
+		"an absent party list refuses too, rather than letting the drop through",
+	)
+	rights.leader_ids.assign([])
+	assert_true(
+		rights.may_loot(party_kind, 9, party_id, member_id, party_id, leader_id, true, members),
+		"with the leader outside the mode-2 list the rule does not apply at all",
+	)

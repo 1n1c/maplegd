@@ -23,7 +23,8 @@ var member_ids: Array[int] = []
 
 ## Whether [param character_id] may take a drop with these rights (drops.md 14, 20c-20e). [param kind]: the owner
 ## type % 3; [param party_id] and [param party_leader_id]: the character's party (0 for none); [param leader_here]:
-## that leader is on the character's map and channel.
+## that leader is on the character's map and channel; [param party_member_ids]: who the party holds, which the
+## leader rule's tail needs both the leader and the character to be among.
 func may_loot(
 	kind: int,
 	source_id: int,
@@ -32,6 +33,7 @@ func may_loot(
 	party_id: int,
 	party_leader_id: int,
 	leader_here: bool,
+	party_member_ids: Array = [],
 ) -> bool:
 	if kind == DropPackets.OWN_FREE:
 		return true
@@ -51,8 +53,14 @@ func may_loot(
 		return false
 	if loot_mode != Parties.LOOT_LEADER or party_leader_id not in leader_ids:
 		return true
-	# The leader rule: a non-leader is refused only while the leader is on its map (drops.md 17).
-	return character_id == party_leader_id or not leader_here
+	# The leader rule's tail (drops.md 20e), in the client's own order: the leader itself always may; then both it
+	# and the character have to be among the party's members, so an incomplete party refuses rather than allows;
+	# then a non-leader is refused only while the leader is on its map and channel (drops.md 17).
+	if character_id == party_leader_id:
+		return true
+	if party_leader_id not in party_member_ids or character_id not in party_member_ids:
+		return false
+	return not leader_here
 
 
 ## Contribution's test on a party drop (drops.md 20c): the priority owner at once; the others once the priority is

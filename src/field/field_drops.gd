@@ -161,6 +161,9 @@ func may_pick_up(drop: DropView) -> bool:
 			return false
 	var party: Dictionary = _get_party()
 	var leader_id: int = int(party.get("leader_id", 0))
+	var member_ids: Array = []
+	for member: Dictionary in party.get("members", []):
+		member_ids.append(int(member.get("character_id", 0)))
 	return drop.rights.may_loot(
 		drop.own_type % 3,
 		drop.source_id,
@@ -169,4 +172,5 @@ func may_pick_up(drop: DropView) -> bool:
 		int(party.get("party_id", 0)),
 		leader_id,
 		field.remote_characters.has(leader_id),
+		member_ids,
 	)

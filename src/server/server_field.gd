@@ -893,6 +893,7 @@ func _may_pick_up(drop: ServerDrop, character: ServerCharacter) -> bool:
 		party.id if party != null else 0,
 		party.leader_id if party != null else 0,
 		party != null and _find_session(party.leader_id) != null,
+		party.members.keys() if party != null else [],
 	)
 
 
