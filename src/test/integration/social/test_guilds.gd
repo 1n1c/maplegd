@@ -779,6 +779,31 @@ func test_the_emblem_needs_its_own_bit() -> void:
 	assert_eq(refusal(ask(officer, GuildPackets.SET_EMBLEM, worn)), GuildPackets.RESULT_NO_PERMISSION)
 
 
+## Live draws the emblem beside the guild's name under every member while the tag is live (2026-12-09), so it
+## travels with the name rather than being looked up by whoever draws the tag.
+func test_the_tag_carries_the_emblem_with_the_name() -> void:
+	GameServer.unix_time_override = 1000000.0
+	var guild: ServerGuild = found(master, "Cosmic")
+	guild.background = 1000
+	guild.background_color = 3
+	guild.mark = 2000
+	guild.mark_color = 5
+	master.character.add_mesos(ServerGuilds.get_tag_price(guild.capacity))
+	offer(master, GuildPackets.CONTRACT_TAG, guild)
+	ask(master, GuildPackets.BUY_TAG)
+	assert_eq(master.character.guild_tag_name, "Cosmic", "the name goes under the tag")
+	assert_eq(master.character.guild_tag_emblem, guild.get_emblem(), "and its emblem beside it")
+	assert_eq(
+		master.character.get_user_info().get("guild_emblem"),
+		guild.get_emblem(),
+		"so a character entering the map brings it",
+	)
+	guild.tag_expires = 0
+	guild.tag_live = false
+	harness.world.guilds.refresh_tags(guild)
+	assert_eq(master.character.guild_tag_emblem, { }, "and a tag that has run out takes it away again")
+
+
 func test_the_guild_tag_runs_its_days_and_costs_what_the_capacity_carries() -> void:
 	GameServer.unix_time_override = 1000000.0
 	var guild: ServerGuild = found(master, "Cosmic")

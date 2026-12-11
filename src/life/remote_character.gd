@@ -63,8 +63,11 @@ func setup(info: Dictionary, space: PhysicalSpace) -> void:
 	set_effect_item(int(info.get("effect_item", 0)))
 	# Already set on entry: no transformation puff, no Final Attack effect.
 	set_temporary_stats(info.get("temporary", { }), true)
-	# A guild name only comes with the character while its Guild Tag is live (guild.md 9).
-	name_tag = NameTag.for_character(character_name, str(info.get("guild", "")))
+	# A guild name only comes with the character while its Guild Tag is live (guild.md 9), and its emblem rides
+	# with it: live draws the emblem beside the name under every member of a guild that wears one.
+	name_tag = NameTag.for_character(
+		character_name, str(info.get("guild", "")), info.get("guild_emblem", { })
+	)
 	add_child(name_tag)
 	set_rings(info.get("rings", { }))
 	_track(playback)
@@ -88,10 +91,11 @@ func get_layer() -> int:
 
 
 ## Takes the worn rings' styles [param new_rings]: the name tag's at once, the balloon's on the next line.
-## The guild name under the character's own name, empty to take it away.
-func set_guild_name(guild_name: String) -> void:
+## The guild name and its emblem under the character's own name, empty to take them away.
+func set_guild_name(guild_name: String, guild_emblem: Dictionary = { }) -> void:
 	if name_tag != null:
 		name_tag.lines = NameTag.character_lines(character_name, guild_name)
+		name_tag.emblem = guild_emblem
 
 
 func set_rings(new_rings: Dictionary) -> void:

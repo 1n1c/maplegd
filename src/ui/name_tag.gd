@@ -15,6 +15,8 @@ extends Node2D
 
 ## Character lines: the name (Arial 12 white), the guild (Arial 13 bold white).
 const CHARACTER_NAME_STYLE: Array = [12, false, Color.WHITE]
+## Which line of a character's tag the guild is, since its emblem hangs off that one.
+const GUILD_LINE: int = 1
 const GUILD_STYLE: Array = [13, true, Color.WHITE]
 ## NPC lines: the name (Arial 12 yellow), the "func" role (Arial 13 yellow).
 const NPC_NAME_STYLE: Array = [12, false, Color(1, 1, 0)]
@@ -29,10 +31,21 @@ const PADDING: int = 4
 ## A Label Ring name's text cell from the plaque's text start and reference line.
 const STYLED_TEXT_SHIFT := Vector2i(1, -2)
 
+## How far the guild's emblem sits left of its line's own box, and how its 17 px picture lines up with it. Live
+## leaves the box where it would be without an emblem and hangs the picture off its left (M: a live tag puts the
+## name 3 px right of where the line alone would, which is under what a floating tag can be measured to).
+const EMBLEM_GAP: int = 2
+
 ## The lines: [text, style] pairs (style: [font size, bold, color]).
 var lines: Array = []:
 	set(value):
 		lines = value
+		_queue_repaint()
+## The guild's emblem, drawn beside the guild line while a Guild Tag is live ({} for none, and for a guild that
+## wears no emblem).
+var emblem: Dictionary = { }:
+	set(value):
+		emblem = value
 		_queue_repaint()
 ## The name line's Label Ring style (0 for the plain box).
 var style: int = 0:
@@ -65,9 +78,10 @@ func _queue_repaint() -> void:
 		_repaint.call_deferred()
 
 
-static func for_character(character_name: String, guild: String = "") -> NameTag:
+static func for_character(character_name: String, guild: String = "", guild_emblem: Dictionary = { }) -> NameTag:
 	var tag := NameTag.new()
 	tag.lines = character_lines(character_name, guild)
+	tag.emblem = guild_emblem
 	return tag
 
 
@@ -117,7 +131,26 @@ func _repaint() -> void:
 		@warning_ignore("integer_division")
 		var x: int = left + width / 2 - text_width / 2
 		UiNodeCanvas.text(_canvas, font, Vector2(x, top + font.get_ascent(font_size)), text, font_size, color)
+		if index == GUILD_LINE:
+			_add_emblem(left, top, height)
 		top += height + GAP
+
+
+## The guild's emblem off the left of its line's box, which runs [param top] to [param height] from [param left].
+func _add_emblem(left: int, top: int, height: int) -> void:
+	if emblem.is_empty():
+		return
+	var background: Texture2D = GuildEmblem.get_background(
+		int(emblem.get("background", 0)), int(emblem.get("background_color", 0))
+	)
+	var mark: Texture2D = GuildEmblem.get_mark(int(emblem.get("mark", 0)), int(emblem.get("mark_color", 0)))
+	@warning_ignore("integer_division")
+	var at := Vector2(
+		left - EMBLEM_GAP - GuildEmblem.PART_SIZE.x, top + (height - int(GuildEmblem.PART_SIZE.y)) / 2
+	)
+	for picture: Texture2D in [background, mark]:
+		if picture != null:
+			UiNodeCanvas.texture(_canvas, picture, GuildEmblem.place(at, picture))
 
 
 ## The name in Label Ring art from [param top] down; returns its height (0 when the style has no art).

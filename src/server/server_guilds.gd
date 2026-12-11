@@ -233,16 +233,24 @@ func send_guild_data(guild: ServerGuild) -> void:
 ## (guild.md 9). Everyone in that member's map is told, since they are the ones who draw it.
 func refresh_tags(guild: ServerGuild) -> void:
 	for character_id: int in guild.members:
-		set_tag_name(world.find_session_by_id(character_id), guild.name if guild.tag_live else "")
+		var live: bool = guild.tag_live
+		set_tag_name(
+			world.find_session_by_id(character_id),
+			guild.name if live else "",
+			guild.get_emblem() if live else { },
+		)
 
 
-## The name under [param session]'s own tag, telling its map when it changes. A null session is away.
-func set_tag_name(session: ClientSession, tag_name: String) -> void:
-	if session == null or session.character.guild_tag_name == tag_name:
+## The name and emblem under [param session]'s own tag, telling its map when either changes. A null session is
+## away.
+func set_tag_name(session: ClientSession, tag_name: String, emblem: Dictionary = { }) -> void:
+	if session == null or (session.character.guild_tag_name == tag_name
+			and session.character.guild_tag_emblem == emblem):
 		return
 	session.character.guild_tag_name = tag_name
+	session.character.guild_tag_emblem = emblem
 	if session.field != null:
-		session.field.broadcast(UserPackets.user_guild(session.character.id, tag_name))
+		session.field.broadcast(UserPackets.user_guild(session.character.id, tag_name, emblem))
 
 
 ## Sends [param session] its own guild, or the empty state, with the settings the windows need first.

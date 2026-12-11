@@ -198,7 +198,7 @@ func _on_guild_data(message: Dictionary) -> void:
 			if not str(line).is_empty():
 				_log(NOTICE_LINE % str(line))
 		_warn_about_the_tag()
-	_show_own_tag()
+	show_own_tag()
 	changed.emit()
 
 
@@ -207,12 +207,26 @@ func get_tag_name() -> String:
 	return get_guild_name() if bool(guild.get("tag_live", false)) else ""
 
 
-## The guild's name under the local character's own name, which a live Guild Tag is what puts there
-## (guild.md 9). The others' tags come with them, from the server.
-func _show_own_tag() -> void:
+## The guild name that belongs beside it: the guild's own emblem, while the tag is live and it wears one.
+func get_tag_emblem() -> Dictionary:
+	if not bool(guild.get("tag_live", false)):
+		return { }
+	return {
+		"background": int(guild.get("background", 0)),
+		"background_color": int(guild.get("background_color", 0)),
+		"mark": int(guild.get("mark", 0)),
+		"mark_color": int(guild.get("mark_color", 0)),
+	}
+
+
+## The guild's name and emblem under the local character's own name, which a live Guild Tag is what puts there
+## (guild.md 9). The others' tags come with them, from the server. Everything that redraws the own tag comes
+## through here, since a caller rebuilding the lines on its own drops the guild line.
+func show_own_tag() -> void:
 	if field.player_tag == null:
 		return
 	field.player_tag.lines = NameTag.character_lines(field.player_stats.character_name, get_tag_name())
+	field.player_tag.emblem = get_tag_emblem()
 
 
 func _on_guild_result(message: Dictionary) -> void:

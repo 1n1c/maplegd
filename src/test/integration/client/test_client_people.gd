@@ -198,3 +198,25 @@ func test_own_map_chat_sends_the_line_and_echoes_it() -> void:
 	if not heard.is_empty():
 		assert_eq(str(heard[0]["text"]), "hi all")
 		assert_eq(int(heard[0]["character_id"]), client.connection.character_id)
+## Live hangs the guild's emblem off the left of its name under every member while the tag is live
+## (2026-12-09), so a tag that carries one draws two more pictures than a tag that does not.
+func test_a_guild_emblem_hangs_off_the_guild_line() -> void:
+	var tag: NameTag = NameTag.for_character("Bob", "Cosmic")
+	add_child_autofree(tag)
+	await wait_process_frames(2)
+	var plain: int = _pictures_of(tag)
+	tag.emblem = { "background": 1000, "background_color": 1, "mark": 2000, "mark_color": 1 }
+	await wait_process_frames(2)
+	assert_gt(_pictures_of(tag), plain, "the emblem's own pictures are drawn beside the line")
+	tag.emblem = { }
+	await wait_process_frames(2)
+	assert_eq(_pictures_of(tag), plain, "and a tag that runs out loses them again")
+
+
+## How many pictures [param tag] draws, the emblem's among them.
+func _pictures_of(tag: NameTag) -> int:
+	var found: int = 0
+	for node: Node in tag.find_children("*", "TextureRect", true, false):
+		if (node as TextureRect).texture != null:
+			found += 1
+	return found

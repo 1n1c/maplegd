@@ -122,6 +122,16 @@ func get_listed_ids() -> Array[int]:
 	return listed
 
 
+## The four emblem numbers on their own, for the name tags that draw the emblem beside the guild's name.
+func get_emblem() -> Dictionary:
+	return {
+		"background": background,
+		"background_color": background_color,
+		"mark": mark,
+		"mark_color": mark_color,
+	}
+
+
 ## The guild as the client's record: everything above, with its members in roster order.
 func describe() -> Dictionary:
 	var listed: Array = []

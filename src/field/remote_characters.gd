@@ -104,7 +104,7 @@ func _on_mini_room_balloon(message: Dictionary) -> void:
 func _on_user_guild(message: Dictionary) -> void:
 	var character: RemoteCharacter = characters.get(int(message["character_id"]))
 	if character != null:
-		character.set_guild_name(str(message["guild"]))
+		character.set_guild_name(str(message["guild"]), message.get("guild_emblem", { }))
 
 
 func _add_remote_character(info: Dictionary) -> void:

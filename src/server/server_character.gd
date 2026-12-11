@@ -19,6 +19,8 @@ var skill_cooldowns: Dictionary[int, int] = { }
 ## The guild name that draws under the character's own name, which a live Guild Tag is what puts there
 ## ([ServerGuilds] keeps it; never saved, since it is the guild's record that holds the tag).
 var guild_tag_name: String = ""
+## The guild's emblem, drawn beside that name while the tag is live ({} for a guild that wears none).
+var guild_tag_emblem: Dictionary = { }
 ## The NPC conversation going on, or null.
 var conversation: NpcScript
 ## The quest records (the server's copy).
@@ -196,6 +198,7 @@ func get_user_info() -> Dictionary:
 		"effect_item": effect_item,
 		"rings": get_ring_values(),
 		"guild": guild_tag_name,
+		"guild_emblem": guild_tag_emblem,
 	}
 
 

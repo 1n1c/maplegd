@@ -153,10 +153,8 @@ func _on_stat_changed(message: Dictionary) -> void:
 		hud.quest_helper.visible = true
 	if message["stats"].has("level") or message["stats"].has("job"):
 		field.quest_client.refresh()
-	if message["stats"].has("character_name") and field.player_tag != null:
-		field.player_tag.lines = NameTag.character_lines(
-			field.player_stats.character_name, field.guild_client.get_tag_name()
-		)
+	if message["stats"].has("character_name"):
+		field.guild_client.show_own_tag()
 	if message["stats"].has("meso"):
 		hud.item_window.refresh()
 		field.npc_client.refresh_trade_window()
@@ -349,10 +347,7 @@ func _on_character_data(message: Dictionary) -> void:
 		field.player.set_appearance(message["appearance"])
 	if field.player != null:
 		field.player.apply_stat_change({ })
-	if field.player_tag != null:
-		field.player_tag.lines = NameTag.character_lines(
-			field.player_stats.character_name, field.guild_client.get_tag_name()
-		)
+	field.guild_client.show_own_tag()
 	field.announce_stats_changed((message["stats"] as Dictionary).keys())
 
 
