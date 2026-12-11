@@ -156,6 +156,68 @@ func test_a_refusal_from_the_server_is_shown_as_its_own_line() -> void:
 	assert_true(text.contains("You do not have enough mesos."), "the server's own code, in the client's words")
 
 
+func contract_window() -> GuildContractWindow:
+	var found: Array[Node] = HudHelpers.hud_nodes(client, "GuildContractWindow")
+	return found[0] as GuildContractWindow if not found.is_empty() else null
+
+
+func test_each_contract_is_drawn_on_its_own_scroll_with_the_servers_numbers() -> void:
+	await client.start("Hero", ServerHarness.HENESYS)
+	var own: ClientSession = client.own_session()
+	own.send_to_client(GuildPackets.guild_contract(GuildPackets.CONTRACT_FOUND, "", 500000))
+	client.step(3)
+	var window: GuildContractWindow = contract_window()
+	assert_not_null(window, "the founding deed opened")
+	var text: String = " ".join(HudHelpers.texts_of(window))
+	assert_true(text.contains("you are about to found the guild"), "SP 6147")
+	assert_true(text.contains("500,000 mesos"), "SP 6148 with the server's own fee")
+	assert_not_null(
+		window.get_node("%s/%s" % [GuildContractWindow.DEED, GuildContractWindow.NAME_EDIT]),
+		"and a box to type the name in",
+	)
+	window.queue_free()
+	client.step(2)
+	# The expansion is written on the other picture, with both member counts.
+	own.send_to_client(
+		GuildPackets.guild_contract(
+			GuildPackets.CONTRACT_EXPAND, "Cosmic", 250000, { "from_members": 20, "to_members": 25 }
+		)
+	)
+	client.step(3)
+	text = " ".join(HudHelpers.texts_of(contract_window()))
+	assert_true(text.contains("from 20 to 25 members."), "SP 6158")
+	assert_true(text.contains("Cosmic"), "with the guild's own name between the halves")
+
+
+func test_founding_sends_the_name_that_was_typed() -> void:
+	await client.start("Hero", ServerHarness.HENESYS)
+	client.own_session().send_to_client(GuildPackets.guild_contract(GuildPackets.CONTRACT_FOUND, "", 500000))
+	client.step(3)
+	var window: GuildContractWindow = contract_window()
+	var edit: LineEdit = window.get_node("%s/%s" % [GuildContractWindow.DEED, GuildContractWindow.NAME_EDIT])
+	edit.text = "Cosmic"
+	window.answered.emit(true, "Cosmic")
+	client.step(2)
+	var sent: Array[Dictionary] = client.sent_with_op(Packet.GUILD_REQUEST)
+	assert_eq(sent.size(), 1)
+	assert_eq(int(sent[0]["action"]), GuildPackets.CREATE)
+	assert_eq(str(sent[0]["name"]), "Cosmic")
+
+
+func test_declining_a_contract_closes_it_on_the_server_too() -> void:
+	await client.start("Hero", ServerHarness.HENESYS)
+	client.own_session().send_to_client(GuildPackets.guild_contract(GuildPackets.CONTRACT_DISBAND, "Cosmic", 0))
+	client.step(3)
+	var window: GuildContractWindow = contract_window()
+	assert_true(" ".join(HudHelpers.texts_of(window)).contains("cannot be undone"), "SP 6150")
+	window.answered.emit(false, "")
+	client.step(2)
+	var sent: Array[Dictionary] = client.sent_with_op(Packet.GUILD_REQUEST)
+	assert_eq(sent.size(), 1)
+	assert_eq(int(sent[0]["action"]), GuildPackets.CLOSE_CONTRACT, "the server is told, it never guesses")
+	assert_eq(int(sent[0]["kind"]), GuildPackets.CONTRACT_DISBAND)
+
+
 func test_an_invitation_is_a_notice_first_and_then_its_own_contract() -> void:
 	await client.start("Hero", ServerHarness.HENESYS)
 	client.own_session().send_to_client(GuildPackets.guild_invite(7, "Cosmic", "Relleke"))

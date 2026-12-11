@@ -1,0 +1,11 @@
+"size 250x303
+0,0 250x303 texture res://assets_cw/ui/Guild.png@1,696,250x303
+59,48 135x26 texture res://assets_cw/ui/Guild.png@1452,1090,135x26
+36,92 0x0 text 'Let it be known:' arial_13.fnt 13 #583327
+36,108 0x0 text 'you have been invited to' arial_13.fnt 13 #583327
+36,124 0x0 text 'join the guild' arial_13.fnt 13 #583327
+43,141 164x19 texture res://assets_cw/ui/Guild.png@602,1140,164x19
+103,143 0x0 text 'Cosmic' arial_13.fnt 13 #583327
+36,170 0x0 text 'Do you accept these terms?' arial_13.fnt 13 #583327
+144,225 76x55 texture_button res://assets_cw/ui/Guild.png@944,1001,76x55 enabled
+25,226 85x48 texture_button res://assets_cw/ui/Guild.png@1,1090,85x48 enabled"

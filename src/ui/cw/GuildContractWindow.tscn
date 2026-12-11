@@ -1,0 +1,296 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/guild_contract_window.gd" id="1_smsl4"]
+[ext_resource type="Texture2D" path="res://assets_cw/ui/Guild.png" id="2_jr5sl"]
+[ext_resource type="Theme" path="res://ui/cw/theme/theme.tres" id="3_l2gmn"]
+[ext_resource type="Script" path="res://ui/ui_text.gd" id="4_4strj"]
+[ext_resource type="FontFile" path="res://assets_cw/ui/fonts/arial_13.fnt" id="5_fdj5l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("2_jr5sl")
+region = Rect2(757, 1, 250, 344)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3"]
+atlas = ExtResource("2_jr5sl")
+region = Rect2(137, 1140, 129, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4"]
+atlas = ExtResource("2_jr5sl")
+region = Rect2(1301, 1090, 149, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5"]
+atlas = ExtResource("2_jr5sl")
+region = Rect2(790, 1090, 187, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6"]
+atlas = ExtResource("2_jr5sl")
+region = Rect2(979, 1090, 159, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2"]
+atlas = ExtResource("2_jr5sl")
+region = Rect2(436, 1140, 164, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7"]
+atlas = ExtResource("2_jr5sl")
+region = Rect2(1476, 1001, 85, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8"]
+atlas = ExtResource("2_jr5sl")
+region = Rect2(1261, 696, 94, 87)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_9"]
+atlas = ExtResource("2_jr5sl")
+region = Rect2(866, 1001, 76, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10"]
+atlas = ExtResource("2_jr5sl")
+region = Rect2(1513, 1, 77, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11"]
+atlas = ExtResource("2_jr5sl")
+region = Rect2(1, 696, 250, 303)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_14"]
+atlas = ExtResource("2_jr5sl")
+region = Rect2(1, 1140, 134, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13"]
+atlas = ExtResource("2_jr5sl")
+region = Rect2(1452, 1090, 135, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12"]
+atlas = ExtResource("2_jr5sl")
+region = Rect2(602, 1140, 164, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_15"]
+atlas = ExtResource("2_jr5sl")
+region = Rect2(1, 1090, 85, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_16"]
+atlas = ExtResource("2_jr5sl")
+region = Rect2(1357, 696, 94, 87)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17"]
+atlas = ExtResource("2_jr5sl")
+region = Rect2(944, 1001, 76, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18"]
+atlas = ExtResource("2_jr5sl")
+region = Rect2(1513, 351, 77, 62)
+
+[node name="GuildContractWindow" type="Control" unique_id=1262031597]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_smsl4")
+
+[node name="ContractDissolutionTransfer" type="Control" parent="." unique_id=629560340]
+anchors_preset = 0
+offset_right = 250.0
+offset_bottom = 344.0
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="ContractDissolutionTransfer" unique_id=1075817150]
+layout_mode = 0
+offset_right = 250.0
+offset_bottom = 344.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_1")
+expand_mode = 1
+
+[node name="title_create" type="TextureRect" parent="ContractDissolutionTransfer" unique_id=1758562596]
+visible = false
+layout_mode = 0
+offset_left = 60.0
+offset_top = 48.0
+offset_right = 189.0
+offset_bottom = 74.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_3")
+expand_mode = 1
+
+[node name="title_dissolution" type="TextureRect" parent="ContractDissolutionTransfer" unique_id=219777563]
+visible = false
+layout_mode = 0
+offset_left = 51.0
+offset_top = 48.0
+offset_right = 200.0
+offset_bottom = 74.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_4")
+expand_mode = 1
+
+[node name="title_transfer" type="TextureRect" parent="ContractDissolutionTransfer" unique_id=33106037]
+visible = false
+layout_mode = 0
+offset_left = 32.0
+offset_top = 48.0
+offset_right = 219.0
+offset_bottom = 74.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_5")
+expand_mode = 1
+
+[node name="title_tag" type="TextureRect" parent="ContractDissolutionTransfer" unique_id=319445285]
+visible = false
+layout_mode = 0
+offset_left = 45.0
+offset_top = 46.0
+offset_right = 204.0
+offset_bottom = 72.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_6")
+expand_mode = 1
+
+[node name="NameBox" type="TextureRect" parent="ContractDissolutionTransfer" unique_id=337578909]
+layout_mode = 0
+offset_right = 164.0
+offset_bottom = 19.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_2")
+expand_mode = 1
+
+[node name="NameEdit" type="LineEdit" parent="ContractDissolutionTransfer" unique_id=650487605]
+visible = false
+layout_mode = 0
+offset_right = 136.0
+offset_bottom = 17.0
+theme = ExtResource("3_l2gmn")
+theme_type_variation = &"HintEdit"
+placeholder_text = "Please enter a guild name."
+
+[node name="NameText" type="Control" parent="ContractDissolutionTransfer" unique_id=27063207]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_4strj")
+font = ExtResource("5_fdj5l")
+font_size = 13
+color = Color(0.34509805, 0.2, 0.15294118, 1)
+
+[node name="Intro" type="Control" parent="ContractDissolutionTransfer" unique_id=1922815211]
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Terms" type="Control" parent="ContractDissolutionTransfer" unique_id=107059387]
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Accept" type="TextureButton" parent="ContractDissolutionTransfer" unique_id=186374329]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 267.0
+offset_right = 25.0
+offset_bottom = 267.0
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_7")
+texture_pressed = SubResource("AtlasTexture_7")
+texture_hover = SubResource("AtlasTexture_8")
+texture_disabled = SubResource("AtlasTexture_7")
+metadata/id = 5001
+
+[node name="Decline" type="TextureButton" parent="ContractDissolutionTransfer" unique_id=443960179]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 264.0
+offset_right = 144.0
+offset_bottom = 264.0
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_9")
+texture_pressed = SubResource("AtlasTexture_9")
+texture_hover = SubResource("AtlasTexture_10")
+texture_disabled = SubResource("AtlasTexture_9")
+metadata/id = 5002
+
+[node name="InvitationExpansion" type="Control" parent="." unique_id=1697736853]
+anchors_preset = 0
+offset_right = 250.0
+offset_bottom = 303.0
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="InvitationExpansion" unique_id=210923410]
+layout_mode = 0
+offset_right = 250.0
+offset_bottom = 303.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_11")
+expand_mode = 1
+
+[node name="title_expansion" type="TextureRect" parent="InvitationExpansion" unique_id=613896368]
+visible = false
+layout_mode = 0
+offset_left = 59.0
+offset_top = 48.0
+offset_right = 193.0
+offset_bottom = 74.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_14")
+expand_mode = 1
+
+[node name="title_invitation" type="TextureRect" parent="InvitationExpansion" unique_id=1726289153]
+visible = false
+layout_mode = 0
+offset_left = 59.0
+offset_top = 48.0
+offset_right = 194.0
+offset_bottom = 74.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_13")
+expand_mode = 1
+
+[node name="NameBox" type="TextureRect" parent="InvitationExpansion" unique_id=1362385129]
+layout_mode = 0
+offset_right = 164.0
+offset_bottom = 19.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_12")
+expand_mode = 1
+
+[node name="NameEdit" type="LineEdit" parent="InvitationExpansion" unique_id=1065203470]
+visible = false
+layout_mode = 0
+offset_right = 136.0
+offset_bottom = 17.0
+theme = ExtResource("3_l2gmn")
+theme_type_variation = &"HintEdit"
+placeholder_text = "Please enter a guild name."
+
+[node name="NameText" type="Control" parent="InvitationExpansion" unique_id=1270241884]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_4strj")
+font = ExtResource("5_fdj5l")
+font_size = 13
+color = Color(0.34509805, 0.2, 0.15294118, 1)
+
+[node name="Intro" type="Control" parent="InvitationExpansion" unique_id=87106492]
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Terms" type="Control" parent="InvitationExpansion" unique_id=1751908445]
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Accept" type="TextureButton" parent="InvitationExpansion" unique_id=1349597031]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 226.0
+offset_right = 25.0
+offset_bottom = 226.0
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_15")
+texture_pressed = SubResource("AtlasTexture_15")
+texture_hover = SubResource("AtlasTexture_16")
+texture_disabled = SubResource("AtlasTexture_15")
+metadata/id = 5001
+
+[node name="Decline" type="TextureButton" parent="InvitationExpansion" unique_id=713433928]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 225.0
+offset_right = 144.0
+offset_bottom = 225.0
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_17")
+texture_pressed = SubResource("AtlasTexture_17")
+texture_hover = SubResource("AtlasTexture_18")
+texture_disabled = SubResource("AtlasTexture_17")
+metadata/id = 5002

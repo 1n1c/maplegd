@@ -263,14 +263,32 @@ func _on_guild_invite(message: Dictionary) -> void:
 			contract = {
 				"kind": GuildPackets.CONTRACT_INVITE, "name": guild_name, "fee": 0, "guild_id": guild_id
 			}
+			_show_contract()
 			changed.emit(),
 	)
 
 
-## The contract the server wants sealed, which its own window draws (guild.md 19).
+## The contract the server wants sealed, which its own window draws (guild.md 19). The three emblem kinds are
+## confirmed in the emblem boxes themselves, not on a scroll.
 func _on_guild_contract(message: Dictionary) -> void:
 	contract = message
+	_show_contract()
 	changed.emit()
+
+
+## Opens the contract's own scroll, whose Accept seals it with whatever it took and whose Decline closes it.
+func _show_contract() -> void:
+	if not GuildContractWindow.PICTURES.has(int(contract.get("kind", -1))):
+		return
+	var window: GuildContractWindow = GuildContractWindow.create(contract)
+	window.answered.connect(
+		func(accepted: bool, guild_name: String) -> void:
+			if not accepted:
+				close_contract()
+				return
+			accept_contract({ "name": guild_name } if not guild_name.is_empty() else { }),
+	)
+	hud.show_dialog(window)
 
 
 func _on_guild_journal(message: Dictionary) -> void:

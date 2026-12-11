@@ -171,3 +171,28 @@ func test_minigame_create_match_cards() -> void:
 	await wait_process_frames(1)
 	assert_eq(box.texture, layout.get_canvas("Popup/textinput_disabled").texture, "a private room's password box")
 	assert_eq(label.texture, layout.get_canvas("Popup/password_enabled").texture, "a private room's label")
+
+
+## The guild's contracts (guild.md 19): the founding deed with its edit, and the invitation on the other picture.
+func test_guild_contract_founding() -> void:
+	var window: GuildContractWindow = GuildContractWindow.create(
+		{ "kind": GuildPackets.CONTRACT_FOUND, "name": "", "fee": 500000 }
+	)
+	await _pin("guild_contract_found", window)
+	# The fee's own color run breaks it into pieces, so the amount itself is what is looked for.
+	assert_true(UiHelpers.shows_text(window, "500,000"), "the server's own fee")
+
+
+func test_guild_contract_invitation() -> void:
+	var window: GuildContractWindow = GuildContractWindow.create(
+		{ "kind": GuildPackets.CONTRACT_INVITE, "name": "Cosmic", "fee": 0 }
+	)
+	await _pin("guild_contract_invite", window)
+	assert_true(UiHelpers.shows_text(window, "Cosmic"), "the guild's name between the halves")
+
+
+func test_guild_contract_tag() -> void:
+	var window: GuildContractWindow = GuildContractWindow.create(
+		{ "kind": GuildPackets.CONTRACT_TAG, "name": "Cosmic", "fee": 500000, "days": 30 }
+	)
+	await _pin("guild_contract_tag", window)

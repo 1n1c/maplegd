@@ -11,6 +11,8 @@ const HIGHLIGHT := Color8(0xFF, 0xCC, 0x00)
 const BREAK_AFTER: String = ",.:;"
 ## "#xx" escapes for characters the codes use.
 const HEX_ESCAPES: Dictionary[String, String] = { "23": "#", "5C": "\\", "3C": "<", "3E": ">", "26": "&" }
+## The string pool's color run: "#fc0xAARRGGBB#" up to "#k".
+const COLOR_RUN: String = "fc0x"
 
 ## [text, color] runs, left to right (exported, so a scene keeps lines built ahead).
 @export var runs: Array[Array] = []:
@@ -39,21 +41,32 @@ func _draw() -> void:
 ## consumed), "#" + any other letter starts one keeping that letter as its first glyph, the next "#" ends it (on a
 ## later line too: "#cAttack Power +50\nMagic Attack +50#" highlights both; live); "#l"
 ## (consumed) changes no color; "#23" / "#5C" / "#3C" / "#3E" / "#26" draw # \ < > &. A "#" is never drawn.
+## The string pool's own color runs are read too: "#fc0xAARRGGBB#" paints what follows in that color until "#k"
+## takes the text back to [param color] (guild.md 19's contract lines; the alpha byte is ignored, live drawing
+## the glyphs opaque).
 static func parse(text: String, color: Color, highlight: Color = HIGHLIGHT) -> Array[Array]:
 	var paragraphs: Array[Array] = []
 	var highlighted: bool = false
+	# The color a "#fc" run put on, or null outside one.
+	var painted: Variant = null
 	# WZ strings break lines with a literal "\r\n" or "\n"; the "\r" draws nothing.
 	for paragraph: String in text.replace("\\r", "").split("\\n"):
 		var characters: Array = []
 		var index: int = 0
 		while index < paragraph.length():
 			if paragraph[index] != "#":
-				characters.append([paragraph[index], highlight if highlighted else color])
+				characters.append([paragraph[index], _pen_color(color, highlight, highlighted, painted)])
 				index += 1
 				continue
+			if paragraph.substr(index + 1, 4).to_lower() == COLOR_RUN:
+				var closed: int = paragraph.find("#", index + 1)
+				if closed > index:
+					painted = _read_color(paragraph.substr(index + 5, closed - index - 5))
+					index = closed + 1
+					continue
 			var code: String = paragraph.substr(index + 1, 2).to_upper()
 			if HEX_ESCAPES.has(code):
-				characters.append([HEX_ESCAPES[code], highlight if highlighted else color])
+				characters.append([HEX_ESCAPES[code], _pen_color(color, highlight, highlighted, painted)])
 				index += 3
 				continue
 			index += 1
@@ -61,7 +74,10 @@ static func parse(text: String, color: Color, highlight: Color = HIGHLIGHT) -> A
 				highlighted = false
 				continue
 			var letter: String = paragraph[index] if index < paragraph.length() else ""
-			if letter == "c" or letter == "l":
+			if letter == "k":
+				painted = null
+				index += 1
+			elif letter == "c" or letter == "l":
 				highlighted = letter == "c"
 				index += 1
 			elif not letter.is_empty() and letter != "#":
@@ -139,3 +155,18 @@ static func _runs(characters: Array) -> Array[Array]:
 		else:
 			joined.append([entry[0], entry[1]])
 	return joined
+
+
+## The color a glyph is drawn in: a "#fc" run's own color, else the highlight while one is open, else the text's.
+static func _pen_color(color: Color, highlight: Color, highlighted: bool, painted: Variant) -> Color:
+	if painted != null:
+		return painted
+	return highlight if highlighted else color
+
+
+## "AARRGGBB" as a color, opaque (live draws a color run's glyphs solid).
+static func _read_color(digits: String) -> Color:
+	if not digits.is_valid_hex_number():
+		return Color.WHITE
+	var value: int = digits.hex_to_int()
+	return Color8((value >> 16) & 0xFF, (value >> 8) & 0xFF, value & 0xFF)
