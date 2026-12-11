@@ -76,14 +76,14 @@ region = Rect2(175, 1090, 85, 48)
 atlas = ExtResource("2_7f0v0")
 region = Rect2(191, 1001, 90, 87)
 
-[node name="GuildEmblemWindow" type="Control" unique_id=2094617111]
+[node name="GuildEmblemWindow" type="Control" unique_id=1009169303]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 250.0
 offset_bottom = 343.0
 script = ExtResource("1_kwa2b")
 
-[node name="Background" type="TextureRect" parent="." unique_id=692438484]
+[node name="Background" type="TextureRect" parent="." unique_id=1624408453]
 layout_mode = 0
 offset_right = 250.0
 offset_bottom = 343.0
@@ -91,7 +91,7 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_34")
 expand_mode = 1
 
-[node name="Title" type="TextureRect" parent="." unique_id=1454956353]
+[node name="Title" type="TextureRect" parent="." unique_id=1451046379]
 layout_mode = 0
 offset_left = 36.0
 offset_top = 40.0
@@ -101,7 +101,7 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_19")
 expand_mode = 1
 
-[node name="Panel0" type="TextureRect" parent="." unique_id=2099600664]
+[node name="Panel0" type="TextureRect" parent="." unique_id=1445601864]
 layout_mode = 0
 offset_left = 33.0
 offset_top = 150.0
@@ -111,15 +111,7 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_41")
 expand_mode = 1
 
-[node name="Sample0" type="TextureRect" parent="." unique_id=1237262040]
-layout_mode = 0
-offset_left = 70.0
-offset_top = 152.0
-offset_right = 87.0
-offset_bottom = 169.0
-mouse_filter = 2
-
-[node name="Prev0" type="TextureButton" parent="." unique_id=548027523]
+[node name="Prev0" type="TextureButton" parent="." unique_id=1856850283]
 layout_mode = 0
 offset_left = 37.0
 offset_top = 172.0
@@ -132,7 +124,7 @@ texture_hover = SubResource("AtlasTexture_52")
 texture_disabled = SubResource("AtlasTexture_51")
 metadata/id = 5003
 
-[node name="Next0" type="TextureButton" parent="." unique_id=2001728694]
+[node name="Next0" type="TextureButton" parent="." unique_id=237952581]
 layout_mode = 0
 offset_left = 80.0
 offset_top = 172.0
@@ -145,7 +137,7 @@ texture_hover = SubResource("AtlasTexture_56")
 texture_disabled = SubResource("AtlasTexture_55")
 metadata/id = 5004
 
-[node name="Panel1" type="TextureRect" parent="." unique_id=1950828242]
+[node name="Panel1" type="TextureRect" parent="." unique_id=1772343423]
 layout_mode = 0
 offset_left = 126.0
 offset_top = 150.0
@@ -155,15 +147,7 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_42")
 expand_mode = 1
 
-[node name="Sample1" type="TextureRect" parent="." unique_id=334679480]
-layout_mode = 0
-offset_left = 163.0
-offset_top = 152.0
-offset_right = 180.0
-offset_bottom = 169.0
-mouse_filter = 2
-
-[node name="Prev1" type="TextureButton" parent="." unique_id=1635449521]
+[node name="Prev1" type="TextureButton" parent="." unique_id=1636648218]
 layout_mode = 0
 offset_left = 130.0
 offset_top = 172.0
@@ -176,7 +160,7 @@ texture_hover = SubResource("AtlasTexture_52")
 texture_disabled = SubResource("AtlasTexture_51")
 metadata/id = 5003
 
-[node name="Next1" type="TextureButton" parent="." unique_id=804207442]
+[node name="Next1" type="TextureButton" parent="." unique_id=726631757]
 layout_mode = 0
 offset_left = 173.0
 offset_top = 172.0
@@ -189,7 +173,7 @@ texture_hover = SubResource("AtlasTexture_56")
 texture_disabled = SubResource("AtlasTexture_55")
 metadata/id = 5004
 
-[node name="Panel2" type="TextureRect" parent="." unique_id=1385246265]
+[node name="Panel2" type="TextureRect" parent="." unique_id=907614971]
 layout_mode = 0
 offset_left = 33.0
 offset_top = 206.0
@@ -199,15 +183,7 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_43")
 expand_mode = 1
 
-[node name="Sample2" type="TextureRect" parent="." unique_id=975708968]
-layout_mode = 0
-offset_left = 70.0
-offset_top = 208.0
-offset_right = 87.0
-offset_bottom = 225.0
-mouse_filter = 2
-
-[node name="Prev2" type="TextureButton" parent="." unique_id=390584042]
+[node name="Prev2" type="TextureButton" parent="." unique_id=1631316443]
 layout_mode = 0
 offset_left = 37.0
 offset_top = 228.0
@@ -220,7 +196,7 @@ texture_hover = SubResource("AtlasTexture_52")
 texture_disabled = SubResource("AtlasTexture_51")
 metadata/id = 5003
 
-[node name="Next2" type="TextureButton" parent="." unique_id=1618808123]
+[node name="Next2" type="TextureButton" parent="." unique_id=1173720888]
 layout_mode = 0
 offset_left = 80.0
 offset_top = 228.0
@@ -233,7 +209,7 @@ texture_hover = SubResource("AtlasTexture_56")
 texture_disabled = SubResource("AtlasTexture_55")
 metadata/id = 5004
 
-[node name="Panel3" type="TextureRect" parent="." unique_id=1402233084]
+[node name="Panel3" type="TextureRect" parent="." unique_id=990481724]
 layout_mode = 0
 offset_left = 126.0
 offset_top = 206.0
@@ -243,15 +219,7 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_44")
 expand_mode = 1
 
-[node name="Sample3" type="TextureRect" parent="." unique_id=1178645059]
-layout_mode = 0
-offset_left = 163.0
-offset_top = 208.0
-offset_right = 180.0
-offset_bottom = 225.0
-mouse_filter = 2
-
-[node name="Prev3" type="TextureButton" parent="." unique_id=2010597822]
+[node name="Prev3" type="TextureButton" parent="." unique_id=317352777]
 layout_mode = 0
 offset_left = 130.0
 offset_top = 228.0
@@ -264,7 +232,7 @@ texture_hover = SubResource("AtlasTexture_52")
 texture_disabled = SubResource("AtlasTexture_51")
 metadata/id = 5003
 
-[node name="Next3" type="TextureButton" parent="." unique_id=2037479615]
+[node name="Next3" type="TextureButton" parent="." unique_id=1627792464]
 layout_mode = 0
 offset_left = 173.0
 offset_top = 228.0
@@ -277,7 +245,7 @@ texture_hover = SubResource("AtlasTexture_56")
 texture_disabled = SubResource("AtlasTexture_55")
 metadata/id = 5004
 
-[node name="PreviewBackground" type="TextureRect" parent="." unique_id=534771601]
+[node name="PreviewBackground" type="TextureRect" parent="." unique_id=1564341124]
 layout_mode = 0
 offset_left = 117.0
 offset_top = 103.0
@@ -285,7 +253,7 @@ offset_right = 134.0
 offset_bottom = 120.0
 mouse_filter = 2
 
-[node name="PreviewMark" type="TextureRect" parent="." unique_id=2056114026]
+[node name="PreviewMark" type="TextureRect" parent="." unique_id=641088444]
 layout_mode = 0
 offset_left = 117.0
 offset_top = 103.0
@@ -293,7 +261,7 @@ offset_right = 134.0
 offset_bottom = 120.0
 mouse_filter = 2
 
-[node name="Category" type="Control" parent="." unique_id=1956577559]
+[node name="Category" type="Control" parent="." unique_id=1403218741]
 anchors_preset = 0
 offset_left = 35.0
 offset_top = 252.0
@@ -303,7 +271,7 @@ script = ExtResource("3_x21d2")
 pieces_ui = "Guild"
 pieces = "guildEmblem/comboBox/normal/"
 
-[node name="Confirm" type="TextureButton" parent="." unique_id=1062798492]
+[node name="Confirm" type="TextureButton" parent="." unique_id=87116384]
 layout_mode = 0
 offset_left = 27.0
 offset_top = 267.0
@@ -316,7 +284,7 @@ texture_hover = SubResource("AtlasTexture_46")
 texture_disabled = SubResource("AtlasTexture_45")
 metadata/id = 5001
 
-[node name="Cancel" type="TextureButton" parent="." unique_id=344895890]
+[node name="Cancel" type="TextureButton" parent="." unique_id=1093711266]
 layout_mode = 0
 offset_left = 136.0
 offset_top = 267.0

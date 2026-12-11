@@ -5,16 +5,12 @@
 117,103 17x17 texture res://assets_cw/ui/Guild.png@932,1140,17x17
 33,150 92x49 texture res://assets_cw/ui/Guild.png@1100,1001,92x49
 126,150 92x49 texture res://assets_cw/ui/Guild.png@1194,1001,92x49
-70,152 17x17 texture res://assets_cw/ui/Guild.png@932,1140,17x17
-163,152 17x17 texture res://assets_cw/ui/Guild.png@932,1140,17x17
 37,172 40x19 texture_button res://assets_cw/ui/Guild.png@768,1140,40x19 enabled
 80,172 40x20 texture_button res://assets_cw/ui/Guild.png@268,1140,40x20 enabled
 130,172 40x19 texture_button res://assets_cw/ui/Guild.png@768,1140,40x19 enabled
 173,172 40x20 texture_button res://assets_cw/ui/Guild.png@268,1140,40x20 enabled
 33,206 92x49 texture res://assets_cw/ui/Guild.png@1288,1001,92x49
 126,206 92x49 texture res://assets_cw/ui/Guild.png@1382,1001,92x49
-70,208 17x17 texture res://assets_cw/ui/Guild.png@1470,1263,15x15
-163,208 17x17 texture res://assets_cw/ui/Guild.png@1470,1263,15x15
 37,228 40x19 texture_button res://assets_cw/ui/Guild.png@768,1140,40x19 enabled
 80,228 40x20 texture_button res://assets_cw/ui/Guild.png@268,1140,40x20 enabled
 130,228 40x19 texture_button res://assets_cw/ui/Guild.png@768,1140,40x19 enabled

@@ -3,9 +3,11 @@
 257,6 12x12 texture_button res://assets_cw/ui/UserList.png@1023,1122,12x12 enabled
 8,34 243x18 texture res://assets_cw/ui/UserList.png@1,1048,243x18
 254,34 15x13 texture res://assets_cw/ui/Basic.png@1,403,15x13
-16,36 0x0 text '12/09/2026' arial_12.fnt 12 #ffffff
+26,36 0x0 text '12/09/2026' arial_12.fnt 12 #24476b
 254,47 15x208 tiled res://assets_cw/ui/Basic.png@35,403,15x13
-8,50 0x0 text 'Hero founded the guild.' arial_12.fnt 12 #000000
-8,66 0x0 text 'Second joined the guild.' arial_12.fnt 12 #000000
+8,50 0x0 text '00:00' arial_12.fnt 12 #a5a5a5
+46,50 0x0 text 'Hero founded the guild.' arial_12.fnt 12 #000000
+8,66 0x0 text '00:00' arial_12.fnt 12 #a5a5a5
+46,66 0x0 text 'Second joined the guild.' arial_12.fnt 12 #000000
 254,255 15x5 texture res://assets_cw/ui/Basic.png@35,403,15x5
 254,260 15x13 texture res://assets_cw/ui/Basic.png@18,403,15x13"

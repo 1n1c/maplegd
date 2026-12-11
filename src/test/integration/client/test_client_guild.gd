@@ -397,6 +397,20 @@ func test_the_authority_grid_sends_the_ranks_as_one() -> void:
 	assert_true(officer_mask & Guilds.CAN_EMBLEM != 0, "the server took the whole grid")
 
 
+## Live greys Confirm out while the grid still says what the record says.
+func test_the_authority_grids_confirm_waits_for_a_change() -> void:
+	await client.start("Hero", ServerHarness.HENESYS)
+	make_guild()
+	var tab: GuildTab = open_tab()
+	tab.management_wanted.emit()
+	client.step(3)
+	var window: GuildManagementWindow = HudHelpers.hud_nodes(client, "GuildManagementWindow")[0]
+	var confirm: TextureButton = window.get_node("Confirm")
+	assert_true(confirm.disabled, "nothing differs yet")
+	window.call(&"_on_clicked", Guilds.MASTER_RANK + 1, Guilds.PERMISSION_BITS.find(Guilds.CAN_EMBLEM))
+	assert_false(confirm.disabled, "a right was taken or given")
+
+
 func test_the_tabs_invite_button_asks_for_a_name_and_sends_it() -> void:
 	await client.start("Hero", ServerHarness.HENESYS)
 	make_guild()

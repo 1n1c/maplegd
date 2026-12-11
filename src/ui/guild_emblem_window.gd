@@ -8,8 +8,9 @@
 ## turn around the range (guild.md 25).
 ## Accept asks for the fee first (SP 6159 with a fee, SP 6160 without) and only then seals the contract the
 ## server opened; Decline closes that contract, as every guild window does.
-## Assumed: each panel shows what its own spinner changes - the two background panels the background, the two
-## mark panels the mark - and the window closes on Esc.
+## A panel shows nothing of its own: its name is drawn into the art (FRAME, FRAME COLOR, SYMBOL, SYMBOL COLOR),
+## with the two arrows in the band under it, so the emblem is only ever seen whole in the preview.
+## Assumed: the window closes on Esc.
 ## Its scene (res://ui/<client>/GuildEmblemWindow.tscn, made by [method build_extras]) holds the background, the
 ## title, the four panels with their arrows, the preview, the category box and the two buttons.
 class_name GuildEmblemWindow
@@ -33,8 +34,6 @@ const BACKGROUND_COLOR_SPINNER: int = 1
 const MARK_SPINNER: int = 2
 const MARK_COLOR_SPINNER: int = 3
 const SPINNERS: int = 4
-## Where a panel's own sample sits inside it (M: the arrows take the panel's lower half).
-const SAMPLE_AT := Vector2(37, 2)
 const CATEGORY_SIZE: int = 12
 const TITLE: NodePath = ^"Title"
 const PREVIEW_BACKGROUND: NodePath = ^"PreviewBackground"
@@ -84,12 +83,6 @@ func build_extras() -> void:
 		box.name = "Panel%d" % spinner
 		box.position = at
 		add_child(box)
-		var sample := TextureRect.new()
-		sample.name = "Sample%d" % spinner
-		sample.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		sample.position = at + SAMPLE_AT
-		sample.size = GuildEmblem.PART_SIZE
-		add_child(sample)
 		for step: Array in [["Prev", "prev", prev_offset], ["Next", "next", next_offset]]:
 			var button: TextureButton = UiSceneBuilder.make_button(art, "%sbutton:%s" % [ROOT, str(step[1])])
 			button.name = "%s%d" % [str(step[0]), spinner]
@@ -241,14 +234,6 @@ func _show_emblem() -> void:
 		emblem,
 		Vector2(layout.get_vector(ROOT + "vector:preview")) if layout != null else Vector2.ZERO,
 	)
-	var background: Texture2D = GuildEmblem.get_background(
-		int(emblem["background"]), int(emblem["background_color"])
-	)
-	var mark: Texture2D = GuildEmblem.get_mark(int(emblem["mark"]), int(emblem["mark_color"]))
-	for spinner: int in SPINNERS:
-		var sample: TextureRect = get_node("Sample%d" % spinner)
-		sample.texture = background if spinner <= BACKGROUND_COLOR_SPINNER else mark
-		sample.visible = sample.texture != null
 	var category: int = maxi(GuildEmblem.get_category_of(int(emblem["mark"])), 0)
 	(get_node(CATEGORY) as UiComboBox).selected = category
 

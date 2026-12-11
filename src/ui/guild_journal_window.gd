@@ -1,6 +1,7 @@
 ## The guild's journal (decomp/spec/guild.md 21; UI/UserList.img/Guild/GuildJournal, 276 x 297): the guild's own
 ## history, newest first, in the text area (8, 34)-(250, 273) with a VScr4 bar at (254, 34), 239 long. Each day's
 ## rows sit under that day's "date" plate, whose date is drawn over it.
+## Every line is preceded by the time of day it happened, and a day's rows sit under that day's plate.
 ## Nine kinds of line (SP 6106-6117), one of which carries two texts: kind 3's count is a reason flag, 1 for an
 ## expulsion and anything else for a member who left, and kinds 8 and 9 read differently the first time than they
 ## do afterwards.
@@ -30,11 +31,17 @@ const BOSS_AGAIN: String = "The guild defeated %s %d times in total. (Party: %s)
 const QUEST_FIRST: String = "The guild cleared %s for the first time."
 const QUEST_AGAIN: String = "The guild cleared %s %d times in total. (Party: %s)"
 const TEXT_COLOR := Color.BLACK
-const DATE_COLOR := Color.WHITE
+## The day's own plate draws its date in the window's dark blue, past the bullet the art already carries, and
+## every line under it starts with the time it happened in the gray the lists use for what is dimmed.
+const DATE_COLOR := UiColors.TEXT_DARK
+const TIME_COLOR := UiColors.TEXT_DISABLED
 const FONT_SIZE: int = 12
 const LINE_PITCH: float = 16.0
-const DATE_PITCH: float = 20.0
-const DATE_TEXT_AT := Vector2(8, 2)
+## Where a date sits inside its plate, clear of the bullet drawn into the art (M, measured on the plate itself).
+const DATE_TEXT_AT := Vector2(18, 2)
+## How far into a row its line starts, leaving the time its own column (M: the guide's capture puts the lines of
+## a day in one column, so the time is not simply a prefix).
+const TIME_COLUMN: float = 38.0
 const WINDOW_SIZE := Vector2(276, 297)
 const SCROLL_WIDTH: float = 15.0
 const BACKGROUND: NodePath = ^"Background"
@@ -127,17 +134,19 @@ func refresh() -> void:
 	_show_rows()
 
 
-## The lines to draw, each [kind, text]: a date plate before each day's own rows.
+## The lines to draw, each [is a date, time, text]: a date plate before each day's own rows, and every row under
+## it carrying the time it happened.
 func _get_lines() -> Array:
 	var lines: Array = []
 	var day: String = ""
 	for row: Variant in rows:
 		var record: Dictionary = row
-		var date: String = TextFormat.date(int(record.get("at", 0)))
+		var at: int = int(record.get("at", 0))
+		var date: String = TextFormat.date(at)
 		if date != day:
 			day = date
-			lines.append([true, date])
-		lines.append([false, get_line(record)])
+			lines.append([true, "", date])
+		lines.append([false, TextFormat.clock(at), get_line(record)])
 	return lines
 
 
@@ -183,39 +192,40 @@ func _show_rows() -> void:
 		holder.add_child(row)
 		UiNodeCanvas.pooled_texture(row)
 		UiNodeCanvas.pooled_text(row)
+		UiNodeCanvas.pooled_text(row)
 		_pool.append(row)
 	for index: int in page:
 		var row: Control = _pool[index]
 		var picture: TextureRect = row.get_child(0)
-		var text: UiText = row.get_child(1)
+		var time: UiText = row.get_child(1)
+		var text: UiText = row.get_child(2)
 		var line_index: int = _first + index
 		if line_index >= lines.size():
 			picture.visible = false
+			time.visible = false
 			text.visible = false
 			continue
 		var line: Array = lines[line_index]
 		var is_date: bool = bool(line[0])
 		var at := Vector2(0, index * LINE_PITCH)
+		var baseline: float = font.get_ascent(FONT_SIZE)
 		picture.visible = is_date and plate != null
 		if picture.visible:
 			UiNodeCanvas.show_texture(picture, plate.texture, at)
+		time.visible = not is_date
+		if time.visible:
+			UiNodeCanvas.show_text(time, font, at + Vector2(0, baseline), str(line[1]), FONT_SIZE, TIME_COLOR)
 		UiNodeCanvas.show_text(
 			text,
 			font,
-			at + _get_text_at(is_date, font),
-			str(line[1]),
+			at + (DATE_TEXT_AT + Vector2(0, baseline) if is_date else Vector2(TIME_COLUMN, baseline)),
+			str(line[2]),
 			FONT_SIZE,
 			DATE_COLOR if is_date else TEXT_COLOR,
 		)
 	# The end of what is held is where the next page is asked for.
 	if cursor > 0 and _first + page >= lines.size():
 		ask_page()
-
-
-## Where a line's own baseline sits inside its row: a date inside its plate, a row's line on its own baseline.
-static func _get_text_at(is_date: bool, font: Font) -> Vector2:
-	var ascent: float = font.get_ascent(FONT_SIZE)
-	return Vector2(DATE_TEXT_AT.x, DATE_TEXT_AT.y + ascent) if is_date else Vector2(0, ascent)
 
 
 ## How many lines the text area has room for.

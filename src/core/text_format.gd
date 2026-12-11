@@ -89,6 +89,13 @@ static func date(unix: int) -> String:
 	return "%02d/%02d/%d" % [parts["month"], parts["day"], parts["year"]]
 
 
+## [param unix] (seconds since the Unix epoch, UTC) as "hh:mm", which the guild's journal puts before every
+## line of a day (live CW, the guild guide's 2026-12-09 capture).
+static func clock(unix: int) -> String:
+	var parts: Dictionary = Time.get_datetime_dict_from_unix_time(unix)
+	return "%02d:%02d" % [parts["hour"], parts["minute"]]
+
+
 ## [param unix_ms] (ms since the Unix epoch, UTC) as "YYYY-MM-DD hh:mm".
 static func date_time(unix_ms: int) -> String:
 	@warning_ignore("integer_division")
