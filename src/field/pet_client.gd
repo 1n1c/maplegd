@@ -60,15 +60,20 @@ const BUSY: String = "Other requests are in process.\r\nPlease try again in a li
 const PREMIUM_GAP_MS: int = 500
 ## SP 4126.
 const FOOD_LEFT: String = "Yum, yum! %s x%d left!"
-## SP 431: the pet went home hungry (with its name).
+## SP 427 (build 2026-12-09): the pet went home hungry (with its name).
 const HUNGRY_HOME: String = (
 	"%s returned home due to hunger. Use the 'Pet Snack' sold from the nearest General "
 	+ "Store to increase its Fullness."
 )
-## SP 432: the pet turned into a doll while out (with its name).
+## SP 428: the pet turned into a doll while out (with its name), and SP 429 for a pet its item says cannot be
+## revived - the same line without the Water of Life sentence, which would be no help to its owner. Classic World's
+## Maple Snail (5000011) is both `noRevive` and 30 days long, so it is the one that ends this way. The choice is the
+## item's, not the pet's state (pets.md 4).
 const TURNED_DOLL: String = (
 	"%s turned into a doll because their magic duration has ended. Use Water of Life items to " + "revive them."
 )
+const TURNED_DOLL_FINAL: String = "%s turned into a doll because their magic duration has ended."
+
 ## SP 424: summoning a doll.
 const DOLL: String = "Cannot move because the magic duration has ended.\r\nUse the Water of Life to revive them."
 const SPEAK_COMMAND: String = "/pet"
@@ -94,7 +99,8 @@ const SKILL_ADDED: Dictionary[int, String] = {
 	5190002: "The Auto Move Skill has been added to %s's list of skills.",
 	5190003: "The Expanded Auto Move skill has been added to %s's list of skills.",
 }
-## SP 434-436.
+## SP 430-432 (build 2026-12-09; they sat at 436-441 one build earlier, the whole range having moved by 9 - the
+## text is what identifies them, never the number).
 const HIDDEN_TEXTS: Dictionary[int, String] = {
 	Pets.Hidden.MAP: "You cannot use a pet in this location.",
 	Pets.Hidden.FOLLOWING: "Cannot summon pet while Following.",
@@ -691,6 +697,8 @@ func _show_local(message: Dictionary) -> void:
 func _hide_local(reason: int, expired: bool = false) -> void:
 	field.hud.exclusive_gate.clear()
 	var shown_name: String = local_view.pet_name if is_instance_valid(local_view) else ""
+	var pet_data: PetData = Assets.pet(pet_item_id)
+	var revivable: bool = pet_data == null or int(pet_data.info.get("noRevive", 0)) == 0
 	if is_instance_valid(local_view):
 		local_view.queue_free()
 	local_view = null
@@ -703,7 +711,8 @@ func _hide_local(reason: int, expired: bool = false) -> void:
 	if reason == Pets.Hidden.HUNGER:
 		hud.chat_log.add_line(HUNGRY_HOME % shown_name, ChatType.SYSTEM)
 	elif reason == Pets.Hidden.DOLL and expired:
-		hud.chat_log.add_line(TURNED_DOLL % shown_name, ChatType.SYSTEM)
+		var ended: String = TURNED_DOLL if revivable else TURNED_DOLL_FINAL
+		hud.chat_log.add_line(ended % shown_name, ChatType.SYSTEM)
 	elif reason == Pets.Hidden.DOLL:
 		hud.show_notice(DOLL)
 	elif HIDDEN_TEXTS.has(reason):

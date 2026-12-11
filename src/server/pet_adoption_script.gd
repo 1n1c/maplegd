@@ -1,5 +1,9 @@
-## The adoption intro on a pet's first summon (pets.md "Summoning" 4): Cloy (NPC 219) says SP 421 on one page with
+## The adoption intro on a pet's first summon (pets.md "Summoning" 4): Cloy (NPC 219) says SP 417 on one page with
 ## only OK; nothing comes back.
+##
+## The client picks the intro by the pet's wonder grade - 1-3 and 4-6 have stories of their own (SP 418, 419) - but
+## no pet in Classic World carries `wonderGrade` and the record's override is sent as 0, so this text is the one
+## every pet gets and the other two are unreachable.
 class_name PetAdoptionScript
 extends NpcScript
 

@@ -4,8 +4,11 @@ extends "res://test/fixtures/cw_test.gd"
 
 const ClientFixture := preload("res://test/integration/client/client_helpers.gd")
 const Social := preload("res://test/integration/social/social_helpers.gd")
+const Hud := preload("res://test/integration/client/hud_helpers.gd")
 ## Brown Kitty.
 const KITTY: int = 5000000
+## Maple Snail: thirty days of magic and `noRevive`, so its expiry is the one that drops the Water of Life line.
+const MAPLE_SNAIL: int = 5000011
 
 var client: ClientFixture
 
@@ -81,3 +84,34 @@ func test_another_characters_card_is_left_alone() -> void:
 	client.field.send(PetPackets.pet(Pets.Action.SUMMON, { "slot": pet_slot }))
 	assert_true(client.step_until(client.field.pet_client.has_pet))
 	assert_true(card.pet.is_empty())
+
+
+## A pet whose magic duration runs out while it is out says so in the log, and the line depends on the item rather
+## than the pet (pets.md 4): a pet that can be revived is told to use Water of Life, and one its item marks
+## `noRevive` is not, because the water would do nothing for it. Classic World's Maple Snail is the pet this
+## reaches - thirty days long and unrevivable both.
+func test_an_unrevivable_pet_is_not_told_to_use_water_of_life() -> void:
+	await client.start("Hero", ServerHarness.HENESYS)
+	var session: ClientSession = client.own_session()
+	for pet_item: int in [KITTY, MAPLE_SNAIL]:
+		var pet_slot: int = Social.give(session, pet_item)
+		client.field.send(PetPackets.pet(Pets.Action.SUMMON, { "slot": pet_slot }))
+		assert_true(client.step_until(client.field.pet_client.has_pet), "the pet came out")
+		var from: int = client.field.hud.chat_log.lines.size()
+		ServerPets.put_away(session, Pets.Hidden.DOLL, true)
+		assert_true(
+			client.step_until(
+				func() -> bool:
+					return not client.field.pet_client.has_pet(),
+			),
+			"the pet turned into a doll",
+		)
+		var said: String = "\n".join(Hud.chat_texts(client, from))
+		assert_string_contains(said, "turned into a doll", "the log says what happened to %d" % pet_item)
+		if pet_item == KITTY:
+			assert_string_contains(said, "Water of Life", "a revivable pet's owner is told how to bring it back")
+		else:
+			assert_false(
+				said.contains("Water of Life"),
+				"an unrevivable pet's owner is not sent after water that cannot help",
+			)

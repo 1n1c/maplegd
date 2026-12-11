@@ -237,7 +237,8 @@ static func _toggle(server: GameServer, session: ClientSession, slot: int) -> vo
 		others["summoned"] = true
 		session.field.broadcast_others(session, PetPackets.pet_event(Pets.Event.SHOWN, others))
 	GameServer.unlock(session)
-	# The first summon of a new pet (closeness 0, a pet that can be revived) gets Cloy's intro.
+	# The first summon of a new pet (closeness 0, a pet that can be revived) gets Cloy's intro. Live also skips it
+	# for a `limitedLife` pet, which needs no test here: Classic World's one such pet (5000054) is `noRevive` too.
 	var data: PetData = Assets.pet(int(entry[0]))
 	if (
 		first and int(pet.get("closeness", 0)) == 0
@@ -247,7 +248,7 @@ static func _toggle(server: GameServer, session: ClientSession, slot: int) -> vo
 
 
 ## Puts [param session]'s pet away (everyone sees it go) with [param reason]; [param expired]: its life ran out while it
-## was out (the owner sees SP 432).
+## was out (the owner sees SP 428, or SP 429 for a pet that cannot be revived).
 static func put_away(session: ClientSession, reason: int, expired: bool = false) -> void:
 	var character: ServerCharacter = session.character
 	if character.pet_slot == 0:
