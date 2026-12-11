@@ -126,6 +126,8 @@ func build_extras(layout: UiLayoutData) -> void:
 	guild_name.font = Assets.ui_font(NAME_FONT_SIZE)
 	guild_name.font_size = NAME_FONT_SIZE
 	guild_name.color = Color.BLACK
+	# The plate carries the name and nothing else: "guild_name_lt" is a lone anchor where its neighbours carry
+	# both corners, and the Guild tree holds no node for an emblem or mark. Live draws the name hard against it.
 	guild_name.position = Vector2(layout.get_vector(ROOT + "guild_name_lt"))
 	guild_name.size = Vector2(
 		layout.get_vector(ROOT + "member_count_lt").x - layout.get_vector(ROOT + "guild_name_lt").x,
