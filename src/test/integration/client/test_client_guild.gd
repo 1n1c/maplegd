@@ -84,6 +84,8 @@ func test_a_guild_fills_the_tab_with_its_name_its_members_and_their_ranks() -> v
 	assert_true(text.contains("Raid at eight."), "and the first notice line")
 
 
+## Live CW's own Recruit tab (2026-12-09) lights talk, journal and leave and greys the rest: leave is lit
+## for every rank but the master, who transfers the guild on before going.
 func test_the_buttons_follow_the_rank_that_holds_them() -> void:
 	await client.start("Hero", ServerHarness.HENESYS)
 	var guild: ServerGuild = make_guild(Guilds.RANKS, ["Boss"])
