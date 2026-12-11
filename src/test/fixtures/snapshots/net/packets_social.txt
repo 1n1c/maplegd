@@ -425,6 +425,7 @@
 "user_guild": [{
 "character_id": 2,
 "guild": "Cosmic",
+"guild_emblem": {},
 "op": 100205
 }, 100205],
 "whisper": [{

@@ -5,6 +5,7 @@
 "foothold": 0,
 "gender": 0,
 "guild": "",
+"guild_emblem": {},
 "job": 0,
 "level": 1,
 "look": [["", 2000], ["", 12000], ["Face", 20000], ["Hair", 30000]],
