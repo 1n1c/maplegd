@@ -61,6 +61,15 @@ extends RefCounted
 @abstract func save_house(account_id: int, world: int, data: Dictionary) -> bool
 
 
+## The guilds of [param world] (decomp/spec/guild.md), each its record ([ServerGuild], [ServerGuilds]).
+@abstract func list_guilds(world: int) -> Array[Dictionary]
+
+
+## Saves the guild [param data] belongs to in [param world] ({} disbands it), and answers its id, which a guild
+## founded in this call is given here.
+@abstract func save_guild(guild_id: int, world: int, data: Dictionary) -> int
+
+
 ## Keeps a user report (social.md "Report" 6: the server only stores it): {"reporter_id", "reporter", "reported",
 ## "reason", "details", "records", "channel", "map_id"}.
 @abstract func save_report(report: Dictionary) -> bool

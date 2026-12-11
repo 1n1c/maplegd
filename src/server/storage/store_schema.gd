@@ -242,6 +242,11 @@ const TABLES: Dictionary[String, Dictionary] = {
 		"key": ["character_id", "position"],
 	},
 	"houses": { "columns": [["account_id", "int"], ["world", "int"], ["data", "json"]], "key": ["account_id", "world"] },
+	# A guild is one shared record per world, like a house, so its parts (the five ranks, the three notices, the
+	# roster) stay in its own value; the name is a column of its own because no two guilds of a world may share one.
+	"guilds": {
+		"columns": [["id", "serial"], ["world", "int"], ["name", "text"], ["data", "json"]],
+	},
 	"reports": {
 		"columns": [
 			["id", "serial"],
@@ -259,6 +264,7 @@ const INDEXES: Array[String] = [
 	"CREATE UNIQUE INDEX IF NOT EXISTS accounts_name ON accounts (lower(name))",
 	"CREATE UNIQUE INDEX IF NOT EXISTS characters_name ON characters (lower(name))",
 	"CREATE INDEX IF NOT EXISTS characters_account ON characters (account_id, world)",
+	"CREATE UNIQUE INDEX IF NOT EXISTS guilds_name ON guilds (world, lower(name))",
 ]
 
 

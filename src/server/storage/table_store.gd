@@ -192,6 +192,31 @@ func save_house(account_id: int, world: int, data: Dictionary) -> bool:
 	)
 
 
+func list_guilds(world: int) -> Array[Dictionary]:
+	var guilds: Array[Dictionary] = []
+	for row: Dictionary in _select("SELECT id, data FROM guilds WHERE world = ? ORDER BY id", [world]):
+		var record: Dictionary = _as_dictionary(_from_db("json", row.get("data")))
+		record["guild_id"] = int(row.get("id", 0))
+		guilds.append(record)
+	return guilds
+
+
+func save_guild(guild_id: int, world: int, data: Dictionary) -> int:
+	if data.is_empty():
+		return 0 if _execute("DELETE FROM guilds WHERE id = ? AND world = ?", [guild_id, world]) else guild_id
+	var name: String = str(data.get("name", ""))
+	if guild_id > 0:
+		var updated: bool = _execute(
+			"UPDATE guilds SET name = ?, data = ? WHERE id = ? AND world = ?",
+			[name, _to_db("json", data), guild_id, world],
+		)
+		return guild_id if updated else 0
+	return _insert_id(
+		"INSERT INTO guilds (world, name, data) VALUES (?, ?, ?)",
+		[world, name, _to_db("json", data)],
+	)
+
+
 func save_report(report: Dictionary) -> bool:
 	return _insert_rows(
 		"reports",

@@ -36,6 +36,8 @@ var buddies := ServerBuddies.new(self)
 var maple_chat := ServerMapleChat.new(self)
 ## The world's houses (one registry for every channel).
 var housing := ServerHousing.new(self)
+## The world's guilds (one registry for every channel).
+var guilds := ServerGuilds.new(self)
 ## The database every channel saves to (null: nothing is kept).
 var store: CharacterStore:
 	set(value):
@@ -172,6 +174,7 @@ func tick(elapsed_ms: int) -> void:
 	for channel: GameServer in channels:
 		channel.tick(elapsed_ms)
 	parties.tick(elapsed_ms)
+	guilds.tick(elapsed_ms)
 
 
 ## The channel list the login sends: {"id", "name" (World-n), "load"} per channel ([param load_of]: channel → its

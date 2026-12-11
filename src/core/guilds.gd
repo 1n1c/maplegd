@@ -1,0 +1,94 @@
+## Guilds' shared wire values (decomp/spec/guild.md): the five ranks and their authority bits, a member's channel
+## while offline, the notice and description limits, the capacity bounds and the emblem's catalogue. The guilds
+## themselves live on the server ([ServerGuilds], [ServerGuild]).
+class_name Guilds
+extends RefCounted
+
+## A member's channel while offline, as parties count it ([constant Parties.OFFLINE]).
+const OFFLINE: int = -2
+
+## The ranks a guild always has (guild.md 3: five names and five authority masks, the client draws no more).
+const RANKS: int = 5
+## Rank 1 is the Guild Master (guild.md 4).
+const MASTER_RANK: int = 1
+## The rank a new member joins at: the last one (M; no source gives the starting rank, and Recruit is its name).
+const JOIN_RANK: int = RANKS
+## The names the five ranks start with (guild.md 4: the patch notes name these, and they are server data, which
+## the configuration record hands the client to use where a guild left a rank's own name empty).
+const DEFAULT_RANK_NAMES: Array[String] = ["Master", "Officer", "Veteran", "Member", "Recruit"]
+
+## What a rank may do (guild.md 4: six bits read from the client's permission table, in the order its rows are
+## drawn; the bit for each row is [M] in the spec, taken from the labels being consecutive while the table is
+## deliberately out of numeric order).
+const CAN_INVITE: int = 0x1
+const CAN_CHANGE_RANK: int = 0x4
+const CAN_EXPEL: int = 0x10
+const CAN_NOTICE: int = 0x20
+const CAN_EMBLEM: int = 0x8
+const CAN_MANAGE: int = 0x2000
+## The six bits in the order the management window lists them (Invite, Promote / Demote, Expel, Notice, Emblem,
+## Management), which is the order their rows are drawn in, not their numeric order.
+const PERMISSION_BITS: Array[int] = [CAN_INVITE, CAN_CHANGE_RANK, CAN_EXPEL, CAN_NOTICE, CAN_EMBLEM, CAN_MANAGE]
+## Every bit a rank can hold, for the Master.
+const ALL_PERMISSIONS: int = CAN_INVITE | CAN_CHANGE_RANK | CAN_EXPEL | CAN_NOTICE | CAN_EMBLEM | CAN_MANAGE
+## The masks the five ranks start with (M: no source gives them, and every account of the live game says only that
+## the Master picks who may do what, so the Master holds everything, an Officer runs the roster and the notices,
+## and the three below start with nothing).
+const DEFAULT_MASKS: Array[int] = [
+	ALL_PERMISSIONS,
+	CAN_INVITE | CAN_EXPEL | CAN_NOTICE,
+	0,
+	0,
+	0,
+]
+
+## A guild's notice: three lines and a description, each its own string (guild.md 17), capped by the edit boxes
+## that send them (guild.md "Client and server", H (WZ): maxlen on edit:notice1..3 and mledit:description).
+const NOTICE_LINES: int = 3
+const NOTICE_MAX_LENGTH: int = 150
+const DESCRIPTION_MAX_LENGTH: int = 150
+
+## How many members a guild holds, and the step the Guild Manager grows it by (the live game, through NiaMeowDB's
+## guild guide: a new guild holds 20 and Mariel adds 5 at a time up to 200). The client has no capacity table of
+## its own, which the RE confirmed as a checked negative, so these are the server's numbers.
+const CAPACITY_MIN: int = 20
+const CAPACITY_MAX: int = 200
+const CAPACITY_STEP: int = 5
+
+## The emblem's parts (guild.md 10 and the client's own UI/Guild.img/guildEmblem): one background and one mark,
+## each in a color. The last background is "no background" and the last mark of Etc is "no mark".
+const BACKGROUND_FIRST: int = 1000
+const BACKGROUND_LAST: int = 1030
+const COLORS: int = 16
+## A mark category (the window's Animal, Plant, Pattern, Letter and Other) → the first and last mark id it holds.
+## The data calls the last category Etc; the window labels it Other.
+const MARK_CATEGORIES: Array[Array] = [
+	[2000, 2020],
+	[3000, 3006],
+	[4000, 4021],
+	[5000, 5035],
+	[9000, 9026],
+]
+
+
+## Whether [param mask] may do [param permission], which the Guild Master may always do.
+static func can(mask: int, permission: int, rank: int = 0) -> bool:
+	return rank == MASTER_RANK or mask & permission != 0
+
+
+## The mask rank [param rank] (1-based) starts with.
+static func get_default_mask(rank: int) -> int:
+	return DEFAULT_MASKS[clampi(rank - 1, 0, RANKS - 1)]
+
+
+## The name rank [param rank] (1-based) starts with.
+static func get_default_rank_name(rank: int) -> String:
+	return DEFAULT_RANK_NAMES[clampi(rank - 1, 0, RANKS - 1)]
+
+
+## Whether [param mark] is a mark the catalogue holds.
+static func has_mark(mark: int) -> bool:
+	for category: Array in MARK_CATEGORIES:
+		if mark >= int(category[0]) and mark <= int(category[1]):
+			return true
+	return false

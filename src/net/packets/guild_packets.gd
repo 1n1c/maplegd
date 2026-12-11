@@ -1,0 +1,134 @@
+## Guilds' messages (decomp/spec/guild.md 13 and 14): the request actions, the result lines, the contract kinds and
+## their builders. CW sends these as one opcode with a subtype byte; the clone keeps its own ops and names the
+## subtypes, since the contents and the rules are what matter, not the wire numbers.
+## The ops stay in [Packet], the op registry.
+class_name GuildPackets
+extends PacketBuilder
+
+## A request's "action" (guild.md 13's subtypes, by name).
+const CREATE: int = 0
+const DISBAND: int = 1
+const EXPAND: int = 2
+const ACCEPT_MASTER: int = 3
+const INVITE: int = 4
+const ANSWER_INVITE: int = 5
+const LEAVE: int = 6
+const EXPEL: int = 7
+const CHANGE_RANK: int = 8
+const TRANSFER_MASTER: int = 9
+const SAVE_RANKS: int = 10
+const SAVE_NOTICE: int = 11
+const SET_EMBLEM: int = 12
+const CLEAR_EMBLEM: int = 13
+const RANDOM_EMBLEM: int = 14
+const BUY_TAG: int = 15
+const ASK_JOURNAL: int = 16
+const CLOSE_CONTRACT: int = 17
+const ACCEPT_CONTRACT: int = 18
+
+## A rank change's "step": the client sends a change, never a rank number (guild.md 1).
+const PROMOTE: int = -1
+const DEMOTE: int = 1
+
+## The contract the server opens (guild.md 19's kinds), which the client never decides for itself.
+const CONTRACT_FOUND: int = 0
+const CONTRACT_DISBAND: int = 1
+const CONTRACT_EXPAND: int = 2
+const CONTRACT_MASTER: int = 3
+const CONTRACT_INVITE: int = 4
+const CONTRACT_EMBLEM: int = 5
+const CONTRACT_EMBLEM_CLEAR: int = 6
+const CONTRACT_EMBLEM_RANDOM: int = 7
+const CONTRACT_TAG: int = 8
+
+## A result line's "result" (guild.md 16's error codes, which the clone keeps in the spec's order).
+const RESULT_NO_PERMISSION: int = 0
+const RESULT_FULL: int = 1
+const RESULT_NOT_ONLINE: int = 2
+const RESULT_ALREADY_IN_GUILD: int = 3
+const RESULT_LEVEL_TOO_LOW: int = 4
+const RESULT_REFUSES_INVITES: int = 5
+const RESULT_NAME_IN_USE: int = 6
+const RESULT_NAME_NOT_ALLOWED: int = 7
+const RESULT_TEXT_NOT_ALLOWED: int = 8
+const RESULT_NOT_ENOUGH_MESOS: int = 9
+const RESULT_MASTER_ONLY: int = 10
+const RESULT_HAS_MEMBERS: int = 11
+const RESULT_NOT_FOUND: int = 12
+const RESULT_TRY_AGAIN: int = 13
+const RESULT_CANNOT_PROCESS: int = 14
+const RESULT_EXPIRED: int = 15
+const RESULT_NOT_IN_GUILD: int = 16
+const RESULT_NOT_THIS_MEMBER: int = 17
+const RESULT_RANK_NAME_IN_USE: int = 18
+const RESULT_UNDERAGE: int = 19
+const RESULT_UNKNOWN: int = 20
+
+## A line the guild prints for everyone (guild.md 14), which the clone sends as a notice rather than a string id,
+## since the pool's numbers move with every patch.
+const NOTICE_FOUNDED: int = 0
+const NOTICE_JOINED: int = 1
+const NOTICE_LEFT: int = 2
+const NOTICE_EXPELLED: int = 3
+const NOTICE_MASTER_CHANGED: int = 4
+const NOTICE_DISBANDED: int = 5
+const NOTICE_CAPACITY: int = 6
+const NOTICE_EMBLEM: int = 7
+const NOTICE_TAG_ON: int = 8
+const NOTICE_TAG_OFF: int = 9
+const NOTICE_INVITE_SENT: int = 10
+const NOTICE_INVITE_DECLINED: int = 11
+
+
+## A request from the client ([constant Packet.GUILD_REQUEST]).
+static func guild_request(action: int, extra: Dictionary = { }) -> Dictionary:
+	return _with_action(Packet.GUILD_REQUEST, action, extra)
+
+
+## An answer to an invitation ([constant Packet.GUILD_REPLY]), kept apart from the requests as a party's is.
+static func guild_reply(guild_id: int, accepted: bool) -> Dictionary:
+	return { "op": Packet.GUILD_REPLY, "guild_id": guild_id, "accepted": accepted }
+
+
+## The whole guild record ([method ServerGuild.describe]), which every change re-sends.
+static func guild_data(guild: Dictionary) -> Dictionary:
+	return { "op": Packet.GUILD_DATA, "guild": guild }
+
+
+## The player has no guild, so the window shows its empty state.
+static func no_guild() -> Dictionary:
+	return { "op": Packet.GUILD_DATA, "guild": { } }
+
+
+## A refusal or an outcome, by its result code.
+static func guild_result(result: int, name: String = "") -> Dictionary:
+	return { "op": Packet.GUILD_RESULT, "result": result, "name": name }
+
+
+## A line for the guild's own chat log, by its notice code.
+static func guild_notice(notice: int, name: String = "", count: int = 0) -> Dictionary:
+	return { "op": Packet.GUILD_NOTICE, "notice": notice, "name": name, "count": count }
+
+
+## An invitation to [param name]'s guild, which the invitee answers with [method guild_reply].
+static func guild_invite(guild_id: int, guild_name: String, inviter: String) -> Dictionary:
+	return { "op": Packet.GUILD_INVITE, "guild_id": guild_id, "name": guild_name, "inviter": inviter }
+
+
+## The contract the server wants sealed: its kind, the fee it charges and the two member counts an expansion moves
+## between (guild.md 19). Closing it without sealing is itself a request ([constant CLOSE_CONTRACT]).
+static func guild_contract(kind: int, fee: int = 0, from_members: int = 0, to_members: int = 0) -> Dictionary:
+	return {
+		"op": Packet.GUILD_CONTRACT,
+		"kind": kind,
+		"fee": fee,
+		"from_members": from_members,
+		"to_members": to_members,
+	}
+
+
+## The guild system's own settings, which the server owns and the client needs before any guild window is useful
+## (guild.md 24: the default rank names and masks, the emblem's ranges and the ids a custom pick may not take, how
+## long an invitation lives and how early the Guild Tag's expiry is announced).
+static func guild_config(config: Dictionary) -> Dictionary:
+	return { "op": Packet.GUILD_CONFIG, "config": config }

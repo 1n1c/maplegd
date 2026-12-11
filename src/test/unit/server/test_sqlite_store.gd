@@ -300,6 +300,33 @@ func test_houses_per_account_and_world() -> void:
 	assert_eq(store.list_houses(5), [])
 
 
+func test_guilds_per_world_keep_their_id_and_name() -> void:
+	var first: int = store.save_guild(0, 0, { "name": "Cosmic", "capacity": 20 })
+	var second: int = store.save_guild(0, 0, { "name": "Nautilus" })
+	assert_gt(first, 0, "a guild saved without an id is given one")
+	assert_ne(first, second, "and no two share it")
+	assert_eq(store.save_guild(first, 0, { "name": "Cosmic", "capacity": 25 }), first, "saving again keeps it")
+	var guilds: Array[Dictionary] = store.list_guilds(0)
+	assert_eq(guilds.size(), 2, "replaced, not added")
+	assert_eq(guilds[0]["name"], "Cosmic")
+	assert_eq(guilds[0]["capacity"], 25, "the grown capacity")
+	assert_eq(guilds[0]["guild_id"], first, "and the row's own id, which the record is read back with")
+	assert_eq(store.save_guild(0, 1, { "name": "Cosmic" }), 3, "another world may hold the same name")
+	assert_eq(store.list_guilds(1).size(), 1)
+	store.save_guild(first, 0, { })
+	assert_eq(store.list_guilds(0).size(), 1, "an empty guild disbands it")
+	assert_eq(store.list_guilds(5), [])
+
+
+func test_a_world_cannot_hold_two_guilds_of_one_name() -> void:
+	# The database is the backstop: the registry refuses a name already taken before it ever saves one
+	# (result 6), and this index is what keeps two channels from founding the same name at the same moment.
+	assert_true(
+		StoreSchema.INDEXES.has("CREATE UNIQUE INDEX IF NOT EXISTS guilds_name ON guilds (world, lower(name))"),
+		"guild names are unique per world, whatever their case",
+	)
+
+
 func test_reports_are_kept() -> void:
 	var report: Dictionary = {
 		"reporter_id": 1,

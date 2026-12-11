@@ -426,6 +426,23 @@ const MINI_ROOM_BALLOON: int = CLONE_OP_BASE + 138
 ## "listings", STATE "state", SOLD "sold" "total_sales" "total_received", RESULT "result").
 const PLAYER_SHOP: int = CLONE_OP_BASE + 139
 const PLAYER_SHOP_EVENT: int = CLONE_OP_BASE + 140
+## Guilds (guild.md; [ServerGuilds], [GuildPackets]): a request ("action" with its own fields: CREATE "name",
+## INVITE "name", EXPEL / CHANGE_RANK "character_id" (CHANGE_RANK also "step"), TRANSFER_MASTER "character_id",
+## SAVE_RANKS "rank_names" "rank_masks", SAVE_NOTICE "notices" "description", SET_EMBLEM "background"
+## "background_color" "mark" "mark_color", ASK_JOURNAL "cursor", CLOSE_CONTRACT "kind", and the bare DISBAND,
+## EXPAND, ACCEPT_MASTER, LEAVE, CLEAR_EMBLEM, RANDOM_EMBLEM, BUY_TAG, ACCEPT_CONTRACT), an answer to an
+## invitation ("guild_id" "accepted"), the whole record ("guild", {} for no guild), a refusal or outcome
+## ("result" "name"), a line for the guild's log ("notice" "name" "count"), an invitation ("guild_id" "name"
+## "inviter"), the contract to seal ("kind" "fee" "from_members" "to_members") and the system's settings
+## ("config").
+const GUILD_REQUEST: int = CLONE_OP_BASE + 195
+const GUILD_REPLY: int = CLONE_OP_BASE + 196
+const GUILD_DATA: int = CLONE_OP_BASE + 197
+const GUILD_RESULT: int = CLONE_OP_BASE + 198
+const GUILD_NOTICE: int = CLONE_OP_BASE + 199
+const GUILD_INVITE: int = CLONE_OP_BASE + 200
+const GUILD_CONTRACT: int = CLONE_OP_BASE + 201
+const GUILD_CONFIG: int = CLONE_OP_BASE + 202
 const CHANNEL_CHANGE_REFUSED: int = CLONE_OP_BASE + 89
 const CHANNEL_CHANGED: int = CLONE_OP_BASE + 90
 
