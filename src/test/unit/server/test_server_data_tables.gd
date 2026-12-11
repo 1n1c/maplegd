@@ -146,7 +146,7 @@ func test_json_lists_parse() -> void:
 			else:
 				shape[key] = type_string(typeof(value))
 		shapes[path.get_file()] = shape
-	assert_eq(shapes["craft_recipes.json"]["recipes"], 376)
+	assert_eq(shapes["craft_recipes.json"]["recipes"], 380)
 	# Each crate holds its configurations, oldest first; only the plain crate is restocked, every two weeks.
 	assert_eq(shapes["crates.json"].keys(), ["5222000", "5222001", "5222002", "5222003", "5222100"])
 	assert_eq(shapes["crates.json"]["5222000"], 4)
