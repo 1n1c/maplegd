@@ -161,6 +161,15 @@ func request(action: int, extra: Dictionary = { }) -> void:
 	send(BuddyPackets.buddy_request(action, extra))
 
 
+## Appears offline, or comes back online. The client turns its own flag over at the click and redraws from it rather
+## than waiting for the list to come back (`CUIBuddyList__OnButtonClicked_q`), so the footer answers the button at
+## once; the list that follows carries the same state.
+func set_invisible(on: bool) -> void:
+	invisible = on
+	request(BuddyPackets.INVISIBLE, { "on": on })
+	changed.emit()
+
+
 func _show_result(result: int, name_text: String) -> void:
 	match result:
 		BuddyPackets.RESULT_SENT:

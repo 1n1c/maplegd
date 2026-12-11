@@ -743,7 +743,7 @@ func _on_button(button_name: String) -> void:
 						buddy_client.request(BuddyPackets.DELETE, { "character_id": int(entry["id"]) }),
 				)
 		"mystatus":
-			buddy_client.request(BuddyPackets.INVISIBLE, { "on": not buddy_client.invisible })
+			buddy_client.set_invisible(not buddy_client.invisible)
 		"creategroup":
 			_open_panel("")
 		"whisper":
