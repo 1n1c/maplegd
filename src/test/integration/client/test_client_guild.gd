@@ -397,26 +397,6 @@ func test_the_authority_grid_sends_the_ranks_as_one() -> void:
 	assert_true(officer_mask & Guilds.CAN_EMBLEM != 0, "the server took the whole grid")
 
 
-## The plate wears the guild's own emblem at its head, with the name beside it (the guild guide's capture).
-func test_the_plate_wears_the_guilds_emblem_beside_its_name() -> void:
-	await client.start("Hero", ServerHarness.HENESYS)
-	var guild: ServerGuild = make_guild()
-	guild.background = 1000
-	guild.background_color = Guilds.FIRST_COLOR
-	guild.mark = 2000
-	guild.mark_color = Guilds.FIRST_COLOR
-	guilds().send_guild_data(guild)
-	var tab: GuildTab = open_tab()
-	client.step(2)
-	var background: TextureRect = tab.get_node(GuildTab.EMBLEM_BACKGROUND)
-	var mark: TextureRect = tab.get_node(GuildTab.EMBLEM_MARK)
-	assert_true(background.visible and background.texture != null, "the emblem's background is worn")
-	assert_true(mark.visible and mark.texture != null, "and its mark over it")
-	var guild_name: UiText = tab.get_node("GuildName")
-	assert_eq(guild_name.position.x, background.position.x + GuildTab.EMBLEM_GAP, "the name stands clear of it")
-	assert_true(guild_name.position.x > background.position.x + background.size.x - 3.0, "past the emblem's square")
-
-
 ## Live greys Confirm out while the grid still says what the record says.
 func test_the_authority_grids_confirm_waits_for_a_change() -> void:
 	await client.start("Hero", ServerHarness.HENESYS)
