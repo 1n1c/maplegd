@@ -152,7 +152,8 @@ const CATEGORIES: Dictionary[int, String] = {
 	147: "Claw",
 	180: "Pet Equipment",
 }
-## Attack speed words by "attackSpeed" (SP 771-780, "Super Fast" through "Super Slow").
+## Attack speed words by "attackSpeed" (SP 771-780, "Super Fast" through "Super Slow"). The client's own switch
+## has one case per index, several of them sharing an id, which is why thirteen indices read ten words.
 const SPEEDS: Array[String] = [
 	"Super Fast",
 	"Super Fast",
@@ -448,8 +449,10 @@ func lay_out() -> void:
 	if CATEGORIES.has(family):
 		_lines.append([["Type: ", LABEL, _font], [CATEGORIES[family], WHITE, _bold]])
 	if EquipSlots.is_weapon(item.id) and item.info.has("attackSpeed"):
-		var speed: int = clampi(int(item.info["attackSpeed"]), 0, SPEEDS.size() - 1)
-		_lines.append([["Attack Speed: ", LABEL, _font], [SPEEDS[speed], WHITE, _bold]])
+		var speed: String = get_speed_word(int(item.info["attackSpeed"]))
+		# A speed the switch has no case for leaves the word empty; whether live still draws the label is unread (M),
+		# and no CW weapon carries such a value.
+		_lines.append([["Attack Speed: ", LABEL, _font], [speed, WHITE, _bold]])
 	for line: Array in STAT_LINES:
 		var template: int = int(item.info.get(line[0], 0))
 		# An instance stores only the stats that rolled above 0: a missing one is 0, not the template's.
@@ -698,6 +701,12 @@ func _lay_out_item(name_text: String) -> void:
 	_add_shadow(ITEM_ICON_ANCHOR + Vector2(0, _get_pet_shift()))
 	_lay_out_footer()
 	queue_repaint()
+
+
+## The word for [param attack_speed], or none for a speed the client's switch has no case for: it answers those with
+## an empty string rather than the nearest word.
+static func get_speed_word(attack_speed: int) -> String:
+	return SPEEDS[attack_speed] if attack_speed >= 0 and attack_speed < SPEEDS.size() else ""
 
 
 ## The "Usable Until" line of an item whose [param data] carries an "expire" (empty without one).

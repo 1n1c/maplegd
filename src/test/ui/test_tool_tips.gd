@@ -224,3 +224,14 @@ func test_a_mouse_point_is_brought_into_a_scaled_layer() -> void:
 	assert_eq(TextToolTip.get_cursor(host, Vector2(400, 200)), Vector2(200, 100))
 	var plain: Control = add_child_autofree(Control.new())
 	assert_eq(TextToolTip.get_cursor(plain, Vector2(400, 200)), Vector2(400, 200), "no scale: the same point")
+
+
+## The client's speed switch has a case per "attackSpeed" (13 of them over 10 words, pairs sharing one), and answers
+## anything outside with no word at all rather than the nearest one.
+func test_an_unknown_attack_speed_has_no_word() -> void:
+	assert_eq(ItemToolTip.get_speed_word(0), "Super Fast", "the first two cases share a word")
+	assert_eq(ItemToolTip.get_speed_word(1), "Super Fast")
+	assert_eq(ItemToolTip.get_speed_word(6), "Average")
+	assert_eq(ItemToolTip.get_speed_word(12), "Super Slow", "the last three share a word")
+	assert_eq(ItemToolTip.get_speed_word(13), "", "past the switch's cases")
+	assert_eq(ItemToolTip.get_speed_word(-1), "", "the compare is unsigned, so this takes the default too")
