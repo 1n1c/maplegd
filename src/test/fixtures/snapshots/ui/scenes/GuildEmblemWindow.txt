@@ -1,8 +1,8 @@
 "size 250x343
 0,0 250x343 texture res://assets_cw/ui/Guild.png@1261,351,250x343
 36,40 175x28 texture res://assets_cw/ui/Guild.png@436,1090,175x28
-117,103 17x17 texture res://assets_cw/ui/Guild.png@1453,1263,15x15
 117,103 17x17 texture res://assets_cw/ui/Guild.png@932,1140,17x17
+118,104 15x15 texture res://assets_cw/ui/Guild.png@1453,1263,15x15
 33,150 92x49 texture res://assets_cw/ui/Guild.png@1100,1001,92x49
 126,150 92x49 texture res://assets_cw/ui/Guild.png@1194,1001,92x49
 37,172 40x19 texture_button res://assets_cw/ui/Guild.png@768,1140,40x19 enabled

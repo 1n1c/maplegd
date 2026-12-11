@@ -45,15 +45,24 @@ static func get_category_of(mark: int) -> int:
 ## [TextureRect]s given. A part the catalogue lacks (the "no background" and "no mark" entries among them) simply
 ## leaves its own picture out.
 static func show_on(background_rect: TextureRect, mark_rect: TextureRect, emblem: Dictionary, at: Vector2) -> void:
-	for rect: TextureRect in [background_rect, mark_rect]:
-		rect.position = at
-		rect.size = PART_SIZE
 	background_rect.texture = get_background(
 		int(emblem.get("background", 0)), int(emblem.get("background_color", Guilds.FIRST_COLOR))
 	)
 	mark_rect.texture = get_mark(int(emblem.get("mark", 0)), int(emblem.get("mark_color", Guilds.FIRST_COLOR)))
-	background_rect.visible = background_rect.texture != null
-	mark_rect.visible = mark_rect.texture != null
+	for rect: TextureRect in [background_rect, mark_rect]:
+		rect.size = rect.texture.get_size() if rect.texture != null else PART_SIZE
+		rect.position = place(at, rect.texture)
+		rect.visible = rect.texture != null
+
+
+## Where [param part] goes for an emblem whose own top-left is [param at]. Backgrounds fill the 17 x 17 square,
+## but a mark is whatever size it was drawn (7 x 15 to 17 x 17 across the catalogue) and carries no origin, so it
+## is centered in the square rather than stretched to it (M: which of the two the client does is unread, and a
+## stretch is the one thing the pictures rule out).
+static func place(at: Vector2, part: Texture2D) -> Vector2:
+	if part == null:
+		return at
+	return at + ((PART_SIZE - part.get_size()) / 2.0).floor()
 
 
 static func _get_part(path: String) -> Texture2D:

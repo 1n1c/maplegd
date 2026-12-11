@@ -1,11 +1,11 @@
 "size 250x260
 0,0 250x260 texture res://assets_cw/ui/Guild.png@505,696,250x260
 36,40 175x28 texture res://assets_cw/ui/Guild.png@613,1090,175x28
-69,104 17x17 texture res://assets_cw/ui/Guild.png@1453,1263,15x15
 69,104 17x17 texture res://assets_cw/ui/Guild.png@932,1140,17x17
 116,104 0x0 text '>' arial_12.fnt 12 #000000
-162,104 17x17 texture res://assets_cw/ui/Guild.png@1316,1486,15x13
 162,104 17x17 texture res://assets_cw/ui/Guild.png@913,1168,17x17
+70,105 15x15 texture res://assets_cw/ui/Guild.png@1453,1263,15x15
+163,106 15x13 texture res://assets_cw/ui/Guild.png@1316,1486,15x13
 28,145 0x0 text 'Your guild's new emblem has been' arial_12.fnt 12 #000000
 103,161 0x0 text 'created!' arial_12.fnt 12 #000000
 77,184 85x48 texture_button res://assets_cw/ui/Guild.png@262,1090,85x48 enabled"
