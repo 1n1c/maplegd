@@ -1,0 +1,7 @@
+"size 271x119
+0,0 271x119 texture res://assets_cw/ui/UserList.png@1,691,271x119
+247,7 12x12 texture_button res://assets_cw/ui/UserList.png@621,1140,12x12 enabled
+81,29 0x0 text 'Enter a rank name.' arial_12.fnt 12 #ffffff
+18,53 231x15 edit 'Officer' arial_12.fnt 12 #000000 max 12
+126,92 65x19 texture_button res://assets_cw/ui/UserList.png@403,967,65x19 enabled
+194,92 65x19 texture_button res://assets_cw/ui/UserList.png@671,967,65x19 enabled"

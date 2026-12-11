@@ -1,0 +1,288 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/guild_info_window.gd" id="1_gjjgo"]
+[ext_resource type="Texture2D" path="res://assets_cw/ui/UserList.png" id="2_8xesb"]
+[ext_resource type="Script" path="res://ui/ui_text.gd" id="3_r4ebv"]
+[ext_resource type="FontFile" path="res://assets_cw/ui/fonts/arial_12.fnt" id="4_v653u"]
+[ext_resource type="Theme" path="res://ui/cw/theme/theme.tres" id="5_bv5rc"]
+[ext_resource type="Script" path="res://ui/ui_scroll_bar.gd" id="6_fss6n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_169"]
+atlas = ExtResource("2_8xesb")
+region = Rect2(570, 1, 276, 297)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_170"]
+atlas = ExtResource("2_8xesb")
+region = Rect2(336, 946, 65, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_171"]
+atlas = ExtResource("2_8xesb")
+region = Rect2(403, 946, 65, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_173"]
+atlas = ExtResource("2_8xesb")
+region = Rect2(537, 946, 65, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_172"]
+atlas = ExtResource("2_8xesb")
+region = Rect2(470, 946, 65, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_174"]
+atlas = ExtResource("2_8xesb")
+region = Rect2(604, 946, 65, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_175"]
+atlas = ExtResource("2_8xesb")
+region = Rect2(671, 946, 65, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_177"]
+atlas = ExtResource("2_8xesb")
+region = Rect2(805, 946, 65, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_176"]
+atlas = ExtResource("2_8xesb")
+region = Rect2(738, 946, 65, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_178"]
+atlas = ExtResource("2_8xesb")
+region = Rect2(1023, 923, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_179"]
+atlas = ExtResource("2_8xesb")
+region = Rect2(1009, 1104, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_181"]
+atlas = ExtResource("2_8xesb")
+region = Rect2(1009, 1122, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_180"]
+atlas = ExtResource("2_8xesb")
+region = Rect2(1023, 1104, 12, 12)
+
+[node name="GuildInfoWindow" type="Control" unique_id=1498353603]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 276.0
+offset_bottom = 297.0
+script = ExtResource("1_gjjgo")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1987346846]
+layout_mode = 0
+offset_right = 276.0
+offset_bottom = 297.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_169")
+expand_mode = 1
+
+[node name="MasterLabel" type="Control" parent="." unique_id=1962421374]
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 33.0
+offset_right = 10.0
+offset_bottom = 33.0
+mouse_filter = 2
+script = ExtResource("3_r4ebv")
+text = "Master"
+font = ExtResource("4_v653u")
+color = Color(0, 0, 0, 1)
+
+[node name="MasterValue" type="Control" parent="." unique_id=564496040]
+anchors_preset = 0
+offset_left = 99.0
+offset_top = 33.0
+offset_right = 99.0
+offset_bottom = 33.0
+mouse_filter = 2
+script = ExtResource("3_r4ebv")
+font = ExtResource("4_v653u")
+color = Color(0, 0, 0, 1)
+
+[node name="FoundedLabel" type="Control" parent="." unique_id=1490290602]
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 52.0
+offset_right = 10.0
+offset_bottom = 52.0
+mouse_filter = 2
+script = ExtResource("3_r4ebv")
+text = "Founded"
+font = ExtResource("4_v653u")
+color = Color(0, 0, 0, 1)
+
+[node name="FoundedValue" type="Control" parent="." unique_id=1361484082]
+anchors_preset = 0
+offset_left = 99.0
+offset_top = 52.0
+offset_right = 99.0
+offset_bottom = 52.0
+mouse_filter = 2
+script = ExtResource("3_r4ebv")
+font = ExtResource("4_v653u")
+color = Color(0, 0, 0, 1)
+
+[node name="TagExpiresLabel" type="Control" parent="." unique_id=37954141]
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 71.0
+offset_right = 10.0
+offset_bottom = 71.0
+mouse_filter = 2
+script = ExtResource("3_r4ebv")
+text = "Guild Tag Expires"
+font = ExtResource("4_v653u")
+color = Color(0, 0, 0, 1)
+
+[node name="TagExpiresValue" type="Control" parent="." unique_id=491261882]
+anchors_preset = 0
+offset_left = 99.0
+offset_top = 73.0
+offset_right = 99.0
+offset_bottom = 73.0
+mouse_filter = 2
+script = ExtResource("3_r4ebv")
+font = ExtResource("4_v653u")
+color = Color(0, 0, 0, 1)
+
+[node name="DescriptionLabel" type="Control" parent="." unique_id=544898627]
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 126.0
+offset_right = 10.0
+offset_bottom = 126.0
+mouse_filter = 2
+script = ExtResource("3_r4ebv")
+text = "Description"
+font = ExtResource("4_v653u")
+color = Color(0, 0, 0, 1)
+
+[node name="Description" type="TextEdit" parent="." unique_id=266411543]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 125.0
+offset_right = 261.0
+offset_bottom = 157.0
+theme = ExtResource("5_bv5rc")
+theme_type_variation = &"CaretOnlyTextEdit"
+wrap_mode = 1
+
+[node name="DescriptionRows" type="Control" parent="." unique_id=1501572261]
+anchors_preset = 0
+offset_left = 102.0
+offset_top = 125.0
+offset_right = 102.0
+offset_bottom = 125.0
+mouse_filter = 2
+
+[node name="Scroll" type="Control" parent="." unique_id=841291979]
+anchors_preset = 0
+offset_left = 248.0
+offset_top = 123.0
+offset_right = 263.0
+offset_bottom = 159.0
+script = ExtResource("6_fss6n")
+pieces = "VScr4"
+
+[node name="Notice1Label" type="Control" parent="." unique_id=400118730]
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 176.0
+offset_right = 10.0
+offset_bottom = 176.0
+mouse_filter = 2
+script = ExtResource("3_r4ebv")
+text = "Notice 1"
+font = ExtResource("4_v653u")
+color = Color(0, 0, 0, 1)
+
+[node name="Notice1" type="LineEdit" parent="." unique_id=1271800602]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 180.0
+offset_right = 261.0
+offset_bottom = 195.0
+theme = ExtResource("5_bv5rc")
+theme_type_variation = &"HintEdit"
+max_length = 150
+
+[node name="Notice2Label" type="Control" parent="." unique_id=1767907443]
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 205.0
+offset_right = 10.0
+offset_bottom = 205.0
+mouse_filter = 2
+script = ExtResource("3_r4ebv")
+text = "Notice 2"
+font = ExtResource("4_v653u")
+color = Color(0, 0, 0, 1)
+
+[node name="Notice2" type="LineEdit" parent="." unique_id=836310621]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 209.0
+offset_right = 261.0
+offset_bottom = 224.0
+theme = ExtResource("5_bv5rc")
+theme_type_variation = &"HintEdit"
+max_length = 150
+
+[node name="Notice3Label" type="Control" parent="." unique_id=544274913]
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 234.0
+offset_right = 10.0
+offset_bottom = 234.0
+mouse_filter = 2
+script = ExtResource("3_r4ebv")
+text = "Notice 3"
+font = ExtResource("4_v653u")
+color = Color(0, 0, 0, 1)
+
+[node name="Notice3" type="LineEdit" parent="." unique_id=194762636]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 238.0
+offset_right = 261.0
+offset_bottom = 253.0
+theme = ExtResource("5_bv5rc")
+theme_type_variation = &"HintEdit"
+max_length = 150
+
+[node name="Confirm" type="TextureButton" parent="." unique_id=249389661]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 270.0
+offset_right = 136.0
+offset_bottom = 270.0
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_170")
+texture_pressed = SubResource("AtlasTexture_171")
+texture_hover = SubResource("AtlasTexture_173")
+texture_disabled = SubResource("AtlasTexture_172")
+metadata/id = 1
+
+[node name="Cancel" type="TextureButton" parent="." unique_id=1051298602]
+layout_mode = 0
+offset_left = 204.0
+offset_top = 270.0
+offset_right = 204.0
+offset_bottom = 270.0
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_174")
+texture_pressed = SubResource("AtlasTexture_175")
+texture_hover = SubResource("AtlasTexture_177")
+texture_disabled = SubResource("AtlasTexture_176")
+metadata/id = 2
+
+[node name="Close" type="TextureButton" parent="." unique_id=264080350]
+layout_mode = 0
+offset_left = 258.0
+offset_top = 7.0
+offset_right = 258.0
+offset_bottom = 7.0
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_178")
+texture_pressed = SubResource("AtlasTexture_179")
+texture_hover = SubResource("AtlasTexture_181")
+texture_disabled = SubResource("AtlasTexture_180")
+metadata/id = 3

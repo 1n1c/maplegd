@@ -53,7 +53,7 @@ const TAG_WARNING_DAYS: int = 7
 ## a refused name with a result code. A rank's name is capped at the same length as a guild's (M).
 const NAME_MIN_LENGTH: int = 4
 const NAME_MAX_LENGTH: int = 12
-const RANK_NAME_MAX_LENGTH: int = 12
+const RANK_NAME_MAX_LENGTH: int = Guilds.RANK_NAME_MAX_LENGTH
 
 var world: WorldServer
 var store: CharacterStore

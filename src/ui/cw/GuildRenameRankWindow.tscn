@@ -1,0 +1,134 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/guild_rename_rank_window.gd" id="1_ec60h"]
+[ext_resource type="Texture2D" path="res://assets_cw/ui/UserList.png" id="2_w4d11"]
+[ext_resource type="Script" path="res://ui/ui_text.gd" id="3_abc8s"]
+[ext_resource type="FontFile" path="res://assets_cw/ui/fonts/arial_12.fnt" id="4_shs77"]
+[ext_resource type="Theme" path="res://ui/cw/theme/theme.tres" id="5_fafgx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_205"]
+atlas = ExtResource("2_w4d11")
+region = Rect2(1, 691, 271, 119)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_206"]
+atlas = ExtResource("2_w4d11")
+region = Rect2(403, 967, 65, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_207"]
+atlas = ExtResource("2_w4d11")
+region = Rect2(470, 967, 65, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_209"]
+atlas = ExtResource("2_w4d11")
+region = Rect2(604, 967, 65, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_208"]
+atlas = ExtResource("2_w4d11")
+region = Rect2(537, 967, 65, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_210"]
+atlas = ExtResource("2_w4d11")
+region = Rect2(671, 967, 65, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_211"]
+atlas = ExtResource("2_w4d11")
+region = Rect2(738, 967, 65, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_213"]
+atlas = ExtResource("2_w4d11")
+region = Rect2(872, 967, 65, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_212"]
+atlas = ExtResource("2_w4d11")
+region = Rect2(805, 967, 65, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_214"]
+atlas = ExtResource("2_w4d11")
+region = Rect2(621, 1140, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_215"]
+atlas = ExtResource("2_w4d11")
+region = Rect2(635, 1140, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_217"]
+atlas = ExtResource("2_w4d11")
+region = Rect2(663, 1140, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_216"]
+atlas = ExtResource("2_w4d11")
+region = Rect2(649, 1140, 12, 12)
+
+[node name="GuildRenameRankWindow" type="Control" unique_id=561294906]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 271.0
+offset_bottom = 119.0
+script = ExtResource("1_ec60h")
+
+[node name="Background" type="TextureRect" parent="." unique_id=789593086]
+layout_mode = 0
+offset_right = 271.0
+offset_bottom = 119.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_205")
+expand_mode = 1
+
+[node name="Prompt" type="Control" parent="." unique_id=1702161261]
+anchors_preset = 0
+offset_left = 81.0
+offset_top = 29.0
+offset_right = 81.0
+offset_bottom = 29.0
+mouse_filter = 2
+script = ExtResource("3_abc8s")
+text = "Enter a rank name."
+font = ExtResource("4_shs77")
+
+[node name="Name" type="LineEdit" parent="." unique_id=2143505372]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 53.0
+offset_right = 249.0
+offset_bottom = 68.0
+theme = ExtResource("5_fafgx")
+theme_type_variation = &"HintEdit"
+max_length = 12
+
+[node name="Confirm" type="TextureButton" parent="." unique_id=267153320]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 92.0
+offset_right = 126.0
+offset_bottom = 92.0
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_206")
+texture_pressed = SubResource("AtlasTexture_207")
+texture_hover = SubResource("AtlasTexture_209")
+texture_disabled = SubResource("AtlasTexture_208")
+metadata/id = 1
+
+[node name="Cancel" type="TextureButton" parent="." unique_id=1752396761]
+layout_mode = 0
+offset_left = 194.0
+offset_top = 92.0
+offset_right = 194.0
+offset_bottom = 92.0
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_210")
+texture_pressed = SubResource("AtlasTexture_211")
+texture_hover = SubResource("AtlasTexture_213")
+texture_disabled = SubResource("AtlasTexture_212")
+metadata/id = 2
+
+[node name="Close" type="TextureButton" parent="." unique_id=1950425029]
+layout_mode = 0
+offset_left = 247.0
+offset_top = 7.0
+offset_right = 247.0
+offset_bottom = 7.0
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_214")
+texture_pressed = SubResource("AtlasTexture_215")
+texture_hover = SubResource("AtlasTexture_217")
+texture_disabled = SubResource("AtlasTexture_216")
+metadata/id = 3

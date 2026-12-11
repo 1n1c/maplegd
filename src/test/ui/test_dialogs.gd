@@ -196,3 +196,32 @@ func test_guild_contract_tag() -> void:
 		{ "kind": GuildPackets.CONTRACT_TAG, "name": "Cosmic", "fee": 500000, "days": 30 }
 	)
 	await _pin("guild_contract_tag", window)
+
+
+## The guild's own page (guild.md 17): the head's three rows, the description and the three notice lines, each
+## edit over the rect the data gives it.
+func test_guild_info_window() -> void:
+	var window: GuildInfoWindow = GuildInfoWindow.create()
+	await _pin("guild_info_window", window)
+
+
+## The authority grid (guild.md 4): five ranks across, six rights down, a box in every cell.
+func test_guild_management_window() -> void:
+	var window: GuildManagementWindow = GuildManagementWindow.create()
+	await _pin("guild_management_window", window)
+
+
+## The rank-renaming box, whose prompt is the one guild string the client itself ships.
+func test_guild_rename_rank_window() -> void:
+	var window: GuildRenameRankWindow = GuildRenameRankWindow.create(2, "Officer")
+	await _pin("guild_rename_rank_window", window)
+
+
+## The journal (guild.md 21), with a day's plate over its own rows.
+func test_guild_journal_window() -> void:
+	var window: GuildJournalWindow = GuildJournalWindow.create()
+	window.rows = [
+		{ "kind": GuildPackets.JOURNAL_FOUNDED, "name": "Hero", "at": 1796774400 },
+		{ "kind": GuildPackets.JOURNAL_JOINED, "name": "Second", "at": 1796774400 },
+	]
+	await _pin("guild_journal_window", window)

@@ -1,0 +1,589 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/guild_management_window.gd" id="1_emec8"]
+[ext_resource type="Texture2D" path="res://assets_cw/ui/UserList.png" id="2_bug2d"]
+[ext_resource type="Script" path="res://ui/ui_text.gd" id="3_bqblv"]
+[ext_resource type="FontFile" path="res://assets_cw/ui/fonts/arial_12.fnt" id="4_nndhr"]
+[ext_resource type="Script" path="res://ui/ui_check_box.gd" id="5_14w10"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_188"]
+atlas = ExtResource("2_bug2d")
+region = Rect2(279, 392, 535, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_193"]
+atlas = ExtResource("2_bug2d")
+region = Rect2(872, 946, 65, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_194"]
+atlas = ExtResource("2_bug2d")
+region = Rect2(939, 946, 65, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_196"]
+atlas = ExtResource("2_bug2d")
+region = Rect2(68, 967, 65, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_195"]
+atlas = ExtResource("2_bug2d")
+region = Rect2(1, 967, 65, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_197"]
+atlas = ExtResource("2_bug2d")
+region = Rect2(135, 967, 65, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_198"]
+atlas = ExtResource("2_bug2d")
+region = Rect2(202, 967, 65, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_200"]
+atlas = ExtResource("2_bug2d")
+region = Rect2(336, 967, 65, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_199"]
+atlas = ExtResource("2_bug2d")
+region = Rect2(269, 967, 65, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_201"]
+atlas = ExtResource("2_bug2d")
+region = Rect2(565, 1140, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_202"]
+atlas = ExtResource("2_bug2d")
+region = Rect2(579, 1140, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_204"]
+atlas = ExtResource("2_bug2d")
+region = Rect2(607, 1140, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_203"]
+atlas = ExtResource("2_bug2d")
+region = Rect2(593, 1140, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_189"]
+atlas = ExtResource("2_bug2d")
+region = Rect2(1000, 871, 30, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_190"]
+atlas = ExtResource("2_bug2d")
+region = Rect2(1006, 946, 30, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_192"]
+atlas = ExtResource("2_bug2d")
+region = Rect2(491, 1140, 30, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_191"]
+atlas = ExtResource("2_bug2d")
+region = Rect2(1006, 1048, 30, 16)
+
+[node name="GuildManagementWindow" type="Control" unique_id=1767365858]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 535.0
+offset_bottom = 250.0
+script = ExtResource("1_emec8")
+
+[node name="Background" type="TextureRect" parent="." unique_id=350934226]
+layout_mode = 0
+offset_right = 535.0
+offset_bottom = 250.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_188")
+expand_mode = 1
+
+[node name="Authority" type="Control" parent="." unique_id=2091822308]
+anchors_preset = 0
+offset_left = 15.0
+offset_top = 34.0
+offset_right = 15.0
+offset_bottom = 34.0
+mouse_filter = 2
+script = ExtResource("3_bqblv")
+text = "Authority"
+font = ExtResource("4_nndhr")
+color = Color(0, 0, 0, 1)
+
+[node name="RankNameLabel" type="Control" parent="." unique_id=942743795]
+anchors_preset = 0
+offset_left = 15.0
+offset_top = 53.0
+offset_right = 15.0
+offset_bottom = 53.0
+mouse_filter = 2
+script = ExtResource("3_bqblv")
+text = "Rank Name"
+font = ExtResource("4_nndhr")
+color = Color(0, 0, 0, 1)
+
+[node name="Rank1Header" type="Control" parent="." unique_id=445155306]
+anchors_preset = 0
+offset_left = 132.0
+offset_top = 34.0
+offset_right = 132.0
+offset_bottom = 34.0
+mouse_filter = 2
+script = ExtResource("3_bqblv")
+text = "Rank 1"
+font = ExtResource("4_nndhr")
+color = Color(0, 0, 0, 1)
+
+[node name="Rank1Name" type="Control" parent="." unique_id=1649649126]
+anchors_preset = 0
+offset_left = 132.0
+offset_top = 53.0
+offset_right = 132.0
+offset_bottom = 53.0
+mouse_filter = 2
+script = ExtResource("3_bqblv")
+font = ExtResource("4_nndhr")
+color = Color(0, 0, 0, 1)
+
+[node name="Rank1Right0" type="Control" parent="." unique_id=1004458817]
+anchors_preset = 0
+offset_left = 132.0
+offset_top = 90.0
+offset_right = 144.0
+offset_bottom = 102.0
+script = ExtResource("5_14w10")
+
+[node name="Rank1Right1" type="Control" parent="." unique_id=1458672103]
+anchors_preset = 0
+offset_left = 132.0
+offset_top = 110.0
+offset_right = 144.0
+offset_bottom = 122.0
+script = ExtResource("5_14w10")
+
+[node name="Rank1Right2" type="Control" parent="." unique_id=918691893]
+anchors_preset = 0
+offset_left = 132.0
+offset_top = 130.0
+offset_right = 144.0
+offset_bottom = 142.0
+script = ExtResource("5_14w10")
+
+[node name="Rank1Right3" type="Control" parent="." unique_id=1914450238]
+anchors_preset = 0
+offset_left = 132.0
+offset_top = 150.0
+offset_right = 144.0
+offset_bottom = 162.0
+script = ExtResource("5_14w10")
+
+[node name="Rank1Right4" type="Control" parent="." unique_id=1646202139]
+anchors_preset = 0
+offset_left = 132.0
+offset_top = 170.0
+offset_right = 144.0
+offset_bottom = 182.0
+script = ExtResource("5_14w10")
+
+[node name="Rank1Right5" type="Control" parent="." unique_id=1729170801]
+anchors_preset = 0
+offset_left = 132.0
+offset_top = 190.0
+offset_right = 144.0
+offset_bottom = 202.0
+script = ExtResource("5_14w10")
+
+[node name="Rank2Header" type="Control" parent="." unique_id=1803495788]
+anchors_preset = 0
+offset_left = 212.0
+offset_top = 34.0
+offset_right = 212.0
+offset_bottom = 34.0
+mouse_filter = 2
+script = ExtResource("3_bqblv")
+text = "Rank 2"
+font = ExtResource("4_nndhr")
+color = Color(0, 0, 0, 1)
+
+[node name="Rank2Name" type="Control" parent="." unique_id=1328568068]
+anchors_preset = 0
+offset_left = 212.0
+offset_top = 53.0
+offset_right = 212.0
+offset_bottom = 53.0
+mouse_filter = 2
+script = ExtResource("3_bqblv")
+font = ExtResource("4_nndhr")
+color = Color(0, 0, 0, 1)
+
+[node name="Rank2Right0" type="Control" parent="." unique_id=1377122870]
+anchors_preset = 0
+offset_left = 212.0
+offset_top = 90.0
+offset_right = 224.0
+offset_bottom = 102.0
+script = ExtResource("5_14w10")
+
+[node name="Rank2Right1" type="Control" parent="." unique_id=1246684856]
+anchors_preset = 0
+offset_left = 212.0
+offset_top = 110.0
+offset_right = 224.0
+offset_bottom = 122.0
+script = ExtResource("5_14w10")
+
+[node name="Rank2Right2" type="Control" parent="." unique_id=1011318004]
+anchors_preset = 0
+offset_left = 212.0
+offset_top = 130.0
+offset_right = 224.0
+offset_bottom = 142.0
+script = ExtResource("5_14w10")
+
+[node name="Rank2Right3" type="Control" parent="." unique_id=125336567]
+anchors_preset = 0
+offset_left = 212.0
+offset_top = 150.0
+offset_right = 224.0
+offset_bottom = 162.0
+script = ExtResource("5_14w10")
+
+[node name="Rank2Right4" type="Control" parent="." unique_id=512336992]
+anchors_preset = 0
+offset_left = 212.0
+offset_top = 170.0
+offset_right = 224.0
+offset_bottom = 182.0
+script = ExtResource("5_14w10")
+
+[node name="Rank2Right5" type="Control" parent="." unique_id=1726458859]
+anchors_preset = 0
+offset_left = 212.0
+offset_top = 190.0
+offset_right = 224.0
+offset_bottom = 202.0
+script = ExtResource("5_14w10")
+
+[node name="Rank3Header" type="Control" parent="." unique_id=1509676975]
+anchors_preset = 0
+offset_left = 292.0
+offset_top = 34.0
+offset_right = 292.0
+offset_bottom = 34.0
+mouse_filter = 2
+script = ExtResource("3_bqblv")
+text = "Rank 3"
+font = ExtResource("4_nndhr")
+color = Color(0, 0, 0, 1)
+
+[node name="Rank3Name" type="Control" parent="." unique_id=2056258382]
+anchors_preset = 0
+offset_left = 292.0
+offset_top = 53.0
+offset_right = 292.0
+offset_bottom = 53.0
+mouse_filter = 2
+script = ExtResource("3_bqblv")
+font = ExtResource("4_nndhr")
+color = Color(0, 0, 0, 1)
+
+[node name="Rank3Right0" type="Control" parent="." unique_id=1437728632]
+anchors_preset = 0
+offset_left = 292.0
+offset_top = 90.0
+offset_right = 304.0
+offset_bottom = 102.0
+script = ExtResource("5_14w10")
+
+[node name="Rank3Right1" type="Control" parent="." unique_id=2069906192]
+anchors_preset = 0
+offset_left = 292.0
+offset_top = 110.0
+offset_right = 304.0
+offset_bottom = 122.0
+script = ExtResource("5_14w10")
+
+[node name="Rank3Right2" type="Control" parent="." unique_id=716466944]
+anchors_preset = 0
+offset_left = 292.0
+offset_top = 130.0
+offset_right = 304.0
+offset_bottom = 142.0
+script = ExtResource("5_14w10")
+
+[node name="Rank3Right3" type="Control" parent="." unique_id=1696978466]
+anchors_preset = 0
+offset_left = 292.0
+offset_top = 150.0
+offset_right = 304.0
+offset_bottom = 162.0
+script = ExtResource("5_14w10")
+
+[node name="Rank3Right4" type="Control" parent="." unique_id=1786076729]
+anchors_preset = 0
+offset_left = 292.0
+offset_top = 170.0
+offset_right = 304.0
+offset_bottom = 182.0
+script = ExtResource("5_14w10")
+
+[node name="Rank3Right5" type="Control" parent="." unique_id=487462182]
+anchors_preset = 0
+offset_left = 292.0
+offset_top = 190.0
+offset_right = 304.0
+offset_bottom = 202.0
+script = ExtResource("5_14w10")
+
+[node name="Rank4Header" type="Control" parent="." unique_id=1859875024]
+anchors_preset = 0
+offset_left = 372.0
+offset_top = 34.0
+offset_right = 372.0
+offset_bottom = 34.0
+mouse_filter = 2
+script = ExtResource("3_bqblv")
+text = "Rank 4"
+font = ExtResource("4_nndhr")
+color = Color(0, 0, 0, 1)
+
+[node name="Rank4Name" type="Control" parent="." unique_id=83467710]
+anchors_preset = 0
+offset_left = 372.0
+offset_top = 53.0
+offset_right = 372.0
+offset_bottom = 53.0
+mouse_filter = 2
+script = ExtResource("3_bqblv")
+font = ExtResource("4_nndhr")
+color = Color(0, 0, 0, 1)
+
+[node name="Rank4Right0" type="Control" parent="." unique_id=1057869527]
+anchors_preset = 0
+offset_left = 372.0
+offset_top = 90.0
+offset_right = 384.0
+offset_bottom = 102.0
+script = ExtResource("5_14w10")
+
+[node name="Rank4Right1" type="Control" parent="." unique_id=501223792]
+anchors_preset = 0
+offset_left = 372.0
+offset_top = 110.0
+offset_right = 384.0
+offset_bottom = 122.0
+script = ExtResource("5_14w10")
+
+[node name="Rank4Right2" type="Control" parent="." unique_id=989388061]
+anchors_preset = 0
+offset_left = 372.0
+offset_top = 130.0
+offset_right = 384.0
+offset_bottom = 142.0
+script = ExtResource("5_14w10")
+
+[node name="Rank4Right3" type="Control" parent="." unique_id=233723757]
+anchors_preset = 0
+offset_left = 372.0
+offset_top = 150.0
+offset_right = 384.0
+offset_bottom = 162.0
+script = ExtResource("5_14w10")
+
+[node name="Rank4Right4" type="Control" parent="." unique_id=598590210]
+anchors_preset = 0
+offset_left = 372.0
+offset_top = 170.0
+offset_right = 384.0
+offset_bottom = 182.0
+script = ExtResource("5_14w10")
+
+[node name="Rank4Right5" type="Control" parent="." unique_id=1977475527]
+anchors_preset = 0
+offset_left = 372.0
+offset_top = 190.0
+offset_right = 384.0
+offset_bottom = 202.0
+script = ExtResource("5_14w10")
+
+[node name="Rank5Header" type="Control" parent="." unique_id=89931069]
+anchors_preset = 0
+offset_left = 452.0
+offset_top = 34.0
+offset_right = 452.0
+offset_bottom = 34.0
+mouse_filter = 2
+script = ExtResource("3_bqblv")
+text = "Rank 5"
+font = ExtResource("4_nndhr")
+color = Color(0, 0, 0, 1)
+
+[node name="Rank5Name" type="Control" parent="." unique_id=536973516]
+anchors_preset = 0
+offset_left = 452.0
+offset_top = 53.0
+offset_right = 452.0
+offset_bottom = 53.0
+mouse_filter = 2
+script = ExtResource("3_bqblv")
+font = ExtResource("4_nndhr")
+color = Color(0, 0, 0, 1)
+
+[node name="Rank5Right0" type="Control" parent="." unique_id=1845254484]
+anchors_preset = 0
+offset_left = 452.0
+offset_top = 90.0
+offset_right = 464.0
+offset_bottom = 102.0
+script = ExtResource("5_14w10")
+
+[node name="Rank5Right1" type="Control" parent="." unique_id=1955092905]
+anchors_preset = 0
+offset_left = 452.0
+offset_top = 110.0
+offset_right = 464.0
+offset_bottom = 122.0
+script = ExtResource("5_14w10")
+
+[node name="Rank5Right2" type="Control" parent="." unique_id=1882538520]
+anchors_preset = 0
+offset_left = 452.0
+offset_top = 130.0
+offset_right = 464.0
+offset_bottom = 142.0
+script = ExtResource("5_14w10")
+
+[node name="Rank5Right3" type="Control" parent="." unique_id=678071227]
+anchors_preset = 0
+offset_left = 452.0
+offset_top = 150.0
+offset_right = 464.0
+offset_bottom = 162.0
+script = ExtResource("5_14w10")
+
+[node name="Rank5Right4" type="Control" parent="." unique_id=705099566]
+anchors_preset = 0
+offset_left = 452.0
+offset_top = 170.0
+offset_right = 464.0
+offset_bottom = 182.0
+script = ExtResource("5_14w10")
+
+[node name="Rank5Right5" type="Control" parent="." unique_id=1043618420]
+anchors_preset = 0
+offset_left = 452.0
+offset_top = 190.0
+offset_right = 464.0
+offset_bottom = 202.0
+script = ExtResource("5_14w10")
+
+[node name="Right0Label" type="Control" parent="." unique_id=14919585]
+anchors_preset = 0
+offset_left = 15.0
+offset_top = 90.0
+offset_right = 15.0
+offset_bottom = 90.0
+mouse_filter = 2
+script = ExtResource("3_bqblv")
+text = "Invite"
+font = ExtResource("4_nndhr")
+color = Color(0, 0, 0, 1)
+
+[node name="Right1Label" type="Control" parent="." unique_id=38554831]
+anchors_preset = 0
+offset_left = 15.0
+offset_top = 110.0
+offset_right = 15.0
+offset_bottom = 110.0
+mouse_filter = 2
+script = ExtResource("3_bqblv")
+text = "Promote / Demote"
+font = ExtResource("4_nndhr")
+color = Color(0, 0, 0, 1)
+
+[node name="Right2Label" type="Control" parent="." unique_id=1307725304]
+anchors_preset = 0
+offset_left = 15.0
+offset_top = 130.0
+offset_right = 15.0
+offset_bottom = 130.0
+mouse_filter = 2
+script = ExtResource("3_bqblv")
+text = "Expel"
+font = ExtResource("4_nndhr")
+color = Color(0, 0, 0, 1)
+
+[node name="Right3Label" type="Control" parent="." unique_id=580205783]
+anchors_preset = 0
+offset_left = 15.0
+offset_top = 150.0
+offset_right = 15.0
+offset_bottom = 150.0
+mouse_filter = 2
+script = ExtResource("3_bqblv")
+text = "Notice"
+font = ExtResource("4_nndhr")
+color = Color(0, 0, 0, 1)
+
+[node name="Right4Label" type="Control" parent="." unique_id=1132936601]
+anchors_preset = 0
+offset_left = 15.0
+offset_top = 170.0
+offset_right = 15.0
+offset_bottom = 170.0
+mouse_filter = 2
+script = ExtResource("3_bqblv")
+text = "Emblem"
+font = ExtResource("4_nndhr")
+color = Color(0, 0, 0, 1)
+
+[node name="Right5Label" type="Control" parent="." unique_id=1604457217]
+anchors_preset = 0
+offset_left = 15.0
+offset_top = 190.0
+offset_right = 15.0
+offset_bottom = 190.0
+mouse_filter = 2
+script = ExtResource("3_bqblv")
+text = "Management"
+font = ExtResource("4_nndhr")
+color = Color(0, 0, 0, 1)
+
+[node name="Confirm" type="TextureButton" parent="." unique_id=121027261]
+layout_mode = 0
+offset_left = 394.0
+offset_top = 223.0
+offset_right = 394.0
+offset_bottom = 223.0
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_193")
+texture_pressed = SubResource("AtlasTexture_194")
+texture_hover = SubResource("AtlasTexture_196")
+texture_disabled = SubResource("AtlasTexture_195")
+metadata/id = 1
+
+[node name="Cancel" type="TextureButton" parent="." unique_id=1354968658]
+layout_mode = 0
+offset_left = 462.0
+offset_top = 223.0
+offset_right = 462.0
+offset_bottom = 223.0
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_197")
+texture_pressed = SubResource("AtlasTexture_198")
+texture_hover = SubResource("AtlasTexture_200")
+texture_disabled = SubResource("AtlasTexture_199")
+metadata/id = 2
+
+[node name="Close" type="TextureButton" parent="." unique_id=758089923]
+layout_mode = 0
+offset_left = 515.0
+offset_top = 7.0
+offset_right = 515.0
+offset_bottom = 7.0
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_201")
+texture_pressed = SubResource("AtlasTexture_202")
+texture_hover = SubResource("AtlasTexture_204")
+texture_disabled = SubResource("AtlasTexture_203")
+metadata/id = 3
+
+[node name="Edit" type="TextureButton" parent="." unique_id=1581052328]
+layout_mode = 0
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_189")
+texture_pressed = SubResource("AtlasTexture_190")
+texture_hover = SubResource("AtlasTexture_192")
+texture_disabled = SubResource("AtlasTexture_191")
+metadata/id = 4

@@ -113,8 +113,9 @@ const TEXT_OUTLINE := Color8(56, 62, 69)
 ## The chat target shown on its button while the chat is expanded (decomp/spec/ui.md 46: All first): Arial 12
 ## white, centered across the button (rounded down) and 2 px below its top (live CW screenshots).
 const CHAT_TARGET: String = "All"
-## The button's label by target: All, Buddy (SP 5961 "Friend"), Group (the group's name; none yet), Party.
-const TARGET_LABELS: Array[String] = ["All", "Friend", "Group", "Party"]
+## The button's label by target: All, Buddy (SP 5961 "Friend"), Group (the group's name; none yet), Party, the
+## whispered name (which the button reads from the box itself) and Guild (M, after the target menu's own wording).
+const TARGET_LABELS: Array[String] = ["All", "Friend", "Group", "Party", "", "Guild"]
 const CHAT_TARGET_BUTTON: String = "chat/button:ChatTargetSelect"
 const CHAT_TARGET_TOP: int = 2
 ## The new-mail alert and its unread count (decomp/spec/ui.md 37; ui-drawing.md "Status bar"): the count is in the

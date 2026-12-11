@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/guild_journal_window.gd" id="1_8fql7"]
+[ext_resource type="Texture2D" path="res://assets_cw/ui/UserList.png" id="2_64anc"]
+[ext_resource type="Script" path="res://ui/ui_scroll_bar.gd" id="3_ohg1a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_182"]
+atlas = ExtResource("2_64anc")
+region = Rect2(1, 392, 276, 297)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_184"]
+atlas = ExtResource("2_64anc")
+region = Rect2(1023, 1122, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_185"]
+atlas = ExtResource("2_64anc")
+region = Rect2(523, 1140, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_187"]
+atlas = ExtResource("2_64anc")
+region = Rect2(551, 1140, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_186"]
+atlas = ExtResource("2_64anc")
+region = Rect2(537, 1140, 12, 12)
+
+[node name="GuildJournalWindow" type="Control" unique_id=752487621]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 276.0
+offset_bottom = 297.0
+script = ExtResource("1_8fql7")
+
+[node name="Background" type="TextureRect" parent="." unique_id=294885397]
+layout_mode = 0
+offset_right = 276.0
+offset_bottom = 297.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_182")
+expand_mode = 1
+
+[node name="Rows" type="Control" parent="." unique_id=140882981]
+clip_contents = true
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 34.0
+offset_right = 250.0
+offset_bottom = 273.0
+mouse_filter = 2
+
+[node name="Scroll" type="Control" parent="." unique_id=839561111]
+anchors_preset = 0
+offset_left = 254.0
+offset_top = 34.0
+offset_right = 269.0
+offset_bottom = 273.0
+script = ExtResource("3_ohg1a")
+pieces = "VScr4"
+
+[node name="Close" type="TextureButton" parent="." unique_id=275887292]
+layout_mode = 0
+offset_left = 257.0
+offset_top = 6.0
+offset_right = 257.0
+offset_bottom = 6.0
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_184")
+texture_pressed = SubResource("AtlasTexture_185")
+texture_hover = SubResource("AtlasTexture_187")
+texture_disabled = SubResource("AtlasTexture_186")
+metadata/id = 3

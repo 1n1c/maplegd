@@ -96,6 +96,10 @@ const WINDOW_SCRIPTS: Dictionary = {
 	"PalettePickerWindow": "res://ui/palette_picker_window.gd",
 	"PaletteConfirmWindow": "res://ui/palette_confirm_window.gd",
 	"GuildContractWindow": "res://ui/guild_contract_window.gd",
+	"GuildJournalWindow": "res://ui/guild_journal_window.gd",
+	"GuildInfoWindow": "res://ui/guild_info_window.gd",
+	"GuildManagementWindow": "res://ui/guild_management_window.gd",
+	"GuildRenameRankWindow": "res://ui/guild_rename_rank_window.gd",
 	"Options": "res://ui/options_window.gd",
 	"SideMessages": "res://ui/side_messages.gd",
 }

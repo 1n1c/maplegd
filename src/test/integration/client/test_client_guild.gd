@@ -324,6 +324,103 @@ func test_the_character_card_shows_the_guild_it_is_in() -> void:
 	assert_true(" ".join(HudHelpers.texts_of(card)).contains("Cosmic"), "in the GUILD row")
 
 
+func test_the_journal_button_opens_the_history_and_asks_for_its_first_page() -> void:
+	await client.start("Hero", ServerHarness.HENESYS)
+	var guild: ServerGuild = make_guild()
+	guild.record(GuildPackets.JOURNAL_FOUNDED, "Hero")
+	guild.record(GuildPackets.JOURNAL_CAPACITY, "Hero", 25)
+	var tab: GuildTab = open_tab()
+	tab.journal_wanted.emit()
+	client.step(3)
+	var found: Array[Node] = HudHelpers.hud_nodes(client, "GuildJournalWindow")
+	assert_false(found.is_empty(), "the journal opened")
+	var text: String = " ".join(HudHelpers.texts_of(found[0] as CanvasItem))
+	assert_true(text.contains("Hero founded the guild."), "SP 6106")
+	assert_true(text.contains("Hero increased the guild capacity to 25 members."), "SP 6111")
+	assert_true(text.contains(TextFormat.date(int(GameServer.get_unix_time()))), "under today's own date plate")
+
+
+func test_the_journal_tells_leaving_from_being_expelled_by_the_rows_own_flag() -> void:
+	assert_eq(
+		GuildJournalWindow.get_line(
+			{ "kind": GuildPackets.JOURNAL_GONE, "name": "Second", "count": GuildPackets.GONE_EXPELLED }
+		),
+		"Second was expelled from the guild.",
+		"SP 6109",
+	)
+	assert_eq(
+		GuildJournalWindow.get_line(
+			{ "kind": GuildPackets.JOURNAL_GONE, "name": "Second", "count": GuildPackets.GONE_LEFT }
+		),
+		"Second left the guild.",
+		"SP 6108: the same kind, read by its own number",
+	)
+
+
+func test_the_notice_page_shows_the_guild_and_saves_all_four_lines_together() -> void:
+	await client.start("Hero", ServerHarness.HENESYS)
+	var guild: ServerGuild = make_guild()
+	guild.notices[0] = "Raid at eight."
+	guild.description = "A quiet guild."
+	guilds().send_guild_data(guild)
+	client.step(2)
+	var tab: GuildTab = open_tab()
+	tab.info_wanted.emit()
+	client.step(3)
+	var window: GuildInfoWindow = HudHelpers.hud_nodes(client, "GuildInfoWindow")[0]
+	assert_eq((window.get_node("Notice1") as LineEdit).text, "Raid at eight.")
+	assert_eq((window.get_node("Description") as TextEdit).text, "A quiet guild.")
+	assert_eq((window.get_node("MasterValue") as UiText).text, "Hero", "SP 6174's own row")
+	assert_false((window.get_node("TagExpiresLabel") as CanvasItem).visible, "no tag, no expiry row")
+	(window.get_node("Notice2") as LineEdit).text = "Bring potions."
+	window.call(&"_confirm")
+	client.step(2)
+	assert_eq(Array(guild.notices), ["Raid at eight.", "Bring potions.", ""], "saved in one go")
+
+
+func test_the_authority_grid_sends_the_ranks_as_one() -> void:
+	await client.start("Hero", ServerHarness.HENESYS)
+	var guild: ServerGuild = make_guild()
+	var tab: GuildTab = open_tab()
+	tab.management_wanted.emit()
+	client.step(3)
+	var window: GuildManagementWindow = HudHelpers.hud_nodes(client, "GuildManagementWindow")[0]
+	var text: String = " ".join(HudHelpers.texts_of(window))
+	for label: String in ["Authority", "Rank Name", "Rank 1", "Invite", "Promote / Demote", "Management"]:
+		assert_true(text.contains(label), label)
+	assert_true(window.get_node("Rank1Right0").disabled, "the Master's own rights are never changed")
+	# An Officer gains the emblem right it did not have.
+	window.call(&"_on_clicked", Guilds.MASTER_RANK + 1, Guilds.PERMISSION_BITS.find(Guilds.CAN_EMBLEM))
+	window.call(&"_confirm")
+	client.step(2)
+	var officer_mask: int = int(guild.rank_masks[Guilds.MASTER_RANK + 1])
+	assert_true(officer_mask & Guilds.CAN_EMBLEM != 0, "the server took the whole grid")
+
+
+func test_the_tabs_invite_button_asks_for_a_name_and_sends_it() -> void:
+	await client.start("Hero", ServerHarness.HENESYS)
+	make_guild()
+	var tab: GuildTab = open_tab()
+	tab.invite_wanted.emit()
+	client.step(2)
+	var dialog: BuddyDialog = HudHelpers.hud_nodes(client, "BuddyDialog")[0]
+	dialog.confirmed.emit("Second", "")
+	client.step(3)
+	var sent: Array[Dictionary] = client.sent_with_op(Packet.GUILD_REQUEST)
+	assert_false(sent.is_empty(), "the invitation went out")
+	assert_eq(int(sent[-1].get("action", -1)), GuildPackets.INVITE)
+	assert_eq(str(sent[-1].get("name", "")), "Second")
+
+
+func test_the_tabs_talk_button_points_the_chat_box_at_the_guild() -> void:
+	await client.start("Hero", ServerHarness.HENESYS)
+	make_guild()
+	var tab: GuildTab = open_tab()
+	tab.chat_wanted.emit()
+	client.step(2)
+	assert_eq(client.field.hud.status_bar.chat_input.target, ChatInput.GUILD_TARGET)
+
+
 func test_guild_chat_goes_to_every_member_who_is_online() -> void:
 	await client.start("Hero", ServerHarness.HENESYS)
 	make_guild(Guilds.MASTER_RANK, ["Second"])

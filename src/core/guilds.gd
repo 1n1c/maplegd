@@ -18,6 +18,8 @@ const JOIN_RANK: int = RANKS
 ## The names the five ranks start with (guild.md 4: the patch notes name these, and they are server data, which
 ## the configuration record hands the client to use where a guild left a rank's own name empty).
 const DEFAULT_RANK_NAMES: Array[String] = ["Master", "Officer", "Veteran", "Member", "Recruit"]
+## How long a rank's own name may be (M: no source names a limit; a rank name sits in an 80 px column).
+const RANK_NAME_MAX_LENGTH: int = 12
 
 ## What a rank may do (guild.md 4: six bits read from the client's permission table, in the order its rows are
 ## drawn; the bit for each row is [M] in the spec, taken from the labels being consecutive while the table is

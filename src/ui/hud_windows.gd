@@ -32,6 +32,10 @@ var user_list_window: UserListWindow
 var character_info_window: CharacterInfoWindow
 ## The citizenship window opened from Character Info (made on first use).
 var citizenship_info_window: CitizenshipInfoWindow
+## The guild's journal and its own page, while they are open.
+var guild_journal_window: GuildJournalWindow
+var guild_info_window: GuildInfoWindow
+var guild_management_window: GuildManagementWindow
 ## Whether the Party HP window shows (the user list's Display HP box; saved as ShowPartyHP in CW).
 var show_party_hp_window: bool = true
 var equipment_window: EquipmentWindow
@@ -466,6 +470,47 @@ func toggle_own_character_info() -> void:
 	_hud.info_requested.emit(int(_hud.get_character_id.call()))
 
 
+## Asks for the name to invite to the guild, in the same prompt the buddy list uses for a name.
+func open_guild_invite(name_text: String = "") -> void:
+	var dialog := BuddyDialog.open(BuddyDialog.Kind.ADD, [], name_text)
+	dialog.confirmed.connect(
+		func(entered: String, _group: String) -> void:
+			_hud.guild_client.invite(entered),
+	)
+	_hud.show_dialog(dialog)
+
+
+## Opens the guild's authority grid, where a rank's rights and its name are set.
+func open_guild_management() -> void:
+	if guild_management_window != null and is_instance_valid(guild_management_window):
+		guild_management_window.move_to_front()
+		return
+	guild_management_window = GuildManagementWindow.create()
+	guild_management_window.guild_client = _hud.guild_client
+	_hud.show_dialog(guild_management_window)
+
+
+## Opens the guild's own page, where the notice lines and the description are written.
+func open_guild_info() -> void:
+	if guild_info_window != null and is_instance_valid(guild_info_window):
+		guild_info_window.move_to_front()
+		return
+	guild_info_window = GuildInfoWindow.create()
+	guild_info_window.guild_client = _hud.guild_client
+	_hud.show_dialog(guild_info_window)
+
+
+## Opens the guild's journal, which asks the server for its first page itself (guild.md 21). A second press
+## brings the one already open forward rather than opening another.
+func open_guild_journal() -> void:
+	if guild_journal_window != null and is_instance_valid(guild_journal_window):
+		guild_journal_window.move_to_front()
+		return
+	guild_journal_window = GuildJournalWindow.create()
+	guild_journal_window.guild_client = _hud.guild_client
+	_hud.show_dialog(guild_journal_window)
+
+
 ## Opens the citizenship window for the Character Info window's character: part of the card, 317 px right of it and
 ## top-aligned where the item list goes (measured; it moves with the card and replaces the item list).
 ## Esc closes the card with it, in one press.
@@ -654,6 +699,13 @@ func toggle_user_list(tab: UserListWindow.Tab) -> void:
 		var guild_tab: GuildTab = user_list_window.get_node(UserListWindow.GUILD)
 		guild_tab.guild_client = _hud.guild_client
 		guild_tab.question_wanted.connect(_hud.ask_yes_no)
+		guild_tab.journal_wanted.connect(open_guild_journal)
+		guild_tab.info_wanted.connect(open_guild_info)
+		guild_tab.management_wanted.connect(open_guild_management)
+		guild_tab.chat_wanted.connect(
+			func() -> void: _hud.status_bar.chat_input.select_target(ChatInput.GUILD_TARGET)
+		)
+		guild_tab.invite_wanted.connect(open_guild_invite)
 		blacklist_tab.buddy_client = _hud.buddy_client
 		blacklist_tab.context_menu_wanted.connect(_hud.show_context_menu)
 		blacklist_tab.dialog_wanted.connect(_hud.show_dialog)
