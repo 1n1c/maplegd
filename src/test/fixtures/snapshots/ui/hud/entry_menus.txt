@@ -9,7 +9,7 @@ Dictionary[String, int]({
 "shortcut/Comm": 4,
 "shortcut/Crafting": 55,
 "shortcut/Equip": 0,
-"shortcut/Guild": -6,
+"shortcut/Guild": 17,
 "shortcut/Item": 1,
 "shortcut/Mailbox": 58,
 "shortcut/Messenger": 6,
