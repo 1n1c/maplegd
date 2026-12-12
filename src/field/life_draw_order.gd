@@ -38,8 +38,12 @@ static func sort(container: Node) -> void:
 	var entries: Array = []
 	for index: int in children.size():
 		var node: Node = children[index]
-		var owner_node: Node = node.get_meta(OWNER_META, null) as Node if node.has_meta(OWNER_META) else null
-		if owner_node != null and (not is_instance_valid(owner_node) or owner_node.get_parent() != container):
+		# The owner is weighed before it is cast, not after: an effect drawn beside a mob is the container's own
+		# child and outlives the mob when one dies mid-animation, and casting the freed node the metadata still
+		# names is itself an error. One whose owner has gone draws by its own key, above the layer's life.
+		var pinned: Variant = node.get_meta(OWNER_META, null) if node.has_meta(OWNER_META) else null
+		var owner_node: Node = pinned as Node if is_instance_valid(pinned) else null
+		if owner_node != null and owner_node.get_parent() != container:
 			owner_node = null
 		if owner_node != null and node.has_meta(RELATIVE_Z_META):
 			entries.append(
