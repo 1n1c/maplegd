@@ -4,8 +4,9 @@
 ## "Notice %d"), each in the edit the data places and sizes, 150 characters each.
 ## The notice right is what makes the edits editable: without it the window only shows what is there, and
 ## Confirm sends all four at once ([method GuildClient.save_notice]), since the server takes them together.
-## Assumed: Arial 12, the labels in black beside their values, Confirm and Cancel shown only to a member who may
-## write, and the window closing on Esc.
+## The labels stand in the middle of their plates and the values at their boxes' left, both centered down the
+## box the data gives them; Confirm and Cancel are always drawn, Confirm greyed where the rank may not write
+## (2026-12-09 capture). Assumed: Arial 12, and the window closing on Esc.
 ## Its scene (res://ui/<client>/GuildInfoWindow.tscn, made by [method build_extras]) holds the background, the
 ## labels and values, the three notice edits, the description edit with its scroll bar, and the three buttons.
 class_name GuildInfoWindow
@@ -31,6 +32,10 @@ const LABEL_COLOR := Color.WHITE
 const VALUE_COLOR := Color.BLACK
 const LABEL_SIZE: int = 11
 const FONT_SIZE: int = 12
+## Centering down a box goes on a line two pixels shorter than the font's own height - the leading the glyphs
+## leave above their caps, which live doesn't count - and a half pixel falls downwards. Measured off every row
+## of the 2026-12-09 capture, whose tall boxes (the tag's expiry, the description) are where it shows.
+const LINE_TRIM: float = 2.0
 const WINDOW_SIZE := Vector2(276, 297)
 const SCROLL_WIDTH: float = 15.0
 const BACKGROUND: NodePath = ^"Background"
@@ -74,11 +79,9 @@ func build_extras() -> void:
 	for row: Array in ROWS:
 		var key: String = str(row[0])
 		var node_name: String = str(row[1])
-		add_child(_make_text(node_name + "Label", str(row[2]), _get_vector(art, "vector:%s_label_lt" % key)))
-		add_child(_make_text(node_name + "Value", "", _get_vector(art, "vector:%s_value_lt" % key), true))
-	add_child(
-		_make_text("DescriptionLabel", DESCRIPTION, _get_vector(art, "vector:description_label_lt"))
-	)
+		add_child(_make_text(art, node_name + "Label", str(row[2]), "%s_label" % key))
+		add_child(_make_text(art, node_name + "Value", "", "%s_value" % key, true))
+	add_child(_make_text(art, "DescriptionLabel", DESCRIPTION, "description_label"))
 	_add_description(art)
 	var scroll := UiScrollBar.new()
 	scroll.name = String(SCROLL)
@@ -89,7 +92,7 @@ func build_extras() -> void:
 	for index: int in NOTICES:
 		var key: String = "notice%d" % (index + 1)
 		var node_name: String = "Notice%d" % (index + 1)
-		add_child(_make_text(node_name + "Label", NOTICE % (index + 1), _get_vector(art, "vector:%s_label_lt" % key)))
+		add_child(_make_text(art, node_name + "Label", NOTICE % (index + 1), "%s_label" % key))
 		_add_edit(art, node_name, "edit:" + key)
 	for entry: Array in [[CONFIRM, "confirm"], [CANCEL, "cancel"], [CLOSE, "close"]]:
 		var button: TextureButton = UiSceneBuilder.make_button(art, ROOT + "button:" + str(entry[1]))
@@ -151,7 +154,11 @@ func _add_edit(art: UiLayoutData, edit_name: String, key: String) -> void:
 	add_child(edit)
 
 
-static func _make_text(text_name: String, text: String, at: Vector2, value: bool = false) -> UiText:
+## One label or value in the box [param key] names ("vector:<key>_lt" and "_rb"). A label stands in the middle
+## of the plate the art draws under it, across and down; a value starts at its box's left and stands in the
+## middle of its height. The tall rows (the tag's expiry, the description) are where the two part ways: live
+## centers their labels in the whole plate rather than hanging them from its top (2026-12-09 capture).
+static func _make_text(art: UiLayoutData, text_name: String, text: String, key: String, value: bool = false) -> UiText:
 	var label := UiText.new()
 	label.name = text_name
 	var height: int = FONT_SIZE if value else LABEL_SIZE
@@ -159,7 +166,14 @@ static func _make_text(text_name: String, text: String, at: Vector2, value: bool
 	label.font_size = height
 	label.color = VALUE_COLOR if value else LABEL_COLOR
 	label.text = text
-	label.position = at
+	var left_top := Vector2(art.get_vector(ROOT + "vector:%s_lt" % key))
+	var box: Vector2 = Vector2(art.get_vector(ROOT + "vector:%s_rb" % key)) - left_top
+	var across: float = 0.0
+	if not value and label.font != null:
+		across = floorf((box.x - TextFormat.text_width(label.font, text, height)) / 2.0)
+	var line: float = label.font.get_height(height) - LINE_TRIM if label.font != null else 0.0
+	var down: float = roundf((box.y - line) / 2.0) if label.font != null else 0.0
+	label.position = left_top + Vector2(maxf(across, 0.0), maxf(down, 0.0))
 	return label
 
 
@@ -207,8 +221,9 @@ func refresh() -> void:
 		if edit is LineEdit:
 			(edit as LineEdit).editable = may_write
 	(get_node(DESCRIPTION_EDIT) as TextEdit).editable = may_write
-	for button: NodePath in [CONFIRM, CANCEL]:
-		(get_node(button) as CanvasItem).visible = may_write
+	# Both buttons stay on the window whatever the rank holds: live greys Confirm and leaves Cancel to close it
+	# (2026-12-09 capture, a Recruit's own window - its Confirm is the art's disabled face).
+	(get_node(CONFIRM) as TextureButton).disabled = not may_write
 
 
 ## Sends the three notice lines and the description together, as the server takes them.

@@ -389,6 +389,24 @@ func test_the_journal_tells_leaving_from_being_expelled_by_the_rows_own_flag() -
 	)
 
 
+## A Recruit's own notice page in live CW (2026-12-09) draws both buttons and greys only Confirm - the capture's
+## Confirm is the art's disabled face, its Cancel the plain one - so the window is read, not hidden away.
+func test_the_notice_page_keeps_both_buttons_and_greys_confirm_for_a_rank_that_may_not_write() -> void:
+	await client.start("Hero", ServerHarness.HENESYS)
+	make_guild(Guilds.RANKS, ["Boss"])
+	var tab: GuildTab = open_tab()
+	tab.info_wanted.emit()
+	client.step(3)
+	var window: GuildInfoWindow = HudHelpers.hud_nodes(client, "GuildInfoWindow")[0]
+	var confirm: TextureButton = window.get_node(window.CONFIRM)
+	var cancel: TextureButton = window.get_node(window.CANCEL)
+	assert_true(confirm.visible, "Confirm stays on the window")
+	assert_true(cancel.visible, "and so does Cancel")
+	assert_true(confirm.disabled, "Confirm greyed for a Recruit")
+	assert_false(cancel.disabled, "Cancel still closes it")
+	assert_false((window.get_node("Notice1") as LineEdit).editable, "and the lines are only read")
+
+
 func test_the_notice_page_shows_the_guild_and_saves_all_four_lines_together() -> void:
 	await client.start("Hero", ServerHarness.HENESYS)
 	var guild: ServerGuild = make_guild()

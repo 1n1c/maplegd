@@ -1,12 +1,12 @@
-[gd_scene format=3 uid="uid://bry1krt41rytd"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://b3buussv8l2si" path="res://ui/guild_info_window.gd" id="1_8xesb"]
-[ext_resource type="Texture2D" uid="uid://b7kgi7e17hxso" path="res://assets_cw/ui/UserList.png" id="2_r4ebv"]
-[ext_resource type="Script" uid="uid://buf3kqji30ls5" path="res://ui/ui_text.gd" id="3_v653u"]
-[ext_resource type="FontFile" uid="uid://djg8twyuaarbu" path="res://assets_cw/ui/fonts/arial_11.fnt" id="4_bv5rc"]
-[ext_resource type="FontFile" uid="uid://c5uvhtqflb2s4" path="res://assets_cw/ui/fonts/arial_12.fnt" id="5_fss6n"]
+[ext_resource type="Script" path="res://ui/guild_info_window.gd" id="1_8xesb"]
+[ext_resource type="Texture2D" path="res://assets_cw/ui/UserList.png" id="2_r4ebv"]
+[ext_resource type="Script" path="res://ui/ui_text.gd" id="3_v653u"]
+[ext_resource type="FontFile" path="res://assets_cw/ui/fonts/arial_11.fnt" id="4_bv5rc"]
+[ext_resource type="FontFile" path="res://assets_cw/ui/fonts/arial_12.fnt" id="5_fss6n"]
 [ext_resource type="Theme" path="res://ui/cw/theme/theme.tres" id="6_ocof0"]
-[ext_resource type="Script" uid="uid://cvx1oe43yk0it" path="res://ui/ui_scroll_bar.gd" id="7_q0614"]
+[ext_resource type="Script" path="res://ui/ui_scroll_bar.gd" id="7_q0614"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_169"]
 atlas = ExtResource("2_r4ebv")
@@ -60,14 +60,14 @@ region = Rect2(1009, 1122, 12, 12)
 atlas = ExtResource("2_r4ebv")
 region = Rect2(1023, 1104, 12, 12)
 
-[node name="GuildInfoWindow" type="Control" unique_id=12750871]
+[node name="GuildInfoWindow" type="Control" unique_id=1941156795]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 276.0
 offset_bottom = 297.0
 script = ExtResource("1_8xesb")
 
-[node name="Background" type="TextureRect" parent="." unique_id=1993277918]
+[node name="Background" type="TextureRect" parent="." unique_id=373274128]
 layout_mode = 0
 offset_right = 276.0
 offset_bottom = 297.0
@@ -75,11 +75,11 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_169")
 expand_mode = 1
 
-[node name="MasterLabel" type="Control" parent="." unique_id=484806633]
+[node name="MasterLabel" type="Control" parent="." unique_id=599300347]
 anchors_preset = 0
-offset_left = 10.0
+offset_left = 34.0
 offset_top = 33.0
-offset_right = 10.0
+offset_right = 34.0
 offset_bottom = 33.0
 mouse_filter = 2
 script = ExtResource("3_v653u")
@@ -87,7 +87,7 @@ text = "Master"
 font = ExtResource("4_bv5rc")
 font_size = 11
 
-[node name="MasterValue" type="Control" parent="." unique_id=1964651476]
+[node name="MasterValue" type="Control" parent="." unique_id=499369066]
 anchors_preset = 0
 offset_left = 99.0
 offset_top = 33.0
@@ -98,11 +98,11 @@ script = ExtResource("3_v653u")
 font = ExtResource("5_fss6n")
 color = Color(0, 0, 0, 1)
 
-[node name="FoundedLabel" type="Control" parent="." unique_id=893399998]
+[node name="FoundedLabel" type="Control" parent="." unique_id=1790707371]
 anchors_preset = 0
-offset_left = 10.0
+offset_left = 30.0
 offset_top = 52.0
-offset_right = 10.0
+offset_right = 30.0
 offset_bottom = 52.0
 mouse_filter = 2
 script = ExtResource("3_v653u")
@@ -110,7 +110,7 @@ text = "Founded"
 font = ExtResource("4_bv5rc")
 font_size = 11
 
-[node name="FoundedValue" type="Control" parent="." unique_id=1378996630]
+[node name="FoundedValue" type="Control" parent="." unique_id=559653929]
 anchors_preset = 0
 offset_left = 99.0
 offset_top = 52.0
@@ -121,42 +121,42 @@ script = ExtResource("3_v653u")
 font = ExtResource("5_fss6n")
 color = Color(0, 0, 0, 1)
 
-[node name="TagExpiresLabel" type="Control" parent="." unique_id=280909312]
+[node name="TagExpiresLabel" type="Control" parent="." unique_id=94933501]
 anchors_preset = 0
 offset_left = 10.0
-offset_top = 71.0
+offset_top = 86.0
 offset_right = 10.0
-offset_bottom = 71.0
+offset_bottom = 86.0
 mouse_filter = 2
 script = ExtResource("3_v653u")
 text = "Guild Tag Expires"
 font = ExtResource("4_bv5rc")
 font_size = 11
 
-[node name="TagExpiresValue" type="Control" parent="." unique_id=1321519634]
+[node name="TagExpiresValue" type="Control" parent="." unique_id=1989942698]
 anchors_preset = 0
 offset_left = 99.0
-offset_top = 73.0
+offset_top = 87.0
 offset_right = 99.0
-offset_bottom = 73.0
+offset_bottom = 87.0
 mouse_filter = 2
 script = ExtResource("3_v653u")
 font = ExtResource("5_fss6n")
 color = Color(0, 0, 0, 1)
 
-[node name="DescriptionLabel" type="Control" parent="." unique_id=1159528549]
+[node name="DescriptionLabel" type="Control" parent="." unique_id=967764392]
 anchors_preset = 0
-offset_left = 10.0
-offset_top = 126.0
-offset_right = 10.0
-offset_bottom = 126.0
+offset_left = 24.0
+offset_top = 136.0
+offset_right = 24.0
+offset_bottom = 136.0
 mouse_filter = 2
 script = ExtResource("3_v653u")
 text = "Description"
 font = ExtResource("4_bv5rc")
 font_size = 11
 
-[node name="Description" type="TextEdit" parent="." unique_id=289956101]
+[node name="Description" type="TextEdit" parent="." unique_id=876209555]
 layout_mode = 0
 offset_left = 102.0
 offset_top = 125.0
@@ -166,7 +166,7 @@ theme = ExtResource("6_ocof0")
 theme_type_variation = &"CaretOnlyTextEdit"
 wrap_mode = 1
 
-[node name="DescriptionRows" type="Control" parent="." unique_id=1563458088]
+[node name="DescriptionRows" type="Control" parent="." unique_id=1152370643]
 anchors_preset = 0
 offset_left = 102.0
 offset_top = 125.0
@@ -174,7 +174,7 @@ offset_right = 102.0
 offset_bottom = 125.0
 mouse_filter = 2
 
-[node name="Scroll" type="Control" parent="." unique_id=895243919]
+[node name="Scroll" type="Control" parent="." unique_id=500306005]
 anchors_preset = 0
 offset_left = 248.0
 offset_top = 123.0
@@ -183,19 +183,19 @@ offset_bottom = 159.0
 script = ExtResource("7_q0614")
 pieces = "VScr4"
 
-[node name="Notice1Label" type="Control" parent="." unique_id=1929056039]
+[node name="Notice1Label" type="Control" parent="." unique_id=574545310]
 anchors_preset = 0
-offset_left = 10.0
-offset_top = 176.0
-offset_right = 10.0
-offset_bottom = 176.0
+offset_left = 31.0
+offset_top = 181.0
+offset_right = 31.0
+offset_bottom = 181.0
 mouse_filter = 2
 script = ExtResource("3_v653u")
 text = "Notice 1"
 font = ExtResource("4_bv5rc")
 font_size = 11
 
-[node name="Notice1" type="LineEdit" parent="." unique_id=1694451507]
+[node name="Notice1" type="LineEdit" parent="." unique_id=325197269]
 layout_mode = 0
 offset_left = 102.0
 offset_top = 180.0
@@ -205,19 +205,19 @@ theme = ExtResource("6_ocof0")
 theme_type_variation = &"HintEdit"
 max_length = 150
 
-[node name="Notice2Label" type="Control" parent="." unique_id=1255978180]
+[node name="Notice2Label" type="Control" parent="." unique_id=201516186]
 anchors_preset = 0
-offset_left = 10.0
-offset_top = 205.0
-offset_right = 10.0
-offset_bottom = 205.0
+offset_left = 31.0
+offset_top = 210.0
+offset_right = 31.0
+offset_bottom = 210.0
 mouse_filter = 2
 script = ExtResource("3_v653u")
 text = "Notice 2"
 font = ExtResource("4_bv5rc")
 font_size = 11
 
-[node name="Notice2" type="LineEdit" parent="." unique_id=1787684542]
+[node name="Notice2" type="LineEdit" parent="." unique_id=895027265]
 layout_mode = 0
 offset_left = 102.0
 offset_top = 209.0
@@ -227,19 +227,19 @@ theme = ExtResource("6_ocof0")
 theme_type_variation = &"HintEdit"
 max_length = 150
 
-[node name="Notice3Label" type="Control" parent="." unique_id=1089895845]
+[node name="Notice3Label" type="Control" parent="." unique_id=1902304805]
 anchors_preset = 0
-offset_left = 10.0
-offset_top = 234.0
-offset_right = 10.0
-offset_bottom = 234.0
+offset_left = 31.0
+offset_top = 239.0
+offset_right = 31.0
+offset_bottom = 239.0
 mouse_filter = 2
 script = ExtResource("3_v653u")
 text = "Notice 3"
 font = ExtResource("4_bv5rc")
 font_size = 11
 
-[node name="Notice3" type="LineEdit" parent="." unique_id=852834464]
+[node name="Notice3" type="LineEdit" parent="." unique_id=1410520884]
 layout_mode = 0
 offset_left = 102.0
 offset_top = 238.0
@@ -249,7 +249,7 @@ theme = ExtResource("6_ocof0")
 theme_type_variation = &"HintEdit"
 max_length = 150
 
-[node name="Confirm" type="TextureButton" parent="." unique_id=1902981470]
+[node name="Confirm" type="TextureButton" parent="." unique_id=707237641]
 layout_mode = 0
 offset_left = 136.0
 offset_top = 270.0
@@ -262,7 +262,7 @@ texture_hover = SubResource("AtlasTexture_173")
 texture_disabled = SubResource("AtlasTexture_172")
 metadata/id = 1
 
-[node name="Cancel" type="TextureButton" parent="." unique_id=18144056]
+[node name="Cancel" type="TextureButton" parent="." unique_id=205683452]
 layout_mode = 0
 offset_left = 204.0
 offset_top = 270.0
@@ -275,7 +275,7 @@ texture_hover = SubResource("AtlasTexture_177")
 texture_disabled = SubResource("AtlasTexture_176")
 metadata/id = 2
 
-[node name="Close" type="TextureButton" parent="." unique_id=1415061472]
+[node name="Close" type="TextureButton" parent="." unique_id=788269365]
 layout_mode = 0
 offset_left = 258.0
 offset_top = 7.0
