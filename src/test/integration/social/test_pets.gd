@@ -350,3 +350,26 @@ func test_the_pet_comes_along_to_a_new_map() -> void:
 	var shown: Dictionary = pet_events(replies, Pets.Event.SHOWN)[0]
 	assert_false(bool(shown["first"]))
 	assert_eq(owner_session.character.pet_slot, pet_slot)
+
+
+func test_a_pet_waits_for_its_field_before_it_gets_hungry() -> void:
+	# Between the login and the first map the session already holds the loaded character, pet slot and all. A
+	# hunger tick there would send the pet's Cash slot to a client that has no inventory yet, and the window
+	# reads a slot it has never seen as an item gained just now: the pet came back marked new at every login.
+	var session: ClientSession = harness.world.channels[0].connect_client(Harness.make_stats("Loner"), [], { })
+	session.local = true
+	var slot: int = Social.give(session, KITTY)
+	session.character.pet_slot = slot
+	Harness.take(session)
+	harness.tick(ServerPets.HUNGER_MS * 3)
+	var sent: Array[Dictionary] = Harness.take(session)
+	assert_eq(
+		Harness.with_op(sent, Packet.INVENTORY_OPERATION),
+		[] as Array[Dictionary],
+		"no inventory reaches a client that is not in a field yet"
+	)
+	assert_eq(
+		int((session.character.inventory.tabs[CASH][slot][2] as Dictionary).get("fullness", 0)),
+		ServerPets.MAX_FULLNESS,
+		"and the pet is as full as it was saved"
+	)

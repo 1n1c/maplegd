@@ -498,7 +498,19 @@ static func _add_skill(server: GameServer, session: ClientSession, slot: int, se
 ## Every pet's hunger (pets.md "Not settled"; see the class notes), once per server tick.
 static func tick(server: GameServer, session: ClientSession) -> void:
 	var character: ServerCharacter = session.character
-	if character == null or character.pet_slot == 0 or server.now_ms < character.next_hunger_ms:
+	if character == null or character.pet_slot == 0:
+		return
+	# A pet belongs to a character standing in a field. Between the login and the first map the session already
+	# holds its loaded character, pet slot and all, and a tick there would feed the client its Cash slot before
+	# the map entry hands it any inventory at all - which the window then reads as an item gained just now.
+	if session.field == null:
+		return
+	# A character that has just been loaded carries no clock, and 0 reads as long overdue: start it instead of
+	# docking the pet's fullness the moment the map opens.
+	if character.next_hunger_ms == 0:
+		character.next_hunger_ms = server.now_ms + HUNGER_MS
+		return
+	if server.now_ms < character.next_hunger_ms:
 		return
 	character.next_hunger_ms = server.now_ms + HUNGER_MS
 	var pet: Dictionary = get_pet(character)
