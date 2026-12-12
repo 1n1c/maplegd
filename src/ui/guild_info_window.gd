@@ -5,8 +5,9 @@
 ## The notice right is what makes the edits editable: without it the window only shows what is there, and
 ## Confirm sends all four at once ([method GuildClient.save_notice]), since the server takes them together.
 ## The labels stand in the middle of their plates and the values at their boxes' left, both centered down the
-## box the data gives them; Confirm and Cancel are always drawn, Confirm greyed where the rank may not write
-## (2026-12-09 capture). Assumed: Arial 12, and the window closing on Esc.
+## box the data gives them; Confirm and Cancel are always drawn, Confirm lit only once a line differs from the
+## record (2026-12-09 capture, the Guild Master's own window). Assumed: Arial 12, the window closing on Esc,
+## and that a line typed back to what it was puts Confirm out again.
 ## Its scene (res://ui/<client>/GuildInfoWindow.tscn, made by [method build_extras]) holds the background, the
 ## labels and values, the three notice edits, the description edit with its scroll bar, and the three buttons.
 class_name GuildInfoWindow
@@ -56,6 +57,8 @@ const ROWS: Array[Array] = [
 
 var layout: UiLayoutData
 var guild_client: GuildClient
+## The four lines as the record holds them, which Confirm is weighed against.
+var _written := PackedStringArray()
 
 
 static func create() -> GuildInfoWindow:
@@ -185,12 +188,17 @@ func _ready() -> void:
 	for edit: Node in get_children():
 		if edit is LineEdit:
 			TextFilter.guard(edit)
+			(edit as LineEdit).text_changed.connect(
+				func(_line: String) -> void:
+					_update_confirm(),
+			)
 	(get_node(CLOSE) as TextureButton).pressed.connect(queue_free)
 	(get_node(CANCEL) as TextureButton).pressed.connect(queue_free)
 	(get_node(CONFIRM) as TextureButton).pressed.connect(_confirm)
 	var description: TextEdit = get_node(DESCRIPTION_EDIT)
 	TextFilter.guard(description)
 	description.text_changed.connect(_show_description)
+	description.text_changed.connect(_update_confirm)
 	refresh()
 
 
@@ -221,9 +229,24 @@ func refresh() -> void:
 		if edit is LineEdit:
 			(edit as LineEdit).editable = may_write
 	(get_node(DESCRIPTION_EDIT) as TextEdit).editable = may_write
-	# Both buttons stay on the window whatever the rank holds: live greys Confirm and leaves Cancel to close it
-	# (2026-12-09 capture, a Recruit's own window - its Confirm is the art's disabled face).
-	(get_node(CONFIRM) as TextureButton).disabled = not may_write
+	_written = _get_written()
+	_update_confirm()
+
+
+## The four lines as the edits hold them now: the three notices and the description.
+func _get_written() -> PackedStringArray:
+	var written := PackedStringArray()
+	for index: int in NOTICES:
+		written.append((get_node("Notice%d" % (index + 1)) as LineEdit).text)
+	written.append((get_node(DESCRIPTION_EDIT) as TextEdit).text)
+	return written
+
+
+## Confirm is lit only once the window holds something the record does not. Live greys it on a window just
+## opened even for the Guild Master, who may write every line of it (2026-12-09 capture), so it answers to the
+## change rather than to the rank; a rank that may not write can make no change and so never lights it.
+func _update_confirm() -> void:
+	(get_node(CONFIRM) as TextureButton).disabled = _get_written() == _written
 
 
 ## Sends the three notice lines and the description together, as the server takes them.

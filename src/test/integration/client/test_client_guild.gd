@@ -389,11 +389,15 @@ func test_the_journal_tells_leaving_from_being_expelled_by_the_rows_own_flag() -
 	)
 
 
-## A Recruit's own notice page in live CW (2026-12-09) draws both buttons and greys only Confirm - the capture's
-## Confirm is the art's disabled face, its Cancel the plain one - so the window is read, not hidden away.
-func test_the_notice_page_keeps_both_buttons_and_greys_confirm_for_a_rank_that_may_not_write() -> void:
+## Live CW's own notice page (2026-12-09, the Guild Master's own) draws both buttons and greys Confirm on a
+## window just opened, though the Master may write every line of it: Confirm answers to the change, not to the
+## rank. A Recruit, who may change nothing, never lights it.
+func test_the_notice_page_lights_confirm_only_once_a_line_differs_from_the_record() -> void:
 	await client.start("Hero", ServerHarness.HENESYS)
-	make_guild(Guilds.RANKS, ["Boss"])
+	var guild: ServerGuild = make_guild()
+	guild.notices[0] = "Raid at eight."
+	guilds().send_guild_data(guild)
+	client.step(2)
 	var tab: GuildTab = open_tab()
 	tab.info_wanted.emit()
 	client.step(3)
@@ -402,9 +406,26 @@ func test_the_notice_page_keeps_both_buttons_and_greys_confirm_for_a_rank_that_m
 	var cancel: TextureButton = window.get_node(window.CANCEL)
 	assert_true(confirm.visible, "Confirm stays on the window")
 	assert_true(cancel.visible, "and so does Cancel")
-	assert_true(confirm.disabled, "Confirm greyed for a Recruit")
-	assert_false(cancel.disabled, "Cancel still closes it")
-	assert_false((window.get_node("Notice1") as LineEdit).editable, "and the lines are only read")
+	assert_true(confirm.disabled, "greyed on a window the Master has only opened")
+	assert_false(cancel.disabled, "Cancel closes it whatever was typed")
+	var line: LineEdit = window.get_node("Notice2")
+	assert_true(line.editable, "the Master writes every line of it")
+	# A line given its text in code tells the window nothing, so the change is announced as typing announces it.
+	line.text = "Bring potions."
+	line.text_changed.emit(line.text)
+	assert_false(confirm.disabled, "and lights once a line differs from the record")
+
+
+## A rank that may not write a notice reads the page: its lines are locked, so Confirm never lights.
+func test_the_notice_page_is_only_read_by_a_rank_that_may_not_write() -> void:
+	await client.start("Hero", ServerHarness.HENESYS)
+	make_guild(Guilds.RANKS, ["Boss"])
+	var tab: GuildTab = open_tab()
+	tab.info_wanted.emit()
+	client.step(3)
+	var window: GuildInfoWindow = HudHelpers.hud_nodes(client, "GuildInfoWindow")[0]
+	assert_false((window.get_node("Notice1") as LineEdit).editable, "the lines are only read")
+	assert_true((window.get_node(window.CONFIRM) as TextureButton).disabled, "and Confirm stays out")
 
 
 func test_the_notice_page_shows_the_guild_and_saves_all_four_lines_together() -> void:
