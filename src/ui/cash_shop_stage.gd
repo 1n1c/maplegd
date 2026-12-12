@@ -224,6 +224,10 @@ var _pet_view: PetView
 ## playAction's looping list (empty while stopped) and the next one in it.
 var _play_list: Array[StringName] = []
 var _play_index: int = 0
+## The swung weapon's afterimage (null when it has none) and the swing sound waiting on its trail ("" when none),
+## as a character in a field keeps them ([method CharacterView.start_swing_sound]).
+var _swing_afterimage: AfterimageData
+var _swing_sfx: String = ""
 ## The look and pet last shown: a change stops playAction.
 var _shown_look: Array = []
 var _locker_shown: Array[Dictionary] = []
@@ -1022,6 +1026,10 @@ func _show_try_row() -> void:
 
 func _connect_preview() -> void:
 	var preview: Control = get_node(^"preview")
+	# The avatar is the built scene's own node, so its frames are listened for here rather than where it is made.
+	var avatar: Avatar = preview.get_node_or_null(^"View/Avatar") as Avatar
+	if avatar != null:
+		avatar.once_frame_reached.connect(_on_swing_frame.bind(avatar))
 	var row: Control = preview.get_node(^"TryRow")
 	row.gui_input.connect(
 		func(event: InputEvent) -> void:
@@ -1231,10 +1239,32 @@ func _swing(avatar: Avatar) -> void:
 	)
 	if action < 0:
 		return
-	avatar.play_once(WeaponAttack.get_action_name(action), MoveAction.is_facing_left(_walker.move_action))
+	# The weapon's trail and its sound follow the field's rule (animation-and-effects.md 9, audio.md 12): the
+	# sound waits for the trail that carries it, and only a weapon without one is heard the moment it swings.
+	_swing_afterimage = Assets.afterimage(str(weapon.info.get("afterImage", "")))
 	var sfx: String = str(weapon.info.get("sfx", ""))
-	if not sfx.is_empty():
-		Sfx.play(self, "Weapon/%s/Attack" % sfx)
+	_swing_sfx = "Weapon/%s/Attack" % sfx if not sfx.is_empty() else ""
+	avatar.play_once(WeaponAttack.get_action_name(action), MoveAction.is_facing_left(_walker.move_action))
+	if _swing_afterimage == null and not _swing_sfx.is_empty():
+		Sfx.play(self, _swing_sfx)
+		_swing_sfx = ""
+
+
+## A frame of the swing: the weapon's trail for it, drawn on the preview's character and mirrored with it, with
+## the sound that was waiting on it. playAction draws no trail and makes no sound, so it is passed over.
+func _on_swing_frame(once_action: StringName, index: int, avatar: Avatar) -> void:
+	if _swing_afterimage == null or not _play_list.is_empty():
+		return
+	var trail: SpriteAnimationData = _swing_afterimage.get_trail(0, once_action, index)
+	if trail == null:
+		return
+	# Beside the avatar rather than under it: the mirror a character is drawn with lives in the avatar's own
+	# scale, and a trail parented to it would be turned twice. It stands still while a swing plays, so the
+	# place it is put at is the place it belongs for as long as it lasts.
+	OneShotEffect.play(avatar.get_parent(), trail, avatar.position, avatar.scale.x < 0.0)
+	if not _swing_sfx.is_empty():
+		Sfx.play(self, _swing_sfx)
+		_swing_sfx = ""
 
 
 func _process(delta: float) -> void:
