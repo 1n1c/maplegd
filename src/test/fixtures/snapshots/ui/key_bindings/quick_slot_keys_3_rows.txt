@@ -10,7 +10,7 @@
 156,52 0x0 text '2' arial_12.fnt 12 #000000
 255,52 0x0 text '3' arial_12.fnt 12 #000000
 354,52 0x0 text '4' arial_12.fnt 12 #000000
-12,79 97x16 texture_button res://assets_cw/ui/KeyBindings.png@1559,1697,97x16 enabled
+12,79 97x16 texture_button res://assets_cw/ui/KeyBindings.png@1492,1697,97x16 enabled
 111,79 97x16 texture_button res://assets_cw/ui/KeyBindings.png@100,1718,97x16 enabled
 210,79 97x16 texture_button res://assets_cw/ui/KeyBindings.png@397,1718,97x16 enabled
 309,79 97x16 texture_button res://assets_cw/ui/KeyBindings.png@694,1718,97x16 enabled
@@ -26,5 +26,5 @@
 141,99 0x0 text 'Delete' arial_12.fnt 12 #000000
 247,99 0x0 text 'End' arial_12.fnt 12 #000000
 325,99 0x0 text 'Page Down' arial_12.fnt 12 #000000
-275,131 65x19 texture_button res://assets_cw/ui/KeyBindings.png@738,1697,65x19 enabled
-344,131 65x19 texture_button res://assets_cw/ui/KeyBindings.png@1006,1697,65x19 enabled"
+275,131 65x19 texture_button res://assets_cw/ui/KeyBindings.png@671,1697,65x19 enabled
+344,131 65x19 texture_button res://assets_cw/ui/KeyBindings.png@939,1697,65x19 enabled"

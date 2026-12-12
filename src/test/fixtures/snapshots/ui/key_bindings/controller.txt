@@ -62,5 +62,5 @@
 251,369 32x32 texture res://assets_cw/ui/KeyBindings.png@375,1585,32x32
 495,419 65x19 texture_button res://assets_cw/ui/KeyBindings.png@825,1675,65x19 enabled
 564,419 65x19 texture_button res://assets_cw/ui/KeyBindings.png@1093,1675,65x19 enabled
-8,421 54x16 texture_button res://assets_cw/ui/KeyBindings.png@1361,1754,54x16 enabled
-65,421 54x16 texture_button res://assets_cw/ui/KeyBindings.png@1585,1754,54x16 enabled"
+8,421 54x16 texture_button res://assets_cw/ui/KeyBindings.png@1350,1754,54x16 enabled
+65,421 54x16 texture_button res://assets_cw/ui/KeyBindings.png@1574,1754,54x16 enabled"

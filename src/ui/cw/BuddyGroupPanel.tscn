@@ -13,48 +13,48 @@ region = Rect2(315, 1, 253, 325)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_66"]
 atlas = ExtResource("2_ms42l")
-region = Rect2(1, 803, 218, 21)
+region = Rect2(816, 392, 218, 21)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_58"]
 atlas = ExtResource("2_ms42l")
-region = Rect2(903, 803, 65, 19)
+region = Rect2(969, 691, 65, 19)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_59"]
 atlas = ExtResource("2_ms42l")
-region = Rect2(1, 826, 65, 19)
+region = Rect2(889, 923, 65, 19)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_61"]
 atlas = ExtResource("2_ms42l")
-region = Rect2(135, 826, 65, 19)
+region = Rect2(1, 946, 65, 19)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_60"]
 atlas = ExtResource("2_ms42l")
-region = Rect2(68, 826, 65, 19)
+region = Rect2(956, 923, 65, 19)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_62"]
 atlas = ExtResource("2_ms42l")
-region = Rect2(202, 826, 65, 19)
+region = Rect2(68, 946, 65, 19)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_63"]
 atlas = ExtResource("2_ms42l")
-region = Rect2(269, 826, 65, 19)
+region = Rect2(135, 946, 65, 19)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_65"]
 atlas = ExtResource("2_ms42l")
-region = Rect2(403, 826, 65, 19)
+region = Rect2(269, 946, 65, 19)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_64"]
 atlas = ExtResource("2_ms42l")
-region = Rect2(336, 826, 65, 19)
+region = Rect2(202, 946, 65, 19)
 
-[node name="BuddyGroupPanel" type="Control" unique_id=112170927]
+[node name="BuddyGroupPanel" type="Control" unique_id=1549823618]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 253.0
 offset_bottom = 325.0
 script = ExtResource("1_qqord")
 
-[node name="Background" type="TextureRect" parent="." unique_id=1553612625]
+[node name="Background" type="TextureRect" parent="." unique_id=1431687613]
 layout_mode = 0
 offset_right = 253.0
 offset_bottom = 325.0
@@ -62,7 +62,7 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_57")
 expand_mode = 1
 
-[node name="Head" type="TextureRect" parent="." unique_id=1594869529]
+[node name="Head" type="TextureRect" parent="." unique_id=1882899354]
 layout_mode = 0
 offset_left = 8.0
 offset_top = 100.0
@@ -72,7 +72,7 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_66")
 expand_mode = 1
 
-[node name="Edit" type="LineEdit" parent="." unique_id=1471890880]
+[node name="Edit" type="LineEdit" parent="." unique_id=1593450918]
 layout_mode = 0
 offset_left = 14.0
 offset_top = 48.0
@@ -83,7 +83,7 @@ theme_type_variation = &"HintEditNarrow"
 placeholder_text = "Please enter a group name."
 max_length = 16
 
-[node name="List" type="Control" parent="." unique_id=865433671]
+[node name="List" type="Control" parent="." unique_id=1420134818]
 clip_contents = true
 anchors_preset = 0
 offset_left = 8.0
@@ -92,11 +92,11 @@ offset_right = 229.0
 offset_bottom = 286.0
 mouse_filter = 2
 
-[node name="Rows" type="Control" parent="List" unique_id=7565997]
+[node name="Rows" type="Control" parent="List" unique_id=1643560305]
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="ScrollBar" type="Control" parent="." unique_id=1804803437]
+[node name="ScrollBar" type="Control" parent="." unique_id=713382792]
 anchors_preset = 0
 offset_left = 231.0
 offset_top = 100.0
@@ -105,7 +105,7 @@ offset_bottom = 284.0
 script = ExtResource("4_rir76")
 pieces = "VScr4"
 
-[node name="Info" type="Control" parent="." unique_id=80396418]
+[node name="Info" type="Control" parent="." unique_id=266625725]
 anchors_preset = 0
 offset_left = 8.0
 offset_top = 81.0
@@ -117,7 +117,7 @@ text = "Selected buddies will be moved to the group."
 font = ExtResource("6_bt60l")
 color = Color(0, 0, 0, 1)
 
-[node name="ok" type="TextureButton" parent="." unique_id=466614958]
+[node name="ok" type="TextureButton" parent="." unique_id=1055944766]
 layout_mode = 0
 offset_left = 114.0
 offset_top = 299.0
@@ -130,7 +130,7 @@ texture_hover = SubResource("AtlasTexture_61")
 texture_disabled = SubResource("AtlasTexture_60")
 metadata/id = 2001
 
-[node name="cancel" type="TextureButton" parent="." unique_id=570985642]
+[node name="cancel" type="TextureButton" parent="." unique_id=1422194810]
 layout_mode = 0
 offset_left = 182.0
 offset_top = 299.0

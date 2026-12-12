@@ -8,137 +8,137 @@
 [ext_resource type="Script" path="res://ui/ui_scroll_bar.gd" id="6_rqyvl"]
 [ext_resource type="Texture2D" path="res://assets_cw/ui/Basic.png" id="7_p46xr"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_39"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_43"]
 atlas = ExtResource("2_ith7r")
 region = Rect2(1, 1, 179, 476)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_40"]
-atlas = ExtResource("2_ith7r")
-region = Rect2(403, 861, 65, 19)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_41"]
-atlas = ExtResource("2_ith7r")
-region = Rect2(470, 861, 65, 19)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_43"]
-atlas = ExtResource("2_ith7r")
-region = Rect2(604, 861, 65, 19)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_42"]
-atlas = ExtResource("2_ith7r")
-region = Rect2(537, 861, 65, 19)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_44"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(671, 861, 65, 19)
+region = Rect2(336, 861, 65, 19)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_45"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(1, 882, 65, 19)
+region = Rect2(403, 861, 65, 19)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_47"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(135, 882, 65, 19)
+region = Rect2(537, 861, 65, 19)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_46"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(68, 882, 65, 19)
+region = Rect2(470, 861, 65, 19)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_48"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(1, 924, 60, 16)
+region = Rect2(604, 861, 65, 19)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_49"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(63, 924, 60, 16)
+region = Rect2(671, 861, 65, 19)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_51"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(187, 924, 60, 16)
+region = Rect2(68, 882, 65, 19)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_50"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(125, 924, 60, 16)
+region = Rect2(1, 882, 65, 19)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_52"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(249, 924, 60, 16)
+region = Rect2(630, 903, 60, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_53"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(311, 924, 60, 16)
+region = Rect2(692, 903, 60, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_55"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(435, 924, 60, 16)
+region = Rect2(63, 924, 60, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_54"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(373, 924, 60, 16)
+region = Rect2(1, 924, 60, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_56"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(738, 861, 12, 12)
+region = Rect2(125, 924, 60, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_57"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(737, 882, 12, 12)
+region = Rect2(187, 924, 60, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_59"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(121, 942, 12, 12)
+region = Rect2(311, 924, 60, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_58"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(733, 924, 12, 12)
+region = Rect2(249, 924, 60, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_60"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(135, 942, 12, 12)
+region = Rect2(754, 903, 12, 12)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_61"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(149, 942, 12, 12)
+region = Rect2(734, 924, 12, 12)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_63"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(177, 942, 12, 12)
+region = Rect2(1, 942, 12, 12)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_62"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(163, 942, 12, 12)
+region = Rect2(748, 924, 12, 12)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_64"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(191, 942, 12, 12)
+region = Rect2(15, 942, 12, 12)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_65"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(205, 942, 12, 12)
+region = Rect2(29, 942, 12, 12)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_67"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(233, 942, 12, 12)
+region = Rect2(57, 942, 12, 12)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_66"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(219, 942, 12, 12)
+region = Rect2(43, 942, 12, 12)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_68"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(247, 942, 12, 12)
+region = Rect2(71, 942, 12, 12)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_69"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(261, 942, 12, 12)
+region = Rect2(85, 942, 12, 12)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_71"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(289, 942, 12, 12)
+region = Rect2(113, 942, 12, 12)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_70"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(275, 942, 12, 12)
+region = Rect2(99, 942, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_72"]
+atlas = ExtResource("2_ith7r")
+region = Rect2(127, 942, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_73"]
+atlas = ExtResource("2_ith7r")
+region = Rect2(141, 942, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_75"]
+atlas = ExtResource("2_ith7r")
+region = Rect2(169, 942, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_74"]
+atlas = ExtResource("2_ith7r")
+region = Rect2(155, 942, 12, 12)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_244"]
 atlas = ExtResource("7_p46xr")
@@ -156,44 +156,44 @@ region = Rect2(365, 433, 12, 12)
 atlas = ExtResource("7_p46xr")
 region = Rect2(351, 433, 12, 12)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_72"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_76"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(604, 942, 10, 9)
+region = Rect2(484, 942, 10, 9)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_73"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_77"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(616, 942, 10, 9)
+region = Rect2(496, 942, 10, 9)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_75"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_79"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(640, 942, 10, 9)
+region = Rect2(520, 942, 10, 9)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_74"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_78"]
 atlas = ExtResource("2_ith7r")
-region = Rect2(628, 942, 10, 9)
+region = Rect2(508, 942, 10, 9)
 
-[node name="HomeDecorationWindow" type="Control" unique_id=1705155713]
+[node name="HomeDecorationWindow" type="Control" unique_id=1769767739]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 179.0
 offset_bottom = 476.0
 script = ExtResource("1_xi8ks")
 
-[node name="Background" type="TextureRect" parent="." unique_id=1635226985]
+[node name="Background" type="TextureRect" parent="." unique_id=24747653]
 layout_mode = 0
 offset_right = 179.0
 offset_bottom = 476.0
 mouse_filter = 2
-texture = SubResource("AtlasTexture_39")
+texture = SubResource("AtlasTexture_43")
 expand_mode = 1
 
-[node name="Content" type="Control" parent="." unique_id=1531719115]
+[node name="Content" type="Control" parent="." unique_id=82993763]
 anchors_preset = 0
 offset_right = 179.0
 offset_bottom = 476.0
 mouse_filter = 2
 
-[node name="Title0" type="Control" parent="Content" unique_id=580486451]
+[node name="Title0" type="Control" parent="Content" unique_id=1821399929]
 anchors_preset = 0
 offset_left = 12.0
 offset_top = 29.0
@@ -206,7 +206,7 @@ font = ExtResource("4_ujxxw")
 font_size = 11
 color = Color(0.14117648, 0.2784314, 0.41960785, 1)
 
-[node name="Title1" type="Control" parent="Content" unique_id=622371930]
+[node name="Title1" type="Control" parent="Content" unique_id=211952398]
 anchors_preset = 0
 offset_left = 12.0
 offset_top = 161.0
@@ -219,7 +219,7 @@ font = ExtResource("4_ujxxw")
 font_size = 11
 color = Color(0.14117648, 0.2784314, 0.41960785, 1)
 
-[node name="Title2" type="Control" parent="Content" unique_id=2122672455]
+[node name="Title2" type="Control" parent="Content" unique_id=1228148580]
 anchors_preset = 0
 offset_left = 12.0
 offset_top = 272.0
@@ -232,7 +232,7 @@ font = ExtResource("4_ujxxw")
 font_size = 11
 color = Color(0.14117648, 0.2784314, 0.41960785, 1)
 
-[node name="DecoCount" type="Control" parent="Content" unique_id=130409234]
+[node name="DecoCount" type="Control" parent="Content" unique_id=1934763796]
 anchors_preset = 0
 offset_left = 149.0
 offset_top = 161.0
@@ -244,7 +244,7 @@ font = ExtResource("5_24ql6")
 font_size = 11
 color = Color(0.14117648, 0.2784314, 0.41960785, 1)
 
-[node name="Functional0" type="Control" parent="Content" unique_id=1797804956]
+[node name="Functional0" type="Control" parent="Content" unique_id=951660054]
 anchors_preset = 0
 offset_left = 14.0
 offset_top = 292.0
@@ -257,7 +257,7 @@ font = ExtResource("5_24ql6")
 font_size = 11
 color = Color(0.14117648, 0.2784314, 0.41960785, 1)
 
-[node name="FunctionalCount0" type="Control" parent="Content" unique_id=65939278]
+[node name="FunctionalCount0" type="Control" parent="Content" unique_id=396280658]
 anchors_preset = 0
 offset_left = 149.0
 offset_top = 292.0
@@ -269,7 +269,7 @@ font = ExtResource("5_24ql6")
 font_size = 11
 color = Color(0.14117648, 0.2784314, 0.41960785, 1)
 
-[node name="Functional1" type="Control" parent="Content" unique_id=1528062029]
+[node name="Functional1" type="Control" parent="Content" unique_id=1495985190]
 anchors_preset = 0
 offset_left = 14.0
 offset_top = 311.0
@@ -282,7 +282,7 @@ font = ExtResource("5_24ql6")
 font_size = 11
 color = Color(0.14117648, 0.2784314, 0.41960785, 1)
 
-[node name="FunctionalCount1" type="Control" parent="Content" unique_id=724371550]
+[node name="FunctionalCount1" type="Control" parent="Content" unique_id=98242382]
 anchors_preset = 0
 offset_left = 149.0
 offset_top = 311.0
@@ -294,7 +294,7 @@ font = ExtResource("5_24ql6")
 font_size = 11
 color = Color(0.14117648, 0.2784314, 0.41960785, 1)
 
-[node name="Functional2" type="Control" parent="Content" unique_id=1109313108]
+[node name="Functional2" type="Control" parent="Content" unique_id=392956893]
 anchors_preset = 0
 offset_left = 14.0
 offset_top = 330.0
@@ -307,7 +307,7 @@ font = ExtResource("5_24ql6")
 font_size = 11
 color = Color(0.14117648, 0.2784314, 0.41960785, 1)
 
-[node name="FunctionalCount2" type="Control" parent="Content" unique_id=806702806]
+[node name="FunctionalCount2" type="Control" parent="Content" unique_id=1544573474]
 anchors_preset = 0
 offset_left = 149.0
 offset_top = 330.0
@@ -319,7 +319,7 @@ font = ExtResource("5_24ql6")
 font_size = 11
 color = Color(0.14117648, 0.2784314, 0.41960785, 1)
 
-[node name="Stored" type="Control" parent="Content" unique_id=1248910627]
+[node name="Stored" type="Control" parent="Content" unique_id=1924735384]
 anchors_preset = 0
 offset_left = 9.0
 offset_top = 46.0
@@ -327,37 +327,37 @@ offset_right = 9.0
 offset_bottom = 46.0
 mouse_filter = 2
 
-[node name="Cell0" type="Control" parent="Content/Stored" unique_id=1587068590]
+[node name="Cell0" type="Control" parent="Content/Stored" unique_id=1594530553]
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Stored/Cell0" unique_id=373578679]
+[node name="Icon" type="TextureRect" parent="Content/Stored/Cell0" unique_id=681581558]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Stored/Cell0" unique_id=2091809360]
+[node name="Count" type="Control" parent="Content/Stored/Cell0" unique_id=539764190]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Stored/Cell0/Count" unique_id=1140889852]
+[node name="Digit0" type="TextureRect" parent="Content/Stored/Cell0/Count" unique_id=1828439331]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Stored/Cell0/Count" unique_id=1732758560]
+[node name="Digit1" type="TextureRect" parent="Content/Stored/Cell0/Count" unique_id=1113222000]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Stored/Cell0/Count" unique_id=1981320496]
+[node name="Digit2" type="TextureRect" parent="Content/Stored/Cell0/Count" unique_id=655402539]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Stored/Cell0/Count" unique_id=1094327962]
+[node name="Digit3" type="TextureRect" parent="Content/Stored/Cell0/Count" unique_id=2058240769]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Stored/Cell0" unique_id=1387924539]
+[node name="Selected" type="ReferenceRect" parent="Content/Stored/Cell0" unique_id=2016830804]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -366,39 +366,39 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Cell1" type="Control" parent="Content/Stored" unique_id=721306819]
+[node name="Cell1" type="Control" parent="Content/Stored" unique_id=475753210]
 anchors_preset = 0
 offset_left = 36.0
 offset_right = 36.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Stored/Cell1" unique_id=1408416744]
+[node name="Icon" type="TextureRect" parent="Content/Stored/Cell1" unique_id=171823388]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Stored/Cell1" unique_id=314743884]
+[node name="Count" type="Control" parent="Content/Stored/Cell1" unique_id=874587350]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Stored/Cell1/Count" unique_id=1639014054]
+[node name="Digit0" type="TextureRect" parent="Content/Stored/Cell1/Count" unique_id=1001994502]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Stored/Cell1/Count" unique_id=2049420631]
+[node name="Digit1" type="TextureRect" parent="Content/Stored/Cell1/Count" unique_id=1357717542]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Stored/Cell1/Count" unique_id=238877541]
+[node name="Digit2" type="TextureRect" parent="Content/Stored/Cell1/Count" unique_id=690090991]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Stored/Cell1/Count" unique_id=1701586167]
+[node name="Digit3" type="TextureRect" parent="Content/Stored/Cell1/Count" unique_id=1630599258]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Stored/Cell1" unique_id=767630604]
+[node name="Selected" type="ReferenceRect" parent="Content/Stored/Cell1" unique_id=1491362003]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -407,39 +407,39 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Cell2" type="Control" parent="Content/Stored" unique_id=214026296]
+[node name="Cell2" type="Control" parent="Content/Stored" unique_id=1193536746]
 anchors_preset = 0
 offset_left = 72.0
 offset_right = 72.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Stored/Cell2" unique_id=1473238890]
+[node name="Icon" type="TextureRect" parent="Content/Stored/Cell2" unique_id=1083281200]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Stored/Cell2" unique_id=1216482684]
+[node name="Count" type="Control" parent="Content/Stored/Cell2" unique_id=1322426522]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Stored/Cell2/Count" unique_id=111616202]
+[node name="Digit0" type="TextureRect" parent="Content/Stored/Cell2/Count" unique_id=2073278731]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Stored/Cell2/Count" unique_id=1026612429]
+[node name="Digit1" type="TextureRect" parent="Content/Stored/Cell2/Count" unique_id=1739555235]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Stored/Cell2/Count" unique_id=1458304066]
+[node name="Digit2" type="TextureRect" parent="Content/Stored/Cell2/Count" unique_id=770057882]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Stored/Cell2/Count" unique_id=1499173337]
+[node name="Digit3" type="TextureRect" parent="Content/Stored/Cell2/Count" unique_id=1667118961]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Stored/Cell2" unique_id=713287986]
+[node name="Selected" type="ReferenceRect" parent="Content/Stored/Cell2" unique_id=1306919875]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -448,39 +448,39 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Cell3" type="Control" parent="Content/Stored" unique_id=1748839347]
+[node name="Cell3" type="Control" parent="Content/Stored" unique_id=1090480405]
 anchors_preset = 0
 offset_left = 108.0
 offset_right = 108.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Stored/Cell3" unique_id=2051299884]
+[node name="Icon" type="TextureRect" parent="Content/Stored/Cell3" unique_id=2076388115]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Stored/Cell3" unique_id=521999158]
+[node name="Count" type="Control" parent="Content/Stored/Cell3" unique_id=67304771]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Stored/Cell3/Count" unique_id=504174600]
+[node name="Digit0" type="TextureRect" parent="Content/Stored/Cell3/Count" unique_id=529177182]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Stored/Cell3/Count" unique_id=184677588]
+[node name="Digit1" type="TextureRect" parent="Content/Stored/Cell3/Count" unique_id=501410738]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Stored/Cell3/Count" unique_id=881163597]
+[node name="Digit2" type="TextureRect" parent="Content/Stored/Cell3/Count" unique_id=1781392469]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Stored/Cell3/Count" unique_id=1191695756]
+[node name="Digit3" type="TextureRect" parent="Content/Stored/Cell3/Count" unique_id=1703047949]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Stored/Cell3" unique_id=1851503976]
+[node name="Selected" type="ReferenceRect" parent="Content/Stored/Cell3" unique_id=1174362360]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -489,39 +489,39 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Cell4" type="Control" parent="Content/Stored" unique_id=1847204626]
+[node name="Cell4" type="Control" parent="Content/Stored" unique_id=4748422]
 anchors_preset = 0
 offset_top = 34.0
 offset_bottom = 34.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Stored/Cell4" unique_id=465450240]
+[node name="Icon" type="TextureRect" parent="Content/Stored/Cell4" unique_id=1797818042]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Stored/Cell4" unique_id=2003659549]
+[node name="Count" type="Control" parent="Content/Stored/Cell4" unique_id=193323163]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Stored/Cell4/Count" unique_id=917255434]
+[node name="Digit0" type="TextureRect" parent="Content/Stored/Cell4/Count" unique_id=746260463]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Stored/Cell4/Count" unique_id=1432584508]
+[node name="Digit1" type="TextureRect" parent="Content/Stored/Cell4/Count" unique_id=1988505066]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Stored/Cell4/Count" unique_id=941862837]
+[node name="Digit2" type="TextureRect" parent="Content/Stored/Cell4/Count" unique_id=1772566467]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Stored/Cell4/Count" unique_id=1170272826]
+[node name="Digit3" type="TextureRect" parent="Content/Stored/Cell4/Count" unique_id=1880191525]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Stored/Cell4" unique_id=1951172385]
+[node name="Selected" type="ReferenceRect" parent="Content/Stored/Cell4" unique_id=1669276986]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -530,7 +530,7 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Cell5" type="Control" parent="Content/Stored" unique_id=602044845]
+[node name="Cell5" type="Control" parent="Content/Stored" unique_id=67123109]
 anchors_preset = 0
 offset_left = 36.0
 offset_top = 34.0
@@ -538,33 +538,33 @@ offset_right = 36.0
 offset_bottom = 34.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Stored/Cell5" unique_id=822894933]
+[node name="Icon" type="TextureRect" parent="Content/Stored/Cell5" unique_id=1056978339]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Stored/Cell5" unique_id=1720969067]
+[node name="Count" type="Control" parent="Content/Stored/Cell5" unique_id=1657639518]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Stored/Cell5/Count" unique_id=165692932]
+[node name="Digit0" type="TextureRect" parent="Content/Stored/Cell5/Count" unique_id=1411965388]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Stored/Cell5/Count" unique_id=1761566843]
+[node name="Digit1" type="TextureRect" parent="Content/Stored/Cell5/Count" unique_id=357148958]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Stored/Cell5/Count" unique_id=2073779820]
+[node name="Digit2" type="TextureRect" parent="Content/Stored/Cell5/Count" unique_id=1414312531]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Stored/Cell5/Count" unique_id=25291528]
+[node name="Digit3" type="TextureRect" parent="Content/Stored/Cell5/Count" unique_id=37309276]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Stored/Cell5" unique_id=216184324]
+[node name="Selected" type="ReferenceRect" parent="Content/Stored/Cell5" unique_id=1923837072]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -573,7 +573,7 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Cell6" type="Control" parent="Content/Stored" unique_id=691990678]
+[node name="Cell6" type="Control" parent="Content/Stored" unique_id=1234775682]
 anchors_preset = 0
 offset_left = 72.0
 offset_top = 34.0
@@ -581,33 +581,33 @@ offset_right = 72.0
 offset_bottom = 34.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Stored/Cell6" unique_id=370326874]
+[node name="Icon" type="TextureRect" parent="Content/Stored/Cell6" unique_id=2042560392]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Stored/Cell6" unique_id=849228135]
+[node name="Count" type="Control" parent="Content/Stored/Cell6" unique_id=1466805075]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Stored/Cell6/Count" unique_id=531847379]
+[node name="Digit0" type="TextureRect" parent="Content/Stored/Cell6/Count" unique_id=1458315940]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Stored/Cell6/Count" unique_id=2089598008]
+[node name="Digit1" type="TextureRect" parent="Content/Stored/Cell6/Count" unique_id=1911659021]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Stored/Cell6/Count" unique_id=83682797]
+[node name="Digit2" type="TextureRect" parent="Content/Stored/Cell6/Count" unique_id=766016772]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Stored/Cell6/Count" unique_id=1551050562]
+[node name="Digit3" type="TextureRect" parent="Content/Stored/Cell6/Count" unique_id=1264946007]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Stored/Cell6" unique_id=2061610363]
+[node name="Selected" type="ReferenceRect" parent="Content/Stored/Cell6" unique_id=2116276697]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -616,7 +616,7 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Cell7" type="Control" parent="Content/Stored" unique_id=1449153172]
+[node name="Cell7" type="Control" parent="Content/Stored" unique_id=871016095]
 anchors_preset = 0
 offset_left = 108.0
 offset_top = 34.0
@@ -624,33 +624,33 @@ offset_right = 108.0
 offset_bottom = 34.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Stored/Cell7" unique_id=1630654172]
+[node name="Icon" type="TextureRect" parent="Content/Stored/Cell7" unique_id=1012969397]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Stored/Cell7" unique_id=268962852]
+[node name="Count" type="Control" parent="Content/Stored/Cell7" unique_id=1231569551]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Stored/Cell7/Count" unique_id=1645301049]
+[node name="Digit0" type="TextureRect" parent="Content/Stored/Cell7/Count" unique_id=1737394848]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Stored/Cell7/Count" unique_id=1515057824]
+[node name="Digit1" type="TextureRect" parent="Content/Stored/Cell7/Count" unique_id=307358981]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Stored/Cell7/Count" unique_id=1031555732]
+[node name="Digit2" type="TextureRect" parent="Content/Stored/Cell7/Count" unique_id=734528953]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Stored/Cell7/Count" unique_id=694039131]
+[node name="Digit3" type="TextureRect" parent="Content/Stored/Cell7/Count" unique_id=596256500]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Stored/Cell7" unique_id=758084644]
+[node name="Selected" type="ReferenceRect" parent="Content/Stored/Cell7" unique_id=217673937]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -659,39 +659,39 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Cell8" type="Control" parent="Content/Stored" unique_id=1715158316]
+[node name="Cell8" type="Control" parent="Content/Stored" unique_id=1657185097]
 anchors_preset = 0
 offset_top = 68.0
 offset_bottom = 68.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Stored/Cell8" unique_id=2096171857]
+[node name="Icon" type="TextureRect" parent="Content/Stored/Cell8" unique_id=233629149]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Stored/Cell8" unique_id=1466837946]
+[node name="Count" type="Control" parent="Content/Stored/Cell8" unique_id=1590622456]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Stored/Cell8/Count" unique_id=770478174]
+[node name="Digit0" type="TextureRect" parent="Content/Stored/Cell8/Count" unique_id=305110047]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Stored/Cell8/Count" unique_id=1731459825]
+[node name="Digit1" type="TextureRect" parent="Content/Stored/Cell8/Count" unique_id=53781999]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Stored/Cell8/Count" unique_id=139501972]
+[node name="Digit2" type="TextureRect" parent="Content/Stored/Cell8/Count" unique_id=1052304783]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Stored/Cell8/Count" unique_id=216913550]
+[node name="Digit3" type="TextureRect" parent="Content/Stored/Cell8/Count" unique_id=2101535311]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Stored/Cell8" unique_id=2009237316]
+[node name="Selected" type="ReferenceRect" parent="Content/Stored/Cell8" unique_id=248948003]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -700,7 +700,7 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Cell9" type="Control" parent="Content/Stored" unique_id=2143788532]
+[node name="Cell9" type="Control" parent="Content/Stored" unique_id=1197230020]
 anchors_preset = 0
 offset_left = 36.0
 offset_top = 68.0
@@ -708,33 +708,33 @@ offset_right = 36.0
 offset_bottom = 68.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Stored/Cell9" unique_id=472394592]
+[node name="Icon" type="TextureRect" parent="Content/Stored/Cell9" unique_id=665053321]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Stored/Cell9" unique_id=1364605222]
+[node name="Count" type="Control" parent="Content/Stored/Cell9" unique_id=1227494534]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Stored/Cell9/Count" unique_id=1546266745]
+[node name="Digit0" type="TextureRect" parent="Content/Stored/Cell9/Count" unique_id=1981266789]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Stored/Cell9/Count" unique_id=1874590007]
+[node name="Digit1" type="TextureRect" parent="Content/Stored/Cell9/Count" unique_id=1840816172]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Stored/Cell9/Count" unique_id=2144501500]
+[node name="Digit2" type="TextureRect" parent="Content/Stored/Cell9/Count" unique_id=332996078]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Stored/Cell9/Count" unique_id=1693580437]
+[node name="Digit3" type="TextureRect" parent="Content/Stored/Cell9/Count" unique_id=167143121]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Stored/Cell9" unique_id=2014888591]
+[node name="Selected" type="ReferenceRect" parent="Content/Stored/Cell9" unique_id=452718171]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -743,7 +743,7 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Cell10" type="Control" parent="Content/Stored" unique_id=587724489]
+[node name="Cell10" type="Control" parent="Content/Stored" unique_id=1826434571]
 anchors_preset = 0
 offset_left = 72.0
 offset_top = 68.0
@@ -751,33 +751,33 @@ offset_right = 72.0
 offset_bottom = 68.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Stored/Cell10" unique_id=918906814]
+[node name="Icon" type="TextureRect" parent="Content/Stored/Cell10" unique_id=623300553]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Stored/Cell10" unique_id=1904913469]
+[node name="Count" type="Control" parent="Content/Stored/Cell10" unique_id=2018664294]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Stored/Cell10/Count" unique_id=1395759523]
+[node name="Digit0" type="TextureRect" parent="Content/Stored/Cell10/Count" unique_id=1095233436]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Stored/Cell10/Count" unique_id=1131898298]
+[node name="Digit1" type="TextureRect" parent="Content/Stored/Cell10/Count" unique_id=805152254]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Stored/Cell10/Count" unique_id=630815769]
+[node name="Digit2" type="TextureRect" parent="Content/Stored/Cell10/Count" unique_id=1943225803]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Stored/Cell10/Count" unique_id=347215273]
+[node name="Digit3" type="TextureRect" parent="Content/Stored/Cell10/Count" unique_id=1780595632]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Stored/Cell10" unique_id=2090408888]
+[node name="Selected" type="ReferenceRect" parent="Content/Stored/Cell10" unique_id=793329030]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -786,7 +786,7 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Cell11" type="Control" parent="Content/Stored" unique_id=383040118]
+[node name="Cell11" type="Control" parent="Content/Stored" unique_id=78088044]
 anchors_preset = 0
 offset_left = 108.0
 offset_top = 68.0
@@ -794,33 +794,33 @@ offset_right = 108.0
 offset_bottom = 68.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Stored/Cell11" unique_id=496428605]
+[node name="Icon" type="TextureRect" parent="Content/Stored/Cell11" unique_id=1588023903]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Stored/Cell11" unique_id=2069556282]
+[node name="Count" type="Control" parent="Content/Stored/Cell11" unique_id=1029068561]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Stored/Cell11/Count" unique_id=255684173]
+[node name="Digit0" type="TextureRect" parent="Content/Stored/Cell11/Count" unique_id=772418177]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Stored/Cell11/Count" unique_id=1358167629]
+[node name="Digit1" type="TextureRect" parent="Content/Stored/Cell11/Count" unique_id=1146630918]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Stored/Cell11/Count" unique_id=400670003]
+[node name="Digit2" type="TextureRect" parent="Content/Stored/Cell11/Count" unique_id=42692997]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Stored/Cell11/Count" unique_id=925919366]
+[node name="Digit3" type="TextureRect" parent="Content/Stored/Cell11/Count" unique_id=1229755852]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Stored/Cell11" unique_id=1739016415]
+[node name="Selected" type="ReferenceRect" parent="Content/Stored/Cell11" unique_id=1731117466]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -829,7 +829,7 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Deco" type="Control" parent="Content" unique_id=473251244]
+[node name="Deco" type="Control" parent="Content" unique_id=542657327]
 anchors_preset = 0
 offset_left = 9.0
 offset_top = 178.0
@@ -837,37 +837,37 @@ offset_right = 9.0
 offset_bottom = 178.0
 mouse_filter = 2
 
-[node name="Cell0" type="Control" parent="Content/Deco" unique_id=1591861367]
+[node name="Cell0" type="Control" parent="Content/Deco" unique_id=2078912667]
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Deco/Cell0" unique_id=99195098]
+[node name="Icon" type="TextureRect" parent="Content/Deco/Cell0" unique_id=918090138]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Deco/Cell0" unique_id=1616073898]
+[node name="Count" type="Control" parent="Content/Deco/Cell0" unique_id=1222328512]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Deco/Cell0/Count" unique_id=1131216704]
+[node name="Digit0" type="TextureRect" parent="Content/Deco/Cell0/Count" unique_id=551325678]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Deco/Cell0/Count" unique_id=1665545811]
+[node name="Digit1" type="TextureRect" parent="Content/Deco/Cell0/Count" unique_id=482217899]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Deco/Cell0/Count" unique_id=1836725131]
+[node name="Digit2" type="TextureRect" parent="Content/Deco/Cell0/Count" unique_id=639113202]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Deco/Cell0/Count" unique_id=1023289891]
+[node name="Digit3" type="TextureRect" parent="Content/Deco/Cell0/Count" unique_id=742876002]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Deco/Cell0" unique_id=1411676335]
+[node name="Selected" type="ReferenceRect" parent="Content/Deco/Cell0" unique_id=657627580]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -876,39 +876,39 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Cell1" type="Control" parent="Content/Deco" unique_id=1878310787]
+[node name="Cell1" type="Control" parent="Content/Deco" unique_id=1325436528]
 anchors_preset = 0
 offset_left = 36.0
 offset_right = 36.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Deco/Cell1" unique_id=1444553650]
+[node name="Icon" type="TextureRect" parent="Content/Deco/Cell1" unique_id=2006054530]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Deco/Cell1" unique_id=1963146670]
+[node name="Count" type="Control" parent="Content/Deco/Cell1" unique_id=1390925682]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Deco/Cell1/Count" unique_id=679081752]
+[node name="Digit0" type="TextureRect" parent="Content/Deco/Cell1/Count" unique_id=906852283]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Deco/Cell1/Count" unique_id=1252730022]
+[node name="Digit1" type="TextureRect" parent="Content/Deco/Cell1/Count" unique_id=203607668]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Deco/Cell1/Count" unique_id=1833311753]
+[node name="Digit2" type="TextureRect" parent="Content/Deco/Cell1/Count" unique_id=274512116]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Deco/Cell1/Count" unique_id=1376280834]
+[node name="Digit3" type="TextureRect" parent="Content/Deco/Cell1/Count" unique_id=155308931]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Deco/Cell1" unique_id=1203674097]
+[node name="Selected" type="ReferenceRect" parent="Content/Deco/Cell1" unique_id=1575699969]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -917,39 +917,39 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Cell2" type="Control" parent="Content/Deco" unique_id=1246028370]
+[node name="Cell2" type="Control" parent="Content/Deco" unique_id=1040303147]
 anchors_preset = 0
 offset_left = 72.0
 offset_right = 72.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Deco/Cell2" unique_id=1165885939]
+[node name="Icon" type="TextureRect" parent="Content/Deco/Cell2" unique_id=1594433088]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Deco/Cell2" unique_id=1540017594]
+[node name="Count" type="Control" parent="Content/Deco/Cell2" unique_id=1701321169]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Deco/Cell2/Count" unique_id=1052388126]
+[node name="Digit0" type="TextureRect" parent="Content/Deco/Cell2/Count" unique_id=1682535359]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Deco/Cell2/Count" unique_id=948775363]
+[node name="Digit1" type="TextureRect" parent="Content/Deco/Cell2/Count" unique_id=1701866875]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Deco/Cell2/Count" unique_id=1994947031]
+[node name="Digit2" type="TextureRect" parent="Content/Deco/Cell2/Count" unique_id=334816139]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Deco/Cell2/Count" unique_id=1458383682]
+[node name="Digit3" type="TextureRect" parent="Content/Deco/Cell2/Count" unique_id=39218510]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Deco/Cell2" unique_id=2033138910]
+[node name="Selected" type="ReferenceRect" parent="Content/Deco/Cell2" unique_id=506233050]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -958,39 +958,39 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Cell3" type="Control" parent="Content/Deco" unique_id=1267086467]
+[node name="Cell3" type="Control" parent="Content/Deco" unique_id=850182315]
 anchors_preset = 0
 offset_left = 108.0
 offset_right = 108.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Deco/Cell3" unique_id=976310250]
+[node name="Icon" type="TextureRect" parent="Content/Deco/Cell3" unique_id=384213155]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Deco/Cell3" unique_id=408855875]
+[node name="Count" type="Control" parent="Content/Deco/Cell3" unique_id=634634399]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Deco/Cell3/Count" unique_id=730807196]
+[node name="Digit0" type="TextureRect" parent="Content/Deco/Cell3/Count" unique_id=1785149068]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Deco/Cell3/Count" unique_id=818953998]
+[node name="Digit1" type="TextureRect" parent="Content/Deco/Cell3/Count" unique_id=787519358]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Deco/Cell3/Count" unique_id=1839042353]
+[node name="Digit2" type="TextureRect" parent="Content/Deco/Cell3/Count" unique_id=1934864194]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Deco/Cell3/Count" unique_id=1979340561]
+[node name="Digit3" type="TextureRect" parent="Content/Deco/Cell3/Count" unique_id=1828237211]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Deco/Cell3" unique_id=787959261]
+[node name="Selected" type="ReferenceRect" parent="Content/Deco/Cell3" unique_id=131705348]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -999,39 +999,39 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Cell4" type="Control" parent="Content/Deco" unique_id=2056995890]
+[node name="Cell4" type="Control" parent="Content/Deco" unique_id=2133488952]
 anchors_preset = 0
 offset_top = 34.0
 offset_bottom = 34.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Deco/Cell4" unique_id=9245366]
+[node name="Icon" type="TextureRect" parent="Content/Deco/Cell4" unique_id=1165769508]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Deco/Cell4" unique_id=1592128734]
+[node name="Count" type="Control" parent="Content/Deco/Cell4" unique_id=324738095]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Deco/Cell4/Count" unique_id=1827078604]
+[node name="Digit0" type="TextureRect" parent="Content/Deco/Cell4/Count" unique_id=1117190933]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Deco/Cell4/Count" unique_id=838886194]
+[node name="Digit1" type="TextureRect" parent="Content/Deco/Cell4/Count" unique_id=1052805366]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Deco/Cell4/Count" unique_id=1549447436]
+[node name="Digit2" type="TextureRect" parent="Content/Deco/Cell4/Count" unique_id=176673023]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Deco/Cell4/Count" unique_id=1072477432]
+[node name="Digit3" type="TextureRect" parent="Content/Deco/Cell4/Count" unique_id=137043814]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Deco/Cell4" unique_id=1907423248]
+[node name="Selected" type="ReferenceRect" parent="Content/Deco/Cell4" unique_id=1550409710]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -1040,7 +1040,7 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Cell5" type="Control" parent="Content/Deco" unique_id=17238341]
+[node name="Cell5" type="Control" parent="Content/Deco" unique_id=1573581265]
 anchors_preset = 0
 offset_left = 36.0
 offset_top = 34.0
@@ -1048,33 +1048,33 @@ offset_right = 36.0
 offset_bottom = 34.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Deco/Cell5" unique_id=359514953]
+[node name="Icon" type="TextureRect" parent="Content/Deco/Cell5" unique_id=811469084]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Deco/Cell5" unique_id=831394802]
+[node name="Count" type="Control" parent="Content/Deco/Cell5" unique_id=1408253661]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Deco/Cell5/Count" unique_id=696859502]
+[node name="Digit0" type="TextureRect" parent="Content/Deco/Cell5/Count" unique_id=1860374495]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Deco/Cell5/Count" unique_id=1977013930]
+[node name="Digit1" type="TextureRect" parent="Content/Deco/Cell5/Count" unique_id=403892801]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Deco/Cell5/Count" unique_id=674919457]
+[node name="Digit2" type="TextureRect" parent="Content/Deco/Cell5/Count" unique_id=902181946]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Deco/Cell5/Count" unique_id=1700090378]
+[node name="Digit3" type="TextureRect" parent="Content/Deco/Cell5/Count" unique_id=101546240]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Deco/Cell5" unique_id=1197048523]
+[node name="Selected" type="ReferenceRect" parent="Content/Deco/Cell5" unique_id=1687245596]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -1083,7 +1083,7 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Cell6" type="Control" parent="Content/Deco" unique_id=1100056209]
+[node name="Cell6" type="Control" parent="Content/Deco" unique_id=1728891710]
 anchors_preset = 0
 offset_left = 72.0
 offset_top = 34.0
@@ -1091,33 +1091,33 @@ offset_right = 72.0
 offset_bottom = 34.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Deco/Cell6" unique_id=315253330]
+[node name="Icon" type="TextureRect" parent="Content/Deco/Cell6" unique_id=1546297090]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Deco/Cell6" unique_id=2121040703]
+[node name="Count" type="Control" parent="Content/Deco/Cell6" unique_id=176145876]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Deco/Cell6/Count" unique_id=223776584]
+[node name="Digit0" type="TextureRect" parent="Content/Deco/Cell6/Count" unique_id=1284603308]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Deco/Cell6/Count" unique_id=2409806]
+[node name="Digit1" type="TextureRect" parent="Content/Deco/Cell6/Count" unique_id=1461903488]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Deco/Cell6/Count" unique_id=220245806]
+[node name="Digit2" type="TextureRect" parent="Content/Deco/Cell6/Count" unique_id=115808267]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Deco/Cell6/Count" unique_id=802433477]
+[node name="Digit3" type="TextureRect" parent="Content/Deco/Cell6/Count" unique_id=985215459]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Deco/Cell6" unique_id=2117227971]
+[node name="Selected" type="ReferenceRect" parent="Content/Deco/Cell6" unique_id=2119166080]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -1126,7 +1126,7 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Cell7" type="Control" parent="Content/Deco" unique_id=788891415]
+[node name="Cell7" type="Control" parent="Content/Deco" unique_id=243254651]
 anchors_preset = 0
 offset_left = 108.0
 offset_top = 34.0
@@ -1134,33 +1134,33 @@ offset_right = 108.0
 offset_bottom = 34.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Deco/Cell7" unique_id=1283711809]
+[node name="Icon" type="TextureRect" parent="Content/Deco/Cell7" unique_id=599409391]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Deco/Cell7" unique_id=1838190071]
+[node name="Count" type="Control" parent="Content/Deco/Cell7" unique_id=401213704]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Deco/Cell7/Count" unique_id=1022279026]
+[node name="Digit0" type="TextureRect" parent="Content/Deco/Cell7/Count" unique_id=141567501]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Deco/Cell7/Count" unique_id=1931256829]
+[node name="Digit1" type="TextureRect" parent="Content/Deco/Cell7/Count" unique_id=1923452539]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Deco/Cell7/Count" unique_id=836422071]
+[node name="Digit2" type="TextureRect" parent="Content/Deco/Cell7/Count" unique_id=1554476366]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Deco/Cell7/Count" unique_id=2118115795]
+[node name="Digit3" type="TextureRect" parent="Content/Deco/Cell7/Count" unique_id=1118514028]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Deco/Cell7" unique_id=1322389962]
+[node name="Selected" type="ReferenceRect" parent="Content/Deco/Cell7" unique_id=1921679076]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -1169,7 +1169,7 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Functional" type="Control" parent="Content" unique_id=1491901956]
+[node name="Functional" type="Control" parent="Content" unique_id=853545362]
 anchors_preset = 0
 offset_left = 9.0
 offset_top = 353.0
@@ -1177,37 +1177,37 @@ offset_right = 9.0
 offset_bottom = 353.0
 mouse_filter = 2
 
-[node name="Cell0" type="Control" parent="Content/Functional" unique_id=131190974]
+[node name="Cell0" type="Control" parent="Content/Functional" unique_id=1789930249]
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Functional/Cell0" unique_id=367016473]
+[node name="Icon" type="TextureRect" parent="Content/Functional/Cell0" unique_id=671098876]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Functional/Cell0" unique_id=1715874131]
+[node name="Count" type="Control" parent="Content/Functional/Cell0" unique_id=471247117]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Functional/Cell0/Count" unique_id=1327477550]
+[node name="Digit0" type="TextureRect" parent="Content/Functional/Cell0/Count" unique_id=1790108297]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Functional/Cell0/Count" unique_id=1913921522]
+[node name="Digit1" type="TextureRect" parent="Content/Functional/Cell0/Count" unique_id=2140602895]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Functional/Cell0/Count" unique_id=357422937]
+[node name="Digit2" type="TextureRect" parent="Content/Functional/Cell0/Count" unique_id=1443665994]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Functional/Cell0/Count" unique_id=1341614471]
+[node name="Digit3" type="TextureRect" parent="Content/Functional/Cell0/Count" unique_id=1552891490]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Functional/Cell0" unique_id=1055243763]
+[node name="Selected" type="ReferenceRect" parent="Content/Functional/Cell0" unique_id=167164552]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -1216,39 +1216,39 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Cell1" type="Control" parent="Content/Functional" unique_id=376004924]
+[node name="Cell1" type="Control" parent="Content/Functional" unique_id=1021451573]
 anchors_preset = 0
 offset_left = 36.0
 offset_right = 36.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Functional/Cell1" unique_id=1631243298]
+[node name="Icon" type="TextureRect" parent="Content/Functional/Cell1" unique_id=1661345207]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Functional/Cell1" unique_id=2019670590]
+[node name="Count" type="Control" parent="Content/Functional/Cell1" unique_id=1659135008]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Functional/Cell1/Count" unique_id=1649862783]
+[node name="Digit0" type="TextureRect" parent="Content/Functional/Cell1/Count" unique_id=212292476]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Functional/Cell1/Count" unique_id=273662944]
+[node name="Digit1" type="TextureRect" parent="Content/Functional/Cell1/Count" unique_id=754981981]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Functional/Cell1/Count" unique_id=1968137578]
+[node name="Digit2" type="TextureRect" parent="Content/Functional/Cell1/Count" unique_id=1392331716]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Functional/Cell1/Count" unique_id=1922706349]
+[node name="Digit3" type="TextureRect" parent="Content/Functional/Cell1/Count" unique_id=1902529842]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Functional/Cell1" unique_id=168024448]
+[node name="Selected" type="ReferenceRect" parent="Content/Functional/Cell1" unique_id=320662648]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -1257,39 +1257,39 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Cell2" type="Control" parent="Content/Functional" unique_id=995715402]
+[node name="Cell2" type="Control" parent="Content/Functional" unique_id=151699028]
 anchors_preset = 0
 offset_left = 72.0
 offset_right = 72.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Functional/Cell2" unique_id=545821765]
+[node name="Icon" type="TextureRect" parent="Content/Functional/Cell2" unique_id=1981993842]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Functional/Cell2" unique_id=1400194911]
+[node name="Count" type="Control" parent="Content/Functional/Cell2" unique_id=629640798]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Functional/Cell2/Count" unique_id=408807330]
+[node name="Digit0" type="TextureRect" parent="Content/Functional/Cell2/Count" unique_id=56490343]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Functional/Cell2/Count" unique_id=1582229070]
+[node name="Digit1" type="TextureRect" parent="Content/Functional/Cell2/Count" unique_id=650641842]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Functional/Cell2/Count" unique_id=2059839100]
+[node name="Digit2" type="TextureRect" parent="Content/Functional/Cell2/Count" unique_id=1504590504]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Functional/Cell2/Count" unique_id=614042553]
+[node name="Digit3" type="TextureRect" parent="Content/Functional/Cell2/Count" unique_id=1409496995]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Functional/Cell2" unique_id=217589834]
+[node name="Selected" type="ReferenceRect" parent="Content/Functional/Cell2" unique_id=979755462]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -1298,39 +1298,39 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Cell3" type="Control" parent="Content/Functional" unique_id=1283683592]
+[node name="Cell3" type="Control" parent="Content/Functional" unique_id=659777608]
 anchors_preset = 0
 offset_left = 108.0
 offset_right = 108.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Functional/Cell3" unique_id=1526898552]
+[node name="Icon" type="TextureRect" parent="Content/Functional/Cell3" unique_id=1224355266]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Functional/Cell3" unique_id=1010106988]
+[node name="Count" type="Control" parent="Content/Functional/Cell3" unique_id=1810125856]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Functional/Cell3/Count" unique_id=1594251773]
+[node name="Digit0" type="TextureRect" parent="Content/Functional/Cell3/Count" unique_id=688766830]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Functional/Cell3/Count" unique_id=1182329304]
+[node name="Digit1" type="TextureRect" parent="Content/Functional/Cell3/Count" unique_id=201242656]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Functional/Cell3/Count" unique_id=7510625]
+[node name="Digit2" type="TextureRect" parent="Content/Functional/Cell3/Count" unique_id=38994829]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Functional/Cell3/Count" unique_id=1113970576]
+[node name="Digit3" type="TextureRect" parent="Content/Functional/Cell3/Count" unique_id=1470112655]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Functional/Cell3" unique_id=1477918618]
+[node name="Selected" type="ReferenceRect" parent="Content/Functional/Cell3" unique_id=615624974]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -1339,39 +1339,39 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Cell4" type="Control" parent="Content/Functional" unique_id=1261317508]
+[node name="Cell4" type="Control" parent="Content/Functional" unique_id=1709099962]
 anchors_preset = 0
 offset_top = 34.0
 offset_bottom = 34.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Functional/Cell4" unique_id=175223730]
+[node name="Icon" type="TextureRect" parent="Content/Functional/Cell4" unique_id=1811379589]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Functional/Cell4" unique_id=1120516440]
+[node name="Count" type="Control" parent="Content/Functional/Cell4" unique_id=1839261096]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Functional/Cell4/Count" unique_id=1358208589]
+[node name="Digit0" type="TextureRect" parent="Content/Functional/Cell4/Count" unique_id=739668309]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Functional/Cell4/Count" unique_id=2140630076]
+[node name="Digit1" type="TextureRect" parent="Content/Functional/Cell4/Count" unique_id=1430437342]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Functional/Cell4/Count" unique_id=540847055]
+[node name="Digit2" type="TextureRect" parent="Content/Functional/Cell4/Count" unique_id=1515993657]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Functional/Cell4/Count" unique_id=1421573300]
+[node name="Digit3" type="TextureRect" parent="Content/Functional/Cell4/Count" unique_id=1312316303]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Functional/Cell4" unique_id=1496334794]
+[node name="Selected" type="ReferenceRect" parent="Content/Functional/Cell4" unique_id=819724391]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -1380,7 +1380,7 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Cell5" type="Control" parent="Content/Functional" unique_id=1400753898]
+[node name="Cell5" type="Control" parent="Content/Functional" unique_id=689553298]
 anchors_preset = 0
 offset_left = 36.0
 offset_top = 34.0
@@ -1388,33 +1388,33 @@ offset_right = 36.0
 offset_bottom = 34.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Functional/Cell5" unique_id=1587158193]
+[node name="Icon" type="TextureRect" parent="Content/Functional/Cell5" unique_id=1154405076]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Functional/Cell5" unique_id=587959853]
+[node name="Count" type="Control" parent="Content/Functional/Cell5" unique_id=274687767]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Functional/Cell5/Count" unique_id=310274050]
+[node name="Digit0" type="TextureRect" parent="Content/Functional/Cell5/Count" unique_id=1245042718]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Functional/Cell5/Count" unique_id=1049706856]
+[node name="Digit1" type="TextureRect" parent="Content/Functional/Cell5/Count" unique_id=850170184]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Functional/Cell5/Count" unique_id=1002953715]
+[node name="Digit2" type="TextureRect" parent="Content/Functional/Cell5/Count" unique_id=1480014725]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Functional/Cell5/Count" unique_id=417508651]
+[node name="Digit3" type="TextureRect" parent="Content/Functional/Cell5/Count" unique_id=379391852]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Functional/Cell5" unique_id=2003253646]
+[node name="Selected" type="ReferenceRect" parent="Content/Functional/Cell5" unique_id=1334402318]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -1423,7 +1423,7 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Cell6" type="Control" parent="Content/Functional" unique_id=1863232447]
+[node name="Cell6" type="Control" parent="Content/Functional" unique_id=231895698]
 anchors_preset = 0
 offset_left = 72.0
 offset_top = 34.0
@@ -1431,33 +1431,33 @@ offset_right = 72.0
 offset_bottom = 34.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Functional/Cell6" unique_id=2073835031]
+[node name="Icon" type="TextureRect" parent="Content/Functional/Cell6" unique_id=696374048]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Functional/Cell6" unique_id=879026116]
+[node name="Count" type="Control" parent="Content/Functional/Cell6" unique_id=1286526045]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Functional/Cell6/Count" unique_id=949353618]
+[node name="Digit0" type="TextureRect" parent="Content/Functional/Cell6/Count" unique_id=863406595]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Functional/Cell6/Count" unique_id=1053883118]
+[node name="Digit1" type="TextureRect" parent="Content/Functional/Cell6/Count" unique_id=1777799522]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Functional/Cell6/Count" unique_id=1123833342]
+[node name="Digit2" type="TextureRect" parent="Content/Functional/Cell6/Count" unique_id=1696394859]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Functional/Cell6/Count" unique_id=1807653123]
+[node name="Digit3" type="TextureRect" parent="Content/Functional/Cell6/Count" unique_id=1250080233]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Functional/Cell6" unique_id=1344534688]
+[node name="Selected" type="ReferenceRect" parent="Content/Functional/Cell6" unique_id=1135572469]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -1466,7 +1466,7 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="Cell7" type="Control" parent="Content/Functional" unique_id=638265186]
+[node name="Cell7" type="Control" parent="Content/Functional" unique_id=943073902]
 anchors_preset = 0
 offset_left = 108.0
 offset_top = 34.0
@@ -1474,33 +1474,33 @@ offset_right = 108.0
 offset_bottom = 34.0
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="Content/Functional/Cell7" unique_id=190472652]
+[node name="Icon" type="TextureRect" parent="Content/Functional/Cell7" unique_id=745070847]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Count" type="Control" parent="Content/Functional/Cell7" unique_id=1261786754]
+[node name="Count" type="Control" parent="Content/Functional/Cell7" unique_id=1946238905]
 anchors_preset = 0
 offset_top = 20.0
 offset_bottom = 20.0
 mouse_filter = 2
 
-[node name="Digit0" type="TextureRect" parent="Content/Functional/Cell7/Count" unique_id=752147929]
+[node name="Digit0" type="TextureRect" parent="Content/Functional/Cell7/Count" unique_id=753693927]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit1" type="TextureRect" parent="Content/Functional/Cell7/Count" unique_id=152178648]
+[node name="Digit1" type="TextureRect" parent="Content/Functional/Cell7/Count" unique_id=505013191]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit2" type="TextureRect" parent="Content/Functional/Cell7/Count" unique_id=1978475135]
+[node name="Digit2" type="TextureRect" parent="Content/Functional/Cell7/Count" unique_id=951547309]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Digit3" type="TextureRect" parent="Content/Functional/Cell7/Count" unique_id=1140022215]
+[node name="Digit3" type="TextureRect" parent="Content/Functional/Cell7/Count" unique_id=221254625]
 layout_mode = 0
 mouse_filter = 2
 
-[node name="Selected" type="ReferenceRect" parent="Content/Functional/Cell7" unique_id=375959524]
+[node name="Selected" type="ReferenceRect" parent="Content/Functional/Cell7" unique_id=2059347478]
 visible = false
 layout_mode = 0
 offset_right = 32.0
@@ -1509,7 +1509,7 @@ mouse_filter = 2
 border_color = Color(1, 1, 0, 1)
 editor_only = false
 
-[node name="StoredScroll" type="Control" parent="." unique_id=1673399430]
+[node name="StoredScroll" type="Control" parent="." unique_id=395010314]
 anchors_preset = 0
 offset_left = 155.0
 offset_top = 46.0
@@ -1518,7 +1518,7 @@ offset_bottom = 150.0
 script = ExtResource("6_rqyvl")
 pieces = "VScr4"
 
-[node name="DecoScroll" type="Control" parent="." unique_id=1041156048]
+[node name="DecoScroll" type="Control" parent="." unique_id=1954151365]
 anchors_preset = 0
 offset_left = 155.0
 offset_top = 178.0
@@ -1527,7 +1527,7 @@ offset_bottom = 244.0
 script = ExtResource("6_rqyvl")
 pieces = "VScr4"
 
-[node name="FunctionalScroll" type="Control" parent="." unique_id=895979304]
+[node name="FunctionalScroll" type="Control" parent="." unique_id=297395899]
 anchors_preset = 0
 offset_left = 155.0
 offset_top = 353.0
@@ -1536,111 +1536,111 @@ offset_bottom = 419.0
 script = ExtResource("6_rqyvl")
 pieces = "VScr4"
 
-[node name="save" type="TextureButton" parent="." unique_id=160149184]
+[node name="save" type="TextureButton" parent="." unique_id=1458015878]
 layout_mode = 0
 offset_left = 39.0
 offset_top = 450.0
 offset_right = 39.0
 offset_bottom = 450.0
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_40")
-texture_pressed = SubResource("AtlasTexture_41")
-texture_hover = SubResource("AtlasTexture_43")
-texture_disabled = SubResource("AtlasTexture_42")
+texture_normal = SubResource("AtlasTexture_44")
+texture_pressed = SubResource("AtlasTexture_45")
+texture_hover = SubResource("AtlasTexture_47")
+texture_disabled = SubResource("AtlasTexture_46")
 metadata/id = 1001
 
-[node name="cancel" type="TextureButton" parent="." unique_id=324345259]
+[node name="cancel" type="TextureButton" parent="." unique_id=1215346275]
 layout_mode = 0
 offset_left = 107.0
 offset_top = 450.0
 offset_right = 107.0
 offset_bottom = 450.0
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_44")
-texture_pressed = SubResource("AtlasTexture_45")
-texture_hover = SubResource("AtlasTexture_47")
-texture_disabled = SubResource("AtlasTexture_46")
+texture_normal = SubResource("AtlasTexture_48")
+texture_pressed = SubResource("AtlasTexture_49")
+texture_hover = SubResource("AtlasTexture_51")
+texture_disabled = SubResource("AtlasTexture_50")
 metadata/id = 1002
 
-[node name="removeAllDeco" type="TextureButton" parent="." unique_id=1254711414]
+[node name="removeAllDeco" type="TextureButton" parent="." unique_id=1456366456]
 layout_mode = 0
 offset_left = 9.0
 offset_top = 247.0
 offset_right = 9.0
 offset_bottom = 247.0
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_48")
-texture_pressed = SubResource("AtlasTexture_49")
-texture_hover = SubResource("AtlasTexture_51")
-texture_disabled = SubResource("AtlasTexture_50")
+texture_normal = SubResource("AtlasTexture_52")
+texture_pressed = SubResource("AtlasTexture_53")
+texture_hover = SubResource("AtlasTexture_55")
+texture_disabled = SubResource("AtlasTexture_54")
 metadata/id = 2000
 
-[node name="removeAllFunctional" type="TextureButton" parent="." unique_id=1185121178]
+[node name="removeAllFunctional" type="TextureButton" parent="." unique_id=202153860]
 layout_mode = 0
 offset_left = 9.0
 offset_top = 422.0
 offset_right = 9.0
 offset_bottom = 422.0
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_52")
-texture_pressed = SubResource("AtlasTexture_53")
-texture_hover = SubResource("AtlasTexture_55")
-texture_disabled = SubResource("AtlasTexture_54")
+texture_normal = SubResource("AtlasTexture_56")
+texture_pressed = SubResource("AtlasTexture_57")
+texture_hover = SubResource("AtlasTexture_59")
+texture_disabled = SubResource("AtlasTexture_58")
 metadata/id = 2001
 
-[node name="expandDeco" type="TextureButton" parent="." unique_id=1054406818]
+[node name="expandDeco" type="TextureButton" parent="." unique_id=1936211807]
 layout_mode = 0
 offset_left = 155.0
 offset_top = 161.0
 offset_right = 155.0
 offset_bottom = 161.0
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_56")
-texture_pressed = SubResource("AtlasTexture_57")
-texture_hover = SubResource("AtlasTexture_59")
-texture_disabled = SubResource("AtlasTexture_58")
+texture_normal = SubResource("AtlasTexture_60")
+texture_pressed = SubResource("AtlasTexture_61")
+texture_hover = SubResource("AtlasTexture_63")
+texture_disabled = SubResource("AtlasTexture_62")
 metadata/id = 3000
 
-[node name="expandStorage" type="TextureButton" parent="." unique_id=294148793]
+[node name="expandStorage" type="TextureButton" parent="." unique_id=1333673309]
 layout_mode = 0
 offset_left = 155.0
 offset_top = 292.0
 offset_right = 155.0
 offset_bottom = 292.0
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_60")
-texture_pressed = SubResource("AtlasTexture_61")
-texture_hover = SubResource("AtlasTexture_63")
-texture_disabled = SubResource("AtlasTexture_62")
+texture_normal = SubResource("AtlasTexture_64")
+texture_pressed = SubResource("AtlasTexture_65")
+texture_hover = SubResource("AtlasTexture_67")
+texture_disabled = SubResource("AtlasTexture_66")
 metadata/id = 3001
 
-[node name="expandTraining" type="TextureButton" parent="." unique_id=1820587770]
+[node name="expandTraining" type="TextureButton" parent="." unique_id=831244659]
 layout_mode = 0
 offset_left = 155.0
 offset_top = 311.0
 offset_right = 155.0
 offset_bottom = 311.0
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_64")
-texture_pressed = SubResource("AtlasTexture_65")
-texture_hover = SubResource("AtlasTexture_67")
-texture_disabled = SubResource("AtlasTexture_66")
+texture_normal = SubResource("AtlasTexture_68")
+texture_pressed = SubResource("AtlasTexture_69")
+texture_hover = SubResource("AtlasTexture_71")
+texture_disabled = SubResource("AtlasTexture_70")
 metadata/id = 3002
 
-[node name="expandCrafting" type="TextureButton" parent="." unique_id=980725526]
+[node name="expandCrafting" type="TextureButton" parent="." unique_id=2141842070]
 layout_mode = 0
 offset_left = 155.0
 offset_top = 330.0
 offset_right = 155.0
 offset_bottom = 330.0
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_68")
-texture_pressed = SubResource("AtlasTexture_69")
-texture_hover = SubResource("AtlasTexture_71")
-texture_disabled = SubResource("AtlasTexture_70")
+texture_normal = SubResource("AtlasTexture_72")
+texture_pressed = SubResource("AtlasTexture_73")
+texture_hover = SubResource("AtlasTexture_75")
+texture_disabled = SubResource("AtlasTexture_74")
 metadata/id = 3003
 
-[node name="BtClose" type="TextureButton" parent="." unique_id=689899209]
+[node name="BtClose" type="TextureButton" parent="." unique_id=1084585040]
 layout_mode = 0
 offset_left = 160.0
 offset_top = 7.0
@@ -1652,7 +1652,7 @@ texture_pressed = SubResource("AtlasTexture_245")
 texture_hover = SubResource("AtlasTexture_247")
 texture_disabled = SubResource("AtlasTexture_246")
 
-[node name="DeleteDeco0" type="TextureButton" parent="." unique_id=1881104395]
+[node name="DeleteDeco0" type="TextureButton" parent="." unique_id=1101573324]
 visible = false
 layout_mode = 0
 offset_left = 33.0
@@ -1660,13 +1660,13 @@ offset_top = 176.0
 offset_right = 43.0
 offset_bottom = 185.0
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_72")
-texture_pressed = SubResource("AtlasTexture_73")
-texture_hover = SubResource("AtlasTexture_75")
-texture_disabled = SubResource("AtlasTexture_74")
+texture_normal = SubResource("AtlasTexture_76")
+texture_pressed = SubResource("AtlasTexture_77")
+texture_hover = SubResource("AtlasTexture_79")
+texture_disabled = SubResource("AtlasTexture_78")
 metadata/id = 0
 
-[node name="DeleteDeco1" type="TextureButton" parent="." unique_id=1216825628]
+[node name="DeleteDeco1" type="TextureButton" parent="." unique_id=1304064790]
 visible = false
 layout_mode = 0
 offset_left = 69.0
@@ -1674,13 +1674,13 @@ offset_top = 176.0
 offset_right = 79.0
 offset_bottom = 185.0
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_72")
-texture_pressed = SubResource("AtlasTexture_73")
-texture_hover = SubResource("AtlasTexture_75")
-texture_disabled = SubResource("AtlasTexture_74")
+texture_normal = SubResource("AtlasTexture_76")
+texture_pressed = SubResource("AtlasTexture_77")
+texture_hover = SubResource("AtlasTexture_79")
+texture_disabled = SubResource("AtlasTexture_78")
 metadata/id = 0
 
-[node name="DeleteDeco2" type="TextureButton" parent="." unique_id=503112444]
+[node name="DeleteDeco2" type="TextureButton" parent="." unique_id=223487957]
 visible = false
 layout_mode = 0
 offset_left = 105.0
@@ -1688,13 +1688,13 @@ offset_top = 176.0
 offset_right = 115.0
 offset_bottom = 185.0
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_72")
-texture_pressed = SubResource("AtlasTexture_73")
-texture_hover = SubResource("AtlasTexture_75")
-texture_disabled = SubResource("AtlasTexture_74")
+texture_normal = SubResource("AtlasTexture_76")
+texture_pressed = SubResource("AtlasTexture_77")
+texture_hover = SubResource("AtlasTexture_79")
+texture_disabled = SubResource("AtlasTexture_78")
 metadata/id = 0
 
-[node name="DeleteDeco3" type="TextureButton" parent="." unique_id=949196793]
+[node name="DeleteDeco3" type="TextureButton" parent="." unique_id=1514192385]
 visible = false
 layout_mode = 0
 offset_left = 141.0
@@ -1702,13 +1702,13 @@ offset_top = 176.0
 offset_right = 151.0
 offset_bottom = 185.0
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_72")
-texture_pressed = SubResource("AtlasTexture_73")
-texture_hover = SubResource("AtlasTexture_75")
-texture_disabled = SubResource("AtlasTexture_74")
+texture_normal = SubResource("AtlasTexture_76")
+texture_pressed = SubResource("AtlasTexture_77")
+texture_hover = SubResource("AtlasTexture_79")
+texture_disabled = SubResource("AtlasTexture_78")
 metadata/id = 0
 
-[node name="DeleteDeco4" type="TextureButton" parent="." unique_id=1395821704]
+[node name="DeleteDeco4" type="TextureButton" parent="." unique_id=1464488419]
 visible = false
 layout_mode = 0
 offset_left = 33.0
@@ -1716,13 +1716,13 @@ offset_top = 210.0
 offset_right = 43.0
 offset_bottom = 219.0
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_72")
-texture_pressed = SubResource("AtlasTexture_73")
-texture_hover = SubResource("AtlasTexture_75")
-texture_disabled = SubResource("AtlasTexture_74")
+texture_normal = SubResource("AtlasTexture_76")
+texture_pressed = SubResource("AtlasTexture_77")
+texture_hover = SubResource("AtlasTexture_79")
+texture_disabled = SubResource("AtlasTexture_78")
 metadata/id = 0
 
-[node name="DeleteDeco5" type="TextureButton" parent="." unique_id=1363317532]
+[node name="DeleteDeco5" type="TextureButton" parent="." unique_id=2115924135]
 visible = false
 layout_mode = 0
 offset_left = 69.0
@@ -1730,13 +1730,13 @@ offset_top = 210.0
 offset_right = 79.0
 offset_bottom = 219.0
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_72")
-texture_pressed = SubResource("AtlasTexture_73")
-texture_hover = SubResource("AtlasTexture_75")
-texture_disabled = SubResource("AtlasTexture_74")
+texture_normal = SubResource("AtlasTexture_76")
+texture_pressed = SubResource("AtlasTexture_77")
+texture_hover = SubResource("AtlasTexture_79")
+texture_disabled = SubResource("AtlasTexture_78")
 metadata/id = 0
 
-[node name="DeleteDeco6" type="TextureButton" parent="." unique_id=1309617749]
+[node name="DeleteDeco6" type="TextureButton" parent="." unique_id=1343769093]
 visible = false
 layout_mode = 0
 offset_left = 105.0
@@ -1744,13 +1744,13 @@ offset_top = 210.0
 offset_right = 115.0
 offset_bottom = 219.0
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_72")
-texture_pressed = SubResource("AtlasTexture_73")
-texture_hover = SubResource("AtlasTexture_75")
-texture_disabled = SubResource("AtlasTexture_74")
+texture_normal = SubResource("AtlasTexture_76")
+texture_pressed = SubResource("AtlasTexture_77")
+texture_hover = SubResource("AtlasTexture_79")
+texture_disabled = SubResource("AtlasTexture_78")
 metadata/id = 0
 
-[node name="DeleteDeco7" type="TextureButton" parent="." unique_id=523622989]
+[node name="DeleteDeco7" type="TextureButton" parent="." unique_id=1274066384]
 visible = false
 layout_mode = 0
 offset_left = 141.0
@@ -1758,13 +1758,13 @@ offset_top = 210.0
 offset_right = 151.0
 offset_bottom = 219.0
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_72")
-texture_pressed = SubResource("AtlasTexture_73")
-texture_hover = SubResource("AtlasTexture_75")
-texture_disabled = SubResource("AtlasTexture_74")
+texture_normal = SubResource("AtlasTexture_76")
+texture_pressed = SubResource("AtlasTexture_77")
+texture_hover = SubResource("AtlasTexture_79")
+texture_disabled = SubResource("AtlasTexture_78")
 metadata/id = 0
 
-[node name="DeleteFunctional0" type="TextureButton" parent="." unique_id=272323328]
+[node name="DeleteFunctional0" type="TextureButton" parent="." unique_id=1386270989]
 visible = false
 layout_mode = 0
 offset_left = 33.0
@@ -1772,13 +1772,13 @@ offset_top = 351.0
 offset_right = 43.0
 offset_bottom = 360.0
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_72")
-texture_pressed = SubResource("AtlasTexture_73")
-texture_hover = SubResource("AtlasTexture_75")
-texture_disabled = SubResource("AtlasTexture_74")
+texture_normal = SubResource("AtlasTexture_76")
+texture_pressed = SubResource("AtlasTexture_77")
+texture_hover = SubResource("AtlasTexture_79")
+texture_disabled = SubResource("AtlasTexture_78")
 metadata/id = 0
 
-[node name="DeleteFunctional1" type="TextureButton" parent="." unique_id=1036648857]
+[node name="DeleteFunctional1" type="TextureButton" parent="." unique_id=1045218079]
 visible = false
 layout_mode = 0
 offset_left = 69.0
@@ -1786,13 +1786,13 @@ offset_top = 351.0
 offset_right = 79.0
 offset_bottom = 360.0
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_72")
-texture_pressed = SubResource("AtlasTexture_73")
-texture_hover = SubResource("AtlasTexture_75")
-texture_disabled = SubResource("AtlasTexture_74")
+texture_normal = SubResource("AtlasTexture_76")
+texture_pressed = SubResource("AtlasTexture_77")
+texture_hover = SubResource("AtlasTexture_79")
+texture_disabled = SubResource("AtlasTexture_78")
 metadata/id = 0
 
-[node name="DeleteFunctional2" type="TextureButton" parent="." unique_id=1847268418]
+[node name="DeleteFunctional2" type="TextureButton" parent="." unique_id=1138916439]
 visible = false
 layout_mode = 0
 offset_left = 105.0
@@ -1800,13 +1800,13 @@ offset_top = 351.0
 offset_right = 115.0
 offset_bottom = 360.0
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_72")
-texture_pressed = SubResource("AtlasTexture_73")
-texture_hover = SubResource("AtlasTexture_75")
-texture_disabled = SubResource("AtlasTexture_74")
+texture_normal = SubResource("AtlasTexture_76")
+texture_pressed = SubResource("AtlasTexture_77")
+texture_hover = SubResource("AtlasTexture_79")
+texture_disabled = SubResource("AtlasTexture_78")
 metadata/id = 0
 
-[node name="DeleteFunctional3" type="TextureButton" parent="." unique_id=603210611]
+[node name="DeleteFunctional3" type="TextureButton" parent="." unique_id=568020404]
 visible = false
 layout_mode = 0
 offset_left = 141.0
@@ -1814,13 +1814,13 @@ offset_top = 351.0
 offset_right = 151.0
 offset_bottom = 360.0
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_72")
-texture_pressed = SubResource("AtlasTexture_73")
-texture_hover = SubResource("AtlasTexture_75")
-texture_disabled = SubResource("AtlasTexture_74")
+texture_normal = SubResource("AtlasTexture_76")
+texture_pressed = SubResource("AtlasTexture_77")
+texture_hover = SubResource("AtlasTexture_79")
+texture_disabled = SubResource("AtlasTexture_78")
 metadata/id = 0
 
-[node name="DeleteFunctional4" type="TextureButton" parent="." unique_id=465884518]
+[node name="DeleteFunctional4" type="TextureButton" parent="." unique_id=798170523]
 visible = false
 layout_mode = 0
 offset_left = 33.0
@@ -1828,13 +1828,13 @@ offset_top = 385.0
 offset_right = 43.0
 offset_bottom = 394.0
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_72")
-texture_pressed = SubResource("AtlasTexture_73")
-texture_hover = SubResource("AtlasTexture_75")
-texture_disabled = SubResource("AtlasTexture_74")
+texture_normal = SubResource("AtlasTexture_76")
+texture_pressed = SubResource("AtlasTexture_77")
+texture_hover = SubResource("AtlasTexture_79")
+texture_disabled = SubResource("AtlasTexture_78")
 metadata/id = 0
 
-[node name="DeleteFunctional5" type="TextureButton" parent="." unique_id=630357016]
+[node name="DeleteFunctional5" type="TextureButton" parent="." unique_id=1587521956]
 visible = false
 layout_mode = 0
 offset_left = 69.0
@@ -1842,13 +1842,13 @@ offset_top = 385.0
 offset_right = 79.0
 offset_bottom = 394.0
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_72")
-texture_pressed = SubResource("AtlasTexture_73")
-texture_hover = SubResource("AtlasTexture_75")
-texture_disabled = SubResource("AtlasTexture_74")
+texture_normal = SubResource("AtlasTexture_76")
+texture_pressed = SubResource("AtlasTexture_77")
+texture_hover = SubResource("AtlasTexture_79")
+texture_disabled = SubResource("AtlasTexture_78")
 metadata/id = 0
 
-[node name="DeleteFunctional6" type="TextureButton" parent="." unique_id=12034671]
+[node name="DeleteFunctional6" type="TextureButton" parent="." unique_id=1767382303]
 visible = false
 layout_mode = 0
 offset_left = 105.0
@@ -1856,13 +1856,13 @@ offset_top = 385.0
 offset_right = 115.0
 offset_bottom = 394.0
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_72")
-texture_pressed = SubResource("AtlasTexture_73")
-texture_hover = SubResource("AtlasTexture_75")
-texture_disabled = SubResource("AtlasTexture_74")
+texture_normal = SubResource("AtlasTexture_76")
+texture_pressed = SubResource("AtlasTexture_77")
+texture_hover = SubResource("AtlasTexture_79")
+texture_disabled = SubResource("AtlasTexture_78")
 metadata/id = 0
 
-[node name="DeleteFunctional7" type="TextureButton" parent="." unique_id=716931201]
+[node name="DeleteFunctional7" type="TextureButton" parent="." unique_id=1269451376]
 visible = false
 layout_mode = 0
 offset_left = 141.0
@@ -1870,8 +1870,8 @@ offset_top = 385.0
 offset_right = 151.0
 offset_bottom = 394.0
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_72")
-texture_pressed = SubResource("AtlasTexture_73")
-texture_hover = SubResource("AtlasTexture_75")
-texture_disabled = SubResource("AtlasTexture_74")
+texture_normal = SubResource("AtlasTexture_76")
+texture_pressed = SubResource("AtlasTexture_77")
+texture_hover = SubResource("AtlasTexture_79")
+texture_disabled = SubResource("AtlasTexture_78")
 metadata/id = 0

@@ -111,10 +111,12 @@ func _init() -> void:
 	_effect.name = "FinalAttackEffect"
 	_effect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_effect.visible = false
+	UiSceneBuilder.keep_out_of_scene(_effect)
 	add_child(_effect)
 	_unarmed.name = "FinalAttackUnarmed"
 	_unarmed.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_unarmed.visible = false
+	UiSceneBuilder.keep_out_of_scene(_unarmed)
 	add_child(_unarmed)
 
 

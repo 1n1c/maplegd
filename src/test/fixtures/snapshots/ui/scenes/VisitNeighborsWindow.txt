@@ -7,7 +7,7 @@
 10,25 107x21 texture res://assets_cw/ui/Housing.png@461,806,107x21
 117,26 107x20 texture res://assets_cw/ui/Housing.png@218,838,107x20
 224,26 106x20 texture res://assets_cw/ui/Housing.png@327,838,106x20
-11,58 14x14 texture res://assets_cw/ui/Housing.png@597,924,14x14
+11,58 14x14 texture res://assets_cw/ui/Housing.png@478,924,14x14
 31,58 0x0 text 'Visit the Home and leave a Like!' arial_12.fnt 12 #24476b
 316,83 15x13 texture res://assets_cw/ui/Basic.png@1,403,15x13
 316,96 15x156 tiled res://assets_cw/ui/Basic.png@35,403,15x13

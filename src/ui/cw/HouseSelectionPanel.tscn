@@ -1,179 +1,171 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://field/house_selection_panel.gd" id="1_rhdi7"]
-[ext_resource type="Texture2D" path="res://assets_cw/ui/Housing.png" id="2_gtdnm"]
-[ext_resource type="Script" path="res://ui/ui_text.gd" id="3_kn1vo"]
-[ext_resource type="FontFile" path="res://assets_cw/ui/fonts/arial_12.fnt" id="4_mqyun"]
+[ext_resource type="Script" path="res://field/house_selection_panel.gd" id="1_gtdnm"]
+[ext_resource type="Texture2D" path="res://assets_cw/ui/Housing.png" id="2_kn1vo"]
+[ext_resource type="Script" path="res://ui/ui_text.gd" id="3_mqyun"]
+[ext_resource type="FontFile" path="res://assets_cw/ui/fonts/arial_12.fnt" id="4_ahux0"]
 [ext_resource type="Theme" path="res://ui/cw/theme/theme.tres" id="5_pjasg"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_81"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(745, 806, 1, 1)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_78"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(748, 1, 1, 14)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_84"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(749, 774, 1, 14)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_80"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(680, 942, 14, 1)
+[sub_resource type="AtlasTexture" id="AtlasTexture_85"]
+atlas = ExtResource("2_kn1vo")
+region = Rect2(762, 882, 1, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_82"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(696, 942, 14, 1)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_77"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(497, 924, 15, 15)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_79"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(514, 924, 15, 15)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_83"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(531, 924, 15, 15)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_85"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(548, 924, 15, 15)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_76"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(511, 479, 103, 35)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_94"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(415, 942, 12, 12)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_95"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(429, 942, 12, 12)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_97"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(457, 942, 12, 12)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_96"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(443, 942, 12, 12)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_86"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(303, 942, 12, 12)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_87"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(317, 942, 12, 12)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_89"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(345, 942, 12, 12)
+atlas = ExtResource("2_kn1vo")
+region = Rect2(760, 861, 1, 14)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_88"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(331, 942, 12, 12)
+atlas = ExtResource("2_kn1vo")
+region = Rect2(763, 861, 1, 14)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_90"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(359, 942, 12, 12)
+[sub_resource type="AtlasTexture" id="AtlasTexture_84"]
+atlas = ExtResource("2_kn1vo")
+region = Rect2(560, 942, 14, 1)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_91"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(373, 942, 12, 12)
+[sub_resource type="AtlasTexture" id="AtlasTexture_86"]
+atlas = ExtResource("2_kn1vo")
+region = Rect2(576, 942, 14, 1)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_93"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(401, 942, 12, 12)
+[sub_resource type="AtlasTexture" id="AtlasTexture_81"]
+atlas = ExtResource("2_kn1vo")
+region = Rect2(751, 806, 15, 15)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_92"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(387, 942, 12, 12)
+[sub_resource type="AtlasTexture" id="AtlasTexture_83"]
+atlas = ExtResource("2_kn1vo")
+region = Rect2(395, 924, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_87"]
+atlas = ExtResource("2_kn1vo")
+region = Rect2(412, 924, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_89"]
+atlas = ExtResource("2_kn1vo")
+region = Rect2(429, 924, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_80"]
+atlas = ExtResource("2_kn1vo")
+region = Rect2(527, 479, 103, 35)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_98"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(471, 942, 12, 12)
+atlas = ExtResource("2_kn1vo")
+region = Rect2(295, 942, 12, 12)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_99"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(485, 942, 12, 12)
+atlas = ExtResource("2_kn1vo")
+region = Rect2(309, 942, 12, 12)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_101"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(513, 942, 12, 12)
+atlas = ExtResource("2_kn1vo")
+region = Rect2(337, 942, 12, 12)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_100"]
-atlas = ExtResource("2_gtdnm")
-region = Rect2(499, 942, 12, 12)
+atlas = ExtResource("2_kn1vo")
+region = Rect2(323, 942, 12, 12)
 
-[node name="HouseSelectionPanel" type="Control" unique_id=1399355576]
+[sub_resource type="AtlasTexture" id="AtlasTexture_90"]
+atlas = ExtResource("2_kn1vo")
+region = Rect2(183, 942, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_91"]
+atlas = ExtResource("2_kn1vo")
+region = Rect2(197, 942, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_93"]
+atlas = ExtResource("2_kn1vo")
+region = Rect2(225, 942, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_92"]
+atlas = ExtResource("2_kn1vo")
+region = Rect2(211, 942, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_94"]
+atlas = ExtResource("2_kn1vo")
+region = Rect2(239, 942, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_95"]
+atlas = ExtResource("2_kn1vo")
+region = Rect2(253, 942, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_97"]
+atlas = ExtResource("2_kn1vo")
+region = Rect2(281, 942, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_96"]
+atlas = ExtResource("2_kn1vo")
+region = Rect2(267, 942, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_102"]
+atlas = ExtResource("2_kn1vo")
+region = Rect2(351, 942, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_103"]
+atlas = ExtResource("2_kn1vo")
+region = Rect2(365, 942, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_105"]
+atlas = ExtResource("2_kn1vo")
+region = Rect2(393, 942, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_104"]
+atlas = ExtResource("2_kn1vo")
+region = Rect2(379, 942, 12, 12)
+
+[node name="HouseSelectionPanel" type="Control" unique_id=1377761772]
 z_index = 200
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
-script = ExtResource("1_rhdi7")
+script = ExtResource("1_gtdnm")
 
-[node name="C" type="TextureRect" parent="." unique_id=1916675080]
+[node name="C" type="TextureRect" parent="." unique_id=1301189668]
 layout_mode = 0
 offset_right = 1.0
 offset_bottom = 1.0
 mouse_filter = 2
-texture = SubResource("AtlasTexture_81")
+texture = SubResource("AtlasTexture_85")
 expand_mode = 1
 
-[node name="N" type="TextureRect" parent="." unique_id=1359078795]
-layout_mode = 0
-offset_right = 1.0
-offset_bottom = 14.0
-mouse_filter = 2
-texture = SubResource("AtlasTexture_78")
-expand_mode = 1
-
-[node name="S" type="TextureRect" parent="." unique_id=645686037]
+[node name="N" type="TextureRect" parent="." unique_id=695202052]
 layout_mode = 0
 offset_right = 1.0
 offset_bottom = 14.0
-mouse_filter = 2
-texture = SubResource("AtlasTexture_84")
-expand_mode = 1
-
-[node name="W" type="TextureRect" parent="." unique_id=321284877]
-layout_mode = 0
-offset_right = 14.0
-offset_bottom = 1.0
-mouse_filter = 2
-texture = SubResource("AtlasTexture_80")
-expand_mode = 1
-
-[node name="E" type="TextureRect" parent="." unique_id=680085559]
-layout_mode = 0
-offset_right = 14.0
-offset_bottom = 1.0
 mouse_filter = 2
 texture = SubResource("AtlasTexture_82")
 expand_mode = 1
 
-[node name="NW" type="TextureRect" parent="." unique_id=71500507]
+[node name="S" type="TextureRect" parent="." unique_id=1383746180]
+layout_mode = 0
+offset_right = 1.0
+offset_bottom = 14.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_88")
+expand_mode = 1
+
+[node name="W" type="TextureRect" parent="." unique_id=635910313]
+layout_mode = 0
+offset_right = 14.0
+offset_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_84")
+expand_mode = 1
+
+[node name="E" type="TextureRect" parent="." unique_id=628676861]
+layout_mode = 0
+offset_right = 14.0
+offset_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_86")
+expand_mode = 1
+
+[node name="NW" type="TextureRect" parent="." unique_id=1293960909]
 layout_mode = 0
 offset_right = 15.0
 offset_bottom = 15.0
 mouse_filter = 2
-texture = SubResource("AtlasTexture_77")
+texture = SubResource("AtlasTexture_81")
 expand_mode = 1
 
-[node name="NE" type="TextureRect" parent="." unique_id=2012501560]
-layout_mode = 0
-offset_right = 15.0
-offset_bottom = 15.0
-mouse_filter = 2
-texture = SubResource("AtlasTexture_79")
-expand_mode = 1
-
-[node name="SW" type="TextureRect" parent="." unique_id=463502306]
+[node name="NE" type="TextureRect" parent="." unique_id=1071205403]
 layout_mode = 0
 offset_right = 15.0
 offset_bottom = 15.0
@@ -181,36 +173,44 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_83")
 expand_mode = 1
 
-[node name="SE" type="TextureRect" parent="." unique_id=1076576914]
+[node name="SW" type="TextureRect" parent="." unique_id=1119726440]
 layout_mode = 0
 offset_right = 15.0
 offset_bottom = 15.0
 mouse_filter = 2
-texture = SubResource("AtlasTexture_85")
+texture = SubResource("AtlasTexture_87")
 expand_mode = 1
 
-[node name="Bar" type="Control" parent="." unique_id=1018341948]
+[node name="SE" type="TextureRect" parent="." unique_id=399985633]
+layout_mode = 0
+offset_right = 15.0
+offset_bottom = 15.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_89")
+expand_mode = 1
+
+[node name="Bar" type="Control" parent="." unique_id=698257543]
 anchors_preset = 0
 offset_right = 103.0
 offset_bottom = 35.0
 
-[node name="Background" type="TextureRect" parent="Bar" unique_id=1633926037]
+[node name="Background" type="TextureRect" parent="Bar" unique_id=1222955933]
 layout_mode = 0
 offset_right = 103.0
 offset_bottom = 35.0
 mouse_filter = 2
-texture = SubResource("AtlasTexture_76")
+texture = SubResource("AtlasTexture_80")
 expand_mode = 1
 
-[node name="Name" type="Control" parent="Bar" unique_id=262137678]
+[node name="Name" type="Control" parent="Bar" unique_id=1751321149]
 anchors_preset = 0
 offset_top = 2.0
 offset_bottom = 2.0
 mouse_filter = 2
-script = ExtResource("3_kn1vo")
-font = ExtResource("4_mqyun")
+script = ExtResource("3_mqyun")
+font = ExtResource("4_ahux0")
 
-[node name="ZBox" type="ColorRect" parent="Bar" unique_id=1994421872]
+[node name="ZBox" type="ColorRect" parent="Bar" unique_id=1410738246]
 layout_mode = 0
 offset_left = 46.0
 offset_top = 19.0
@@ -218,7 +218,7 @@ offset_right = 83.0
 offset_bottom = 33.0
 mouse_filter = 2
 
-[node name="ZBorder" type="ReferenceRect" parent="Bar" unique_id=1355707841]
+[node name="ZBorder" type="ReferenceRect" parent="Bar" unique_id=842993961]
 layout_mode = 0
 offset_left = 46.0
 offset_top = 19.0
@@ -228,50 +228,11 @@ mouse_filter = 2
 border_color = Color(0, 0, 0, 1)
 editor_only = false
 
-[node name="flip" type="TextureButton" parent="Bar" unique_id=550451724]
+[node name="flip" type="TextureButton" parent="Bar" unique_id=1497753533]
 layout_mode = 0
 offset_left = 4.0
 offset_top = 20.0
 offset_right = 4.0
-offset_bottom = 20.0
-focus_mode = 0
-texture_normal = SubResource("AtlasTexture_94")
-texture_pressed = SubResource("AtlasTexture_95")
-texture_hover = SubResource("AtlasTexture_97")
-texture_disabled = SubResource("AtlasTexture_96")
-metadata/id = 0
-
-[node name="front" type="TextureButton" parent="Bar" unique_id=1887692776]
-layout_mode = 0
-offset_left = 19.0
-offset_top = 20.0
-offset_right = 19.0
-offset_bottom = 20.0
-focus_mode = 0
-texture_normal = SubResource("AtlasTexture_86")
-texture_pressed = SubResource("AtlasTexture_87")
-texture_hover = SubResource("AtlasTexture_89")
-texture_disabled = SubResource("AtlasTexture_88")
-metadata/id = 0
-
-[node name="back" type="TextureButton" parent="Bar" unique_id=1933270137]
-layout_mode = 0
-offset_left = 32.0
-offset_top = 20.0
-offset_right = 32.0
-offset_bottom = 20.0
-focus_mode = 0
-texture_normal = SubResource("AtlasTexture_90")
-texture_pressed = SubResource("AtlasTexture_91")
-texture_hover = SubResource("AtlasTexture_93")
-texture_disabled = SubResource("AtlasTexture_92")
-metadata/id = 0
-
-[node name="delete" type="TextureButton" parent="Bar" unique_id=563469518]
-layout_mode = 0
-offset_left = 87.0
-offset_top = 20.0
-offset_right = 87.0
 offset_bottom = 20.0
 focus_mode = 0
 texture_normal = SubResource("AtlasTexture_98")
@@ -280,7 +241,46 @@ texture_hover = SubResource("AtlasTexture_101")
 texture_disabled = SubResource("AtlasTexture_100")
 metadata/id = 0
 
-[node name="ZEdit" type="LineEdit" parent="Bar" unique_id=2126078034]
+[node name="front" type="TextureButton" parent="Bar" unique_id=578426145]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 20.0
+offset_right = 19.0
+offset_bottom = 20.0
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_90")
+texture_pressed = SubResource("AtlasTexture_91")
+texture_hover = SubResource("AtlasTexture_93")
+texture_disabled = SubResource("AtlasTexture_92")
+metadata/id = 0
+
+[node name="back" type="TextureButton" parent="Bar" unique_id=1788233099]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 20.0
+offset_right = 32.0
+offset_bottom = 20.0
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_94")
+texture_pressed = SubResource("AtlasTexture_95")
+texture_hover = SubResource("AtlasTexture_97")
+texture_disabled = SubResource("AtlasTexture_96")
+metadata/id = 0
+
+[node name="delete" type="TextureButton" parent="Bar" unique_id=1882990080]
+layout_mode = 0
+offset_left = 87.0
+offset_top = 20.0
+offset_right = 87.0
+offset_bottom = 20.0
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_102")
+texture_pressed = SubResource("AtlasTexture_103")
+texture_hover = SubResource("AtlasTexture_105")
+texture_disabled = SubResource("AtlasTexture_104")
+metadata/id = 0
+
+[node name="ZEdit" type="LineEdit" parent="Bar" unique_id=1766694500]
 layout_mode = 0
 offset_left = 47.0
 offset_top = 19.0

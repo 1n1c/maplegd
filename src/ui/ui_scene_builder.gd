@@ -135,9 +135,23 @@ static func make_tiled_canvas(layout: UiLayoutData, path: String) -> TiledTextur
 	return rect
 
 
+## A node a script builds for itself, which [method own_all] leaves out of the saved scene. A class whose
+## constructor adds its own children puts them in this group: saved, they would be instantiated beside the pair
+## the constructor makes again, leaving the copies parented but unreferenced.
+const SCRIPT_BUILT_GROUP: StringName = &"script_built"
+
+
+## Keeps [param node] out of a scene saved from the tree it is in. Call it on a child a script builds itself.
+static func keep_out_of_scene(node: Node) -> void:
+	node.add_to_group(SCRIPT_BUILT_GROUP)
+
+
 ## Makes [param root] the owner of every node under it that has none (so a scene built in code can be saved).
+## A node in [constant SCRIPT_BUILT_GROUP] and its own children stay unowned, which leaves them unsaved.
 static func own_all(root: Node, node: Node = null) -> void:
 	for child: Node in (node if node != null else root).get_children():
+		if child.is_in_group(SCRIPT_BUILT_GROUP):
+			continue
 		if child.owner == null:
 			child.owner = root
 		own_all(root, child)
@@ -163,6 +177,38 @@ static func _make_button(layout: UiLayoutData, path: String) -> TextureButton:
 	button.texture_focused = _texture_of(states.get("keyFocused"))
 	button.set_meta(&"id", layout.button_ids.get(path, 0))
 	return button
+
+
+## Draws [param button]'s states where each frame's own origin puts them, for a button whose moused-over art is
+## not the same size or place as its plain one.
+##
+## A [TextureButton] draws every state into the rect the plain frame sets, so art that is taller or sits higher -
+## the guild scroll's glowing Accept measures 94 x 87 against the plain 85 x 48 and 25 px above it - comes out
+## squashed and shifted. Call this once, after the button is in its window: it swaps the art by hand instead and
+## moves the button to the frame's own origin while the pointer is on it. The plain and pressed frames share an
+## origin everywhere this is used, so the press simply puts the plain geometry back.
+static func follow_own_origin(button: TextureButton, layout: UiLayoutData, path: String) -> void:
+	if layout == null:
+		return
+	var states: Dictionary = layout.get_button(path)
+	var plain: SpriteData = first_frame(states.get("normal"))
+	var over: SpriteData = first_frame(states.get("mouseOver"))
+	if plain == null or over == null or plain.origin == over.origin:
+		return
+	var home: Vector2 = button.position
+	# Godot would stretch this one into the plain rect, so the swaps below are what draw it.
+	button.texture_hover = null
+	var wear := func(frame: SpriteData) -> void:
+		button.texture_normal = frame.texture
+		button.position = home + Vector2(plain.origin) - Vector2(frame.origin)
+		button.size = frame.texture.get_size()
+	button.mouse_entered.connect(wear.bind(over))
+	button.mouse_exited.connect(wear.bind(plain))
+	button.button_down.connect(wear.bind(plain))
+	button.button_up.connect(
+		func() -> void:
+			wear.call(over if button.is_hovered() else plain),
+	)
 
 
 ## The first frame of [param animation] (null when it's null or has none).
