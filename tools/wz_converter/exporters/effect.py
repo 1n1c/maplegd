@@ -21,7 +21,8 @@ DIGIT_COUNT = 10
 BASIC_EFFECTS = ("Teleport", "LevelUp", "JobChanged", "QuestClear", "Transform", "TransformOnLadder",  # QuestClear: none live
                  "Enchant/Success", "Enchant/Failure",  # the scroll results (items.md "Scrolling" 4)
                  "CitizenshipGet", "CitizenshipGradeUp",  # citizenship user effects 83 / 84 (characters.md)
-                 "CraftingLevelUp", "CraftingUnlock")  # a profession learned or leveled up (ui-windows.md 84)
+                 "CraftingLevelUp", "CraftingUnlock",  # a profession learned or leveled up (ui-windows.md 84)
+                 "GuildCreate", "GuildJoin")  # guild user effects 85 / 86 (guild.md "Effects")
 
 
 def export_damage_numbers(context: ExportContext) -> str | None:

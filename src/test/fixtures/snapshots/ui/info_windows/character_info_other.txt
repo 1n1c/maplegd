@@ -12,7 +12,7 @@
 208,93 0x0 text '7' arial_12.fnt 12 #000000
 285,94 12x12 texture_button res://assets_cw/ui/CharacterInfo.png@712,314,12x12 enabled
 298,94 12x12 texture_button res://assets_cw/ui/CharacterInfo.png@722,776,12x12 enabled
-146,112 0x0 text 'GUILD' arial_12.fnt 12 #e5a7c1
+150,112 0x0 text 'GUILD' arial_11.fnt 11 #ffffff
 208,112 0x0 text '-' arial_12.fnt 12 #000000
 68,119 0x0 custom Avatar
 49,129 0x0 text 'Friend' arial_12.fnt 12 #ffffff

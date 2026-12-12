@@ -47,7 +47,7 @@ All of these are off by default, admin-only, or invisible unless looked for.
 | Dev tools: the map viewer (Ctrl+Shift+M) and the admin dev messages | Admin accounts only | Development aids |
 | Controller support, with the quick slot's trigger labels named from the pad's family | Input | Godot has a wider controller support |
 | A map-entry handshake: the server ends a map entry with a `FIELD_READY` message and the client's fade-in waits for it (up to 1 s) | Net | So mobs, drops and other players are there on the first visible frame instead of popping in |
-| `server_rules.cfg` | Server | Which worlds and channels run, and whether HP/MP gains roll their ranges or always take the maximum |
+| `server_rules.cfg` | Server | Which worlds and channels run, whether HP/MP gains roll their ranges or always take the maximum, whether guilds may fall dormant, and whether the emblem builder offers the parts live keeps for a random roll |
 
 ## 4. Multiplayer and hosting
 

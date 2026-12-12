@@ -24,14 +24,14 @@ region = Rect2(551, 1140, 12, 12)
 atlas = ExtResource("2_64anc")
 region = Rect2(537, 1140, 12, 12)
 
-[node name="GuildJournalWindow" type="Control" unique_id=1551775306]
+[node name="GuildJournalWindow" type="Control" unique_id=1822157848]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 276.0
 offset_bottom = 297.0
 script = ExtResource("1_8fql7")
 
-[node name="Background" type="TextureRect" parent="." unique_id=1471709494]
+[node name="Background" type="TextureRect" parent="." unique_id=1554825797]
 layout_mode = 0
 offset_right = 276.0
 offset_bottom = 297.0
@@ -39,7 +39,7 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_182")
 expand_mode = 1
 
-[node name="Rows" type="Control" parent="." unique_id=1621149597]
+[node name="Rows" type="Control" parent="." unique_id=1709323616]
 clip_contents = true
 anchors_preset = 0
 offset_left = 8.0
@@ -48,7 +48,7 @@ offset_right = 250.0
 offset_bottom = 273.0
 mouse_filter = 2
 
-[node name="Scroll" type="Control" parent="." unique_id=1628778975]
+[node name="Scroll" type="Control" parent="." unique_id=1024522754]
 anchors_preset = 0
 offset_left = 254.0
 offset_top = 34.0
@@ -57,7 +57,7 @@ offset_bottom = 273.0
 script = ExtResource("3_ohg1a")
 pieces = "VScr4"
 
-[node name="Close" type="TextureButton" parent="." unique_id=1065899238]
+[node name="Close" type="TextureButton" parent="." unique_id=2117819453]
 layout_mode = 0
 offset_left = 257.0
 offset_top = 6.0

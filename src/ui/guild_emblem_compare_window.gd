@@ -19,6 +19,9 @@ const ROOT: String = "guildEmblemRandom/"
 const CREATED: String = "Your guild's new emblem has been created!"
 const WINDOW_SIZE := Vector2(250, 260)
 const TEXT_COLOR := Color.BLACK
+## Written on the same scroll the contracts use, in the same bold antialiased face (the owner's reading of
+## live; the contract's own was measured on the 2026-12-09_21-11-47 capture).
+const FACE: String = "arial"
 const FONT_SIZE: int = 12
 const LINE_PITCH: float = 16.0
 ## What stands between the two emblems: the client draws this literal rather than any art (guild.md 22).
@@ -73,7 +76,7 @@ func build_extras() -> void:
 	var after_at := Vector2(art.get_vector(ROOT + "vector:compare_after"))
 	var arrow := UiText.new()
 	arrow.name = "Arrow"
-	arrow.font = Assets.ui_font(FONT_SIZE)
+	arrow.font = Assets.ui_font(FONT_SIZE, true, FACE, true)
 	arrow.font_size = FONT_SIZE
 	arrow.color = TEXT_COLOR
 	arrow.text = ARROW
@@ -96,7 +99,10 @@ func _ready() -> void:
 	size = WINDOW_SIZE
 	if layout == null:
 		layout = Assets.ui_layout(UI_NAME)
-	(get_node(CONFIRM) as TextureButton).pressed.connect(_close)
+	var confirm: TextureButton = get_node(CONFIRM)
+	confirm.pressed.connect(_close)
+	# Its moused-over art is taller and sits higher, as the scroll's own buttons do.
+	UiSceneBuilder.follow_own_origin(confirm, layout, ROOT + "button:confirm")
 	GuildEmblem.show_on(
 		get_node(^"BeforeBackground"),
 		get_node(^"BeforeMark"),
@@ -116,7 +122,7 @@ func _ready() -> void:
 func _show_message() -> void:
 	var holder: Control = get_node(MESSAGE)
 	UiNodeCanvas.clear(holder)
-	var font: Font = Assets.ui_font(FONT_SIZE)
+	var font: Font = Assets.ui_font(FONT_SIZE, true, FACE, true)
 	if font == null:
 		return
 	var row: int = 0

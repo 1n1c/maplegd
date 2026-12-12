@@ -18,5 +18,6 @@
 35,252 5x17 texture res://assets_cw/ui/Guild.png@1592,1,5x17
 40,252 69x17 texture res://assets_cw/ui/Guild.png@1592,351,5x17
 109,252 17x17 texture res://assets_cw/ui/Guild.png@1563,1001,17x17
+41,254 0x0 text 'Animal' arial_12.fnt 12 #000000
 27,267 85x48 texture_button res://assets_cw/ui/Guild.png@88,1090,85x48 enabled
 136,267 85x48 texture_button res://assets_cw/ui/Guild.png@175,1090,85x48 enabled"

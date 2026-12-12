@@ -21,8 +21,15 @@ const TAG_EXPIRES: String = "Guild Tag Expires"
 const DESCRIPTION: String = "Description"
 const NOTICE: String = "Notice %d"
 const NOTICES: int = Guilds.NOTICE_LINES
-const LABEL_COLOR := Color.BLACK
+## The labels are written on the plates the art already carries - the five pink ones and the notices' green -
+## so they are white, the way the character card writes its own labels over the same pink. Arial 11 for them
+## (the client makes one font for the lot, UIFont__Create_q at 0x14026EF65) and Arial 12 for the values it
+## draws, which stand on the window's own parchment.
+const LABEL_COLOR := Color.WHITE
+## The drawn values are black on the window's own parchment: FontType 2 is Arial 12 0xFF000000, set at
+## 0x142868B7C, as the labels' white is at 0x14286A782.
 const VALUE_COLOR := Color.BLACK
+const LABEL_SIZE: int = 11
 const FONT_SIZE: int = 12
 const WINDOW_SIZE := Vector2(276, 297)
 const SCROLL_WIDTH: float = 15.0
@@ -68,7 +75,7 @@ func build_extras() -> void:
 		var key: String = str(row[0])
 		var node_name: String = str(row[1])
 		add_child(_make_text(node_name + "Label", str(row[2]), _get_vector(art, "vector:%s_label_lt" % key)))
-		add_child(_make_text(node_name + "Value", "", _get_vector(art, "vector:%s_value_lt" % key)))
+		add_child(_make_text(node_name + "Value", "", _get_vector(art, "vector:%s_value_lt" % key), true))
 	add_child(
 		_make_text("DescriptionLabel", DESCRIPTION, _get_vector(art, "vector:description_label_lt"))
 	)
@@ -144,12 +151,13 @@ func _add_edit(art: UiLayoutData, edit_name: String, key: String) -> void:
 	add_child(edit)
 
 
-static func _make_text(text_name: String, text: String, at: Vector2) -> UiText:
+static func _make_text(text_name: String, text: String, at: Vector2, value: bool = false) -> UiText:
 	var label := UiText.new()
 	label.name = text_name
-	label.font = Assets.ui_font(FONT_SIZE)
-	label.font_size = FONT_SIZE
-	label.color = LABEL_COLOR
+	var height: int = FONT_SIZE if value else LABEL_SIZE
+	label.font = Assets.ui_font(height)
+	label.font_size = height
+	label.color = VALUE_COLOR if value else LABEL_COLOR
 	label.text = text
 	label.position = at
 	return label

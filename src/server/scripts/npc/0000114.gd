@@ -13,10 +13,10 @@ const GREETING: String = (
 	+ "it's a guild emblem you're after, you came to the right man, matey!"
 )
 const MENU: String = (
-	"#L0#What's a guild emblem?#l\r\n"
-	+ "#L1#I want to make a guild emblem of my own design.#l\r\n"
-	+ "#L2#I want the guild emblem you recommend.#l\r\n"
-	+ "#L3#I want to remove our guild emblem.#l"
+	"#b#L0#What's a guild emblem?#l#k\r\n"
+	+ "#b#L1#I want to make a guild emblem of my own design.#l#k\r\n"
+	+ "#b#L2#I want the guild emblem you recommend.#l#k\r\n"
+	+ "#b#L3#I want to remove our guild emblem.#l#k"
 )
 const ABOUT_EMBLEMS: int = 0
 const DESIGN: int = 1

@@ -87,6 +87,9 @@ const TERMS: Dictionary[int, String] = {
 }
 const NAME_HINT: String = "Please enter a guild name."
 const TEXT_COLOR := Color8(0x58, 0x33, 0x27)
+## The scroll writes in a bold antialiased face, which no other window of the clone's does: measured off the
+## live contract, where the glyphs' mid tones outnumber their core two to one and the strokes run 2 px.
+const FACE: String = "arial"
 const TEXT_SIZE: int = 13
 const NAME_SIZE: int = 13
 const LINE_PITCH: int = 16
@@ -172,10 +175,10 @@ static func _build_picture(art: UiLayoutData, picture: String) -> Control:
 	return holder
 
 
-static func _make_text(text_name: String, font_size: int, bold: bool = false) -> UiText:
+static func _make_text(text_name: String, font_size: int, bold: bool = true) -> UiText:
 	var line := UiText.new()
 	line.name = text_name
-	line.font = Assets.ui_font(font_size, bold)
+	line.font = Assets.ui_font(font_size, bold, FACE, true)
 	line.font_size = font_size
 	line.color = TEXT_COLOR
 	return line
@@ -204,9 +207,13 @@ func _ready() -> void:
 	_show_box(holder, kind, TERMS_GROUP, "terms", _get_terms())
 	for entry: Array in [[ACCEPT, true], [DECLINE, false]]:
 		var accepted: bool = bool(entry[1])
-		(holder.get_node(NodePath(str(entry[0]))) as TextureButton).pressed.connect(
+		var button: TextureButton = holder.get_node(NodePath(str(entry[0])))
+		button.pressed.connect(
 			func() -> void:
 				_answer(accepted),
+		)
+		UiSceneBuilder.follow_own_origin(
+			button, layout, "%s/button:%s" % [picture, "accept" if accepted else "decline"]
 		)
 
 
@@ -242,7 +249,7 @@ func _show_box(holder: Control, kind: int, group_name: String, box: String, text
 	var left_top := Vector2(layout.get_vector(prefix + "_lt"))
 	var right_bottom := Vector2(layout.get_vector(prefix + "_rb"))
 	var width: float = right_bottom.x - left_top.x
-	var font: Font = Assets.ui_font(TEXT_SIZE)
+	var font: Font = Assets.ui_font(TEXT_SIZE, true, FACE, true)
 	var lines: Array[Array] = UiRichText.wrap(text, TEXT_COLOR, font, TEXT_SIZE, width, true)
 	for index: int in lines.size():
 		var runs: Array = lines[index]

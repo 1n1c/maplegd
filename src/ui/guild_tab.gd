@@ -13,8 +13,9 @@
 ##   member over "list_body" with "list_selected" under the selected one, then "list_tail". A row draws the name
 ##   at (6, 3) cut to 88 px, the job at (101, 3) cut to 60, the level at (168, 3) and the rank's name at (208, 3)
 ##   cut to 68; its VScr4 bar is at (292, 102), 224 long;
-## - with no guild, "no_guild" (Mariel) at (132, 112) and SP 6090 wrapped in (20, 196)–(292, 250), every button
-##   off.
+## - with no guild, "no_guild" (Mariel) at (132, 112) and SP 6090 wrapped in (20, 196)–(292, 250); the plate,
+##   the notice box and the list go, taking the management button and the pencil with them, and the bottom
+##   panel's eight stay drawn but dead.
 ## A click selects a member, a click on empty list space clears the selection. The buttons follow the rank's own
 ## permissions (guild.md 4), which is why a Recruit sees only talk, journal and leave lit.
 ## Assumed: the name is drawn at 14 px, which is what the live plate measures; rows scroll 18 px a step.
@@ -55,6 +56,15 @@ class RowView:
 
 const ROOT: String = "Guild/"
 const PANEL: String = "layer:back_guild"
+## The two that do not live on the bottom panel: one on the name plate, one beside the notice box.
+const PLATE_BUTTONS: Array[String] = ["guild_management", "guild_notice"]
+## The count's own ink, measured inside the plate's white box on the 2026-12-09_21-14-53 capture: the dark
+## blue this window writes its labels in.
+const COUNT_COLOR := UiColors.TEXT_DARK
+const COUNT_SIZE: int = 12
+## How much lower than the font box's own middle live sets the count, the same offset its management grid
+## uses for every cell (measured on the 2026-12-09_21-14-47 capture).
+const COUNT_DROP: float = 2.0
 const NAME_PLATE: String = "guild_name"
 const NO_GUILD_ART: String = "no_guild"
 const LIST_RECT := Rect2(8, 102, 281, 224)
@@ -78,7 +88,22 @@ const BUTTONS: Array[String] = [
 	"guild_notice",
 ]
 const NAME_LABEL: NodePath = ^"GuildName"
-const NOTICE_LABEL: NodePath = ^"NoticeLine"
+## The emblem drawn in front of the name, its box the same 17 x 17 the builder previews.
+const EMBLEM_BACKGROUND: String = "EmblemBackground"
+const EMBLEM_MARK: String = "EmblemMark"
+## The gap the pen leaves between the emblem and the name it walks on to (guild.md, read in the client).
+const EMBLEM_GAP: float = 3.0
+## How far above the name's own top the emblem's box starts, so the two sit level on the plate.
+const EMBLEM_RISE: float = 2.0
+const NOTICE_HOLDER: NodePath = ^"NoticeBox"
+const NOTICE_LINE_NAME: String = "NoticeLine"
+const NOTICE_LABEL: NodePath = ^"NoticeBox/NoticeLine"
+## The notice's three lines are joined by five spaces and crawl as one (guild.md "Notice", 0x141203530).
+const NOTICE_JOIN: String = "     "
+## One pixel every 30 ms, right to left, with no pause and no regard for how wide the text is. The clock is
+## read rather than advanced, so a frame longer than 30 ms carries no debt and the crawl quantizes to the frame
+## grid, exactly as live's does (about 30 px/s at 60 fps rather than the 33.3 the step alone would give).
+const NOTICE_STEP_MS: int = 30
 const NO_GUILD_LABEL: NodePath = ^"NoGuildText"
 const ROWS: NodePath = ^"Rows"
 const SCROLL: NodePath = ^"ScrollBar"
@@ -91,7 +116,11 @@ var selected_id: int = 0
 var _rows: Array[RowView] = []
 var _head: TextureRect
 var _tail: TextureRect
-var _count_glyphs: Array[TextureRect] = []
+var _count_label: UiText = null
+## The notice's crawl: how far its line has walked, how wide it measures, and when it last stepped.
+var _notice_offset: float = 0.0
+var _notice_width: float = 0.0
+var _notice_stepped_ms: int = 0
 var _layout: UiLayoutData
 var _font: Font
 
@@ -126,10 +155,10 @@ func build_extras(layout: UiLayoutData) -> void:
 	guild_name.font = Assets.ui_font(NAME_FONT_SIZE)
 	guild_name.font_size = NAME_FONT_SIZE
 	guild_name.color = Color.BLACK
-	# The plate carries the name and nothing else, and the patch says so rather than merely failing to say
-	# otherwise: v2.0.0 anchored the name centered at "guild_name_center" (120, 58), and v3.0 deleted that node
-	# and put "guild_name_lt" (13, 58) in its place. So live moved the name to the plate's left on purpose, and
-	# the Guild tree holds no node for an emblem or mark beside it.
+	# v2.0.0 anchored the name centered at "guild_name_center" (120, 58); v3.0 deleted that node and put
+	# "guild_name_lt" (13, 58) in its place, so the name sits at the plate's left on purpose. The guild's emblem
+	# goes in front of it, in a 17 x 17 box at that same left, with the name starting where the box ends
+	# (measured on the 2026-12-12_13-03-17 capture: the box spans y 56 to 73 and the name's ink starts at x 30).
 	guild_name.position = Vector2(layout.get_vector(ROOT + "guild_name_lt"))
 	guild_name.size = Vector2(
 		layout.get_vector(ROOT + "member_count_lt").x - layout.get_vector(ROOT + "guild_name_lt").x,
@@ -137,19 +166,33 @@ func build_extras(layout: UiLayoutData) -> void:
 	)
 	guild_name.max_width = int(guild_name.size.x)
 	add_child(guild_name)
+	for part_name: String in [EMBLEM_BACKGROUND, EMBLEM_MARK]:
+		var part := TextureRect.new()
+		part.name = part_name
+		part.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		part.visible = false
+		add_child(part)
 	var notice_box := Rect2(
 		Vector2(layout.get_vector(ROOT + "notice_lt")),
 		Vector2(layout.get_vector(ROOT + "notice_rb") - layout.get_vector(ROOT + "notice_lt")),
 	)
+	# The notice crawls inside its box, so it is drawn into a holder clipped to that box exactly, the way live
+	# builds a 269 x 13 canvas for it and copies that over (guild.md "Notice", 0x14120455A).
+	var notice_holder := Control.new()
+	notice_holder.name = String(NOTICE_HOLDER)
+	notice_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	notice_holder.position = notice_box.position
+	notice_holder.size = notice_box.size
+	notice_holder.clip_contents = true
+	add_child(notice_holder)
 	var notice := UiText.new()
-	notice.name = String(NOTICE_LABEL)
+	notice.name = NOTICE_LINE_NAME
 	notice.font = Assets.ui_font(FONT_SIZE)
 	notice.font_size = FONT_SIZE
 	notice.color = Color.BLACK
-	notice.position = notice_box.position
-	notice.size = Vector2(notice_box.size.x, FONT_SIZE)
-	notice.max_width = int(notice_box.size.x)
-	add_child(notice)
+	# Live draws it at the box's top, not centered down its 13 px.
+	notice.position = Vector2.ZERO
+	notice_holder.add_child(notice)
 	var empty := Control.new()
 	empty.name = String(NO_GUILD_LABEL)
 	empty.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -182,13 +225,12 @@ func refresh() -> void:
 	var members: Array = guild_client.get_members()
 	if not in_guild:
 		selected_id = 0
-	(get_node(NAME_LABEL) as UiText).text = guild_client.get_guild_name() if in_guild else ""
-	(get_node(NAME_LABEL) as UiText).visible = in_guild
+	var name_label: UiText = get_node(NAME_LABEL)
+	name_label.text = guild_client.get_guild_name() if in_guild else ""
+	name_label.visible = in_guild
+	_show_emblem(in_guild, name_label)
 	(get_node("NamePlate") as TextureRect).visible = in_guild
-	var notices: Array = guild_client.guild.get("notices", []) as Array
-	var notice: UiText = get_node(NOTICE_LABEL)
-	notice.text = str(notices[0]) if in_guild and not notices.is_empty() else ""
-	notice.visible = in_guild
+	_show_notice(in_guild)
 	(get_node("NoGuild") as TextureRect).visible = not in_guild
 	_show_no_guild_line(in_guild)
 	var scroll: UiScrollBar = get_node(SCROLL)
@@ -197,6 +239,79 @@ func refresh() -> void:
 	_show_count(in_guild)
 	_show_rows()
 	_update_buttons()
+
+
+## The guild's own emblem in front of its name, and the name pushed clear of it. A guild wearing none leaves the
+## box empty and the name at the plate's own left.
+func _show_emblem(in_guild: bool, name_label: UiText) -> void:
+	var background: TextureRect = get_node(NodePath(EMBLEM_BACKGROUND))
+	var mark: TextureRect = get_node(NodePath(EMBLEM_MARK))
+	var left := Vector2(_layout.get_vector(ROOT + "guild_name_lt"))
+	var held: Dictionary = guild_client.guild if in_guild else { }
+	var worn: bool = in_guild and int(held.get("background", 0)) > 0
+	if not worn:
+		background.visible = false
+		mark.visible = false
+		name_label.position.x = left.x
+		return
+	GuildEmblem.show_on(background, mark, held, Vector2(left.x, left.y - EMBLEM_RISE))
+	# The pen walks on by the emblem's own width and a 3 px gap (guild.md: lt.x + width + 3, 0x141204142).
+	var worn_width: float = GuildEmblem.PART_SIZE.x
+	if background.texture != null:
+		worn_width = float(background.texture.get_width())
+	name_label.position.x = left.x + worn_width + EMBLEM_GAP
+
+
+## The notice crawling across its box: the three lines joined into one, stepped a pixel at a time.
+##
+## It runs whatever the text measures - live compares nothing against the box's width - and only a notice that
+## differs from the one already crawling starts over, so re-receiving the same one does not jerk it back.
+func _show_notice(in_guild: bool) -> void:
+	var holder: Control = get_node(NOTICE_HOLDER)
+	var line: UiText = get_node(NOTICE_LABEL)
+	var joined: String = ""
+	if in_guild:
+		var written: PackedStringArray = []
+		for notice: Variant in (guild_client.guild.get("notices", []) as Array):
+			if not str(notice).is_empty():
+				written.append(str(notice))
+		joined = NOTICE_JOIN.join(written)
+	holder.visible = in_guild and not joined.is_empty()
+	if joined == line.text:
+		return
+	line.text = joined
+	_notice_width = TextFormat.text_width(line.font, joined, FONT_SIZE)
+	# A notice that has just changed starts off the box's right edge and walks in.
+	_notice_offset = holder.size.x
+	_notice_stepped_ms = Time.get_ticks_msec()
+	line.position.x = _notice_offset
+
+
+## Walks the notice one pixel left every 30 ms, putting it back at the box's right edge once its last pixel has
+## left on the other side. [param now_ms] is the clock it reads; the stored time is set to it rather than
+## advanced by the step, as live's is, so a long frame carries no debt.
+##
+## It walks only while the Guild tab is the selected one, which is this node's own visibility (guild.md
+## "Notice" 6, read in the client). Another tab leaves the offset and the last step's time where they are, so
+## coming back carries on from there - one step at once, the wait being long past, then the usual cadence.
+func step_notice(now_ms: int) -> void:
+	if not visible:
+		return
+	var holder: Control = get_node_or_null(NOTICE_HOLDER)
+	if holder == null or not holder.visible:
+		return
+	if now_ms - _notice_stepped_ms < NOTICE_STEP_MS:
+		return
+	var now: int = now_ms
+	_notice_stepped_ms = now
+	_notice_offset -= 1.0
+	if _notice_offset < -_notice_width:
+		_notice_offset = holder.size.x
+	(get_node(NOTICE_LABEL) as UiText).position.x = _notice_offset
+
+
+func _process(_delta: float) -> void:
+	step_notice(Time.get_ticks_msec())
 
 
 ## How many rows the list has room for under its head.
@@ -295,34 +410,29 @@ func _show_no_guild_line(in_guild: bool) -> void:
 		)
 
 
-## "n/capacity" in the number font, right-aligned at "member_count_rb" — live draws no brackets around it.
+## "n/capacity", centered in the box "member_count_lt" - "member_count_rb" draws. The Guild tab writes this
+## as text, not from the
+## "number/*" art the buddy and party lists use for their own bracketed counts: live's digits stand 9 px tall
+## against that art's 7, with 1 px strokes and no antialiasing, in the dark blue of the window's labels
+## (measured on the 2026-12-09_21-14-47 capture, 2x).
 func _show_count(in_guild: bool) -> void:
-	var glyphs: Array[String] = []
-	if in_guild:
-		for digit: String in str(guild_client.get_members().size()):
-			glyphs.append(digit)
-		glyphs.append("slash")
-		for digit: String in str(int(guild_client.guild.get("capacity", 0))):
-			glyphs.append(digit)
-	var textures: Array[Texture2D] = []
-	var width: float = 0.0
-	for glyph: String in glyphs:
-		var canvas: SpriteData = _layout.get_canvas("number/" + glyph)
-		if canvas != null:
-			textures.append(canvas.texture)
-			width += canvas.texture.get_width()
-	var rows: Control = get_node(ROWS)
-	while _count_glyphs.size() < textures.size():
-		_count_glyphs.append(UiNodeCanvas.pooled_texture(rows))
-	var right: Vector2 = Vector2(_layout.get_vector(ROOT + "member_count_rb")) - LIST_RECT.position
-	var x: float = right.x - width
-	for index: int in _count_glyphs.size():
-		if index >= textures.size():
-			_count_glyphs[index].visible = false
-			continue
-		var top: float = right.y - textures[index].get_height()
-		UiNodeCanvas.show_texture(_count_glyphs[index], textures[index], Vector2(x, top))
-		x += textures[index].get_width()
+	if _count_label == null:
+		_count_label = UiNodeCanvas.pooled_text(self)
+	if not in_guild:
+		_count_label.visible = false
+		return
+	var font: Font = Assets.ui_font(COUNT_SIZE)
+	var shown: String = "%d/%d" % [guild_client.get_members().size(), int(guild_client.guild.get("capacity", 0))]
+	var width: float = TextFormat.text_width(font, shown, COUNT_SIZE)
+	var left_top := Vector2(_layout.get_vector(ROOT + "member_count_lt"))
+	var right_bottom := Vector2(_layout.get_vector(ROOT + "member_count_rb"))
+	var box: Vector2 = right_bottom - left_top
+	# Centered in its box, across and down, rather than pushed against either edge.
+	var at := Vector2(
+		left_top.x + floorf((box.x - width) / 2.0),
+		left_top.y + floorf((box.y - font.get_height(COUNT_SIZE)) / 2.0) + font.get_ascent(COUNT_SIZE) + COUNT_DROP,
+	)
+	UiNodeCanvas.show_text(_count_label, font, at, shown, COUNT_SIZE, COUNT_COLOR)
 
 
 ## Each button follows the rank's own permissions, and the ones about a member need one selected (guild.md 4).
@@ -339,11 +449,19 @@ func _update_buttons() -> void:
 		"guild_demote": others and guild_client.can(Guilds.CAN_CHANGE_RANK),
 		"guild_expel": others and guild_client.can(Guilds.CAN_EXPEL),
 		"guild_transfer": others and guild_client.is_master(),
-		"guild_management": in_guild and guild_client.can(Guilds.CAN_MANAGE),
+		# The management button opens a grid that greys whatever the rank may not change, so the button itself
+		# is not gated: a live capture of a guild with no Officers (2026-12-09_21-14-53) has a Recruit, with
+		# no rights at all, seeing MANAGE lit beside a greyed INVITE, PROMOTE, DEMOTE, EXPEL and TRANSFER.
+		"guild_management": in_guild,
 		"guild_notice": in_guild and guild_client.can(Guilds.CAN_NOTICE),
 	}
 	for button_name: String in BUTTONS:
-		(get_node(button_name.capitalize()) as TextureButton).disabled = not enabled[button_name]
+		var button: TextureButton = get_node(button_name.capitalize())
+		# The bottom panel's eight are drawn at every moment and merely go dead without a guild, while the two
+		# that sit on the plate and the notice box leave with them - there is no MANAGE and no pencil to press
+		# when there is nothing for them to open (live, the Guild tab captured in both states on 2026-12-09).
+		button.visible = in_guild or not PLATE_BUTTONS.has(button_name)
+		button.disabled = not enabled[button_name]
 
 
 ## A click picks the member under it, or clears the selection off the rows.

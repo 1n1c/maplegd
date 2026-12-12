@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://ui/guild_management_window.gd" id="1_emec8"]
 [ext_resource type="Texture2D" path="res://assets_cw/ui/UserList.png" id="2_bug2d"]
 [ext_resource type="Script" path="res://ui/ui_text.gd" id="3_bqblv"]
-[ext_resource type="FontFile" path="res://assets_cw/ui/fonts/arial_12.fnt" id="4_nndhr"]
+[ext_resource type="FontFile" path="res://assets_cw/ui/fonts/arial_12_bold_aa.fnt" id="4_nndhr"]
 [ext_resource type="Script" path="res://ui/ui_check_box.gd" id="5_14w10"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_188"]
@@ -74,14 +74,14 @@ region = Rect2(607, 1140, 12, 12)
 atlas = ExtResource("2_bug2d")
 region = Rect2(593, 1140, 12, 12)
 
-[node name="GuildManagementWindow" type="Control" unique_id=788948019]
+[node name="GuildManagementWindow" type="Control" unique_id=708846965]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 535.0
 offset_bottom = 250.0
 script = ExtResource("1_emec8")
 
-[node name="Background" type="TextureRect" parent="." unique_id=2122483145]
+[node name="Background" type="TextureRect" parent="." unique_id=1974230725]
 layout_mode = 0
 offset_right = 535.0
 offset_bottom = 250.0
@@ -89,62 +89,68 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_188")
 expand_mode = 1
 
-[node name="Authority" type="Control" parent="." unique_id=100048678]
+[node name="Authority" type="Control" parent="." unique_id=1736794171]
 anchors_preset = 0
-offset_left = 44.5
-offset_top = 32.0
-offset_right = 161.5
-offset_bottom = 51.0
+offset_left = 40.0
+offset_top = 35.0
+offset_right = 157.0
+offset_bottom = 54.0
 mouse_filter = 2
 script = ExtResource("3_bqblv")
 text = "Authority"
 font = ExtResource("4_nndhr")
-color = Color(0, 0, 0, 1)
 metadata/cell_left = 9.0
 metadata/cell_width = 117.0
+metadata/cell_top = 32.0
+metadata/cell_height = 19.0
 
-[node name="RankNameLabel" type="Control" parent="." unique_id=664264570]
+[node name="RankNameLabel" type="Control" parent="." unique_id=115880376]
 anchors_preset = 0
-offset_left = 34.5
-offset_top = 51.0
-offset_right = 151.5
-offset_bottom = 88.0
+offset_left = 35.0
+offset_top = 63.0
+offset_right = 152.0
+offset_bottom = 100.0
 mouse_filter = 2
 script = ExtResource("3_bqblv")
 text = "Rank Name"
 font = ExtResource("4_nndhr")
-color = Color(0, 0, 0, 1)
+color = Color(0.14117648, 0.2784314, 0.41960785, 1)
 metadata/cell_left = 9.0
 metadata/cell_width = 117.0
+metadata/cell_top = 51.0
+metadata/cell_height = 37.0
 
-[node name="Rank1Header" type="Control" parent="." unique_id=1744087062]
+[node name="Rank1Header" type="Control" parent="." unique_id=898364529]
 anchors_preset = 0
 offset_left = 146.5
-offset_top = 32.0
+offset_top = 35.0
 offset_right = 226.5
-offset_bottom = 51.0
+offset_bottom = 54.0
 mouse_filter = 2
 script = ExtResource("3_bqblv")
 text = "Rank 1"
 font = ExtResource("4_nndhr")
-color = Color(0, 0, 0, 1)
 metadata/cell_left = 126.0
 metadata/cell_width = 80.0
+metadata/cell_top = 32.0
+metadata/cell_height = 19.0
 
-[node name="Rank1Name" type="Control" parent="." unique_id=1754862961]
+[node name="Rank1Name" type="Control" parent="." unique_id=382608809]
 anchors_preset = 0
 offset_left = 166.0
-offset_top = 51.0
+offset_top = 53.0
 offset_right = 246.0
-offset_bottom = 68.0
+offset_bottom = 70.0
 mouse_filter = 2
 script = ExtResource("3_bqblv")
 font = ExtResource("4_nndhr")
 color = Color(0, 0, 0, 1)
 metadata/cell_left = 126.0
 metadata/cell_width = 80.0
+metadata/cell_top = 51.0
+metadata/cell_height = 17.0
 
-[node name="Edit1" type="TextureButton" parent="." unique_id=1043994311]
+[node name="Edit1" type="TextureButton" parent="." unique_id=515226200]
 layout_mode = 0
 offset_left = 151.0
 offset_top = 70.0
@@ -157,7 +163,7 @@ texture_hover = SubResource("AtlasTexture_192")
 texture_disabled = SubResource("AtlasTexture_191")
 metadata/id = 4
 
-[node name="Rank1Right0" type="Control" parent="." unique_id=2018874750]
+[node name="Rank1Right0" type="Control" parent="." unique_id=552865648]
 anchors_preset = 0
 offset_left = 160.0
 offset_top = 92.0
@@ -165,7 +171,7 @@ offset_right = 172.0
 offset_bottom = 104.0
 script = ExtResource("5_14w10")
 
-[node name="Rank1Right1" type="Control" parent="." unique_id=1275664009]
+[node name="Rank1Right1" type="Control" parent="." unique_id=315119669]
 anchors_preset = 0
 offset_left = 160.0
 offset_top = 112.0
@@ -173,7 +179,7 @@ offset_right = 172.0
 offset_bottom = 124.0
 script = ExtResource("5_14w10")
 
-[node name="Rank1Right2" type="Control" parent="." unique_id=720621230]
+[node name="Rank1Right2" type="Control" parent="." unique_id=2144966479]
 anchors_preset = 0
 offset_left = 160.0
 offset_top = 132.0
@@ -181,7 +187,7 @@ offset_right = 172.0
 offset_bottom = 144.0
 script = ExtResource("5_14w10")
 
-[node name="Rank1Right3" type="Control" parent="." unique_id=2034394261]
+[node name="Rank1Right3" type="Control" parent="." unique_id=715307437]
 anchors_preset = 0
 offset_left = 160.0
 offset_top = 152.0
@@ -189,7 +195,7 @@ offset_right = 172.0
 offset_bottom = 164.0
 script = ExtResource("5_14w10")
 
-[node name="Rank1Right4" type="Control" parent="." unique_id=2069868245]
+[node name="Rank1Right4" type="Control" parent="." unique_id=449823959]
 anchors_preset = 0
 offset_left = 160.0
 offset_top = 172.0
@@ -197,7 +203,7 @@ offset_right = 172.0
 offset_bottom = 184.0
 script = ExtResource("5_14w10")
 
-[node name="Rank1Right5" type="Control" parent="." unique_id=1237903096]
+[node name="Rank1Right5" type="Control" parent="." unique_id=526006591]
 anchors_preset = 0
 offset_left = 160.0
 offset_top = 192.0
@@ -205,34 +211,37 @@ offset_right = 172.0
 offset_bottom = 204.0
 script = ExtResource("5_14w10")
 
-[node name="Rank2Header" type="Control" parent="." unique_id=473132686]
+[node name="Rank2Header" type="Control" parent="." unique_id=1671649847]
 anchors_preset = 0
 offset_left = 226.5
-offset_top = 32.0
+offset_top = 35.0
 offset_right = 306.5
-offset_bottom = 51.0
+offset_bottom = 54.0
 mouse_filter = 2
 script = ExtResource("3_bqblv")
 text = "Rank 2"
 font = ExtResource("4_nndhr")
-color = Color(0, 0, 0, 1)
 metadata/cell_left = 206.0
 metadata/cell_width = 80.0
+metadata/cell_top = 32.0
+metadata/cell_height = 19.0
 
-[node name="Rank2Name" type="Control" parent="." unique_id=35739795]
+[node name="Rank2Name" type="Control" parent="." unique_id=1946624269]
 anchors_preset = 0
 offset_left = 246.0
-offset_top = 51.0
+offset_top = 53.0
 offset_right = 326.0
-offset_bottom = 68.0
+offset_bottom = 70.0
 mouse_filter = 2
 script = ExtResource("3_bqblv")
 font = ExtResource("4_nndhr")
 color = Color(0, 0, 0, 1)
 metadata/cell_left = 206.0
 metadata/cell_width = 80.0
+metadata/cell_top = 51.0
+metadata/cell_height = 17.0
 
-[node name="Edit2" type="TextureButton" parent="." unique_id=197623005]
+[node name="Edit2" type="TextureButton" parent="." unique_id=1887107546]
 layout_mode = 0
 offset_left = 231.0
 offset_top = 70.0
@@ -245,7 +254,7 @@ texture_hover = SubResource("AtlasTexture_192")
 texture_disabled = SubResource("AtlasTexture_191")
 metadata/id = 4
 
-[node name="Rank2Right0" type="Control" parent="." unique_id=1023196942]
+[node name="Rank2Right0" type="Control" parent="." unique_id=637486963]
 anchors_preset = 0
 offset_left = 240.0
 offset_top = 92.0
@@ -253,7 +262,7 @@ offset_right = 252.0
 offset_bottom = 104.0
 script = ExtResource("5_14w10")
 
-[node name="Rank2Right1" type="Control" parent="." unique_id=406766199]
+[node name="Rank2Right1" type="Control" parent="." unique_id=930731484]
 anchors_preset = 0
 offset_left = 240.0
 offset_top = 112.0
@@ -261,7 +270,7 @@ offset_right = 252.0
 offset_bottom = 124.0
 script = ExtResource("5_14w10")
 
-[node name="Rank2Right2" type="Control" parent="." unique_id=122837108]
+[node name="Rank2Right2" type="Control" parent="." unique_id=1215959511]
 anchors_preset = 0
 offset_left = 240.0
 offset_top = 132.0
@@ -269,7 +278,7 @@ offset_right = 252.0
 offset_bottom = 144.0
 script = ExtResource("5_14w10")
 
-[node name="Rank2Right3" type="Control" parent="." unique_id=1380128472]
+[node name="Rank2Right3" type="Control" parent="." unique_id=1966365376]
 anchors_preset = 0
 offset_left = 240.0
 offset_top = 152.0
@@ -277,7 +286,7 @@ offset_right = 252.0
 offset_bottom = 164.0
 script = ExtResource("5_14w10")
 
-[node name="Rank2Right4" type="Control" parent="." unique_id=2077200280]
+[node name="Rank2Right4" type="Control" parent="." unique_id=1852356865]
 anchors_preset = 0
 offset_left = 240.0
 offset_top = 172.0
@@ -285,7 +294,7 @@ offset_right = 252.0
 offset_bottom = 184.0
 script = ExtResource("5_14w10")
 
-[node name="Rank2Right5" type="Control" parent="." unique_id=615353648]
+[node name="Rank2Right5" type="Control" parent="." unique_id=598899225]
 anchors_preset = 0
 offset_left = 240.0
 offset_top = 192.0
@@ -293,34 +302,37 @@ offset_right = 252.0
 offset_bottom = 204.0
 script = ExtResource("5_14w10")
 
-[node name="Rank3Header" type="Control" parent="." unique_id=852564187]
+[node name="Rank3Header" type="Control" parent="." unique_id=1889855244]
 anchors_preset = 0
 offset_left = 306.5
-offset_top = 32.0
+offset_top = 35.0
 offset_right = 386.5
-offset_bottom = 51.0
+offset_bottom = 54.0
 mouse_filter = 2
 script = ExtResource("3_bqblv")
 text = "Rank 3"
 font = ExtResource("4_nndhr")
-color = Color(0, 0, 0, 1)
 metadata/cell_left = 286.0
 metadata/cell_width = 80.0
+metadata/cell_top = 32.0
+metadata/cell_height = 19.0
 
-[node name="Rank3Name" type="Control" parent="." unique_id=941529179]
+[node name="Rank3Name" type="Control" parent="." unique_id=976731771]
 anchors_preset = 0
 offset_left = 326.0
-offset_top = 51.0
+offset_top = 53.0
 offset_right = 406.0
-offset_bottom = 68.0
+offset_bottom = 70.0
 mouse_filter = 2
 script = ExtResource("3_bqblv")
 font = ExtResource("4_nndhr")
 color = Color(0, 0, 0, 1)
 metadata/cell_left = 286.0
 metadata/cell_width = 80.0
+metadata/cell_top = 51.0
+metadata/cell_height = 17.0
 
-[node name="Edit3" type="TextureButton" parent="." unique_id=223254344]
+[node name="Edit3" type="TextureButton" parent="." unique_id=871376332]
 layout_mode = 0
 offset_left = 311.0
 offset_top = 70.0
@@ -333,7 +345,7 @@ texture_hover = SubResource("AtlasTexture_192")
 texture_disabled = SubResource("AtlasTexture_191")
 metadata/id = 4
 
-[node name="Rank3Right0" type="Control" parent="." unique_id=1838720361]
+[node name="Rank3Right0" type="Control" parent="." unique_id=2016844026]
 anchors_preset = 0
 offset_left = 320.0
 offset_top = 92.0
@@ -341,7 +353,7 @@ offset_right = 332.0
 offset_bottom = 104.0
 script = ExtResource("5_14w10")
 
-[node name="Rank3Right1" type="Control" parent="." unique_id=423890852]
+[node name="Rank3Right1" type="Control" parent="." unique_id=2009774419]
 anchors_preset = 0
 offset_left = 320.0
 offset_top = 112.0
@@ -349,7 +361,7 @@ offset_right = 332.0
 offset_bottom = 124.0
 script = ExtResource("5_14w10")
 
-[node name="Rank3Right2" type="Control" parent="." unique_id=2078459422]
+[node name="Rank3Right2" type="Control" parent="." unique_id=390531299]
 anchors_preset = 0
 offset_left = 320.0
 offset_top = 132.0
@@ -357,7 +369,7 @@ offset_right = 332.0
 offset_bottom = 144.0
 script = ExtResource("5_14w10")
 
-[node name="Rank3Right3" type="Control" parent="." unique_id=1478753339]
+[node name="Rank3Right3" type="Control" parent="." unique_id=1029637886]
 anchors_preset = 0
 offset_left = 320.0
 offset_top = 152.0
@@ -365,7 +377,7 @@ offset_right = 332.0
 offset_bottom = 164.0
 script = ExtResource("5_14w10")
 
-[node name="Rank3Right4" type="Control" parent="." unique_id=717233538]
+[node name="Rank3Right4" type="Control" parent="." unique_id=1261909060]
 anchors_preset = 0
 offset_left = 320.0
 offset_top = 172.0
@@ -373,7 +385,7 @@ offset_right = 332.0
 offset_bottom = 184.0
 script = ExtResource("5_14w10")
 
-[node name="Rank3Right5" type="Control" parent="." unique_id=928762861]
+[node name="Rank3Right5" type="Control" parent="." unique_id=913227620]
 anchors_preset = 0
 offset_left = 320.0
 offset_top = 192.0
@@ -381,34 +393,37 @@ offset_right = 332.0
 offset_bottom = 204.0
 script = ExtResource("5_14w10")
 
-[node name="Rank4Header" type="Control" parent="." unique_id=672788242]
+[node name="Rank4Header" type="Control" parent="." unique_id=1603473418]
 anchors_preset = 0
 offset_left = 386.5
-offset_top = 32.0
+offset_top = 35.0
 offset_right = 466.5
-offset_bottom = 51.0
+offset_bottom = 54.0
 mouse_filter = 2
 script = ExtResource("3_bqblv")
 text = "Rank 4"
 font = ExtResource("4_nndhr")
-color = Color(0, 0, 0, 1)
 metadata/cell_left = 366.0
 metadata/cell_width = 80.0
+metadata/cell_top = 32.0
+metadata/cell_height = 19.0
 
-[node name="Rank4Name" type="Control" parent="." unique_id=1360726187]
+[node name="Rank4Name" type="Control" parent="." unique_id=1107123677]
 anchors_preset = 0
 offset_left = 406.0
-offset_top = 51.0
+offset_top = 53.0
 offset_right = 486.0
-offset_bottom = 68.0
+offset_bottom = 70.0
 mouse_filter = 2
 script = ExtResource("3_bqblv")
 font = ExtResource("4_nndhr")
 color = Color(0, 0, 0, 1)
 metadata/cell_left = 366.0
 metadata/cell_width = 80.0
+metadata/cell_top = 51.0
+metadata/cell_height = 17.0
 
-[node name="Edit4" type="TextureButton" parent="." unique_id=597561534]
+[node name="Edit4" type="TextureButton" parent="." unique_id=805829589]
 layout_mode = 0
 offset_left = 391.0
 offset_top = 70.0
@@ -421,7 +436,7 @@ texture_hover = SubResource("AtlasTexture_192")
 texture_disabled = SubResource("AtlasTexture_191")
 metadata/id = 4
 
-[node name="Rank4Right0" type="Control" parent="." unique_id=2025605875]
+[node name="Rank4Right0" type="Control" parent="." unique_id=1607121475]
 anchors_preset = 0
 offset_left = 400.0
 offset_top = 92.0
@@ -429,7 +444,7 @@ offset_right = 412.0
 offset_bottom = 104.0
 script = ExtResource("5_14w10")
 
-[node name="Rank4Right1" type="Control" parent="." unique_id=1424520351]
+[node name="Rank4Right1" type="Control" parent="." unique_id=1621434653]
 anchors_preset = 0
 offset_left = 400.0
 offset_top = 112.0
@@ -437,7 +452,7 @@ offset_right = 412.0
 offset_bottom = 124.0
 script = ExtResource("5_14w10")
 
-[node name="Rank4Right2" type="Control" parent="." unique_id=1462923698]
+[node name="Rank4Right2" type="Control" parent="." unique_id=111933164]
 anchors_preset = 0
 offset_left = 400.0
 offset_top = 132.0
@@ -445,7 +460,7 @@ offset_right = 412.0
 offset_bottom = 144.0
 script = ExtResource("5_14w10")
 
-[node name="Rank4Right3" type="Control" parent="." unique_id=1299553626]
+[node name="Rank4Right3" type="Control" parent="." unique_id=1266388606]
 anchors_preset = 0
 offset_left = 400.0
 offset_top = 152.0
@@ -453,7 +468,7 @@ offset_right = 412.0
 offset_bottom = 164.0
 script = ExtResource("5_14w10")
 
-[node name="Rank4Right4" type="Control" parent="." unique_id=475820941]
+[node name="Rank4Right4" type="Control" parent="." unique_id=1240786872]
 anchors_preset = 0
 offset_left = 400.0
 offset_top = 172.0
@@ -461,7 +476,7 @@ offset_right = 412.0
 offset_bottom = 184.0
 script = ExtResource("5_14w10")
 
-[node name="Rank4Right5" type="Control" parent="." unique_id=1076430005]
+[node name="Rank4Right5" type="Control" parent="." unique_id=1541558201]
 anchors_preset = 0
 offset_left = 400.0
 offset_top = 192.0
@@ -469,34 +484,37 @@ offset_right = 412.0
 offset_bottom = 204.0
 script = ExtResource("5_14w10")
 
-[node name="Rank5Header" type="Control" parent="." unique_id=974479572]
+[node name="Rank5Header" type="Control" parent="." unique_id=429757971]
 anchors_preset = 0
 offset_left = 466.5
-offset_top = 32.0
+offset_top = 35.0
 offset_right = 546.5
-offset_bottom = 51.0
+offset_bottom = 54.0
 mouse_filter = 2
 script = ExtResource("3_bqblv")
 text = "Rank 5"
 font = ExtResource("4_nndhr")
-color = Color(0, 0, 0, 1)
 metadata/cell_left = 446.0
 metadata/cell_width = 80.0
+metadata/cell_top = 32.0
+metadata/cell_height = 19.0
 
-[node name="Rank5Name" type="Control" parent="." unique_id=1338589517]
+[node name="Rank5Name" type="Control" parent="." unique_id=1333041764]
 anchors_preset = 0
 offset_left = 486.0
-offset_top = 51.0
+offset_top = 53.0
 offset_right = 566.0
-offset_bottom = 68.0
+offset_bottom = 70.0
 mouse_filter = 2
 script = ExtResource("3_bqblv")
 font = ExtResource("4_nndhr")
 color = Color(0, 0, 0, 1)
 metadata/cell_left = 446.0
 metadata/cell_width = 80.0
+metadata/cell_top = 51.0
+metadata/cell_height = 17.0
 
-[node name="Edit5" type="TextureButton" parent="." unique_id=1635345635]
+[node name="Edit5" type="TextureButton" parent="." unique_id=98128659]
 layout_mode = 0
 offset_left = 471.0
 offset_top = 70.0
@@ -509,7 +527,7 @@ texture_hover = SubResource("AtlasTexture_192")
 texture_disabled = SubResource("AtlasTexture_191")
 metadata/id = 4
 
-[node name="Rank5Right0" type="Control" parent="." unique_id=237517925]
+[node name="Rank5Right0" type="Control" parent="." unique_id=982313611]
 anchors_preset = 0
 offset_left = 480.0
 offset_top = 92.0
@@ -517,7 +535,7 @@ offset_right = 492.0
 offset_bottom = 104.0
 script = ExtResource("5_14w10")
 
-[node name="Rank5Right1" type="Control" parent="." unique_id=2084532116]
+[node name="Rank5Right1" type="Control" parent="." unique_id=1855070436]
 anchors_preset = 0
 offset_left = 480.0
 offset_top = 112.0
@@ -525,7 +543,7 @@ offset_right = 492.0
 offset_bottom = 124.0
 script = ExtResource("5_14w10")
 
-[node name="Rank5Right2" type="Control" parent="." unique_id=1910038455]
+[node name="Rank5Right2" type="Control" parent="." unique_id=1761521564]
 anchors_preset = 0
 offset_left = 480.0
 offset_top = 132.0
@@ -533,7 +551,7 @@ offset_right = 492.0
 offset_bottom = 144.0
 script = ExtResource("5_14w10")
 
-[node name="Rank5Right3" type="Control" parent="." unique_id=32864591]
+[node name="Rank5Right3" type="Control" parent="." unique_id=20758894]
 anchors_preset = 0
 offset_left = 480.0
 offset_top = 152.0
@@ -541,7 +559,7 @@ offset_right = 492.0
 offset_bottom = 164.0
 script = ExtResource("5_14w10")
 
-[node name="Rank5Right4" type="Control" parent="." unique_id=1466735113]
+[node name="Rank5Right4" type="Control" parent="." unique_id=1649196375]
 anchors_preset = 0
 offset_left = 480.0
 offset_top = 172.0
@@ -549,7 +567,7 @@ offset_right = 492.0
 offset_bottom = 184.0
 script = ExtResource("5_14w10")
 
-[node name="Rank5Right5" type="Control" parent="." unique_id=779696975]
+[node name="Rank5Right5" type="Control" parent="." unique_id=676544404]
 anchors_preset = 0
 offset_left = 480.0
 offset_top = 192.0
@@ -557,91 +575,103 @@ offset_right = 492.0
 offset_bottom = 204.0
 script = ExtResource("5_14w10")
 
-[node name="Right0Label" type="Control" parent="." unique_id=1950129561]
+[node name="Right0Label" type="Control" parent="." unique_id=1591636803]
 anchors_preset = 0
-offset_left = 53.5
-offset_top = 88.0
-offset_right = 170.5
-offset_bottom = 108.0
+offset_left = 51.0
+offset_top = 92.0
+offset_right = 168.0
+offset_bottom = 112.0
 mouse_filter = 2
 script = ExtResource("3_bqblv")
 text = "Invite"
 font = ExtResource("4_nndhr")
-color = Color(0, 0, 0, 1)
+color = Color(0.14117648, 0.2784314, 0.41960785, 1)
 metadata/cell_left = 9.0
 metadata/cell_width = 117.0
+metadata/cell_top = 88.0
+metadata/cell_height = 20.0
 
-[node name="Right1Label" type="Control" parent="." unique_id=1469299923]
+[node name="Right1Label" type="Control" parent="." unique_id=288822655]
 anchors_preset = 0
-offset_left = 17.5
-offset_top = 108.0
-offset_right = 134.5
-offset_bottom = 128.0
+offset_left = 15.5
+offset_top = 112.0
+offset_right = 132.5
+offset_bottom = 132.0
 mouse_filter = 2
 script = ExtResource("3_bqblv")
 text = "Promote / Demote"
 font = ExtResource("4_nndhr")
-color = Color(0, 0, 0, 1)
+color = Color(0.14117648, 0.2784314, 0.41960785, 1)
 metadata/cell_left = 9.0
 metadata/cell_width = 117.0
+metadata/cell_top = 108.0
+metadata/cell_height = 20.0
 
-[node name="Right2Label" type="Control" parent="." unique_id=469282588]
+[node name="Right2Label" type="Control" parent="." unique_id=594183524]
 anchors_preset = 0
-offset_left = 52.5
-offset_top = 128.0
-offset_right = 169.5
-offset_bottom = 148.0
+offset_left = 51.5
+offset_top = 132.0
+offset_right = 168.5
+offset_bottom = 152.0
 mouse_filter = 2
 script = ExtResource("3_bqblv")
 text = "Expel"
 font = ExtResource("4_nndhr")
-color = Color(0, 0, 0, 1)
+color = Color(0.14117648, 0.2784314, 0.41960785, 1)
 metadata/cell_left = 9.0
 metadata/cell_width = 117.0
+metadata/cell_top = 128.0
+metadata/cell_height = 20.0
 
-[node name="Right3Label" type="Control" parent="." unique_id=1955495225]
+[node name="Right3Label" type="Control" parent="." unique_id=1255134581]
 anchors_preset = 0
-offset_left = 50.0
-offset_top = 148.0
-offset_right = 167.0
-offset_bottom = 168.0
+offset_left = 49.0
+offset_top = 152.0
+offset_right = 166.0
+offset_bottom = 172.0
 mouse_filter = 2
 script = ExtResource("3_bqblv")
 text = "Notice"
 font = ExtResource("4_nndhr")
-color = Color(0, 0, 0, 1)
+color = Color(0.14117648, 0.2784314, 0.41960785, 1)
 metadata/cell_left = 9.0
 metadata/cell_width = 117.0
+metadata/cell_top = 148.0
+metadata/cell_height = 20.0
 
-[node name="Right4Label" type="Control" parent="." unique_id=932071536]
+[node name="Right4Label" type="Control" parent="." unique_id=73530535]
 anchors_preset = 0
-offset_left = 44.0
-offset_top = 168.0
-offset_right = 161.0
-offset_bottom = 188.0
+offset_left = 44.5
+offset_top = 172.0
+offset_right = 161.5
+offset_bottom = 192.0
 mouse_filter = 2
 script = ExtResource("3_bqblv")
 text = "Emblem"
 font = ExtResource("4_nndhr")
-color = Color(0, 0, 0, 1)
+color = Color(0.14117648, 0.2784314, 0.41960785, 1)
 metadata/cell_left = 9.0
 metadata/cell_width = 117.0
+metadata/cell_top = 168.0
+metadata/cell_height = 20.0
 
-[node name="Right5Label" type="Control" parent="." unique_id=1088845273]
+[node name="Right5Label" type="Control" parent="." unique_id=1843590588]
 anchors_preset = 0
-offset_left = 31.5
-offset_top = 188.0
-offset_right = 148.5
-offset_bottom = 208.0
+offset_left = 30.0
+offset_top = 192.0
+offset_right = 147.0
+offset_bottom = 212.0
 mouse_filter = 2
 script = ExtResource("3_bqblv")
 text = "Management"
 font = ExtResource("4_nndhr")
-color = Color(0, 0, 0, 1)
+color = Color(0.14117648, 0.2784314, 0.41960785, 1)
 metadata/cell_left = 9.0
 metadata/cell_width = 117.0
+metadata/cell_top = 188.0
+metadata/cell_height = 20.0
 
-[node name="Confirm" type="TextureButton" parent="." unique_id=953694698]
+[node name="Confirm" type="TextureButton" parent="." unique_id=1243361830]
 layout_mode = 0
 offset_left = 394.0
 offset_top = 223.0
@@ -654,7 +684,7 @@ texture_hover = SubResource("AtlasTexture_196")
 texture_disabled = SubResource("AtlasTexture_195")
 metadata/id = 1
 
-[node name="Cancel" type="TextureButton" parent="." unique_id=2061374387]
+[node name="Cancel" type="TextureButton" parent="." unique_id=1734705594]
 layout_mode = 0
 offset_left = 462.0
 offset_top = 223.0
@@ -667,7 +697,7 @@ texture_hover = SubResource("AtlasTexture_200")
 texture_disabled = SubResource("AtlasTexture_199")
 metadata/id = 2
 
-[node name="Close" type="TextureButton" parent="." unique_id=638615737]
+[node name="Close" type="TextureButton" parent="." unique_id=77012026]
 layout_mode = 0
 offset_left = 515.0
 offset_top = 7.0

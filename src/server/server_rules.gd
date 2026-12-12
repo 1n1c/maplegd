@@ -6,6 +6,11 @@
 ## [br][member worlds] ([code][worlds] enabled[/code]): the ids of the worlds the dedicated server runs, in the world
 ## list's order (80 Windia, 81 Zenith; Windia alone by default). [member world_channels] ([code][worlds]
 ## channels[/code]): a world id → its channel count, over [constant WorldServer.WORLD_CHANNELS].
+## [br][member guilds_never_dormant] ([code][guilds] never_dormant[/code]): guilds never fall dormant, however
+## long their members stay away; off by default, so the live rule (30 or 60 days, [ServerGuilds]) applies.
+## [br][member guild_emblem_all_parts] ([code][guilds] emblem_all_parts[/code]): the emblem builder's spinners
+## offer the parts live keeps for a random roll as well, so every symbol and color can be picked by hand; off by
+## default, which leaves those seven symbols and three colors to the roll (guild.md 10).
 ## [br][member crate_date] ([code][crates] date[/code]): the date the Mystery Fashion Crates are stocked for
 ## ("YYYY-MM-DD"), since Nexon swaps the plain crate's 50 pieces every two weeks ([Crates]). Empty, the default,
 ## takes each crate's newest list.
@@ -17,6 +22,8 @@ const RULES_FILE: String = "res://server_rules.cfg"
 static var randomize_hp_mp: bool = true
 static var worlds: Array[int] = [WorldServer.DEFAULT_ID]
 static var world_channels: Dictionary[int, int] = { }
+static var guilds_never_dormant: bool = false
+static var guild_emblem_all_parts: bool = false
 static var crate_date: String = ""
 static var _loaded: bool = false
 
@@ -39,6 +46,8 @@ static func load_file(path: String = RULES_FILE) -> void:
 		if counts is Dictionary:
 			for world_id: Variant in counts:
 				world_channels[int(world_id)] = maxi(int(counts[world_id]), 1)
+		guilds_never_dormant = bool(file.get_value("guilds", "never_dormant", guilds_never_dormant))
+		guild_emblem_all_parts = bool(file.get_value("guilds", "emblem_all_parts", guild_emblem_all_parts))
 		crate_date = str(file.get_value("crates", "date", crate_date))
 	# The crate lists are shared rules, so the date reaches them rather than being read where they are opened.
 	Crates.set_date(crate_date)

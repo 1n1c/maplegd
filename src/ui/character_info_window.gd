@@ -1,8 +1,8 @@
 ## The Character Info window (ui-windows.md 35-36; UI/CharacterInfo.img/RemoteInfo, window 17): 320 × 183 with
 ## "backgrnd_detail" at (8, 25); the character's avatar at (68, 119); its name centered on x 67 at y 129 (Arial 12
 ## white, cut to 84 px); level, job, fame and guild ("-" for none) at x 208 on rows 55 / 74 / 93 / 112 (Arial 12
-## black) with labels centered on x 165 ("labelOffset" −43; "LEVEL", "JOB", "FAME" in Arial 11 white; "GUILD" Arial 12
-## #E5A7C1). Basic's BtClose at (300, 7) closes it (measured from live screenshots). Buttons:
+## black) with labels centered on x 165 ("labelOffset" −43), all four in Arial 11 white. Basic's BtClose
+## at (300, 7) closes it (measured from live screenshots). Buttons:
 ## party (130, 133), trade (223, 133), item list (214, 26), citizenship (130, 26), fame up / down (285, 94) /
 ## (298, 94). Party needs another character and (no party or the leader); trade another character; the fame buttons
 ## another character and no fame block. Opens in the screen's center; Esc closes it; dragged by its top 20 px
@@ -32,7 +32,9 @@ const VALUE_X: float = 208.0
 const LABEL_X: float = 165.0
 const ROW_TOPS: Array[float] = [55.0, 74.0, 93.0, 112.0]
 const LABELS: Array[String] = ["LEVEL", "JOB", "FAME", "GUILD"]
-const GUILD_COLOR := Color8(0xE5, 0xA7, 0xC1)
+## All four labels are drawn alike: measured on a live card (2026-12-09_21-11-21, 2x), where "GUILD" is
+## pure white like the rest and its glyphs stand the same 8 px tall, with a guild in place.
+const LABEL_SIZE: int = 11
 const NO_GUILD: String = "-"
 const DRAG_HEIGHT: float = 20.0
 const BUTTONS: Array[String] = ["party", "trade", "toggleItemlist", "showCitizenship", "upPop", "downPop"]
@@ -160,17 +162,16 @@ func build_extras() -> void:
 	badge.position = BADGE_AT
 	add_child(badge)
 	for index: int in ROW_TOPS.size():
-		var label_size: int = 12 if index == 3 else 11
 		var label: UiText = _make_text(
 			"Label%d" % index,
-			label_size,
-			GUILD_COLOR if index == 3 else Color.WHITE,
+			LABEL_SIZE,
+			Color.WHITE,
 			Vector2(0, ROW_TOPS[index]),
 		)
 		label.text = LABELS[index]
 		var font: Font = label.font
 		if font != null:
-			var label_width: float = font.get_string_size(LABELS[index], HORIZONTAL_ALIGNMENT_LEFT, -1, label_size).x
+			var label_width: float = font.get_string_size(LABELS[index], HORIZONTAL_ALIGNMENT_LEFT, -1, LABEL_SIZE).x
 			label.position.x = floorf(LABEL_X - label_width / 2.0)
 		add_child(label)
 		add_child(_make_text("Value%d" % index, 12, Color.BLACK, Vector2(VALUE_X, ROW_TOPS[index])))

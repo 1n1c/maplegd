@@ -23,12 +23,21 @@ const AUTHORITY: String = "Authority"
 const RANK_NAME: String = "Rank Name"
 const RANK: String = "Rank %d"
 const RIGHTS: Array[String] = ["Invite", "Promote / Demote", "Expel", "Notice", "Emblem", "Management"]
+## Measured off the live window (2026-12-09_21-15-21, 2x): the header row writes white on its blue, the labels
+## down the left in a dark navy, and each rank's own name in black. All of it is bold and antialiased.
+const HEADER_COLOR := Color.WHITE
+const LABEL_COLOR := Color8(0x24, 0x47, 0x6B)
 const TEXT_COLOR := Color.BLACK
 const FONT_SIZE: int = 12
 const WINDOW_SIZE := Vector2(535, 250)
 ## Where a cell starts and how wide it is, kept on its own text so a new name can be centered again.
 const CELL_LEFT: StringName = &"cell_left"
 const CELL_WIDTH: StringName = &"cell_width"
+## How much lower than the font box's own middle the live grid sets its text, measured across both row
+## heights on the 2026-12-09_21-15-21 capture: the same offset in the 20 px rows and the 37 px name row.
+const CELL_NUDGE: float = 1.5
+const CELL_TOP: StringName = &"cell_top"
+const CELL_HEIGHT: StringName = &"cell_height"
 ## The name row holds the rank's name over its own edit button, so the name takes the top of it.
 const NAME_HEIGHT: float = 17.0
 const EDIT_GAP: float = 2.0
@@ -68,12 +77,16 @@ func build_extras() -> void:
 	var header: float = float(art.get_value(ROOT + "headerHeight", 19))
 	var name_row: float = float(art.get_value(ROOT + "nameRowHeight", 37))
 	var row: float = float(art.get_value(ROOT + "rowHeight", 20))
-	add_child(_make_text("Authority", AUTHORITY, grid, label_width, header))
-	add_child(_make_text("RankNameLabel", RANK_NAME, grid + Vector2(0, header), label_width, name_row))
+	add_child(_make_text("Authority", AUTHORITY, grid, label_width, header, HEADER_COLOR))
+	add_child(
+		_make_text("RankNameLabel", RANK_NAME, grid + Vector2(0, header), label_width, name_row, LABEL_COLOR)
+	)
 	for rank: int in Guilds.RANKS:
 		var left: float = grid.x + label_width + column * rank
 		add_child(
-			_make_text("Rank%dHeader" % (rank + 1), RANK % (rank + 1), Vector2(left, grid.y), column, header)
+			_make_text(
+				"Rank%dHeader" % (rank + 1), RANK % (rank + 1), Vector2(left, grid.y), column, header, HEADER_COLOR
+			)
 		)
 		add_child(
 			_make_text("Rank%dName" % (rank + 1), "", Vector2(left, grid.y + header), column, NAME_HEIGHT)
@@ -101,6 +114,7 @@ func build_extras() -> void:
 				grid + Vector2(0, header + name_row + row * right),
 				label_width,
 				row,
+				LABEL_COLOR,
 			)
 		)
 	for entry: Array in [[CONFIRM, "confirm"], [CANCEL, "cancel"], [CLOSE, "close"]]:
@@ -110,14 +124,18 @@ func build_extras() -> void:
 
 
 ## A cell's own text, centered across [param width] and down [param height] as the live grid centers every one.
-static func _make_text(text_name: String, text: String, at: Vector2, width: float, height: float) -> UiText:
+static func _make_text(
+	text_name: String, text: String, at: Vector2, width: float, height: float, color: Color = TEXT_COLOR
+) -> UiText:
 	var label := UiText.new()
 	label.name = text_name
 	label.set_meta(CELL_LEFT, at.x)
 	label.set_meta(CELL_WIDTH, width)
-	label.font = Assets.ui_font(FONT_SIZE)
+	label.set_meta(CELL_TOP, at.y)
+	label.set_meta(CELL_HEIGHT, height)
+	label.font = Assets.ui_font(FONT_SIZE, true, "arial", true)
 	label.font_size = FONT_SIZE
-	label.color = TEXT_COLOR
+	label.color = color
 	label.text = text
 	label.position = at
 	label.size = Vector2(width, height)
@@ -125,11 +143,16 @@ static func _make_text(text_name: String, text: String, at: Vector2, width: floa
 	return label
 
 
-## Centers [param label] across the cell it was given, which is where the live grid puts every one of them.
+## Centers [param label] in the cell it was given, across and down: the live grid puts every one of them in the
+## middle of its box, measured on the 2026-12-09_21-15-21 capture, where the rows' own text sits 4 px lower than
+## a top-aligned one would and the taller Rank Name row's 11 px lower.
 static func _center_text(label: UiText) -> void:
 	var cell: float = float(label.get_meta(CELL_WIDTH, label.size.x))
 	var left: float = float(label.get_meta(CELL_LEFT, label.position.x))
 	label.position.x = left + (cell - TextFormat.text_width(label.font, label.text, label.font_size)) / 2.0
+	var height: float = float(label.get_meta(CELL_HEIGHT, label.size.y))
+	var top: float = float(label.get_meta(CELL_TOP, label.position.y))
+	label.position.y = floorf(top + (height - label.font.get_height(label.font_size)) / 2.0 + CELL_NUDGE)
 
 
 func _ready() -> void:
@@ -202,7 +225,10 @@ func _rename_rank(renamed_rank: int) -> void:
 			_center_text(name_text)
 			_show_confirm(),
 	)
+	# Over the grid that opened it, in the middle of the window rather than the screen's top-left corner, which
+	# is where a sibling with no place of its own lands.
 	add_sibling(window)
+	window.position = position + (size - window.size) / 2.0
 
 
 ## Sends the five names and the five masks together, as the server takes them.

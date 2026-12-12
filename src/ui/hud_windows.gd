@@ -508,7 +508,53 @@ func open_guild_journal() -> void:
 		return
 	guild_journal_window = GuildJournalWindow.create()
 	guild_journal_window.guild_client = _hud.guild_client
-	_hud.show_dialog(guild_journal_window)
+	# Part of the user list rather than a dialog over it: a modal would gray the list out, take Esc for itself
+	# and leave the list standing. It is not pushed on the Esc stack either, since Esc closes the pair.
+	_layer.add_child(guild_journal_window)
+	_place_beside_user_list(guild_journal_window)
+	# Esc closes the journal alone, leaving the list standing, so it goes on the stack above it.
+	_hud.escape_stack.push(guild_journal_window, _close_guild_journal_now)
+	# It belongs to the Guild tab: turning the list to another tab takes it away, and so does closing the list.
+	if not user_list_window.tab_changed.is_connected(_on_user_list_tab):
+		user_list_window.tab_changed.connect(_on_user_list_tab)
+	# The journal belongs to the user list: closing the list closes it too, so Esc on the list takes both away
+	# at once, the way the Equipment window carries off the Beauty Album.
+	if user_list_window != null and not user_list_window.visibility_changed.is_connected(_close_guild_journal):
+		user_list_window.visibility_changed.connect(_close_guild_journal)
+
+
+## Closes the journal when the user list it hangs from closes.
+func _close_guild_journal() -> void:
+	if user_list_window == null or user_list_window.visible:
+		return
+	_close_guild_journal_now()
+
+
+## Closes the journal when the list turns to a tab that is not the guild's.
+func _on_user_list_tab(shown_tab: UserListWindow.Tab) -> void:
+	if shown_tab != UserListWindow.Tab.GUILD:
+		_close_guild_journal_now()
+
+
+## Takes the journal away, whatever asked for it.
+func _close_guild_journal_now() -> void:
+	if guild_journal_window != null and is_instance_valid(guild_journal_window):
+		guild_journal_window.queue_free()
+		guild_journal_window = null
+
+
+## Puts [param window] beside the user list, where the Guild tab's own "wndOffset" (1, 0) from the list's right
+## edge puts it, rather than over the window it was opened from - the same way the buddy list hangs its group
+## panel off that edge. A live capture (2026-12-09_21-15-08) shows the journal there, its top level with the
+## list's. With no user list to hang from, it keeps the middle of the screen.
+func _place_beside_user_list(window: Control) -> void:
+	if user_list_window == null or not is_instance_valid(user_list_window):
+		return
+	var layout: UiLayoutData = Assets.ui_layout("UserList")
+	if layout == null:
+		return
+	var offset := Vector2(layout.get_vector("Guild/wndOffset", Vector2i.ZERO))
+	window.position = user_list_window.position + Vector2(user_list_window.size.x + offset.x, offset.y)
 
 
 ## Opens the citizenship window for the Character Info window's character: part of the card, 317 px right of it and

@@ -144,14 +144,14 @@ region = Rect2(365, 433, 12, 12)
 atlas = ExtResource("7_6ukld")
 region = Rect2(351, 433, 12, 12)
 
-[node name="CharacterInfoWindow" type="Control" unique_id=406677059]
+[node name="CharacterInfoWindow" type="Control" unique_id=731406944]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 320.0
 offset_bottom = 183.0
 script = ExtResource("1_l2jdn")
 
-[node name="Background" type="TextureRect" parent="." unique_id=1486534650]
+[node name="Background" type="TextureRect" parent="." unique_id=1182048365]
 layout_mode = 0
 offset_right = 320.0
 offset_bottom = 183.0
@@ -159,7 +159,7 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_1")
 expand_mode = 1
 
-[node name="Detail" type="TextureRect" parent="." unique_id=1680992240]
+[node name="Detail" type="TextureRect" parent="." unique_id=1641730352]
 layout_mode = 0
 offset_left = 8.0
 offset_top = 25.0
@@ -169,11 +169,11 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_2")
 expand_mode = 1
 
-[node name="Avatar" type="Node2D" parent="." unique_id=2024702156]
+[node name="Avatar" type="Node2D" parent="." unique_id=23115663]
 position = Vector2(68, 119)
 script = ExtResource("3_uh4e8")
 
-[node name="Name" type="Control" parent="." unique_id=1633508657]
+[node name="Name" type="Control" parent="." unique_id=1991466495]
 anchors_preset = 0
 offset_top = 129.0
 offset_bottom = 129.0
@@ -181,7 +181,7 @@ mouse_filter = 2
 script = ExtResource("4_7pebh")
 font = ExtResource("5_jpnit")
 
-[node name="Badge" type="TextureRect" parent="." unique_id=1172355135]
+[node name="Badge" type="TextureRect" parent="." unique_id=1081967791]
 layout_mode = 0
 offset_left = 90.0
 offset_top = 34.0
@@ -189,7 +189,7 @@ offset_right = 90.0
 offset_bottom = 34.0
 mouse_filter = 2
 
-[node name="Label0" type="Control" parent="." unique_id=1096913933]
+[node name="Label0" type="Control" parent="." unique_id=668644880]
 anchors_preset = 0
 offset_left = 149.0
 offset_top = 55.0
@@ -201,7 +201,7 @@ text = "LEVEL"
 font = ExtResource("6_cdsg3")
 font_size = 11
 
-[node name="Value0" type="Control" parent="." unique_id=2030335709]
+[node name="Value0" type="Control" parent="." unique_id=855340649]
 anchors_preset = 0
 offset_left = 208.0
 offset_top = 55.0
@@ -212,7 +212,7 @@ script = ExtResource("4_7pebh")
 font = ExtResource("5_jpnit")
 color = Color(0, 0, 0, 1)
 
-[node name="Label1" type="Control" parent="." unique_id=1873035138]
+[node name="Label1" type="Control" parent="." unique_id=1507290177]
 anchors_preset = 0
 offset_left = 155.0
 offset_top = 74.0
@@ -224,7 +224,7 @@ text = "JOB"
 font = ExtResource("6_cdsg3")
 font_size = 11
 
-[node name="Value1" type="Control" parent="." unique_id=277993770]
+[node name="Value1" type="Control" parent="." unique_id=2089991915]
 anchors_preset = 0
 offset_left = 208.0
 offset_top = 74.0
@@ -235,7 +235,7 @@ script = ExtResource("4_7pebh")
 font = ExtResource("5_jpnit")
 color = Color(0, 0, 0, 1)
 
-[node name="Label2" type="Control" parent="." unique_id=468397142]
+[node name="Label2" type="Control" parent="." unique_id=1316167831]
 anchors_preset = 0
 offset_left = 151.0
 offset_top = 93.0
@@ -247,7 +247,7 @@ text = "FAME"
 font = ExtResource("6_cdsg3")
 font_size = 11
 
-[node name="Value2" type="Control" parent="." unique_id=2037984834]
+[node name="Value2" type="Control" parent="." unique_id=971487373]
 anchors_preset = 0
 offset_left = 208.0
 offset_top = 93.0
@@ -258,19 +258,19 @@ script = ExtResource("4_7pebh")
 font = ExtResource("5_jpnit")
 color = Color(0, 0, 0, 1)
 
-[node name="Label3" type="Control" parent="." unique_id=261755472]
+[node name="Label3" type="Control" parent="." unique_id=590617296]
 anchors_preset = 0
-offset_left = 146.0
+offset_left = 150.0
 offset_top = 112.0
-offset_right = 146.0
+offset_right = 150.0
 offset_bottom = 112.0
 mouse_filter = 2
 script = ExtResource("4_7pebh")
 text = "GUILD"
-font = ExtResource("5_jpnit")
-color = Color(0.8980392, 0.654902, 0.75686276, 1)
+font = ExtResource("6_cdsg3")
+font_size = 11
 
-[node name="Value3" type="Control" parent="." unique_id=2050170114]
+[node name="Value3" type="Control" parent="." unique_id=1194933002]
 anchors_preset = 0
 offset_left = 208.0
 offset_top = 112.0
@@ -281,7 +281,7 @@ script = ExtResource("4_7pebh")
 font = ExtResource("5_jpnit")
 color = Color(0, 0, 0, 1)
 
-[node name="showPet" type="TextureButton" parent="." unique_id=1114483448]
+[node name="showPet" type="TextureButton" parent="." unique_id=1353962930]
 layout_mode = 0
 offset_left = 245.0
 offset_top = 160.0
@@ -294,7 +294,7 @@ texture_hover = SubResource("AtlasTexture_31")
 texture_disabled = SubResource("AtlasTexture_30")
 metadata/id = 2007
 
-[node name="party" type="TextureButton" parent="." unique_id=1581506574]
+[node name="party" type="TextureButton" parent="." unique_id=322892636]
 layout_mode = 0
 offset_left = 130.0
 offset_top = 133.0
@@ -307,7 +307,7 @@ texture_hover = SubResource("AtlasTexture_7")
 texture_disabled = SubResource("AtlasTexture_6")
 metadata/id = 2000
 
-[node name="trade" type="TextureButton" parent="." unique_id=1591823653]
+[node name="trade" type="TextureButton" parent="." unique_id=1731518201]
 layout_mode = 0
 offset_left = 223.0
 offset_top = 133.0
@@ -320,7 +320,7 @@ texture_hover = SubResource("AtlasTexture_11")
 texture_disabled = SubResource("AtlasTexture_10")
 metadata/id = 2001
 
-[node name="toggleItemlist" type="TextureButton" parent="." unique_id=338616986]
+[node name="toggleItemlist" type="TextureButton" parent="." unique_id=907758597]
 layout_mode = 0
 offset_left = 214.0
 offset_top = 26.0
@@ -333,7 +333,7 @@ texture_hover = SubResource("AtlasTexture_15")
 texture_disabled = SubResource("AtlasTexture_14")
 metadata/id = 2002
 
-[node name="showCitizenship" type="TextureButton" parent="." unique_id=1572406883]
+[node name="showCitizenship" type="TextureButton" parent="." unique_id=1007565648]
 layout_mode = 0
 offset_left = 130.0
 offset_top = 26.0
@@ -346,7 +346,7 @@ texture_hover = SubResource("AtlasTexture_19")
 texture_disabled = SubResource("AtlasTexture_18")
 metadata/id = 2003
 
-[node name="upPop" type="TextureButton" parent="." unique_id=895537928]
+[node name="upPop" type="TextureButton" parent="." unique_id=1524655203]
 layout_mode = 0
 offset_left = 285.0
 offset_top = 94.0
@@ -359,7 +359,7 @@ texture_hover = SubResource("AtlasTexture_23")
 texture_disabled = SubResource("AtlasTexture_22")
 metadata/id = 2004
 
-[node name="downPop" type="TextureButton" parent="." unique_id=1245271389]
+[node name="downPop" type="TextureButton" parent="." unique_id=1712232008]
 layout_mode = 0
 offset_left = 298.0
 offset_top = 94.0
@@ -372,7 +372,7 @@ texture_hover = SubResource("AtlasTexture_27")
 texture_disabled = SubResource("AtlasTexture_26")
 metadata/id = 2005
 
-[node name="BtClose" type="TextureButton" parent="." unique_id=694769201]
+[node name="BtClose" type="TextureButton" parent="." unique_id=1351531153]
 layout_mode = 0
 offset_left = 300.0
 offset_top = 7.0

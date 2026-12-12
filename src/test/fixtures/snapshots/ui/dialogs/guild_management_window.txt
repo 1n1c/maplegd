@@ -1,49 +1,49 @@
 "size 535x250
 0,0 535x250 texture res://assets_cw/ui/UserList.png@279,392,535x250
 515,7 12x12 texture_button res://assets_cw/ui/UserList.png@565,1140,12x12 enabled
-45,32 0x0 text 'Authority' arial_12.fnt 12 #000000
-147,32 0x0 text 'Rank 1' arial_12.fnt 12 #000000
-227,32 0x0 text 'Rank 2' arial_12.fnt 12 #000000
-307,32 0x0 text 'Rank 3' arial_12.fnt 12 #000000
-387,32 0x0 text 'Rank 4' arial_12.fnt 12 #000000
-467,32 0x0 text 'Rank 5' arial_12.fnt 12 #000000
-35,51 0x0 text 'Rank Name' arial_12.fnt 12 #000000
+40,35 0x0 text 'Authority' arial_12_bold_aa.fnt 12 #ffffff
+147,35 0x0 text 'Rank 1' arial_12_bold_aa.fnt 12 #ffffff
+227,35 0x0 text 'Rank 2' arial_12_bold_aa.fnt 12 #ffffff
+307,35 0x0 text 'Rank 3' arial_12_bold_aa.fnt 12 #ffffff
+387,35 0x0 text 'Rank 4' arial_12_bold_aa.fnt 12 #ffffff
+467,35 0x0 text 'Rank 5' arial_12_bold_aa.fnt 12 #ffffff
+35,63 0x0 text 'Rank Name' arial_12_bold_aa.fnt 12 #24476b
 151,70 30x16 texture_button res://assets_cw/ui/UserList.png@1000,871,30x16 enabled
 231,70 30x16 texture_button res://assets_cw/ui/UserList.png@1000,871,30x16 enabled
 311,70 30x16 texture_button res://assets_cw/ui/UserList.png@1000,871,30x16 enabled
 391,70 30x16 texture_button res://assets_cw/ui/UserList.png@1000,871,30x16 enabled
 471,70 30x16 texture_button res://assets_cw/ui/UserList.png@1000,871,30x16 enabled
-54,88 0x0 text 'Invite' arial_12.fnt 12 #000000
+51,92 0x0 text 'Invite' arial_12_bold_aa.fnt 12 #24476b
 160,92 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
 240,92 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
 320,92 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
 400,92 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
 480,92 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
-18,108 0x0 text 'Promote / Demote' arial_12.fnt 12 #000000
+16,112 0x0 text 'Promote / Demote' arial_12_bold_aa.fnt 12 #24476b
 160,112 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
 240,112 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
 320,112 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
 400,112 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
 480,112 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
-53,128 0x0 text 'Expel' arial_12.fnt 12 #000000
+52,132 0x0 text 'Expel' arial_12_bold_aa.fnt 12 #24476b
 160,132 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
 240,132 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
 320,132 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
 400,132 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
 480,132 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
-50,148 0x0 text 'Notice' arial_12.fnt 12 #000000
+49,152 0x0 text 'Notice' arial_12_bold_aa.fnt 12 #24476b
 160,152 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
 240,152 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
 320,152 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
 400,152 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
 480,152 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
-44,168 0x0 text 'Emblem' arial_12.fnt 12 #000000
+45,172 0x0 text 'Emblem' arial_12_bold_aa.fnt 12 #24476b
 160,172 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
 240,172 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
 320,172 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
 400,172 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
 480,172 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
-32,188 0x0 text 'Management' arial_12.fnt 12 #000000
+30,192 0x0 text 'Management' arial_12_bold_aa.fnt 12 #24476b
 160,192 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
 240,192 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12
 320,192 12x12 texture res://assets_cw/ui/Basic.png@401,418,12x12

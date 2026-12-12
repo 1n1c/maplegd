@@ -119,9 +119,12 @@ func _ready() -> void:
 		(get_node("Prev%d" % spinner) as TextureButton).pressed.connect(_step.bind(spinner, -1))
 		(get_node("Next%d" % spinner) as TextureButton).pressed.connect(_step.bind(spinner, 1))
 	(get_node(CATEGORY) as UiComboBox).chosen.connect(_on_category)
-	(get_node(CONFIRM) as TextureButton).pressed.connect(_confirm)
-	(get_node(CANCEL) as TextureButton).pressed.connect(_decline)
-	if emblem.is_empty():
+	for entry: Array in [[CONFIRM, "confirm"], [CANCEL, "cancel"]]:
+		var button: TextureButton = get_node(NodePath(str(entry[0])))
+		button.pressed.connect(_confirm if entry[0] == CONFIRM else _decline)
+		# Its moused-over art has its own origin, as the contract scroll's buttons do.
+		UiSceneBuilder.follow_own_origin(button, layout, ROOT + "button:" + str(entry[1]))
+	if emblem.is_empty() or int(emblem.get("background", 0)) <= 0 or int(emblem.get("mark", 0)) <= 0:
 		emblem = _get_first_allowed()
 	_show_emblem()
 
@@ -130,11 +133,17 @@ func _ready() -> void:
 ## otherwise the first pick each spinner allows.
 func _get_first_allowed() -> Dictionary:
 	var held: Dictionary = guild_client.guild if guild_client != null else { }
+	# A guild that has never worn one carries zeros rather than nothing at all, and zero is no part's id: those
+	# read as "not picked yet" here, so the builder opens on the first pick each spinner allows.
+	var background: int = int(held.get("background", 0))
+	var background_color: int = int(held.get("background_color", 0))
+	var mark: int = int(held.get("mark", 0))
+	var mark_color: int = int(held.get("mark_color", 0))
 	var start := Guilds.describe_emblem(
-		int(held.get("background", _get_range(BACKGROUND_SPINNER)[0])),
-		int(held.get("background_color", Guilds.FIRST_COLOR)),
-		int(held.get("mark", _get_range(MARK_SPINNER)[0])),
-		int(held.get("mark_color", Guilds.FIRST_COLOR)),
+		background if background > 0 else int(_get_range(BACKGROUND_SPINNER)[0]),
+		background_color if background_color > 0 else Guilds.FIRST_COLOR,
+		mark if mark > 0 else int(_get_range(MARK_SPINNER)[0]),
+		mark_color if mark_color > 0 else Guilds.FIRST_COLOR,
 	)
 	for spinner: int in SPINNERS:
 		if _is_blocked(spinner, _get_value(start, spinner)):
@@ -226,7 +235,8 @@ static func _set_value(held: Dictionary, spinner: int, value: int) -> void:
 			held["mark_color"] = value
 
 
-## Draws the emblem as it stands: the preview, each panel's own sample and the mark's category.
+## Draws the emblem as it stands: the preview and the mark's category. The panels carry no sample of
+## their own - the data gives one "vector:preview" and nothing per spinner.
 func _show_emblem() -> void:
 	GuildEmblem.show_on(
 		get_node(PREVIEW_BACKGROUND),

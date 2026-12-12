@@ -371,10 +371,21 @@ func test_founding_is_refused_over_a_name_that_is_taken_or_cannot_be_used() -> v
 	assert_eq(ServerGuilds.FOUND_PRICE, officer.character.stats.meso, "and the fee was never taken")
 
 
+## Mariel lists founding to everyone, as live does, so the refusal lands on the contract she is asked for
+## rather than on the name sent back: no contract opens at all for someone a guild already holds.
 func test_founding_is_refused_to_someone_who_already_has_a_guild() -> void:
 	found(master, "Cosmic")
-	ready_to_found(master)
-	assert_eq(refusal(ask(master, GuildPackets.CREATE, { "name": "Nautilus" })), GuildPackets.RESULT_ALREADY_IN_GUILD)
+	master.character.stats.level = ServerGuilds.FOUND_LEVEL
+	master.character.add_mesos(ServerGuilds.FOUND_PRICE - master.character.stats.meso)
+	Social.drain(harness, everyone())
+	get_guilds().offer_found(master)
+	harness.tick()
+	var replies: Array[Dictionary] = Harness.take(master)
+	assert_true(Social.events(replies, Packet.GUILD_CONTRACT).is_empty(), "no contract opens")
+	var refusals: Array[Dictionary] = Social.events(replies, Packet.GUILD_RESULT)
+	assert_false(refusals.is_empty(), "the request is turned down instead")
+	if not refusals.is_empty():
+		assert_eq(int(refusals[0].get("result", -1)), GuildPackets.RESULT_ALREADY_IN_GUILD, "as already in one")
 
 
 func test_nothing_is_founded_without_the_contract_the_window_opened() -> void:
@@ -1021,3 +1032,21 @@ func test_mariel_has_nothing_to_hand_over_to_someone_nobody_named() -> void:
 	harness.tick()
 	var refused: Array[Dictionary] = Social.events(taken(master), Packet.GUILD_RESULT)
 	assert_eq(int(refused[0]["result"]), GuildPackets.RESULT_CANNOT_PROCESS)
+
+
+func test_signing_in_tells_a_member_about_the_guild_waiting_for_them() -> void:
+	# A guild outlives the session that founded it, so a member who signs in has to be told of it: without this
+	# the tab draws the panel of someone with no guild at all, however complete the stored record is.
+	var guild: ServerGuild = make_guild()
+	Social.drain(harness, everyone())
+	var channel: GameServer = harness.world.channels[0]
+	var character: ServerCharacter = master.character
+	channel.leave_game(master)
+	Harness.take(master)
+	channel.enter_game(master, character)
+	harness.tick()
+	var sent: Array[Dictionary] = Social.events(Harness.take(master), Packet.GUILD_DATA)
+	assert_false(sent.is_empty(), "the guild reaches the client on entering the game")
+	if not sent.is_empty():
+		var held: Dictionary = sent[0].get("guild", { })
+		assert_eq(str(held.get("name", "")), guild.name, "and it is the one holding their name")

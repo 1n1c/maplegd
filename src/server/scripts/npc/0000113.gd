@@ -13,15 +13,15 @@ const GREETING: String = (
 	+ "#bguild#k together. If you have any questions about guilds, I am happy to help."
 )
 const MENU: String = (
-	"#L0#What is a guild?#l\r\n"
-	+ "#L1#How do I create a guild?#l\r\n"
-	+ "#L2#I would like to create a guild now.#l\r\n"
-	+ "#L3#I would like to expand my guild's capacity.#l\r\n"
-	+ "#L4#I would like to take over as Guild Master.#l\r\n"
-	+ "#L5#I would like to disband my guild.#l\r\n"
-	+ "#L6#I would like to display my guild tag.#l\r\n"
-	+ "#L7#Please tell me about the Guild Journal.#l\r\n"
-	+ "#L8#Please tell me about dormant guilds.#l"
+	"#b#L0#What is a guild?#l#k\r\n"
+	+ "#b#L1#How do I create a guild?#l#k\r\n"
+	+ "#b#L2#I would like to create a guild now.#l#k\r\n"
+	+ "#b#L3#I would like to expand my guild's capacity.#l#k\r\n"
+	+ "#b#L4#I would like to take over as Guild Master.#l#k\r\n"
+	+ "#b#L5#I would like to disband my guild.#l#k\r\n"
+	+ "#b#L6#I would like to display my guild tag.#l#k\r\n"
+	+ "#b#L7#Please tell me about the Guild Journal.#l#k\r\n"
+	+ "#b#L8#Please tell me about dormant guilds.#l#k"
 )
 const ABOUT_GUILDS: int = 0
 const ABOUT_CREATING: int = 1

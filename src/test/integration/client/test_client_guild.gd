@@ -66,7 +66,15 @@ func test_without_a_guild_the_tab_says_where_to_get_one_and_offers_nothing() -> 
 	assert_true(text.contains("Guild Manager Mariel"), "SP 6090 names her")
 	assert_true(text.contains("Lith Harbor"), "and her town, both filled in from the data")
 	for button_name: String in GuildTab.BUTTONS:
-		assert_true(button(tab, button_name).disabled, "%s is off without a guild" % button_name)
+		var offered: TextureButton = button(tab, button_name)
+		# Live keeps the bottom panel's row drawn and dead, and takes away only the two that hang on the plate
+		# and the notice box, since neither has anything left to open.
+		assert_eq(
+			offered.visible,
+			not GuildTab.PLATE_BUTTONS.has(button_name),
+			"%s is drawn without a guild only off the plate" % button_name
+		)
+		assert_true(offered.disabled, "and none of them can be pressed")
 
 
 func test_a_guild_fills_the_tab_with_its_name_its_members_and_their_ranks() -> void:
@@ -84,8 +92,10 @@ func test_a_guild_fills_the_tab_with_its_name_its_members_and_their_ranks() -> v
 	assert_true(text.contains("Raid at eight."), "and the first notice line")
 
 
-## Live CW's own Recruit tab (2026-12-09) lights talk, journal and leave and greys the rest: leave is lit
-## for every rank but the master, who transfers the guild on before going.
+## Live CW's own Recruit tab (2026-12-09, 12/35 under master Relleke) lights talk, journal and leave and greys
+## the rest of the bottom row: leave is lit for every rank but the master, who transfers the guild on before
+## going. MANAGE stays lit whatever the rank holds - the window it opens reads the roster, which every member
+## may see - so only the notice's pencil goes grey up on the plate.
 func test_the_buttons_follow_the_rank_that_holds_them() -> void:
 	await client.start("Hero", ServerHarness.HENESYS)
 	var guild: ServerGuild = make_guild(Guilds.RANKS, ["Boss"])
@@ -93,7 +103,8 @@ func test_the_buttons_follow_the_rank_that_holds_them() -> void:
 	assert_false(button(tab, "guild_talk").disabled, "a Recruit may still talk")
 	assert_false(button(tab, "guild_journal").disabled, "and read the journal")
 	assert_false(button(tab, "guild_leave").disabled, "and leave")
-	for button_name: String in ["guild_invite", "guild_expel", "guild_management", "guild_notice"]:
+	assert_false(button(tab, "guild_management").disabled, "and open the management window")
+	for button_name: String in ["guild_invite", "guild_expel", "guild_notice"]:
 		assert_true(button(tab, button_name).disabled, "%s is not a Recruit's to press" % button_name)
 	# The Master of the same guild sees the other side of it.
 	guild.master_id = client.own_session().character.id
@@ -566,3 +577,72 @@ func test_guild_chat_goes_to_every_member_who_is_online() -> void:
 	assert_eq(sent.size(), 1)
 	assert_eq(int(sent[0]["kind"]), ChatPackets.GROUP_GUILD)
 	assert_eq((sent[0]["recipients"] as Array).size(), 2, "both members, the sender included")
+
+
+func test_the_notice_crawls_across_its_box_from_the_right() -> void:
+	# One pixel every 30 ms, right to left, whatever the text measures against the box, and a notice that has
+	# not changed never jerks back to the start (guild.md "Notice", read in the client).
+	await client.start("Hero", ServerHarness.HENESYS)
+	var tab: GuildTab = open_tab()
+	tab.guild_client.guild = {
+		"guild_id": 1,
+		"name": "OSMS",
+		"capacity": 35,
+		"master_id": 1,
+		"members": [],
+		"notices": ["Keep it tidy", "", "and carry on"],
+	}
+	tab.refresh()
+	var holder: Control = tab.get_node(GuildTab.NOTICE_HOLDER)
+	var line: UiText = tab.get_node(GuildTab.NOTICE_LABEL)
+	assert_true(holder.clip_contents, "the box clips what crawls through it")
+	assert_eq(line.text, "Keep it tidy     and carry on", "the written lines join on five spaces")
+	assert_eq(line.position.x, holder.size.x, "it starts off the box's right edge")
+	var clock: int = Time.get_ticks_msec()
+	tab.step_notice(clock + GuildTab.NOTICE_STEP_MS + 1)
+	assert_eq(line.position.x, holder.size.x - 1.0, "and walks a pixel at a time")
+	tab.step_notice(clock + GuildTab.NOTICE_STEP_MS + 1)
+	assert_eq(line.position.x, holder.size.x - 1.0, "no faster than its own clock")
+	# Far enough for its last pixel to leave on the left, which puts it back at the right edge.
+	var walked: float = line.position.x
+	var wrapped: bool = false
+	for step: int in 2000:
+		tab.step_notice(clock + (step + 2) * (GuildTab.NOTICE_STEP_MS + 1))
+		if line.position.x > walked:
+			wrapped = true
+			break
+		walked = line.position.x
+	assert_true(wrapped, "the step past its last pixel puts it back at the right edge")
+	assert_eq(line.position.x, holder.size.x, "at the box's right edge exactly")
+	var held: float = line.position.x
+	tab.refresh()
+	assert_eq(line.position.x, held, "and the same notice over again leaves it where it was")
+
+
+func test_the_notice_walks_only_while_the_guild_tab_is_the_chosen_one() -> void:
+	# Live reads the guild page's own visibility, so another tab holds the notice still and coming back carries
+	# on where it stopped (guild.md "Notice" 6, read in the client).
+	await client.start("Hero", ServerHarness.HENESYS)
+	var tab: GuildTab = open_tab()
+	tab.guild_client.guild = {
+		"guild_id": 1,
+		"name": "OSMS",
+		"capacity": 35,
+		"master_id": 1,
+		"members": [],
+		"notices": ["Raid at eight"],
+	}
+	tab.refresh()
+	var line: UiText = tab.get_node(GuildTab.NOTICE_LABEL)
+	var clock: int = Time.get_ticks_msec()
+	tab.step_notice(clock + GuildTab.NOTICE_STEP_MS + 1)
+	var walked: float = line.position.x
+	client.field.hud.windows.user_list_window.select_tab(UserListWindow.Tab.BLACKLIST)
+	client.step(2)
+	for step: int in 5:
+		tab.step_notice(clock + (step + 2) * (GuildTab.NOTICE_STEP_MS + 1))
+	assert_eq(line.position.x, walked, "another tab holds it still")
+	client.field.hud.windows.user_list_window.select_tab(UserListWindow.Tab.GUILD)
+	client.step(2)
+	tab.step_notice(clock + 7 * (GuildTab.NOTICE_STEP_MS + 1))
+	assert_eq(line.position.x, walked - 1.0, "and it carries on from there")

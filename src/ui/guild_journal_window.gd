@@ -11,6 +11,8 @@
 ## to the area's width rather than wrapped (no capture shows a long one), and the window closing on Esc.
 ## Its scene (res://ui/<client>/GuildJournalWindow.tscn, made by [method build_extras]) holds the background, the
 ## rows' holder, the plate and date templates, the scroll bar and Close.
+## It has no Esc of its own: it belongs to the user list, so Esc there closes the pair, and its X closes it
+## alone.
 class_name GuildJournalWindow
 extends Control
 
@@ -34,14 +36,22 @@ const TEXT_COLOR := Color.BLACK
 ## The day's own plate draws its date in the window's dark blue, past the bullet the art already carries, and
 ## every line under it starts with the time it happened in the gray the lists use for what is dimmed.
 const DATE_COLOR := UiColors.TEXT_DARK
-const TIME_COLOR := UiColors.TEXT_DISABLED
+## The time each row happened at, in live's own gray rather than the lists' dimmed one (measured flat, with no
+## antialiasing, on the 2026-12-09_21-15-08 capture).
+const TIME_COLOR := Color8(0x71, 0x79, 0x82)
 const FONT_SIZE: int = 12
 const LINE_PITCH: float = 16.0
+## The extra space a new row opens over the line before it. Measured on the 2026-12-09_21-15-08 capture, where a
+## row's carried second line sits 16 px under its first and the next row's first line 19 px under that.
+const ROW_GAP: float = 3.0
 ## Where a date sits inside its plate, clear of the bullet drawn into the art (M, measured on the plate itself).
-const DATE_TEXT_AT := Vector2(18, 2)
+## Measured on the 2026-12-09_21-15-08 capture, in the rows holder's own coordinates: a row's time and any line
+## carried under it start 5 px in, the row's own text 42 px in, and a day's date 16 px into its plate.
+const TEXT_LEFT: float = 4.0
+const DATE_TEXT_AT := Vector2(15, 2)
 ## How far into a row its line starts, leaving the time its own column (M: the guide's capture puts the lines of
 ## a day in one column, so the time is not simply a prefix).
-const TIME_COLUMN: float = 38.0
+const TIME_COLUMN: float = 41.0
 ## How far short of the text area's own right edge a line stops. Live carries "%s increased the guild capacity
 ## to %d members." over at "capacity", which pins this between 8 and 54 px; 8 mirrors the area's own left inset.
 ## It is not this window's own number: the shortfall sits in the client's shared rich-text layout, which takes
@@ -145,6 +155,20 @@ func refresh() -> void:
 	_show_rows()
 
 
+## Where the line at [param index] sits, counted from the first line of the page: every line is a pitch apart,
+## and a line that starts a row of its own opens the gap live leaves over it.
+static func _get_line_top(lines: Array, index: int) -> float:
+	var top: float = 0.0
+	for walked: int in mini(index, lines.size()):
+		top += LINE_PITCH
+		if walked + 1 < lines.size() and int((lines[walked + 1] as Array)[0]) == ROW_LINE:
+			top += ROW_GAP
+			# The first row under a day's own plate is held off by that gap twice over.
+			if int((lines[walked] as Array)[0]) == DATE_LINE:
+				top += ROW_GAP
+	return top
+
+
 ## The lines to draw, each [kind, time, text]: a date plate before each day's own rows, every row under it
 ## carrying the time it happened, and a row too long for its width going on over as many lines as it needs.
 func _get_lines() -> Array:
@@ -224,6 +248,7 @@ func _show_rows() -> void:
 	var holder: Control = get_node(ROWS)
 	var lines: Array = _get_lines()
 	var font: Font = Assets.ui_font(FONT_SIZE)
+	var date_font: Font = Assets.ui_font(FONT_SIZE, true, "arial", true)
 	var plate: SpriteData = layout.get_canvas(ROOT + "date") if layout != null else null
 	var page: int = _get_visible_rows()
 	while _pool.size() < page:
@@ -247,21 +272,25 @@ func _show_rows() -> void:
 			continue
 		var line: Array = lines[line_index]
 		var kind: int = int(line[0])
-		var at := Vector2(0, index * LINE_PITCH)
+		var at := Vector2(0, _get_line_top(lines, line_index) - _get_line_top(lines, _first))
 		var baseline: float = font.get_ascent(FONT_SIZE)
 		picture.visible = kind == DATE_LINE and plate != null
 		if picture.visible:
 			UiNodeCanvas.show_texture(picture, plate.texture, at)
 		time.visible = kind == ROW_LINE
 		if time.visible:
-			UiNodeCanvas.show_text(time, font, at + Vector2(0, baseline), str(line[1]), FONT_SIZE, TIME_COLOR)
+			UiNodeCanvas.show_text(
+				time, font, at + Vector2(TEXT_LEFT, baseline), str(line[1]), FONT_SIZE, TIME_COLOR
+			)
 		# A carried line starts back at the row's own left, under its time.
 		var text_at: Vector2 = DATE_TEXT_AT if kind == DATE_LINE else Vector2(
-			TIME_COLUMN if kind == ROW_LINE else 0.0, 0.0
+			TIME_COLUMN if kind == ROW_LINE else TEXT_LEFT, 0.0
 		)
+		# A day's own date is the one piece live writes bold and antialiased; its rows, times included, are the
+		# plain aliased face (strokes measured at 2 px against the rows' 1 px on the same capture).
 		UiNodeCanvas.show_text(
 			text,
-			font,
+			date_font if kind == DATE_LINE else font,
 			at + text_at + Vector2(0, baseline),
 			str(line[2]),
 			FONT_SIZE,
@@ -276,8 +305,3 @@ func _show_rows() -> void:
 func _get_visible_rows() -> int:
 	return int((get_node(ROWS) as Control).size.y / LINE_PITCH)
 
-
-func _unhandled_key_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"ui_cancel"):
-		queue_free()
-		get_viewport().set_input_as_handled()

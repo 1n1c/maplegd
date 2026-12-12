@@ -126,8 +126,9 @@ static func describe_config() -> Dictionary:
 		"mark_categories": Guilds.MARK_CATEGORIES,
 		"colors": Guilds.COLORS,
 		# What the spinners must leave out, so a picked emblem draws from a smaller pool than a rolled one.
-		"blocked_marks": Guilds.RANDOM_ONLY_MARKS,
-		"blocked_colors": Guilds.RANDOM_ONLY_COLORS,
+		# The parts live keeps for a random roll, which a server may hand to the builder instead.
+		"blocked_marks": [] if ServerRules.guild_emblem_all_parts else Guilds.RANDOM_ONLY_MARKS,
+		"blocked_colors": [] if ServerRules.guild_emblem_all_parts else Guilds.RANDOM_ONLY_COLORS,
 		"emblem_price": CUSTOM_EMBLEM_PRICE,
 		"random_emblem_price": RANDOM_EMBLEM_PRICE,
 		"tag_days": TAG_DAYS,
@@ -375,6 +376,11 @@ func handle_reply(session: ClientSession, message: Dictionary) -> void:
 
 ## Offers [param session] the contract that founds a guild (Mariel), with the fee it charges.
 func offer_found(session: ClientSession) -> void:
+	# Mariel lists founding to everyone, as live does, so the refusal belongs here rather than in her lines -
+	# the same way growing a guild is refused to whoever has none.
+	if find_guild_of(session.character.id) != null:
+		_refuse(session, GuildPackets.RESULT_ALREADY_IN_GUILD)
+		return
 	open_contract(session, GuildPackets.CONTRACT_FOUND, FOUND_PRICE)
 
 
@@ -389,6 +395,10 @@ func offer_expand(session: ClientSession, guild: ServerGuild) -> void:
 		_refuse(session, GuildPackets.RESULT_NOT_IN_GUILD)
 		return
 	var to_members: int = get_next_capacity(guild.capacity)
+	# A guild already at its largest has no step left to buy, and the scroll would offer to grow it to nothing.
+	if to_members <= 0:
+		_refuse(session, GuildPackets.RESULT_FULL)
+		return
 	open_contract(
 		session,
 		GuildPackets.CONTRACT_EXPAND,
@@ -702,6 +712,12 @@ func offer_emblem_random(session: ClientSession, guild: ServerGuild) -> void:
 func offer_tag(session: ClientSession, guild: ServerGuild) -> void:
 	if not _has_guild(session, guild):
 		return
+	# A tag that is up and not near its end cannot be bought again, so the contract never opens - the seal turns
+	# the same case down, and leaving it to there would show a scroll that could only be refused.
+	var left: int = guild.tag_expires - int(GameServer.get_unix_time())
+	if guild.tag_live and left > TAG_EXTEND_WITHIN_DAYS * DAY_SECONDS:
+		_refuse(session, GuildPackets.RESULT_CANNOT_PROCESS)
+		return
 	open_contract(session, GuildPackets.CONTRACT_TAG, get_tag_price(guild.capacity), { "days": TAG_DAYS })
 
 
@@ -732,7 +748,9 @@ func _set_emblem(session: ClientSession, guild: ServerGuild, fields: Dictionary)
 	var mark_color: int = int(fields.get("mark_color", 0))
 	if not _may_change_emblem(session, guild, GuildPackets.CONTRACT_EMBLEM):
 		return
-	if not Guilds.is_emblem_allowed(background, background_color, mark, mark_color):
+	if not Guilds.is_emblem_allowed(
+		background, background_color, mark, mark_color, ServerRules.guild_emblem_all_parts
+	):
 		_refuse(session, GuildPackets.RESULT_CANNOT_PROCESS)
 		return
 	if not _charge(session, CUSTOM_EMBLEM_PRICE):
@@ -905,7 +923,8 @@ func _mark_days(guild: ServerGuild, now: int) -> void:
 ## A guild nobody of [constant DORMANT_LEVEL] or above has logged into for its own stretch of days falls quiet,
 ## and its name turns into a random one for good. Its members are warned before the day comes.
 func _check_dormant(guild: ServerGuild, now: int) -> void:
-	if guild.dormant:
+	# A server that never lets a guild fall asleep says nothing about it either, warning included.
+	if guild.dormant or ServerRules.guilds_never_dormant:
 		return
 	var deadline: int = _get_quiet_since(guild) + get_dormant_days(guild.capacity) * DAY_SECONDS
 	if now >= deadline:
@@ -966,10 +985,13 @@ func _send_mesos(session: ClientSession) -> void:
 
 ## A member arriving in the world or changing channel: the roster learns where they are and the guild redraws.
 func on_enter_game(session: ClientSession) -> void:
+	# Everyone is sent the settings, guild or no guild: the emblem builder draws its catalogue and fills its
+	# category list from them, and someone founding their first guild opens that window with none of their own.
+	send_to_session(session)
 	var guild: ServerGuild = find_guild_of(session.character.id)
 	if guild == null:
 		return
-	guild.set_member(session.character, session.channel)
+	# The others are told where this member now is; the member's own copy went out just above.
 	send_guild_data(guild)
 
 

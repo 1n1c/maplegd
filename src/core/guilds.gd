@@ -111,11 +111,17 @@ static func describe_emblem(background: int, background_color: int, mark: int, m
 
 
 ## Whether an emblem of these four parts may be picked by hand, which the random-only ones may not be.
-static func is_emblem_allowed(background: int, background_color: int, mark: int, mark_color: int) -> bool:
+static func is_emblem_allowed(
+	background: int, background_color: int, mark: int, mark_color: int, all_parts: bool = false
+) -> bool:
 	if not has_background(background) or not has_mark(mark):
 		return false
 	if not has_color(background_color) or not has_color(mark_color):
 		return false
+	# With [param all_parts] the seven symbols and three colors live keeps for a random roll may be picked by
+	# hand as well, which a server decides and tells the client through the settings it sends.
+	if all_parts:
+		return true
 	if mark in RANDOM_ONLY_MARKS:
 		return false
 	return not (background_color in RANDOM_ONLY_COLORS or mark_color in RANDOM_ONLY_COLORS)

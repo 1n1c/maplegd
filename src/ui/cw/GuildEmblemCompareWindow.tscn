@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://ui/guild_emblem_compare_window.gd" id="1_ypak4"]
 [ext_resource type="Texture2D" path="res://assets_cw/ui/Guild.png" id="2_6tbhr"]
 [ext_resource type="Script" path="res://ui/ui_text.gd" id="3_3mwxr"]
-[ext_resource type="FontFile" path="res://assets_cw/ui/fonts/arial_12.fnt" id="4_6qot1"]
+[ext_resource type="FontFile" path="res://assets_cw/ui/fonts/arial_12_bold_aa.fnt" id="4_6qot1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2347"]
 atlas = ExtResource("2_6tbhr")
@@ -21,14 +21,14 @@ region = Rect2(262, 1090, 85, 48)
 atlas = ExtResource("2_6tbhr")
 region = Rect2(1453, 696, 94, 87)
 
-[node name="GuildEmblemCompareWindow" type="Control" unique_id=349379742]
+[node name="GuildEmblemCompareWindow" type="Control" unique_id=1808934172]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 250.0
 offset_bottom = 260.0
 script = ExtResource("1_ypak4")
 
-[node name="Background" type="TextureRect" parent="." unique_id=1459672568]
+[node name="Background" type="TextureRect" parent="." unique_id=1095309480]
 layout_mode = 0
 offset_right = 250.0
 offset_bottom = 260.0
@@ -36,7 +36,7 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_2347")
 expand_mode = 1
 
-[node name="Title" type="TextureRect" parent="." unique_id=1605451429]
+[node name="Title" type="TextureRect" parent="." unique_id=1343249002]
 layout_mode = 0
 offset_left = 36.0
 offset_top = 40.0
@@ -46,31 +46,31 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_2346")
 expand_mode = 1
 
-[node name="BeforeBackground" type="TextureRect" parent="." unique_id=832257196]
+[node name="BeforeBackground" type="TextureRect" parent="." unique_id=138186608]
 layout_mode = 0
 offset_right = 17.0
 offset_bottom = 17.0
 mouse_filter = 2
 
-[node name="BeforeMark" type="TextureRect" parent="." unique_id=1285072717]
+[node name="BeforeMark" type="TextureRect" parent="." unique_id=437677677]
 layout_mode = 0
 offset_right = 17.0
 offset_bottom = 17.0
 mouse_filter = 2
 
-[node name="AfterBackground" type="TextureRect" parent="." unique_id=1731796658]
+[node name="AfterBackground" type="TextureRect" parent="." unique_id=302127710]
 layout_mode = 0
 offset_right = 17.0
 offset_bottom = 17.0
 mouse_filter = 2
 
-[node name="AfterMark" type="TextureRect" parent="." unique_id=2121304306]
+[node name="AfterMark" type="TextureRect" parent="." unique_id=951318869]
 layout_mode = 0
 offset_right = 17.0
 offset_bottom = 17.0
 mouse_filter = 2
 
-[node name="Arrow" type="Control" parent="." unique_id=1738142074]
+[node name="Arrow" type="Control" parent="." unique_id=255321540]
 anchors_preset = 0
 offset_left = 116.0
 offset_top = 104.0
@@ -82,7 +82,7 @@ text = ">"
 font = ExtResource("4_6qot1")
 color = Color(0, 0, 0, 1)
 
-[node name="Message" type="Control" parent="." unique_id=742449533]
+[node name="Message" type="Control" parent="." unique_id=920144958]
 clip_contents = true
 anchors_preset = 0
 offset_left = 25.0
@@ -91,7 +91,7 @@ offset_right = 225.0
 offset_bottom = 180.0
 mouse_filter = 2
 
-[node name="Confirm" type="TextureButton" parent="." unique_id=146909195]
+[node name="Confirm" type="TextureButton" parent="." unique_id=242070890]
 layout_mode = 0
 offset_left = 77.0
 offset_top = 184.0

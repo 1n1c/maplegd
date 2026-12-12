@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets_cw/ui/Guild.png" id="2_jr5sl"]
 [ext_resource type="Theme" path="res://ui/cw/theme/theme.tres" id="3_l2gmn"]
 [ext_resource type="Script" path="res://ui/ui_text.gd" id="4_4strj"]
-[ext_resource type="FontFile" path="res://assets_cw/ui/fonts/arial_13.fnt" id="5_fdj5l"]
+[ext_resource type="FontFile" path="res://assets_cw/ui/fonts/arial_13_bold_aa.fnt" id="5_fdj5l"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1"]
 atlas = ExtResource("2_jr5sl")
@@ -78,18 +78,18 @@ region = Rect2(944, 1001, 76, 55)
 atlas = ExtResource("2_jr5sl")
 region = Rect2(1513, 351, 77, 62)
 
-[node name="GuildContractWindow" type="Control" unique_id=1262031597]
+[node name="GuildContractWindow" type="Control" unique_id=546172594]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_smsl4")
 
-[node name="ContractDissolutionTransfer" type="Control" parent="." unique_id=629560340]
+[node name="ContractDissolutionTransfer" type="Control" parent="." unique_id=2090282888]
 anchors_preset = 0
 offset_right = 250.0
 offset_bottom = 344.0
 mouse_filter = 2
 
-[node name="Background" type="TextureRect" parent="ContractDissolutionTransfer" unique_id=1075817150]
+[node name="Background" type="TextureRect" parent="ContractDissolutionTransfer" unique_id=1219559918]
 layout_mode = 0
 offset_right = 250.0
 offset_bottom = 344.0
@@ -97,7 +97,7 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_1")
 expand_mode = 1
 
-[node name="title_create" type="TextureRect" parent="ContractDissolutionTransfer" unique_id=1758562596]
+[node name="title_create" type="TextureRect" parent="ContractDissolutionTransfer" unique_id=448178707]
 visible = false
 layout_mode = 0
 offset_left = 60.0
@@ -108,7 +108,7 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_3")
 expand_mode = 1
 
-[node name="title_dissolution" type="TextureRect" parent="ContractDissolutionTransfer" unique_id=219777563]
+[node name="title_dissolution" type="TextureRect" parent="ContractDissolutionTransfer" unique_id=1664304394]
 visible = false
 layout_mode = 0
 offset_left = 51.0
@@ -119,7 +119,7 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_4")
 expand_mode = 1
 
-[node name="title_transfer" type="TextureRect" parent="ContractDissolutionTransfer" unique_id=33106037]
+[node name="title_transfer" type="TextureRect" parent="ContractDissolutionTransfer" unique_id=901099144]
 visible = false
 layout_mode = 0
 offset_left = 32.0
@@ -130,7 +130,7 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_5")
 expand_mode = 1
 
-[node name="title_tag" type="TextureRect" parent="ContractDissolutionTransfer" unique_id=319445285]
+[node name="title_tag" type="TextureRect" parent="ContractDissolutionTransfer" unique_id=1326548083]
 visible = false
 layout_mode = 0
 offset_left = 45.0
@@ -141,7 +141,7 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_6")
 expand_mode = 1
 
-[node name="NameBox" type="TextureRect" parent="ContractDissolutionTransfer" unique_id=337578909]
+[node name="NameBox" type="TextureRect" parent="ContractDissolutionTransfer" unique_id=1806453212]
 layout_mode = 0
 offset_right = 164.0
 offset_bottom = 19.0
@@ -149,7 +149,7 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_2")
 expand_mode = 1
 
-[node name="NameEdit" type="LineEdit" parent="ContractDissolutionTransfer" unique_id=650487605]
+[node name="NameEdit" type="LineEdit" parent="ContractDissolutionTransfer" unique_id=1211203033]
 visible = false
 layout_mode = 0
 offset_right = 136.0
@@ -158,7 +158,7 @@ theme = ExtResource("3_l2gmn")
 theme_type_variation = &"HintEdit"
 placeholder_text = "Please enter a guild name."
 
-[node name="NameText" type="Control" parent="ContractDissolutionTransfer" unique_id=27063207]
+[node name="NameText" type="Control" parent="ContractDissolutionTransfer" unique_id=268320047]
 anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("4_4strj")
@@ -166,15 +166,15 @@ font = ExtResource("5_fdj5l")
 font_size = 13
 color = Color(0.34509805, 0.2, 0.15294118, 1)
 
-[node name="Intro" type="Control" parent="ContractDissolutionTransfer" unique_id=1922815211]
+[node name="Intro" type="Control" parent="ContractDissolutionTransfer" unique_id=776541563]
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="Terms" type="Control" parent="ContractDissolutionTransfer" unique_id=107059387]
+[node name="Terms" type="Control" parent="ContractDissolutionTransfer" unique_id=1019058365]
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="Accept" type="TextureButton" parent="ContractDissolutionTransfer" unique_id=186374329]
+[node name="Accept" type="TextureButton" parent="ContractDissolutionTransfer" unique_id=775468909]
 layout_mode = 0
 offset_left = 25.0
 offset_top = 267.0
@@ -187,7 +187,7 @@ texture_hover = SubResource("AtlasTexture_8")
 texture_disabled = SubResource("AtlasTexture_7")
 metadata/id = 5001
 
-[node name="Decline" type="TextureButton" parent="ContractDissolutionTransfer" unique_id=443960179]
+[node name="Decline" type="TextureButton" parent="ContractDissolutionTransfer" unique_id=98414307]
 layout_mode = 0
 offset_left = 144.0
 offset_top = 264.0
@@ -200,13 +200,13 @@ texture_hover = SubResource("AtlasTexture_10")
 texture_disabled = SubResource("AtlasTexture_9")
 metadata/id = 5002
 
-[node name="InvitationExpansion" type="Control" parent="." unique_id=1697736853]
+[node name="InvitationExpansion" type="Control" parent="." unique_id=1972129502]
 anchors_preset = 0
 offset_right = 250.0
 offset_bottom = 303.0
 mouse_filter = 2
 
-[node name="Background" type="TextureRect" parent="InvitationExpansion" unique_id=210923410]
+[node name="Background" type="TextureRect" parent="InvitationExpansion" unique_id=991521817]
 layout_mode = 0
 offset_right = 250.0
 offset_bottom = 303.0
@@ -214,7 +214,7 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_11")
 expand_mode = 1
 
-[node name="title_expansion" type="TextureRect" parent="InvitationExpansion" unique_id=613896368]
+[node name="title_expansion" type="TextureRect" parent="InvitationExpansion" unique_id=1972270649]
 visible = false
 layout_mode = 0
 offset_left = 59.0
@@ -225,7 +225,7 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_14")
 expand_mode = 1
 
-[node name="title_invitation" type="TextureRect" parent="InvitationExpansion" unique_id=1726289153]
+[node name="title_invitation" type="TextureRect" parent="InvitationExpansion" unique_id=750338157]
 visible = false
 layout_mode = 0
 offset_left = 59.0
@@ -236,7 +236,7 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_13")
 expand_mode = 1
 
-[node name="NameBox" type="TextureRect" parent="InvitationExpansion" unique_id=1362385129]
+[node name="NameBox" type="TextureRect" parent="InvitationExpansion" unique_id=910634254]
 layout_mode = 0
 offset_right = 164.0
 offset_bottom = 19.0
@@ -244,7 +244,7 @@ mouse_filter = 2
 texture = SubResource("AtlasTexture_12")
 expand_mode = 1
 
-[node name="NameEdit" type="LineEdit" parent="InvitationExpansion" unique_id=1065203470]
+[node name="NameEdit" type="LineEdit" parent="InvitationExpansion" unique_id=1596629774]
 visible = false
 layout_mode = 0
 offset_right = 136.0
@@ -253,7 +253,7 @@ theme = ExtResource("3_l2gmn")
 theme_type_variation = &"HintEdit"
 placeholder_text = "Please enter a guild name."
 
-[node name="NameText" type="Control" parent="InvitationExpansion" unique_id=1270241884]
+[node name="NameText" type="Control" parent="InvitationExpansion" unique_id=736758402]
 anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("4_4strj")
@@ -261,15 +261,15 @@ font = ExtResource("5_fdj5l")
 font_size = 13
 color = Color(0.34509805, 0.2, 0.15294118, 1)
 
-[node name="Intro" type="Control" parent="InvitationExpansion" unique_id=87106492]
+[node name="Intro" type="Control" parent="InvitationExpansion" unique_id=2121795848]
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="Terms" type="Control" parent="InvitationExpansion" unique_id=1751908445]
+[node name="Terms" type="Control" parent="InvitationExpansion" unique_id=2044247845]
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="Accept" type="TextureButton" parent="InvitationExpansion" unique_id=1349597031]
+[node name="Accept" type="TextureButton" parent="InvitationExpansion" unique_id=744637115]
 layout_mode = 0
 offset_left = 25.0
 offset_top = 226.0
@@ -282,7 +282,7 @@ texture_hover = SubResource("AtlasTexture_16")
 texture_disabled = SubResource("AtlasTexture_15")
 metadata/id = 5001
 
-[node name="Decline" type="TextureButton" parent="InvitationExpansion" unique_id=713433928]
+[node name="Decline" type="TextureButton" parent="InvitationExpansion" unique_id=178368952]
 layout_mode = 0
 offset_left = 144.0
 offset_top = 225.0

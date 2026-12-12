@@ -161,6 +161,9 @@ func enter_game(session: ClientSession, character: ServerCharacter) -> void:
 		world.parties.on_enter_game(session)
 		world.buddies.on_enter_game(session, previous_channel)
 		world.maple_chat.on_enter_game(session)
+		# Without this a member who signs in is told nothing of the guild that is still holding their name, and
+		# the tab draws the "go and see Mariel" panel of someone with no guild at all.
+		world.guilds.on_enter_game(session)
 	# The client never asks for its mail: the server pushes the list (ui-windows.md 79).
 	ServerMail.send_list(session)
 	ServerRecurringQuests.refresh(session, random)

@@ -17,7 +17,9 @@ const TEXT_LEFT: float = 6.0
 const LIST_COLOR := Color8(0xF0, 0xEF, 0xEA)
 const BORDER_COLOR := Color8(0xA5, 0xA1, 0x98)
 
-var options: Array[String] = []:
+## Exported so a window saved as a scene keeps the options it was built with: a plain var is not serialized, and
+## the box comes back empty (the emblem builder's categories, the mini-game's boards).
+@export var options: Array[String] = []:
 	set(value):
 		options = value
 		_show_chosen()
@@ -108,6 +110,9 @@ func _toggle_list() -> void:
 		_list.queue_free()
 		return
 	_hovered = -1
+	# The open list hangs below the box, so the box goes in front of whatever was added to the window after it -
+	# the emblem builder's Confirm sits right under its category box and would be drawn over the options.
+	move_to_front()
 	_list = Control.new()
 	_list.name = "List"
 	_list.position = Vector2(0, size.y)

@@ -29,6 +29,8 @@ extends MapleWindow
 signal close_requested
 ## The Display HP box was toggled.
 signal show_hp_toggled(shown: bool)
+## The tab the window turned to, for whatever hangs off one of them (the Guild tab's journal).
+signal tab_changed(shown_tab: Tab)
 
 ## The tabs by their "tab:mainTab" frame.
 enum Tab {
@@ -267,6 +269,7 @@ func select_tab(new_tab: Tab) -> void:
 	if new_tab not in SHOWN_TABS:
 		return
 	tab = new_tab
+	tab_changed.emit(tab)
 	refresh()
 
 

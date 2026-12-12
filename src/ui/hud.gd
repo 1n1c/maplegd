@@ -754,6 +754,11 @@ func close_top_window() -> bool:
 		key_binding_window.put_back_held()
 	if KeyDrag.is_carrying():
 		KeyDrag.end()
+	# A dialog over the windows answers Esc before they do: the guild's management grid closes before the user
+	# list that opened it, and a rank's rename box before the grid. Each closes itself on the key, so the router
+	# only has to leave the event alone while one is up.
+	if dialogs.has_modals():
+		return false
 	if escape_stack.is_empty():
 		# In the Cash Shop, Esc asks to leave (login-and-channels.md "Cash Shop" 5).
 		var leaving: bool = not cash_shop_leave_requested.get_connections().is_empty()
