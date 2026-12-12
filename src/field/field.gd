@@ -235,6 +235,9 @@ var _in_map_teleport_ms: int = -IN_MAP_PORTAL_GAP_MS
 var _reserved_portal: PortalData
 ## The character's look, kept across map changes.
 var _player_look: Array = []
+## Whether the left button went down on the field itself: a press a window took never reaches here, so its
+## release is not a click on the field either.
+var _left_press_was_ours: bool = false
 
 
 func _ready() -> void:
@@ -395,11 +398,19 @@ func _unhandled_input(event: InputEvent) -> void:
 	):
 		get_viewport().set_input_as_handled()
 		return
+	if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+		# The field acts on the release, so it has to know the press was its own: a press taken by a window - a
+		# dropdown's option, a button - never reaches here, and its release must not count as a click on
+		# whatever stands under that window.
+		_left_press_was_ours = true
 	if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT and connection != null:
 		remotes.check_double_click((make_input_local(click) as InputEventMouseButton).position)
 	if click != null and click.pressed and click.button_index == MOUSE_BUTTON_RIGHT and connection != null:
 		remotes.open_user_menu((make_input_local(click) as InputEventMouseButton).position)
 	if click != null and not click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+		if not _left_press_was_ours:
+			return
+		_left_press_was_ours = false
 		var at: Vector2 = (make_input_local(click) as InputEventMouseButton).position
 		# The head bulb opens its quest menu (quests.md 14a).
 		if player != null and player.get_quest_bulb_rect().has_point(at) and not hud.is_npc_dialog_open():
