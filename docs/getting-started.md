@@ -12,6 +12,31 @@ build is the right one.
 Keep the console executable handy on Windows (the `_console.exe` build): the scripts and the test runner
 want a Godot that prints to the terminal.
 
+### Running the `godot ...` commands in this guide
+
+They are terminal commands, run from the folder you cloned into. On Windows, open **Terminal** or
+**PowerShell** (right-click the folder in Explorer and pick "Open in Terminal", or press Win+X and
+choose Terminal, then `cd` to the folder).
+
+`godot` on its own only works if the engine is on your PATH, which it is not after a plain download. Point
+at the executable instead:
+
+```powershell
+& "C:\path\to\Godot_v4.8-stable_win64_console.exe" --headless --path src --version
+```
+
+The `&` is PowerShell's way of running a quoted path. If that prints a version, every other `godot ...`
+command in this guide works the same way: replace the word `godot` with `& "<your path>"`.
+
+To save the typing, set it once per terminal window:
+
+```powershell
+$godot = "C:\path\to\Godot_v4.8-stable_win64_console.exe"
+```
+
+and then use `& $godot --headless ...` for the rest of the session. On Linux and macOS the same commands
+work with the path to the Godot binary, without the `&`.
+
 ## 2. godot-sqlite
 
 The server can keep its characters in a SQLite file, through
@@ -66,6 +91,7 @@ black screen or a wall of load errors.
 
 | You want to | Read |
 |---|---|
+| Update when Classic World patches | [updating.md](updating.md) |
 | Host a server other people can join | [running-a-server.md](running-a-server.md) |
 | Build the client or the dedicated server | [building.md](building.md) |
 | Find your way around the code | [architecture.md](architecture.md) |
@@ -77,6 +103,9 @@ black screen or a wall of load errors.
 - **"No converted client" on startup** - the asset root is empty or the conversion did not finish. See
   [converting-assets.md](converting-assets.md).
 - **"Missing server data"** - run `build_craft_recipes.py` and `build_recurring_groups.py`.
+- **The converter prints `index crafting: 0 rows`** (or the Data screen shows no crafting) - the same thing:
+  `src/server/data/craft_recipes.json` is built by `build_craft_recipes.py`, not shipped, and the index
+  reports what it finds. Run that script, then convert again or let the next run rebuild the index.
 - **Scripts report an undeclared class after you add one** - run `godot --headless --path src --import`
   once so the class cache catches up.
 - **Tests fail in bulk** - most of the suite needs converted assets. Convert first, then run them.

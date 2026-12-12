@@ -68,6 +68,7 @@ an account when `--auto-register` is on. Read
 |---|---|
 | [SCREENSHOTS.md](SCREENSHOTS.md) | What it looks like |
 | [getting-started.md](docs/getting-started.md) | Clone to playing |
+| [updating.md](docs/updating.md) | Moving to a new Classic World patch |
 | [converting-assets.md](docs/converting-assets.md) | Turning your Classic World installation into game data |
 | [running-a-server.md](docs/running-a-server.md) | Hosting, settings, and what to know before going public |
 | [building.md](docs/building.md) | The client and server exports |
