@@ -286,12 +286,12 @@ script = ExtResource("5_3k4h5")
 [node name="Objects" type="Node2D" parent="Layer1" unique_id=54035759]
 
 [node name="Object0" type="Sprite2D" parent="Layer1/Objects" unique_id=1622256055]
-position = Vector2(99, 141)
+position = Vector2(-40, -291)
 script = ExtResource("6_lvqvu")
 object_set_name = "obj_acc1"
 animation_path = "grassySoil/artificiality/15"
 z = 20
-z_m = 4
+z_m = 11
 properties = {
 "dynamic": 0,
 "move": 0,
@@ -322,7 +322,7 @@ script = ExtResource("6_lvqvu")
 object_set_name = "obj_acc1"
 animation_path = "portTown/artificiality/14"
 z = 9
-z_m = 4
+z_m = 5
 properties = {
 "dynamic": 0,
 "move": 0,
@@ -338,7 +338,7 @@ script = ExtResource("6_lvqvu")
 object_set_name = "obj_shop"
 animation_path = "shop/weapon/9"
 z = 3
-z_m = 7
+z_m = 9
 properties = {
 "dynamic": 0,
 "move": 0,
@@ -353,7 +353,7 @@ script = ExtResource("6_lvqvu")
 object_set_name = "obj_shop"
 animation_path = "shop/grocery/16"
 z = 5
-z_m = 7
+z_m = 9
 properties = {
 "dynamic": 0,
 "move": 0,
@@ -368,7 +368,7 @@ script = ExtResource("6_lvqvu")
 object_set_name = "obj_job"
 animation_path = "job/magician/14"
 z = 11
-z_m = 10
+z_m = 13
 properties = {
 "dynamic": 0,
 "move": 0,
@@ -400,7 +400,7 @@ script = ExtResource("6_lvqvu")
 object_set_name = "obj_job"
 animation_path = "job/magician/14"
 z = 11
-z_m = 6
+z_m = 8
 properties = {
 "dynamic": 0,
 "move": 0,
@@ -415,7 +415,7 @@ script = ExtResource("6_lvqvu")
 object_set_name = "obj_acc1"
 animation_path = "grassySoil/nature/23"
 z = 2
-z_m = 7
+z_m = 9
 properties = {
 "dynamic": 0,
 "move": 0,
@@ -455,11 +455,12 @@ properties = {
 }
 
 [node name="Object11" type="Sprite2D" parent="Layer1/Objects" unique_id=618696083]
-position = Vector2(1, -247)
+position = Vector2(19, -247)
 script = ExtResource("6_lvqvu")
 object_set_name = "obj_acc3"
 animation_path = "grassyCave/artificiality/7"
 z = 9
+z_m = 12
 properties = {
 "dynamic": 0,
 "move": 0,
@@ -469,10 +470,11 @@ properties = {
 }
 
 [node name="Object12" type="Sprite2D" parent="Layer1/Objects" unique_id=298456084]
-position = Vector2(78, -108)
+position = Vector2(81, -108)
 script = ExtResource("6_lvqvu")
 object_set_name = "obj_house"
 animation_path = "grassySoil/accessory/0"
+z_m = 10
 properties = {
 "dynamic": 0,
 "move": 0,
@@ -487,10 +489,116 @@ script = ExtResource("6_lvqvu")
 object_set_name = "obj_acc3"
 animation_path = "grassyCave/artificiality/6"
 z = 20
+z_m = 2
 properties = {
 "dynamic": 0,
 "move": 0,
 "piece": 13,
+"r": 0,
+"timeScale": 100
+}
+
+[node name="Object14" type="Sprite2D" parent="Layer1/Objects" unique_id=1361410287]
+position = Vector2(-15, 121)
+script = ExtResource("6_lvqvu")
+object_set_name = "obj_shop"
+animation_path = "shop/grocery/4"
+z = 10
+z_m = 4
+properties = {
+"dynamic": 0,
+"move": 0,
+"piece": 0,
+"r": 0,
+"timeScale": 100
+}
+
+[node name="Object15" type="Sprite2D" parent="Layer1/Objects" unique_id=590237577]
+position = Vector2(-37, 51)
+script = ExtResource("6_lvqvu")
+object_set_name = "obj_shop"
+animation_path = "shop/grocery/7"
+z = 11
+z_m = 4
+properties = {
+"dynamic": 0,
+"move": 0,
+"piece": 0,
+"r": 0,
+"timeScale": 100
+}
+
+[node name="Object16" type="Sprite2D" parent="Layer1/Objects" unique_id=699812721]
+position = Vector2(-117, 21)
+script = ExtResource("6_lvqvu")
+object_set_name = "obj_shop"
+animation_path = "shop/grocery/18"
+z = 10
+z_m = 6
+properties = {
+"dynamic": 0,
+"move": 0,
+"piece": 0,
+"r": 0,
+"timeScale": 100
+}
+
+[node name="Object17" type="Sprite2D" parent="Layer1/Objects" unique_id=1343950693]
+position = Vector2(311, -465)
+scale = Vector2(-1, 1)
+script = ExtResource("6_lvqvu")
+object_set_name = "obj_house"
+animation_path = "darkWood/lamp/3"
+z = 10
+z_m = 7
+properties = {
+"dynamic": 0,
+"move": 0,
+"piece": 0,
+"r": 0,
+"timeScale": 100
+}
+
+[node name="Object18" type="Sprite2D" parent="Layer1/Objects" unique_id=1000427285]
+position = Vector2(-5, 51)
+script = ExtResource("6_lvqvu")
+object_set_name = "obj_shop"
+animation_path = "shop/grocery/6"
+z = 11
+z_m = 4
+properties = {
+"dynamic": 0,
+"move": 0,
+"piece": 0,
+"r": 0,
+"timeScale": 100
+}
+
+[node name="Object19" type="Sprite2D" parent="Layer1/Objects" unique_id=1416460968]
+position = Vector2(100, 20)
+script = ExtResource("6_lvqvu")
+object_set_name = "obj_shop"
+animation_path = "shop/grocery/18"
+z = 10
+properties = {
+"dynamic": 0,
+"move": 0,
+"piece": 19,
+"r": 0,
+"timeScale": 100
+}
+
+[node name="Object20" type="Sprite2D" parent="Layer1/Objects" unique_id=421480451]
+position = Vector2(311, -464)
+scale = Vector2(-1, 1)
+script = ExtResource("6_lvqvu")
+object_set_name = "obj_house"
+animation_path = "darkWood/lamp/0"
+z = 16
+properties = {
+"dynamic": 0,
+"move": 0,
+"piece": 20,
 "r": 0,
 "timeScale": 100
 }
@@ -1097,7 +1205,6 @@ id = 32
 layer = 2
 group = 1
 end = Vector2i(80, 0)
-
 
 [node name="LadderRopes" type="Node2D" parent="." unique_id=1204921946]
 

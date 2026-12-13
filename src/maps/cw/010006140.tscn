@@ -59,14 +59,14 @@ properties = {
 atlas = ExtResource("4_vddqd")
 region = Rect2(1, 1, 144, 123)
 
-[sub_resource type="Resource" id="Resource_1104"]
+[sub_resource type="Resource" id="Resource_1106"]
 script = ExtResource("3_g66hs")
 texture = SubResource("AtlasTexture_1")
 delay = 120
 
-[sub_resource type="Resource" id="Resource_1105"]
+[sub_resource type="Resource" id="Resource_1107"]
 script = ExtResource("5_15os8")
-canvas = SubResource("Resource_1104")
+canvas = SubResource("Resource_1106")
 width = 2308
 height = 1979
 center_x = 1199
@@ -193,7 +193,7 @@ map_id = 10006140
 info = SubResource("Resource_7ayyf")
 map_name = "Decayed Tunnel III"
 street_name = "Deep Passage"
-minimap = SubResource("Resource_1105")
+minimap = SubResource("Resource_1107")
 asset_root = "res://assets_cw"
 
 [node name="Backgrounds" type="Node2D" parent="." unique_id=512071692]
@@ -1017,6 +1017,20 @@ properties = {
 "dynamic": 0,
 "move": 0,
 "piece": 26,
+"r": 0,
+"timeScale": 100
+}
+
+[node name="Object27" type="Sprite2D" parent="Layer3/Objects" unique_id=526239962]
+position = Vector2(259, 1627)
+script = ExtResource("9_oac1x")
+object_set_name = "obj_guide"
+animation_path = "midForest/danger/1"
+z = 9
+properties = {
+"dynamic": 0,
+"move": 0,
+"piece": 27,
 "r": 0,
 "timeScale": 100
 }
@@ -1904,7 +1918,6 @@ properties = {
 "horizontalImpact": 0,
 "onlyOnce": 0
 }
-
 
 [node name="Foregrounds" type="Node2D" parent="." unique_id=334024893]
 

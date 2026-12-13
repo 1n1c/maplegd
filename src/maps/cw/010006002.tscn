@@ -1,17 +1,17 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://field/map/map_scene.gd" id="1_vjq1q"]
-[ext_resource type="Script" path="res://field/data/map_info_data.gd" id="2_4560b"]
-[ext_resource type="Script" path="res://field/map/map_layer.gd" id="3_wpho5"]
-[ext_resource type="Script" path="res://field/map/map_object.gd" id="4_phs5y"]
-[ext_resource type="PackedScene" path="res://npcs/cw/0000709.tscn" id="5_qbomy"]
-[ext_resource type="PackedScene" path="res://npcs/cw/0000700.tscn" id="6_6q4ie"]
-[ext_resource type="Script" path="res://field/map/map_portal.gd" id="7_bmhlm"]
-[ext_resource type="Script" path="res://field/map/map_foothold.gd" id="8_spssv"]
-[ext_resource type="Script" path="res://field/map/map_ladder_rope.gd" id="9_36b30"]
+[ext_resource type="Script" path="res://field/map/map_scene.gd" id="1_4560b"]
+[ext_resource type="Script" path="res://field/data/map_info_data.gd" id="2_wpho5"]
+[ext_resource type="Script" path="res://field/map/map_layer.gd" id="3_phs5y"]
+[ext_resource type="Script" path="res://field/map/map_object.gd" id="4_qbomy"]
+[ext_resource type="PackedScene" path="res://npcs/cw/0000709.tscn" id="5_6q4ie"]
+[ext_resource type="PackedScene" path="res://npcs/cw/0000700.tscn" id="6_bmhlm"]
+[ext_resource type="Script" path="res://field/map/map_portal.gd" id="7_spssv"]
+[ext_resource type="Script" path="res://field/map/map_foothold.gd" id="8_c85of"]
+[ext_resource type="Script" path="res://field/map/map_ladder_rope.gd" id="9_8xqya"]
 
-[sub_resource type="Resource" id="Resource_c85of"]
-script = ExtResource("2_4560b")
+[sub_resource type="Resource" id="Resource_dafg2"]
+script = ExtResource("2_wpho5")
 bgm = "Bgm03/BygoneGarden"
 return_map = 10006000
 forced_return = 999999999
@@ -47,9 +47,9 @@ properties = {
 }
 
 [node name="Map010006002" type="Node2D" unique_id=1867293843]
-script = ExtResource("1_vjq1q")
+script = ExtResource("1_4560b")
 map_id = 10006002
-info = SubResource("Resource_c85of")
+info = SubResource("Resource_dafg2")
 map_name = "Cave Fairy Store"
 street_name = "Shallow Passage"
 asset_root = "res://assets_cw"
@@ -57,7 +57,7 @@ asset_root = "res://assets_cw"
 [node name="Backgrounds" type="Node2D" parent="." unique_id=772386713]
 
 [node name="Layer0" type="Node2D" parent="." unique_id=1511207949]
-script = ExtResource("3_wpho5")
+script = ExtResource("3_phs5y")
 
 [node name="Objects" type="Node2D" parent="Layer0" unique_id=299715715]
 
@@ -66,13 +66,13 @@ script = ExtResource("3_wpho5")
 [node name="Life" type="Node2D" parent="Layer0" unique_id=1446168177]
 
 [node name="Layer1" type="Node2D" parent="." unique_id=606384533]
-script = ExtResource("3_wpho5")
+script = ExtResource("3_phs5y")
 
 [node name="Objects" type="Node2D" parent="Layer1" unique_id=109969175]
 
 [node name="Object0" type="Sprite2D" parent="Layer1/Objects" unique_id=122855580]
 position = Vector2(-38, -60)
-script = ExtResource("4_phs5y")
+script = ExtResource("4_qbomy")
 object_set_name = "obj_insideGC"
 animation_path = "house0/basic/0"
 z = 9
@@ -90,7 +90,7 @@ properties = {
 
 [node name="Life" type="Node2D" parent="Layer1" unique_id=916114662]
 
-[node name="Npc1" parent="Layer1/Life" unique_id=100076996 instance=ExtResource("5_qbomy")]
+[node name="Npc1" parent="Layer1/Life" unique_id=100076996 instance=ExtResource("5_6q4ie")]
 position = Vector2(-117, -11)
 scale = Vector2(-1, 1)
 spawn_id = 1
@@ -100,17 +100,17 @@ range_left = -167
 range_right = -67
 
 [node name="Layer2" type="Node2D" parent="." unique_id=1736953784]
-script = ExtResource("3_wpho5")
+script = ExtResource("3_phs5y")
 
 [node name="Objects" type="Node2D" parent="Layer2" unique_id=1090622189]
 
 [node name="Object0" type="Sprite2D" parent="Layer2/Objects" unique_id=660096440]
 position = Vector2(-25, -66)
-script = ExtResource("4_phs5y")
+script = ExtResource("4_qbomy")
 object_set_name = "obj_insideGC"
 animation_path = "house0/deco/1"
 z = 9
-z_m = 9
+z_m = 13
 properties = {
 "dynamic": 0,
 "move": 0,
@@ -122,11 +122,11 @@ properties = {
 
 [node name="Object1" type="Sprite2D" parent="Layer2/Objects" unique_id=422330868]
 position = Vector2(-36, -61)
-script = ExtResource("4_phs5y")
+script = ExtResource("4_qbomy")
 object_set_name = "obj_insideGC"
 animation_path = "house0/deco/2"
 z = 9
-z_m = 8
+z_m = 12
 properties = {
 "dynamic": 0,
 "move": 0,
@@ -138,11 +138,11 @@ properties = {
 
 [node name="Object2" type="Sprite2D" parent="Layer2/Objects" unique_id=638352599]
 position = Vector2(-39, -59)
-script = ExtResource("4_phs5y")
+script = ExtResource("4_qbomy")
 object_set_name = "obj_insideGC"
 animation_path = "house0/deco/3"
 z = 9
-z_m = 7
+z_m = 9
 properties = {
 "dynamic": 0,
 "move": 0,
@@ -154,11 +154,11 @@ properties = {
 
 [node name="Object3" type="Sprite2D" parent="Layer2/Objects" unique_id=772342373]
 position = Vector2(-37, -62)
-script = ExtResource("4_phs5y")
+script = ExtResource("4_qbomy")
 object_set_name = "obj_insideGC"
 animation_path = "house0/deco/0"
 z = 9
-z_m = 9
+z_m = 13
 properties = {
 "dynamic": 0,
 "move": 0,
@@ -168,18 +168,108 @@ properties = {
 "useTileZ": 0
 }
 
+[node name="Object4" type="Sprite2D" parent="Layer2/Objects" unique_id=1201467295]
+position = Vector2(192, 161)
+script = ExtResource("4_qbomy")
+object_set_name = "obj_connect"
+animation_path = "ladder/0/1"
+z = 9
+z_m = 8
+properties = {
+"dynamic": 0,
+"move": 0,
+"piece": 4,
+"r": 0,
+"timeScale": 100
+}
+
+[node name="Object5" type="Sprite2D" parent="Layer2/Objects" unique_id=697710414]
+position = Vector2(192, 49)
+script = ExtResource("4_qbomy")
+object_set_name = "obj_connect"
+animation_path = "ladder/0/2"
+z = 9
+z_m = 11
+properties = {
+"dynamic": 0,
+"move": 0,
+"piece": 5,
+"r": 0,
+"timeScale": 100
+}
+
+[node name="Object6" type="Sprite2D" parent="Layer2/Objects" unique_id=762368612]
+position = Vector2(192, 109)
+script = ExtResource("4_qbomy")
+object_set_name = "obj_connect"
+animation_path = "ladder/0/2"
+z = 9
+z_m = 10
+properties = {
+"dynamic": 0,
+"move": 0,
+"piece": 6,
+"r": 0,
+"timeScale": 100
+}
+
+[node name="Object7" type="Sprite2D" parent="Layer2/Objects" unique_id=30708139]
+position = Vector2(192, 192)
+script = ExtResource("4_qbomy")
+object_set_name = "obj_connect"
+animation_path = "ladder/0/3"
+z = 20
+z_m = 7
+properties = {
+"dynamic": 0,
+"move": 0,
+"piece": 7,
+"r": 0,
+"timeScale": 100
+}
+
+[node name="Object8" type="Sprite2D" parent="Layer2/Objects" unique_id=294847735]
+position = Vector2(192, 18)
+script = ExtResource("4_qbomy")
+object_set_name = "obj_connect"
+animation_path = "ladder/0/1"
+z = 9
+z_m = 11
+properties = {
+"dynamic": 0,
+"move": 0,
+"piece": 8,
+"r": 0,
+"timeScale": 100
+}
+
+[node name="Object9" type="Sprite2D" parent="Layer2/Objects" unique_id=969639058]
+position = Vector2(193, -16)
+script = ExtResource("4_qbomy")
+object_set_name = "obj_connect"
+animation_path = "ladder/0/0"
+z = 20
+z_m = 11
+properties = {
+"dynamic": 0,
+"move": 0,
+"piece": 9,
+"r": 0,
+"timeScale": 100
+}
+
 [node name="Tiles" type="Node2D" parent="Layer2" unique_id=602903861]
 
 [node name="Life" type="Node2D" parent="Layer2" unique_id=345574547]
 
 [node name="Layer3" type="Node2D" parent="." unique_id=1498453880]
-script = ExtResource("3_wpho5")
+script = ExtResource("3_phs5y")
 
 [node name="Objects" type="Node2D" parent="Layer3" unique_id=1957458170]
 
 [node name="Object0" type="Sprite2D" parent="Layer3/Objects" unique_id=870501329]
 position = Vector2(-18, -58)
-script = ExtResource("4_phs5y")
+script = ExtResource("4_qbomy")
 object_set_name = "obj_insideGC"
 animation_path = "house0/basic/1"
 z = 8
@@ -196,7 +286,7 @@ properties = {
 
 [node name="Life" type="Node2D" parent="Layer3" unique_id=1370468472]
 
-[node name="Npc0" parent="Layer3/Life" unique_id=1740178204 instance=ExtResource("6_6q4ie")]
+[node name="Npc0" parent="Layer3/Life" unique_id=1740178204 instance=ExtResource("6_bmhlm")]
 position = Vector2(-211, 196)
 scale = Vector2(-1, 1)
 spawn_y = 187
@@ -205,13 +295,13 @@ range_left = -261
 range_right = -161
 
 [node name="Layer4" type="Node2D" parent="." unique_id=747462584]
-script = ExtResource("3_wpho5")
+script = ExtResource("3_phs5y")
 
 [node name="Objects" type="Node2D" parent="Layer4" unique_id=1793225368]
 
 [node name="Object0" type="Sprite2D" parent="Layer4/Objects" unique_id=61038742]
 position = Vector2(-30, -63)
-script = ExtResource("4_phs5y")
+script = ExtResource("4_qbomy")
 object_set_name = "obj_insideGC"
 animation_path = "houseframe/top/0"
 z = 9
@@ -227,7 +317,7 @@ properties = {
 
 [node name="Object1" type="Sprite2D" parent="Layer4/Objects" unique_id=248663755]
 position = Vector2(-28, -61)
-script = ExtResource("4_phs5y")
+script = ExtResource("4_qbomy")
 object_set_name = "obj_insideGC"
 animation_path = "houseframe/side/1"
 z = 9
@@ -243,7 +333,7 @@ properties = {
 
 [node name="Object2" type="Sprite2D" parent="Layer4/Objects" unique_id=628409754]
 position = Vector2(-18, -61)
-script = ExtResource("4_phs5y")
+script = ExtResource("4_qbomy")
 object_set_name = "obj_insideGC"
 animation_path = "houseframe/side/0"
 z = 9
@@ -262,7 +352,7 @@ properties = {
 [node name="Life" type="Node2D" parent="Layer4" unique_id=1753319609]
 
 [node name="Layer5" type="Node2D" parent="." unique_id=1122258537]
-script = ExtResource("3_wpho5")
+script = ExtResource("3_phs5y")
 
 [node name="Objects" type="Node2D" parent="Layer5" unique_id=273236890]
 
@@ -271,7 +361,7 @@ script = ExtResource("3_wpho5")
 [node name="Life" type="Node2D" parent="Layer5" unique_id=1908473311]
 
 [node name="Layer6" type="Node2D" parent="." unique_id=1540409031]
-script = ExtResource("3_wpho5")
+script = ExtResource("3_phs5y")
 
 [node name="Objects" type="Node2D" parent="Layer6" unique_id=883663516]
 
@@ -280,13 +370,13 @@ script = ExtResource("3_wpho5")
 [node name="Life" type="Node2D" parent="Layer6" unique_id=811526465]
 
 [node name="Layer7" type="Node2D" parent="." unique_id=154556677]
-script = ExtResource("3_wpho5")
+script = ExtResource("3_phs5y")
 
 [node name="Objects" type="Node2D" parent="Layer7" unique_id=1922542125]
 
 [node name="Object0" type="Sprite2D" parent="Layer7/Objects" unique_id=1167977223]
 position = Vector2(-562, 0)
-script = ExtResource("4_phs5y")
+script = ExtResource("4_qbomy")
 object_set_name = "obj_mask"
 animation_path = "mask/black/1"
 z = 9
@@ -302,7 +392,7 @@ properties = {
 
 [node name="Object1" type="Sprite2D" parent="Layer7/Objects" unique_id=983215425]
 position = Vector2(532, 0)
-script = ExtResource("4_phs5y")
+script = ExtResource("4_qbomy")
 object_set_name = "obj_mask"
 animation_path = "mask/black/2"
 z = 9
@@ -318,7 +408,7 @@ properties = {
 
 [node name="Object2" type="Sprite2D" parent="Layer7/Objects" unique_id=1456531023]
 position = Vector2(-830, 0)
-script = ExtResource("4_phs5y")
+script = ExtResource("4_qbomy")
 object_set_name = "obj_mask"
 animation_path = "mask/black/3"
 z = 9
@@ -333,7 +423,7 @@ properties = {
 
 [node name="Object3" type="Sprite2D" parent="Layer7/Objects" unique_id=909927765]
 position = Vector2(800, 0)
-script = ExtResource("4_phs5y")
+script = ExtResource("4_qbomy")
 object_set_name = "obj_mask"
 animation_path = "mask/black/3"
 z = 9
@@ -354,18 +444,18 @@ properties = {
 
 [node name="Portal0" type="Sprite2D" parent="Portals" unique_id=1307063452]
 position = Vector2(94, 167)
-script = ExtResource("7_bmhlm")
+script = ExtResource("7_spssv")
 portal_name = "sp"
 
 [node name="Portal1" type="Sprite2D" parent="Portals" unique_id=475443568]
 position = Vector2(129, -35)
-script = ExtResource("7_bmhlm")
+script = ExtResource("7_spssv")
 id = 1
 portal_name = "sp"
 
 [node name="Portal2" type="Sprite2D" parent="Portals" unique_id=90190108]
 position = Vector2(341, 197)
-script = ExtResource("7_bmhlm")
+script = ExtResource("7_spssv")
 id = 2
 portal_name = "out00"
 type = 2
@@ -383,7 +473,7 @@ properties = {
 
 [node name="Foothold1" type="Node2D" parent="Footholds" unique_id=291878087]
 position = Vector2(-301, -17)
-script = ExtResource("8_spssv")
+script = ExtResource("8_c85of")
 id = 1
 layer = 1
 group = 6
@@ -392,7 +482,7 @@ next_id = 2
 
 [node name="Foothold2" type="Node2D" parent="Footholds" unique_id=31843733]
 position = Vector2(-88, -10)
-script = ExtResource("8_spssv")
+script = ExtResource("8_c85of")
 id = 2
 layer = 1
 group = 6
@@ -401,7 +491,7 @@ prev_id = 1
 
 [node name="Foothold3" type="Node2D" parent="Footholds" unique_id=432615456]
 position = Vector2(-262, -99)
-script = ExtResource("8_spssv")
+script = ExtResource("8_c85of")
 id = 3
 layer = 1
 group = 6
@@ -409,7 +499,7 @@ end = Vector2i(61, 0)
 
 [node name="Foothold4" type="Node2D" parent="Footholds" unique_id=1833890019]
 position = Vector2(-201, -58)
-script = ExtResource("8_spssv")
+script = ExtResource("8_c85of")
 id = 4
 layer = 1
 group = 6
@@ -417,7 +507,7 @@ end = Vector2i(61, 0)
 
 [node name="Foothold5" type="Node2D" parent="Footholds" unique_id=146950656]
 position = Vector2(108, -49)
-script = ExtResource("8_spssv")
+script = ExtResource("8_c85of")
 id = 5
 layer = 1
 group = 6
@@ -425,7 +515,7 @@ end = Vector2i(98, -1)
 
 [node name="Foothold6" type="Node2D" parent="Footholds" unique_id=353579539]
 position = Vector2(-476, 196)
-script = ExtResource("8_spssv")
+script = ExtResource("8_c85of")
 id = 6
 layer = 3
 end = Vector2i(963, 0)
@@ -434,7 +524,7 @@ end = Vector2i(963, 0)
 
 [node name="Ladder1" type="Node2D" parent="LadderRopes" unique_id=772674332]
 position = Vector2(192, -12)
-script = ExtResource("9_36b30")
+script = ExtResource("9_8xqya")
 id = 1
 is_ladder = true
 has_upper_foothold = true

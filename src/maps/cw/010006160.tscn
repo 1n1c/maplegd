@@ -60,14 +60,14 @@ properties = {
 atlas = ExtResource("4_jjv3f")
 region = Rect2(1, 1, 166, 131)
 
-[sub_resource type="Resource" id="Resource_1314"]
+[sub_resource type="Resource" id="Resource_1320"]
 script = ExtResource("3_yco7r")
 texture = SubResource("AtlasTexture_1")
 delay = 120
 
-[sub_resource type="Resource" id="Resource_1315"]
+[sub_resource type="Resource" id="Resource_1321"]
 script = ExtResource("5_33n37")
-canvas = SubResource("Resource_1314")
+canvas = SubResource("Resource_1320")
 width = 2668
 height = 2099
 center_x = -961
@@ -194,7 +194,7 @@ map_id = 10006160
 info = SubResource("Resource_sgpla")
 map_name = "Precipice of Darkness"
 street_name = "Deep Passage"
-minimap = SubResource("Resource_1315")
+minimap = SubResource("Resource_1321")
 asset_root = "res://assets_cw"
 
 [node name="Backgrounds" type="Node2D" parent="." unique_id=968353792]
@@ -565,7 +565,7 @@ properties = {
 }
 
 [node name="Object4" type="Sprite2D" parent="Layer3/Objects" unique_id=1111223344]
-position = Vector2(3310, -264)
+position = Vector2(3121, -245)
 script = ExtResource("9_6fwm2")
 object_set_name = "obj_acc3"
 animation_path = "decayedCave/nature/25"
@@ -579,7 +579,7 @@ properties = {
 }
 
 [node name="Object5" type="Sprite2D" parent="Layer3/Objects" unique_id=235253668]
-position = Vector2(3087, -327)
+position = Vector2(2290, -236)
 scale = Vector2(-1, 1)
 script = ExtResource("9_6fwm2")
 object_set_name = "obj_acc3"
@@ -797,6 +797,77 @@ properties = {
 "dynamic": 0,
 "move": 0,
 "piece": 19,
+"r": 0,
+"timeScale": 100
+}
+
+[node name="Object20" type="Sprite2D" parent="Layer3/Objects" unique_id=1641510374]
+position = Vector2(1295, 166)
+scale = Vector2(-1, 1)
+script = ExtResource("9_6fwm2")
+object_set_name = "obj_acc3"
+animation_path = "decayedCave/nature/13"
+z = 9
+properties = {
+"dynamic": 0,
+"move": 0,
+"piece": 20,
+"r": 0,
+"timeScale": 100
+}
+
+[node name="Object21" type="Sprite2D" parent="Layer3/Objects" unique_id=618666181]
+position = Vector2(1771, 1392)
+script = ExtResource("9_6fwm2")
+object_set_name = "obj_acc3"
+animation_path = "decayedCave/nature/30"
+z = 9
+properties = {
+"dynamic": 0,
+"move": 0,
+"piece": 21,
+"r": 0,
+"timeScale": 100
+}
+
+[node name="Object22" type="Sprite2D" parent="Layer3/Objects" unique_id=108630472]
+position = Vector2(1632, 244)
+script = ExtResource("9_6fwm2")
+object_set_name = "obj_acc3"
+animation_path = "decayedCave/nature/25"
+z = 8
+properties = {
+"dynamic": 0,
+"move": 0,
+"piece": 22,
+"r": 0,
+"timeScale": 100
+}
+
+[node name="Object23" type="Sprite2D" parent="Layer3/Objects" unique_id=56817717]
+position = Vector2(3193, 542)
+script = ExtResource("9_6fwm2")
+object_set_name = "obj_acc3"
+animation_path = "decayedCave/nature/25"
+z = 8
+properties = {
+"dynamic": 0,
+"move": 0,
+"piece": 23,
+"r": 0,
+"timeScale": 100
+}
+
+[node name="Object24" type="Sprite2D" parent="Layer3/Objects" unique_id=1573875591]
+position = Vector2(1808, 766)
+script = ExtResource("9_6fwm2")
+object_set_name = "obj_acc3"
+animation_path = "decayedCave/nature/24"
+z = 8
+properties = {
+"dynamic": 0,
+"move": 0,
+"piece": 24,
 "r": 0,
 "timeScale": 100
 }

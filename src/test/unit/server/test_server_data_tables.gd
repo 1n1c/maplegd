@@ -66,6 +66,35 @@ func test_known_drops() -> void:
 	assert_snapshot("server/drop_table_known_mobs", rows)
 
 
+## The Circulation Desk's chain (10219-10221) asks for 20 of a book each, and the quests name the monsters that
+## carry them. A quest item drops only while a quest wants it, so a row that goes missing takes the whole chain
+## with it and nothing in the window says why.
+func test_the_circulation_desk_books_are_on_the_monsters_their_quests_name() -> void:
+	var table := load(DROP_TABLE) as DropTableData
+	# quest -> its book, and the two monsters its own text points at.
+	var chain: Dictionary = {
+		10219: [4031152, [35, 23]],
+		10220: [4031153, [32, 31]],
+		10221: [4031154, [30, 29]],
+	}
+	for quest_id: int in chain:
+		var item_id: int = int((chain[quest_id] as Array)[0])
+		var quest: QuestData = Assets.quest(quest_id)
+		assert_not_null(quest, "quest %d" % quest_id)
+		var wanted: int = 0
+		for entry: Dictionary in QuestData.get_entries(quest.complete_check, "item"):
+			if int(entry.get("id", 0)) == item_id:
+				wanted = int(entry.get("count", 0))
+		assert_gt(wanted, 0, "quest %d asks for item %d" % [quest_id, item_id])
+		for mob_id: int in ((chain[quest_id] as Array)[1] as Array):
+			var drops: MobDropsData = table.get_drops(mob_id)
+			assert_not_null(drops, "mob %d has a drop row" % mob_id)
+			var carries: bool = false
+			for entry: DropEntryData in (drops.items if drops != null else [] as Array[DropEntryData]):
+				carries = carries or (entry.item_id == item_id and entry.chance > 0.0)
+			assert_true(carries, "mob %d carries item %d" % [mob_id, item_id])
+
+
 func test_shop_table_shape() -> void:
 	var table := load(SHOP_TABLE) as ShopTableData
 	assert_not_null(table)
