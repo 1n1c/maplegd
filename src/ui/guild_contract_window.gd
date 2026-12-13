@@ -52,13 +52,14 @@ const BOXES: Dictionary[int, String] = {
 	GuildPackets.CONTRACT_INVITE: "invite_",
 }
 ## SP 6147 / 6149 / 6151 / 6153 / 6155 / 6157: the opening line, which the tag's and the expansion's run into
-## their terms around the name.
+## their terms around the name. The invitation's carries its own break: 178 px hold it as far as "join", and
+## live still sets "join the guild" on a row of its own.
 const INTROS: Dictionary[int, String] = {
 	GuildPackets.CONTRACT_FOUND: "Let it be known:\\nyou are about to found the guild",
 	GuildPackets.CONTRACT_DISBAND: "Let it be known:\\nyou are about to dissolve the guild",
 	GuildPackets.CONTRACT_MASTER: "Let it be known:\\nyou are about to receive the title of Guild Master of",
 	GuildPackets.CONTRACT_TAG: "Let it be known:\\nthe name and emblem of",
-	GuildPackets.CONTRACT_INVITE: "Let it be known:\\nyou have been invited to join the guild",
+	GuildPackets.CONTRACT_INVITE: "Let it be known:\\nyou have been invited to\\njoin the guild",
 	GuildPackets.CONTRACT_EXPAND: "You wish to expand the guild",
 }
 ## SP 6148 / 6150 / 6152 / 6154 / 6156 / 6158: the terms, with the fee (and the expansion's two sizes, and the
@@ -88,10 +89,13 @@ const TERMS: Dictionary[int, String] = {
 const NAME_HINT: String = "Please enter a guild name."
 const TEXT_COLOR := Color8(0x58, 0x33, 0x27)
 ## The scroll writes in a bold antialiased face, which no other window of the clone's does: measured off the
-## live contract, where the glyphs' mid tones outnumber their core two to one and the strokes run 2 px.
+## live contract, where the glyphs' mid tones outnumber their core two to one and the strokes run 2 px. The
+## client asks for Arial 12 bold in #583327 (ui-drawing.md "Rich-text layout"), and live bears the size out:
+## "Do you accept these terms?" measures 162 px across the capture against the face's own 161, and the 178 px
+## the boxes are wide is to the pixel what "you are about to found the guild" needs.
 const FACE: String = "arial"
-const TEXT_SIZE: int = 13
-const NAME_SIZE: int = 13
+const TEXT_SIZE: int = 12
+const NAME_SIZE: int = 12
 const LINE_PITCH: int = 16
 const EDIT_SIZE := Vector2(136, 17)
 const EDIT_INSET := Vector2(3, 1)

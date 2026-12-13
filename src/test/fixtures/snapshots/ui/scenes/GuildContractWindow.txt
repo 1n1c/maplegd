@@ -1,16 +1,15 @@
 "size 250x344
 0,0 250x344 texture res://assets_cw/ui/Guild.png@757,1,250x344
 60,48 129x26 texture res://assets_cw/ui/Guild.png@137,1140,129x26
-36,92 0x0 text 'Let it be known:' arial_13_bold_aa.fnt 13 #583327
-36,108 0x0 text 'you are about to found the' arial_13_bold_aa.fnt 13 #583327
-36,124 0x0 text 'guild' arial_13_bold_aa.fnt 13 #583327
+36,92 0x0 text 'Let it be known:' arial_12_bold_aa.fnt 12 #583327
+36,108 0x0 text 'you are about to found the' arial_12_bold_aa.fnt 12 #583327
+36,124 0x0 text 'guild' arial_12_bold_aa.fnt 12 #583327
 43,145 164x19 texture res://assets_cw/ui/Guild.png@436,1140,164x19
 46,146 136x17 edit arial_12.fnt 12 #000000 max 0 placeholder 'Please enter a guild name.'
-36,185 0x0 text 'A registration fee of ' arial_13_bold_aa.fnt 13 #583327
-165,185 0x0 text '0' arial_13_bold_aa.fnt 13 #ac4124
-36,201 0x0 text 'mesos' arial_13_bold_aa.fnt 13 #ac4124
-76,201 0x0 text ' shall be required to' arial_13_bold_aa.fnt 13 #583327
-36,217 0x0 text 'seal this contract.' arial_13_bold_aa.fnt 13 #583327
-36,249 0x0 text 'Do you accept these terms?' arial_13_bold_aa.fnt 13 #583327
+36,185 0x0 text 'A registration fee of ' arial_12_bold_aa.fnt 12 #583327
+156,185 0x0 text '0 mesos' arial_12_bold_aa.fnt 12 #ac4124
+36,201 0x0 text 'shall be required to seal this' arial_12_bold_aa.fnt 12 #583327
+36,217 0x0 text 'contract.' arial_12_bold_aa.fnt 12 #583327
+36,249 0x0 text 'Do you accept these terms?' arial_12_bold_aa.fnt 12 #583327
 144,264 76x55 texture_button res://assets_cw/ui/Guild.png@866,1001,76x55 enabled
 25,267 85x48 texture_button res://assets_cw/ui/Guild.png@1476,1001,85x48 enabled"
