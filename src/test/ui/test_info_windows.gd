@@ -385,6 +385,18 @@ func _push_notch(window: Control, wheel: InputEventMouseButton) -> void:
 	window.get_viewport().push_input(release)
 
 
+## A learned profession draws the required tools, additive and required items boxes from the window's own
+## background: Notice/1 stands in for them only while no recipe is selected.
+func test_a_selected_recipe_leaves_the_panel_boxes_showing() -> void:
+	var window: CraftingWindow = CraftingWindow.create(0)
+	window.levels = { Crafting.get_skill(0): 1 }
+	await UiFixtures.show(self, window)
+	var cover: CanvasItem = window.get_node(^"Notice1")
+	assert_false(window.get_selected().is_empty(), "the first recipe is selected on opening")
+	assert_false(cover.visible, "the boxes behind it are the ones the recipe fills")
+	assert_true((window.get_node(CraftingWindow.PANEL) as CanvasItem).visible, "the panel over them")
+
+
 ## The count edit's rect reaches under the + button; the buttons sit above it, so the whole + takes clicks.
 func test_crafting_buttons_sit_above_the_count_edit() -> void:
 	var window: CraftingWindow = CraftingWindow.create(0)

@@ -3,8 +3,9 @@
 ## "LEVEL %d" at (47, 60) (Arial 12 #24476B), the EXP gauge (107, 60)-(529, 74) with "%.2f%%" centered (Arial 12
 ## black) and its tooltip for levels 1-7 ("To level up %s further, your character must be level %d or higher.",
 ## 5 × (level + 1)), and the message at (15, 88) (#24476B): SP 6035 with the tool and towns, or SP 6034 with the
-## master while the profession isn't learned. The panel below sits on Notice/1, its own backdrop, which is there
-## only while a recipe is selected. Not learned, Notice/0 covers the header, list and panel, and the
+## master while the profession isn't learned. The three framed boxes of the panel below are drawn into the
+## window's own background; Notice/1 stands in for them, at their own (200, 176) and their own 336 x 199, while
+## no recipe is selected. Not learned, Notice/0 covers the header, list and panel, and the
 ## master's standing NPC and the message (Arial 12 black, lines centered, 15 px apart) are centered on the cover:
 ## the NPC's feet at its middle, the first line's top there too, each line at the cover's left + (width − line) / 2
 ## rounded down (measured on the live screenshot).
@@ -295,10 +296,11 @@ func refresh() -> void:
 	var learned: bool = get_level() > 0
 	_scroll.set_range(maxi(_recipes.size(), LIST_ROWS), LIST_ROWS, _first)
 	var recipe: Dictionary = get_selected()
-	# Notice/0 covers the not-learned page; Notice/1 is the detail panel's own backdrop, so it comes and goes with
-	# the selected recipe (the client shows it from the select path and clears it when nothing is selectable).
+	# Notice/0 covers the not-learned page. Notice/1 stands where the required tools, additive and required items
+	# boxes are drawn into the background, so it is there only while there is no recipe to fill them: live draws
+	# the boxes themselves the moment one is selected.
 	(get_node(COVERS[0]) as CanvasItem).visible = not learned
-	(get_node(COVERS[1]) as CanvasItem).visible = learned and not recipe.is_empty()
+	(get_node(COVERS[1]) as CanvasItem).visible = learned and recipe.is_empty()
 	var has_additive: bool = not recipe.is_empty() and int(recipe["additive"]) != 0
 	_additive.disabled = not has_additive or crafting
 	if not has_additive:
