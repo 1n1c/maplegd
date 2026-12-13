@@ -452,6 +452,9 @@ const GUILD_DORMANT: int = CLONE_OP_BASE + 204
 ## acknowledged when that window closes (guild.md 22).
 const GUILD_NEW_EMBLEM: int = CLONE_OP_BASE + 206
 const USER_GUILD: int = CLONE_OP_BASE + 205
+## The quest window asking for its focus hint to go (quests.md 8): no fields, sent when the player picks a row
+## other than the hinted one.
+const QUEST_FOCUS_CLEAR: int = CLONE_OP_BASE + 207
 const CHANNEL_CHANGE_REFUSED: int = CLONE_OP_BASE + 89
 const CHANNEL_CHANGED: int = CLONE_OP_BASE + 90
 

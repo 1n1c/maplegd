@@ -67,6 +67,28 @@ static func send_all(session: ClientSession) -> void:
 	)
 
 
+## Points the quest window's In Progress tab at [param quest_id] (quests.md 8; [QuestFocus]): the clone hints at a
+## quest as it starts, which is the one the player is about to work on.
+static func set_focus(session: ClientSession, quest_id: int) -> void:
+	if session.character == null:
+		return
+	var record: String = QuestFocus.to_record(quest_id)
+	if str(session.character.quests.ex.get(QuestFocus.RECORD, "")) == record:
+		return
+	session.character.quests.ex[QuestFocus.RECORD] = record
+	session.send_to_client(QuestPackets.quest_ex(QuestFocus.RECORD, record))
+
+
+## Drops the focus hint ([param only_quest]: only while it names that quest): the window asks for this once the
+## player picks another row, and a quest that is no longer started has nothing to point at.
+static func clear_focus(session: ClientSession, only_quest: int = 0) -> void:
+	if session.character == null:
+		return
+	if only_quest > 0 and QuestFocus.get_quest(session.character.quests) != only_quest:
+		return
+	set_focus(session, 0)
+
+
 ## A quest request.
 static func handle(server: GameServer, session: ClientSession, message: Dictionary) -> void:
 	var quest: QuestData = Assets.quest(int(message.get("quest_id", 0)))
@@ -106,6 +128,7 @@ static func _forfeit(server: GameServer, session: ClientSession, quest: QuestDat
 			session.send_to_client(InventoryPackets.inventory_operation(ItemData.get_tab(item_id), changed))
 	character.quests.apply(quest.id, QuestRecords.State.NOT_STARTED, false)
 	session.send_to_client(QuestPackets.quest_record(quest.id, QuestRecords.State.NOT_STARTED, false))
+	clear_focus(session, quest.id)
 	var script_name: String = str(quest.info.get("resignScript", ""))
 	if not script_name.is_empty() and character.conversation == null:
 		_launch_script(server, session, quest, message, script_name)
@@ -254,6 +277,7 @@ static func start(
 	if QuestChecks.is_journal(quest.id) and int(session.account_data.get(JOURNAL_CHARACTER_KEY, 0)) == 0:
 		_take_journal(session)
 	session.send_to_client(QuestPackets.quest_record(quest.id, QuestRecords.State.STARTED, progress))
+	set_focus(session, quest.id)
 	session.send_to_client(QuestPackets.quest_result(QuestPackets.SUCCESS, quest.id, npc_id, 0))
 	return true
 
@@ -294,6 +318,7 @@ static func complete(
 	# CW's order: the record update, then the inventory and stat changes, then the result (quests.md Rewards 3).
 	character.quests.apply(quest.id, QuestRecords.State.COMPLETED, context.now)
 	session.send_to_client(QuestPackets.quest_record(quest.id, QuestRecords.State.COMPLETED, context.now))
+	clear_focus(session, quest.id)
 	var lines: Array = []
 	_give_items(session, rows, lines)
 	var reward_exp: int = int(act.get("exp", 0))

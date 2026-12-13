@@ -481,6 +481,7 @@ static func get_npc_cases() -> Dictionary:
 			Packet.QUEST_RECORDS,
 		],
 		"quest_ex": [build("quest_ex", [510000, "town=1;exp=30"]), Packet.QUEST_EX],
+		"quest_focus_clear": [build("quest_focus_clear", []), Packet.QUEST_FOCUS_CLEAR],
 	}
 
 

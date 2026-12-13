@@ -236,3 +236,60 @@ func test_a_reset_pool_quest_lists_only_in_available() -> void:
 	assert_not_null(window.call(&"_quest_row", Assets.quest(506019)), "in Available")
 	window.set(&"_tab", QuestWindow.Tab.COMPLETED)
 	assert_null(window.call(&"_quest_row", Assets.quest(506019)), "not in Completed")
+
+
+func _open_window_with_hint(quest_id: int) -> QuestWindow:
+	var quests: ClientQuests = _make_quests()
+	quests.records.ex[QuestFocus.RECORD] = QuestFocus.to_record(quest_id)
+	var window: QuestWindow = QuestWindow.create(quests)
+	window.text_context = func() -> Dictionary:
+		return { "name": "Tester" }
+	await UiFixtures.show(self, window)
+	await wait_process_frames(1)
+	return window
+
+
+## The window opens on In Progress with the quest the server's hint names selected (quests.md 8).
+func test_the_focus_hint_selects_its_row_on_in_progress() -> void:
+	var window: QuestWindow = await _open_window_with_hint(STARTED_QUEST)
+	assert_eq(window.get_focus_quest(), STARTED_QUEST, "the hint reaches the window")
+	assert_eq(window.get_shown_tab(), QuestWindow.Tab.IN_PROGRESS, "In Progress")
+	assert_eq(window.get_selected_quest(), STARTED_QUEST, "its row selected")
+
+
+## With nothing to select on In Progress the window drops to Available.
+func test_no_hint_and_no_pick_opens_available() -> void:
+	var window: QuestWindow = await _open_window_with_hint(0)
+	assert_eq(window.get_focus_quest(), 0, "no hint")
+	assert_eq(window.get_shown_tab(), QuestWindow.Tab.AVAILABLE, "Available")
+	assert_eq(window.get_selected_quest(), 0, "nothing selected")
+
+
+## Picking the hinted row leaves the hint alone; picking another asks the server to drop it.
+func test_picking_another_row_asks_for_the_hint_to_go() -> void:
+	var window: QuestWindow = await _open_window_with_hint(COMPLETED_QUEST)
+	watch_signals(window)
+	window.call(&"_note_pick", COMPLETED_QUEST)
+	assert_signal_emit_count(window, "focus_clear_requested", 0, "the hinted quest keeps it")
+	window.call(&"_note_pick", STARTED_QUEST)
+	assert_signal_emit_count(window, "focus_clear_requested", 1, "another row drops it")
+
+
+## In Progress comes back to the last row picked there, and forgets it once the window closes: the client builds
+## the window afresh on every open (quests.md 8).
+func test_the_last_pick_stands_in_for_a_hint_until_the_window_closes() -> void:
+	var window: QuestWindow = await _open_window_with_hint(0)
+	assert_eq(window.get_shown_tab(), QuestWindow.Tab.AVAILABLE, "nothing to select yet")
+	window.cycle_tab(1)
+	await wait_process_frames(1)
+	assert_eq(window.get_selected_quest(), 0, "In Progress selects nothing on its own")
+	window.call(&"_note_pick", STARTED_QUEST)
+	window.cycle_tab(1)
+	window.cycle_tab(-1)
+	await wait_process_frames(1)
+	assert_eq(window.get_shown_tab(), QuestWindow.Tab.IN_PROGRESS, "back on In Progress")
+	assert_eq(window.get_selected_quest(), STARTED_QUEST, "the pick selected again")
+	window.visible = false
+	window.visible = true
+	await wait_process_frames(1)
+	assert_eq(window.get_shown_tab(), QuestWindow.Tab.AVAILABLE, "the pick went with the window")

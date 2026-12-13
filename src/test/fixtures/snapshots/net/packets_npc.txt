@@ -32,6 +32,9 @@
 "quest_id": 510000,
 "value": "town=1;exp=30"
 }, 100141],
+"quest_focus_clear": [{
+"op": 100207
+}, 100207],
 "quest_record": [{
 "op": 100043,
 "quest_id": 1021,

@@ -141,9 +141,11 @@ func test_started_quest_shows_in_the_helper_and_quest_window() -> void:
 	var quest: QuestData = Assets.quest(TODD_QUEST)
 	client.field.hud.toggle_quest_window()
 	var window: QuestWindow = client.field.hud.quest_window
-	window.cycle_tab(1)
 	await wait_process_frames(2)
 	assert_true(window.visible)
+	# It opens on In Progress with the quest the server just pointed it at.
+	assert_eq(window.get_shown_tab(), QuestWindow.Tab.IN_PROGRESS, "In Progress")
+	assert_eq(window.get_focus_quest(), TODD_QUEST, "the server's focus hint")
 	var texts: PackedStringArray = Helpers.texts_of(window)
 	assert_true(
 		Array(texts).any(
@@ -197,6 +199,7 @@ func test_completing_at_peter_gives_the_rewards() -> void:
 	assert_eq(Helpers.count_item(client, REWARD), 3)
 	assert_eq(client.field.player_stats.experience, exp_before + 10)
 	assert_false(TODD_QUEST in client.field.hud.quest_helper.listed, "off the helper")
+	assert_eq(QuestFocus.get_quest(client.field.quests.records), 0, "the focus hint went with the quest")
 	assert_snapshot("client/hud/peter_turn_in_chat", Helpers.chat_entries(client, chat_from))
 
 
@@ -231,3 +234,16 @@ func test_losing_a_quest_item_leaves_an_expired_quest_off_the_helper() -> void:
 	_settle()
 	assert_eq(Helpers.count_item(client, QUEST_ITEM), 1, "one item left")
 	assert_false(TODD_QUEST in helper.listed, "still off the helper")
+
+
+## The window's request drops the server's focus hint, on the server and on the client.
+func test_the_windows_request_clears_the_focus_hint() -> void:
+	await _start()
+	_start_todd_quest()
+	var character: ServerCharacter = Helpers.own_session(client).character
+	assert_eq(QuestFocus.get_quest(character.quests), TODD_QUEST, "the server points at the started quest")
+	assert_eq(QuestFocus.get_quest(client.field.quests.records), TODD_QUEST, "and told the client")
+	client.connection.send(QuestPackets.quest_focus_clear())
+	_settle()
+	assert_eq(QuestFocus.get_quest(character.quests), 0, "dropped on the server")
+	assert_eq(QuestFocus.get_quest(client.field.quests.records), 0, "and on the client")

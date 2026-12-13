@@ -17,7 +17,12 @@
 ## - An empty tab shows its notice centered in the list area. In Progress rows start with a quest-helper
 ##   checkbox at (11, 55 + 21i) and shift their icon and name 15 px right (live); BtDetail is grayed while no
 ##   detail shows.
-## Opens first at (210, 210) on Available; dragged by its top 20 px (assumed). Assumed: chain members go in id order;
+## - Opening (quests.md 8): In Progress, with the quest the server's focus hint names selected (quest-ex record
+##   1099, [QuestFocus]), else the last row picked there; with nothing to select it drops to Available. Picking
+##   another row asks the server to drop the hint, which only ever points somewhere once. Available selects
+##   nothing: the client reads a saved FocusedMainQuest option for that tab, which nothing in it ever writes. A
+##   detail panel left open when the list closed opens the list on its own quest instead, hint aside.
+## Opens first at (210, 210); dragged by its top 20 px (assumed). Assumed: chain members go in id order;
 ## a chain with no started member and none startable is In Progress (state 5) while some members are done and some
 ## aren't. Its scene (res://ui/<client>/QuestWindow.tscn, made by [method build_extras]) holds the background, the tabs'
 ## art, the notice, the scroll bar and the buttons; the rows are [constant ROWS] sets of nodes made once on its "Rows"
@@ -31,6 +36,8 @@ signal close_requested
 signal helper_toggled(quest_id: int)
 ## The player wants to forfeit [param quest_id].
 signal forfeit_requested(quest_id: int)
+## The player picked a row other than the one the server's focus hint names, so the hint has done its job.
+signal focus_clear_requested
 
 enum Tab {
 	AVAILABLE = 0,
@@ -205,6 +212,9 @@ var _collapsed: Dictionary[int, bool] = { }
 var _selected: int = -1
 ## The quest whose detail was open when the list closed (0 for none): it opens again with the list.
 var _kept_detail: int = 0
+## The last row the player picked on In Progress (0 for none): that tab falls back to it when the server names no
+## quest of its own. The client builds its window afresh on every open, so this goes no further than one.
+var _last_pick: int = 0
 ## The checkbox row a press began on (−1: none), toggled when the release lands on it too.
 var _pressed_check: int = -1
 var _scroll: UiScrollBar
@@ -330,7 +340,11 @@ func _ready() -> void:
 	info_window.forfeit_requested.connect(forfeit_requested.emit)
 	add_child(info_window)
 	visibility_changed.connect(_on_visibility_changed)
-	refresh()
+	# A window made visible runs the opening rule here: it was built after the flag was set, so nothing told it.
+	if visible:
+		_open_on_focus()
+	else:
+		refresh()
 
 
 func _on_visibility_changed() -> void:
@@ -338,12 +352,15 @@ func _on_visibility_changed() -> void:
 		# The panel closes with the list (Esc or the Quest key) and opens again with it.
 		_kept_detail = int(get_saved_option())
 		info_window.visible = false
+		_last_pick = 0
 		return
 	if not placed:
 		placed = true
 		position = FIRST_POSITION
-	if _kept_detail > 0:
+	if _kept_detail > 0 and get_focus_quest() <= 0:
 		apply_saved_option(_kept_detail)
+		return
+	_open_on_focus()
 
 
 func _update_detail_button() -> void:
@@ -368,6 +385,11 @@ func refresh() -> void:
 	if quests == null or not is_node_ready():
 		return
 	var selected_key: String = _rows[_selected].get_key() if _selected >= 0 and _selected < _rows.size() else ""
+	if selected_key.is_empty():
+		# The row the tab is about to open on has to be reachable: the client expands its area's group for it.
+		var area: int = _get_focus_area()
+		if area != 0:
+			_collapsed[area] = false
 	_rows.clear()
 	var by_area: Dictionary[int, Array] = { }
 	for row: Row in _build_quest_rows():
@@ -390,7 +412,11 @@ func refresh() -> void:
 	for index: int in _rows.size():
 		if not _rows[index].header and _rows[index].get_key() == selected_key:
 			_selected = index
+	if _selected < 0:
+		_select_focus()
 	_scroll.set_range(_rows.size(), ROWS, mini(_scroll.first, maxi(_rows.size() - ROWS, 0)))
+	if _selected >= 0 and selected_key.is_empty():
+		_scroll_to(_selected)
 	if info_window.visible:
 		if _selected >= 0:
 			_show_info(_rows[_selected])
@@ -859,6 +885,7 @@ func _gui_input(event: InputEvent) -> void:
 	if index == _selected and info_window.visible:
 		return
 	_selected = index
+	_note_pick(row.quest_id)
 	_open_selected()
 
 
@@ -880,6 +907,72 @@ func _close_details() -> void:
 	redraw()
 
 
+## The quest of the selected row, 0 for none.
+func get_selected_quest() -> int:
+	return _rows[_selected].quest_id if _selected >= 0 and _selected < _rows.size() else 0
+
+
+## The quest the server points the window at (quests.md 8), 0 for none.
+func get_focus_quest() -> int:
+	return QuestFocus.get_quest(quests.records) if quests != null else 0
+
+
+## The quest the In Progress tab opens on with nothing selected: the server's hint, else the last row picked there.
+func _get_focus_pick() -> int:
+	if _tab != Tab.IN_PROGRESS:
+		return 0
+	var hint: int = get_focus_quest()
+	return hint if hint > 0 else _last_pick
+
+
+## The area of the quest the tab is about to open on, 0 for none: its group has to stand open for the row to be
+## reachable.
+func _get_focus_area() -> int:
+	var quest: QuestData = Assets.quest(_get_focus_pick())
+	return int(quest.info.get("area", 0)) if quest != null else 0
+
+
+## Selects the row the tab opens on (quests.md 8): the server's hint on In Progress, else the last row picked
+## there. Available and Completed select nothing of their own.
+func _select_focus() -> void:
+	var wanted: int = _get_focus_pick()
+	if wanted <= 0:
+		return
+	for index: int in _rows.size():
+		if not _rows[index].header and _rows[index].quest_id == wanted:
+			_selected = index
+			return
+
+
+## Brings row [param index] into view, as near the middle as the list reaches.
+func _scroll_to(index: int) -> void:
+	@warning_ignore("integer_division")
+	_scroll.set_range(_rows.size(), ROWS, clampi(index - ROWS / 2, 0, maxi(_rows.size() - ROWS, 0)))
+
+
+## Opens on In Progress with its own row selected, dropping to Available when it had none to select (quests.md 8:
+## the client chains the tab choice off that same test).
+func _open_on_focus() -> void:
+	if quests == null or _scroll == null:
+		return
+	_tab = Tab.IN_PROGRESS
+	_selected = -1
+	_scroll.set_range(0, ROWS, 0)
+	refresh()
+	if _selected < 0:
+		_show_tab(Tab.AVAILABLE)
+
+
+## A row the player picked: In Progress keeps it as its own fallback, and a hint naming another quest has done all
+## it is going to do, so the server is asked to drop it (quests.md 8).
+func _note_pick(quest_id: int) -> void:
+	if _tab == Tab.IN_PROGRESS:
+		_last_pick = quest_id
+	var hint: int = get_focus_quest()
+	if hint > 0 and hint != quest_id:
+		focus_clear_requested.emit()
+
+
 ## Shows [param quest_id]'s detail: the tab its state lists it in, its row selected.
 func show_quest_detail(quest_id: int) -> void:
 	match quests.records.get_state(quest_id):
@@ -894,8 +987,7 @@ func show_quest_detail(quest_id: int) -> void:
 	for index: int in _rows.size():
 		if not _rows[index].header and _rows[index].quest_id == quest_id:
 			_selected = index
-			@warning_ignore("integer_division")
-			_scroll.set_range(_rows.size(), ROWS, clampi(index - ROWS / 2, 0, maxi(_rows.size() - ROWS, 0)))
+			_scroll_to(index)
 			_open_selected()
 			return
 	info_window.show_quest(Assets.quest(quest_id), _tab, quests.records, text_context.call())

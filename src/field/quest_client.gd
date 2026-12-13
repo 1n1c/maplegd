@@ -48,7 +48,7 @@ func register(router: MessageRouter) -> void:
 	router.on(Packet.QUEST_RESULT, _on_quest_result)
 
 
-## The quest window's text and forfeits, and linked quests added to the quest helper.
+## The quest window's text, forfeits and focus hint, and linked quests added to the quest helper.
 func bind_hud() -> void:
 	field.quests.linked_alarm.connect(
 		func(quest_id: int) -> void:
@@ -56,6 +56,10 @@ func bind_hud() -> void:
 				hud.quest_helper.add_quest(quest_id, true),
 	)
 	hud.quest_window.text_context = get_dialog_context
+	hud.quest_window.focus_clear_requested.connect(
+		func() -> void:
+			send(QuestPackets.quest_focus_clear()),
+	)
 	hud.quest_window.forfeit_requested.connect(
 		func(quest_id: int) -> void:
 			hud.ask_yes_no(

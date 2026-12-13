@@ -247,6 +247,8 @@ func test_starting_a_quest_at_its_npc() -> void:
 	var replies: Array[Dictionary] = harness.step(session)
 	var expected: Array[Dictionary] = [
 		QuestPackets.quest_record(TODD_QUEST, QuestRecords.State.STARTED, "000"),
+		# The quest window is pointed at the quest that just started (quests.md 8).
+		QuestPackets.quest_ex(QuestFocus.RECORD, QuestFocus.to_record(TODD_QUEST)),
 		QuestPackets.quest_result(QuestPackets.SUCCESS, TODD_QUEST, TODD, 0),
 	]
 	assert_eq(replies, expected)
@@ -294,7 +296,8 @@ func test_completing_a_quest_gives_its_rewards() -> void:
 	assert_eq(session.character.inventory.count_item(Helpers.TUTORIAL_DROP), 0)
 	assert_eq(session.character.inventory.count_item(QUEST_REWARD), 3)
 	assert_eq(session.character.stats.experience, 3 + 10, "3 kills and the reward")
-	# The record (its value is the completion time), then the items, EXP, the sound and the result.
+	# The record (its value is the completion time), the window's focus hint going, then the items, EXP, the sound
+	# and the result.
 	assert_eq(int(replies[0]["op"]), Packet.QUEST_RECORD)
 	assert_eq(int(replies[0]["state"]), QuestRecords.State.COMPLETED)
 	assert_snapshot("field/npcs_todd_complete_ops", Harness.ops(replies))
@@ -323,7 +326,11 @@ func test_forfeiting_a_started_quest() -> void:
 	var replies: Array[Dictionary] = harness.step(session)
 	assert_eq(
 		replies,
-		[QuestPackets.quest_record(TODD_QUEST, QuestRecords.State.NOT_STARTED, false)] as Array[Dictionary],
+		[
+			QuestPackets.quest_record(TODD_QUEST, QuestRecords.State.NOT_STARTED, false),
+			# Forfeiting takes the window's focus hint with it.
+			QuestPackets.quest_ex(QuestFocus.RECORD, ""),
+		] as Array[Dictionary],
 	)
 	assert_eq(session.character.quests.get_state(TODD_QUEST), QuestRecords.State.NOT_STARTED)
 	harness.send(session, _quest(QuestPackets.FORFEIT, TODD_QUEST, TODD))

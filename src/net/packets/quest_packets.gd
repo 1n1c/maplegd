@@ -75,3 +75,8 @@ static func quest_records(
 
 static func quest_ex(quest_id: int, value: String) -> Dictionary:
 	return { "op": Packet.QUEST_EX, "quest_id": quest_id, "value": value }
+
+
+## The quest window asking for its focus hint to go, once the player picked another row (quests.md 8).
+static func quest_focus_clear() -> Dictionary:
+	return { "op": Packet.QUEST_FOCUS_CLEAR }

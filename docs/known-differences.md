@@ -359,6 +359,14 @@ Differences that are **deliberate** are in `intentional-differences.md` instead.
 * **Quest progress notices (2026-10-25)**: the over-the-field lines follow quests.md "Quest progress notice", but
   the one-shot screen messages (Picture Mode's, the decoration scroll tip) are a separate helper in CW too. The text
   is bold to match live 16-38-17 (the RE had it as not bold, M).
+* **Which quest the window opens on (2026-12-13)**: the client reads the quest to focus out of quest-ex record
+  1099 under key `qid` and asks the server to drop it once the player picks another row, but nothing in the client
+  ever writes that record, so what puts a quest there is server policy with no trace to copy (quests.md 8). The
+  clone names the quest the character just started, and drops the hint when that quest is completed or forfeited.
+  CW's own server may well name a different one.
+  - **The Available tab selects nothing.** Live reads a saved `FocusedMainQuest` option for that tab, which no
+    code in the client ever stores a quest id in - only clears, on a row click. The clone keeps its own saved
+    option there (the detail panel left open when the list closed, which opens the list on its quest again).
 * **Permanent event quests (2026-10-25)**: their scripts are server-side and CW-only, so the stand-ins follow each
   quest's own text and reward summary.
   - Their 2026 date windows are ignored.

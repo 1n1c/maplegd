@@ -1208,6 +1208,8 @@ func _handle(session: ClientSession, message: Dictionary) -> void:
 			ServerShops.handle(session, message)
 		Packet.QUEST_ACTION:
 			ServerQuests.handle(self, session, message)
+		Packet.QUEST_FOCUS_CLEAR:
+			ServerQuests.clear_focus(session)
 		Packet.STORAGE_REQUEST:
 			ServerStorage.handle(session, message)
 		Packet.SKILL_USE:
