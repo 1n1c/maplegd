@@ -256,6 +256,14 @@ func on_record(quest_id: int, state: QuestRecords.State) -> void:
 	if state != QuestRecords.State.STARTED:
 		_remove(quest_id)
 		return
+	on_progress(quest_id)
+
+
+## [param quest_id] gained progress: a record update, or a change to the count of an item its complete check asks
+## for. While it isn't completable it is added, or its add time pushed on so the ten minutes start over. An item's
+## count is held in the inventory rather than in the quest record, so a quest asking only for items is only ever
+## progressed through here.
+func on_progress(quest_id: int) -> void:
 	var quest: QuestData = Assets.quest(quest_id)
 	if quest == null or QuestChecks.check_complete(quest, quests.context, QuestChecks.ANY_NPC) == QuestChecks.OK:
 		refresh()

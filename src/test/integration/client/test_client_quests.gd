@@ -178,3 +178,19 @@ func test_completing_at_peter_gives_the_rewards() -> void:
 	assert_eq(client.field.player_stats.experience, exp_before + 10)
 	assert_false(TODD_QUEST in client.field.hud.quest_helper.listed, "off the helper")
 	assert_snapshot("client/hud/peter_turn_in_chat", Helpers.chat_entries(client, chat_from))
+
+
+## An item an incomplete quest still needs counts as progress for the quest
+## helper: a quest the ten minutes dropped goes back on, as a kill puts it
+## back. Item counts live in the inventory, not in the quest record, so this
+## is the only progress a quest asking only for items ever gets.
+func test_an_item_pickup_puts_an_expired_quest_back_on_the_helper() -> void:
+	await _start()
+	_start_todd_quest()
+	var helper: QuestHelper = client.field.hud.quest_helper
+	assert_has(helper.listed, TODD_QUEST, "listed from the start")
+	helper.expire(Time.get_ticks_msec() + QuestHelper.EXPIRE_MS + 1)
+	assert_false(TODD_QUEST in helper.listed, "dropped by the ten minutes")
+	Helpers.make_item(client, QUEST_ITEM, 1)
+	_settle()
+	assert_has(helper.listed, TODD_QUEST, "back after an item pickup")

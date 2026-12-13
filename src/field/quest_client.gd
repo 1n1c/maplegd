@@ -126,8 +126,10 @@ func count_touched(tab: int, slots: Dictionary) -> Dictionary[int, int]:
 
 
 ## The item quest notices (quests.md "Quest progress notice" 1): for each started quest whose complete check needs
-## a changed item, when its count changed and was below the need before.
+## a changed item, when its count changed and was below the need before. The quest helper takes the same change as
+## progress, whether or not a notice shows for it.
 func show_item_progress(held_before: Dictionary[int, int]) -> void:
+	var progressed: Dictionary[int, bool] = { }
 	for item_id: int in held_before:
 		var now_held: int = _count_item(item_id)
 		var before: int = held_before[item_id]
@@ -135,12 +137,18 @@ func show_item_progress(held_before: Dictionary[int, int]) -> void:
 			continue
 		for quest_id: int in field.quests.records.started:
 			var quest: QuestData = Assets.quest(quest_id)
-			if quest == null or int(quest.info.get("disableScreenMessage", 0)) != 0:
+			if quest == null:
 				continue
 			for entry: Dictionary in QuestData.get_entries(quest.complete_check, "item"):
 				var needed: int = int(entry.get("count", 0))
-				if int(entry.get("id", 0)) == item_id and needed > 0 and before < needed:
+				if int(entry.get("id", 0)) != item_id or needed <= 0:
+					continue
+				progressed[quest_id] = true
+				if before < needed and int(quest.info.get("disableScreenMessage", 0)) == 0:
 					hud.quest_notices.show_item(quest_id, item_id, now_held, needed)
+	if hud.quest_helper != null:
+		for quest_id: int in progressed:
+			hud.quest_helper.on_progress(quest_id)
 
 
 ## The mob quest notices (quests.md "Quest progress notice" 2): each mob entry of the quest's complete check whose
