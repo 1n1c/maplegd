@@ -444,9 +444,13 @@ func raise_window(window: Control) -> void:
 	windows.raise_window(window)
 
 
-## Whether a window's text edit (MapleChat's input, the Report details) has the keyboard.
+## Whether a window's text edit (MapleChat's input, the Report details) has the keyboard. A HUD that has left the
+## tree, as one does while the next map is being built, has no viewport to ask and nothing holding the keyboard.
 func is_text_input_focused() -> bool:
-	var focused: Control = _root.get_viewport().gui_get_focus_owner()
+	var window: Viewport = _root.get_viewport() if _root != null else null
+	if window == null:
+		return false
+	var focused: Control = window.gui_get_focus_owner()
 	return focused is LineEdit or focused is TextEdit
 
 
