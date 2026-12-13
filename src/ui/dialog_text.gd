@@ -45,7 +45,8 @@ class Piece:
 	var full_tip: bool = false
 
 
-## The text colors by index (font = bold + 2 × color).
+## The text colors by index (font = bold + 2 × color, read from RichText__Layout_q). A style code is matched whole,
+## so "#y" is gray while "#y<quest>" is that quest's name and leaves the color alone.
 const COLORS: Array[Color] = [
 	Color8(0x55, 0x55, 0x55),
 	Color8(0xFF, 0, 0),

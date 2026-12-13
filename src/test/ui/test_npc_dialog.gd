@@ -10,6 +10,8 @@ const UiFixtures: GDScript = preload("res://test/ui/ui_fixtures.gd")
 ## Raymond (Henesys' general store): a one-frame portrait, so the look
 ## doesn't depend on time.
 const NPC: int = 232
+## "Helping Riel", named by the one CW demand summary that uses the quest-name code.
+const CLANG_SUB_QUEST: int = 10711
 const GREETING: String = (
 	"Hello, #b#h ##k! Welcome to #bHenesys#k.\r\n" + "I sell #rpotions#k and other things you need on your travels."
 )
@@ -220,3 +222,29 @@ func test_arrow_keys_follow_the_creation_order() -> void:
 		dialog.call(&"_move_focus", -1)
 		assert_eq(String(dialog._focused.name), order[-2])
 		dialog.queue_free()
+
+
+## "#y" means two things that never collide: a whole "#y" is the gray style code, while "#y<quest>" carries an
+## argument and names that quest, leaving the color alone (npcs.md style table, the quest substitution codes).
+func test_a_bare_y_is_gray_and_one_with_a_quest_is_a_name() -> void:
+	var quest: QuestData = Assets.quest(CLANG_SUB_QUEST)
+	var laid_out: Dictionary = DialogText.layout(
+		"#y#plain #y%d#" % CLANG_SUB_QUEST,
+		400,
+		0,
+		DialogText.DEFAULT_COLOR,
+	)
+	var gray: Color = DialogText.COLORS[DialogText.COLOR_CODES["#y"]]
+	var pieces: Array = laid_out["pieces"]
+	var shown: Array = []
+	for piece: DialogText.Piece in pieces:
+		shown.append([piece.text, piece.color == gray])
+	assert_eq(shown, [["plain ", true], [quest.quest_name, true]], "both gray, the second one named")
+	for text: String in [str(CLANG_SUB_QUEST), "#y"]:
+		assert_false(
+			Array(shown).any(
+				func(entry: Array) -> bool:
+					return str(entry[0]).contains(text),
+			),
+			"%s is not left in the text" % text,
+		)
