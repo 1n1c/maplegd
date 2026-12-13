@@ -2,7 +2,7 @@
 0,0 250x303 texture res://assets_cw/ui/Guild.png@1,696,250x303
 59,48 135x26 texture res://assets_cw/ui/Guild.png@1452,1090,135x26
 36,92 0x0 text 'Let it be known:' arial_12_bold_aa.fnt 12 #583327
-36,108 0x0 text 'you have been invited to' arial_12_bold_aa.fnt 12 #583327
+36,108 0x0 text 'you have been invited to ' arial_12_bold_aa.fnt 12 #583327
 36,124 0x0 text 'join the guild' arial_12_bold_aa.fnt 12 #583327
 43,141 164x19 texture res://assets_cw/ui/Guild.png@602,1140,164x19
 104,143 0x0 text 'Cosmic' arial_12_bold_aa.fnt 12 #583327

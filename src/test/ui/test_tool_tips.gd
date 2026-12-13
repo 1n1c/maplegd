@@ -211,6 +211,25 @@ func test_wrap_keeps_a_decimal_number_whole() -> void:
 	assert_eq(String((lines[-1] as Array)[0][0]), "1.5x")
 
 
+## A window's own rich text holds 10 px of the box back before it looks for a break, so a word the budget ends
+## before takes the next line whole even though the box itself had room for it (ui-drawing.md "Rich-text
+## layout"). The guild invitation is the line that turns on it: its three rows are the box's doing, not a break
+## written into the string.
+func test_the_window_layout_holds_a_word_back_from_the_last_ten_pixels() -> void:
+	var font: Font = Assets.ui_font(12, true, "arial", true)
+	var text: String = "you have been invited to join the guild"
+	var whole: float = font.get_string_size("you have been invited to join", HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+	# The box reaches past "join" while the budget 10 px short of it does not.
+	var width: float = whole + 4.0
+	var lines: Array[Array] = UiRichText.wrap_window(text, Color.BLACK, font, 12, width)
+	assert_eq(lines.size(), 2, "the run is split once")
+	assert_eq(String((lines[0] as Array)[0][0]), "you have been invited to ", "the space stays on the upper line")
+	assert_eq(String((lines[1] as Array)[0][0]), "join the guild", "and the word it ended before moves down whole")
+	# The tooltips' own layout has no such reserve, so it keeps "join" where the box has room for it.
+	var tooltip: Array[Array] = UiRichText.wrap(text, Color.BLACK, font, 12, width, true)
+	assert_eq(String((tooltip[0] as Array)[0][0]), "you have been invited to join")
+
+
 ## In a layer drawn at twice the size (the HUD at 2x UI) a mouse event's window point is brought into the layer's
 ## own pixels before a text tooltip opens there (else it lands twice as far out).
 func test_a_mouse_point_is_brought_into_a_scaled_layer() -> void:

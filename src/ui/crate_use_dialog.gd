@@ -107,7 +107,7 @@ func show_crate(crate_id: int, owned: int, purchased: bool = false) -> void:
 	var font: Font = Assets.ui_font(FONT_SIZE)
 	var width: float = float(layout.get_value(ROOT + "lineWidth", 200))
 	var pitch: float = LINE_HEIGHT + float(layout.get_value(ROOT + "lineSpace", 2))
-	var lines: Array[Array] = UiRichText.wrap(text, Color.WHITE, font, FONT_SIZE, width, true)
+	var lines: Array[Array] = UiRichText.wrap_window(text, Color.WHITE, font, FONT_SIZE, width)
 	var at := Vector2(layout.get_vector(ROOT + "vector:msg")) + Vector2(0, TEXT_DROP)
 	for index: int in LINES:
 		var line: UiRichText = get_node("Line%d" % index)

@@ -52,14 +52,14 @@ const BOXES: Dictionary[int, String] = {
 	GuildPackets.CONTRACT_INVITE: "invite_",
 }
 ## SP 6147 / 6149 / 6151 / 6153 / 6155 / 6157: the opening line, which the tag's and the expansion's run into
-## their terms around the name. The invitation's carries its own break: 178 px hold it as far as "join", and
-## live still sets "join the guild" on a row of its own.
+## their terms around the name. Each carries one break of its own, after "Let it be known:"; the rest is the
+## box's doing.
 const INTROS: Dictionary[int, String] = {
 	GuildPackets.CONTRACT_FOUND: "Let it be known:\\nyou are about to found the guild",
 	GuildPackets.CONTRACT_DISBAND: "Let it be known:\\nyou are about to dissolve the guild",
 	GuildPackets.CONTRACT_MASTER: "Let it be known:\\nyou are about to receive the title of Guild Master of",
 	GuildPackets.CONTRACT_TAG: "Let it be known:\\nthe name and emblem of",
-	GuildPackets.CONTRACT_INVITE: "Let it be known:\\nyou have been invited to\\njoin the guild",
+	GuildPackets.CONTRACT_INVITE: "Let it be known:\\nyou have been invited to join the guild",
 	GuildPackets.CONTRACT_EXPAND: "You wish to expand the guild",
 }
 ## SP 6148 / 6150 / 6152 / 6154 / 6156 / 6158: the terms, with the fee (and the expansion's two sizes, and the
@@ -254,7 +254,7 @@ func _show_box(holder: Control, kind: int, group_name: String, box: String, text
 	var right_bottom := Vector2(layout.get_vector(prefix + "_rb"))
 	var width: float = right_bottom.x - left_top.x
 	var font: Font = Assets.ui_font(TEXT_SIZE, true, FACE, true)
-	var lines: Array[Array] = UiRichText.wrap(text, TEXT_COLOR, font, TEXT_SIZE, width, true)
+	var lines: Array[Array] = UiRichText.wrap_window(text, TEXT_COLOR, font, TEXT_SIZE, width)
 	for index: int in lines.size():
 		var runs: Array = lines[index]
 		var pen: float = left_top.x

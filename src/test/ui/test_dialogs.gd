@@ -179,8 +179,12 @@ func test_guild_contract_founding() -> void:
 		{ "kind": GuildPackets.CONTRACT_FOUND, "name": "", "fee": 500000 }
 	)
 	await _pin("guild_contract_found", window)
-	# The fee's own color run breaks it into pieces, so the amount itself is what is looked for.
-	assert_true(UiHelpers.shows_text(window, "500,000"), "the server's own fee")
+	# The fee's own color run breaks it into pieces, and a line broken after it keeps the space that followed,
+	# so the amount is looked for at the start of whatever run carries it.
+	var shows_fee: bool = false
+	for line: String in UiHelpers.visible_texts(window):
+		shows_fee = shows_fee or line.begins_with("500,000")
+	assert_true(shows_fee, "the server's own fee")
 
 
 func test_guild_contract_invitation() -> void:

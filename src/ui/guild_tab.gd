@@ -390,8 +390,8 @@ func _show_no_guild_line(in_guild: bool) -> void:
 	UiNodeCanvas.hide_from(holder, 0)
 	if in_guild:
 		return
-	var lines: Array[Array] = UiRichText.wrap(
-		guild_client.get_no_guild_line(), Color.BLACK, _font, FONT_SIZE, holder.size.x, true
+	var lines: Array[Array] = UiRichText.wrap_window(
+		guild_client.get_no_guild_line(), Color.BLACK, _font, FONT_SIZE, holder.size.x
 	)
 	var line_height: float = _font.get_height(FONT_SIZE)
 	for index: int in lines.size():

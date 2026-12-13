@@ -97,7 +97,7 @@ func build_extras() -> void:
 	var note_font: Font = Assets.ui_font(NOTE_SIZE)
 	var note_lt := Vector2(layout.get_vector(ROOT + "vector:desc_lt"))
 	var note_rb := Vector2(layout.get_vector(ROOT + "vector:desc_rb"))
-	var lines: Array[Array] = UiRichText.wrap(NOTE, Color.BLACK, note_font, NOTE_SIZE, note_rb.x - note_lt.x, true)
+	var lines: Array[Array] = UiRichText.wrap_window(NOTE, Color.BLACK, note_font, NOTE_SIZE, note_rb.x - note_lt.x)
 	for index: int in lines.size():
 		var line := UiRichText.new()
 		line.name = "Note%d" % (index + 1)

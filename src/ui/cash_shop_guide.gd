@@ -56,7 +56,7 @@ func build_extras() -> void:
 		if message.is_empty():
 			continue
 		var marked: String = message.replace("#r", "#c").replace("#k", "#")
-		var lines: Array[Array] = UiRichText.wrap(marked, Color.BLACK, font, FONT_SIZE, WRAP, true)
+		var lines: Array[Array] = UiRichText.wrap_window(marked, Color.BLACK, font, FONT_SIZE, WRAP)
 		var dot := TextureRect.new()
 		dot.name = "Bullet%d" % index
 		dot.texture = bullet.texture if bullet != null else null

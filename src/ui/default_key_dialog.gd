@@ -77,13 +77,8 @@ func build_extras() -> void:
 	add_child(texts)
 	for entry: Array in TEXT_LINES:
 		var font: Font = Assets.ui_font(FONT_SIZE, entry[2])
-		var lines: Array[Array] = UiRichText.wrap(
-			entry[1],
-			NAME_COLOR if entry[2] else TEXT_COLOR,
-			font,
-			FONT_SIZE,
-			WRAP_WIDTH,
-			true,
+		var lines: Array[Array] = UiRichText.wrap_window(
+			entry[1], NAME_COLOR if entry[2] else TEXT_COLOR, font, FONT_SIZE, WRAP_WIDTH
 		)
 		for index: int in lines.size():
 			var line := UiRichText.new()

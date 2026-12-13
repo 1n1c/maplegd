@@ -127,7 +127,7 @@ func _show_message() -> void:
 		return
 	var row: int = 0
 	for line: String in message:
-		for runs: Array in UiRichText.wrap(line, TEXT_COLOR, font, FONT_SIZE, holder.size.x):
+		for runs: Array in UiRichText.wrap_window(line, TEXT_COLOR, font, FONT_SIZE, holder.size.x):
 			var shown: String = ""
 			for run: Array in runs:
 				shown += str(run[0])

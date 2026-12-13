@@ -6,6 +6,6 @@
 162,104 17x17 texture res://assets_cw/ui/Guild.png@913,1168,17x17
 70,105 15x15 texture res://assets_cw/ui/Guild.png@1453,1263,15x15
 163,106 15x13 texture res://assets_cw/ui/Guild.png@1316,1486,15x13
-26,145 0x0 text 'Your guild's new emblem has been' arial_12_bold_aa.fnt 12 #000000
-101,161 0x0 text 'created!' arial_12_bold_aa.fnt 12 #000000
+40,145 0x0 text 'Your guild's new emblem has ' arial_12_bold_aa.fnt 12 #000000
+86,161 0x0 text 'been created!' arial_12_bold_aa.fnt 12 #000000
 77,184 85x48 texture_button res://assets_cw/ui/Guild.png@262,1090,85x48 enabled"

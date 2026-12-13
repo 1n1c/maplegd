@@ -1,14 +1,22 @@
 ## One line of UI text in several colors: [member runs] of [text, color] drawn one after another from the node's
-## top-left. The static helpers read Classic World's tooltip strings (decomp/spec/ui-drawing.md "Skill tooltip"): a
-## literal backslash-n breaks the line and "#c…#" marks a highlight; [method wrap] breaks lines when the pen
-## passes the limit (tested before each character, so the last one may reach past it), back at the last space
-## (dropped) or after the last ", . : ;" (kept; not one between digits), mid-word when there is none.
+## top-left. The static helpers read Classic World's strings (decomp/spec/ui-drawing.md): a literal backslash-n
+## breaks the line and "#c…#" marks a highlight.
+##
+## The client lays rich text out two ways, and so does this class. [method wrap] is the tooltips' way ("Tooltip
+## rich-text # rules"): it breaks once the pen passes the limit (tested before each character, so the last one may
+## reach past it), back at the last space (dropped) or after the last ", . : ;" (kept; not one between digits),
+## mid-word when there is none. [method wrap_window] is the one the windows' own rich text goes through
+## ("Rich-text layout"): a whole line that doesn't fit is split against a budget 10 px short of the box and
+## retreats to a space, keeping it, or failing that to a full stop.
 class_name UiRichText
 extends Control
 
 ## The highlight "#c…#" gives.
 const HIGHLIGHT := Color8(0xFF, 0xCC, 0x00)
 const BREAK_AFTER: String = ",.:;"
+## What the window layout holds back from the box before it looks for a break, and the marks it retreats to.
+const SPLIT_RESERVE: float = 10.0
+const WINDOW_BREAK_AFTER: String = "."
 ## "#xx" escapes for characters the codes use.
 const HEX_ESCAPES: Dictionary[String, String] = { "23": "#", "5C": "\\", "3C": "<", "3E": ">", "26": "&" }
 ## The string pool's color run: "#fc0xAARRGGBB#" up to "#k".
@@ -114,6 +122,67 @@ static func wrap(
 			if characters[start][0] == " " and not keep_space:
 				start += 1
 	return lines
+
+
+## [param text] in [param text_font] laid out the way a window's own rich text is (ui-drawing.md "Rich-text
+## layout"): each line its runs ([text, color]). A line that fits [param width] from [param margin] is kept whole;
+## one that doesn't is cut at the last character to fit [constant SPLIT_RESERVE] short of the box, and that cut
+## then retreats to the last space, which stays at the end of the upper line, or failing that to the last full
+## stop. Only when neither is there does a word break mid-word.
+##
+## The reserve is what sets the three lines of a guild invitation: its opening reaches "join" within the box but
+## not within the budget, and a word the budget ends before takes the next line whole.
+static func wrap_window(
+	text: String,
+	color: Color,
+	text_font: Font,
+	text_size: int,
+	width: float,
+	margin: float = 0.0,
+	highlight: Color = HIGHLIGHT,
+) -> Array[Array]:
+	var lines: Array[Array] = []
+	for characters: Array in parse(text, color, highlight):
+		var start: int = 0
+		while true:
+			var end: int = _fit_window(characters, start, text_font, text_size, width, margin)
+			lines.append(_runs(characters.slice(start, end)))
+			if end >= characters.size():
+				break
+			start = end
+	return lines
+
+
+## Where the window line starting at [param start] ends.
+static func _fit_window(
+	characters: Array, start: int, text_font: Font, text_size: int, width: float, margin: float
+) -> int:
+	# The pen starts at the margin and the box is measured from it, so both ends of the line count it.
+	if margin * 2.0 + _advance(characters, start, characters.size(), text_font, text_size) <= width:
+		return characters.size()
+	var budget: float = width - margin * 2.0 - SPLIT_RESERVE
+	var pen: float = 0.0
+	var split: int = start
+	for index: int in range(start, characters.size()):
+		pen += _advance(characters, index, index + 1, text_font, text_size)
+		if pen > budget:
+			break
+		split = index + 1
+	for marks: String in [" ", WINDOW_BREAK_AFTER]:
+		for index: int in range(split - 1, start - 1, -1):
+			if characters[index][0] == marks:
+				return index + 1
+	return maxi(split, start + 1)
+
+
+## What [param characters] from [param start] up to [param end] measure across.
+static func _advance(characters: Array, start: int, end: int, text_font: Font, text_size: int) -> float:
+	if text_font == null:
+		return 0.0
+	var line: String = ""
+	for index: int in range(start, end):
+		line += characters[index][0]
+	return text_font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, text_size).x
 
 
 ## Where the line starting at [param start] ends: all of it when it fits, else back at the last break.

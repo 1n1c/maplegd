@@ -175,6 +175,14 @@ func contract_window() -> GuildContractWindow:
 	return found[0] as GuildContractWindow if not found.is_empty() else null
 
 
+## [param lines] as one line, each run of spaces squeezed to one, for reading a wrapped scroll back.
+func _one_line(lines: PackedStringArray) -> String:
+	var joined: String = " ".join(lines)
+	while joined.contains("  "):
+		joined = joined.replace("  ", " ")
+	return joined
+
+
 func test_each_contract_is_drawn_on_its_own_scroll_with_the_servers_numbers() -> void:
 	await client.start("Hero", ServerHarness.HENESYS)
 	var own: ClientSession = client.own_session()
@@ -182,7 +190,8 @@ func test_each_contract_is_drawn_on_its_own_scroll_with_the_servers_numbers() ->
 	client.step(3)
 	var window: GuildContractWindow = contract_window()
 	assert_not_null(window, "the founding deed opened")
-	var text: String = " ".join(HudHelpers.texts_of(window))
+	# A line broken at a space keeps it, so the joined lines are read with their spaces squeezed to one.
+	var text: String = _one_line(HudHelpers.texts_of(window))
 	assert_true(text.contains("you are about to found the guild"), "SP 6147")
 	assert_true(text.contains("500,000 mesos"), "SP 6148 with the server's own fee")
 	assert_not_null(
@@ -198,7 +207,7 @@ func test_each_contract_is_drawn_on_its_own_scroll_with_the_servers_numbers() ->
 		)
 	)
 	client.step(3)
-	text = " ".join(HudHelpers.texts_of(contract_window()))
+	text = _one_line(HudHelpers.texts_of(contract_window()))
 	assert_true(text.contains("from 20 to 25 members."), "SP 6158")
 	assert_true(text.contains("Cosmic"), "with the guild's own name between the halves")
 
@@ -223,7 +232,7 @@ func test_declining_a_contract_closes_it_on_the_server_too() -> void:
 	client.own_session().send_to_client(GuildPackets.guild_contract(GuildPackets.CONTRACT_DISBAND, "Cosmic", 0))
 	client.step(3)
 	var window: GuildContractWindow = contract_window()
-	assert_true(" ".join(HudHelpers.texts_of(window)).contains("cannot be undone"), "SP 6150")
+	assert_true(_one_line(HudHelpers.texts_of(window)).contains("cannot be undone"), "SP 6150")
 	window.answered.emit(false, "")
 	client.step(2)
 	var sent: Array[Dictionary] = client.sent_with_op(Packet.GUILD_REQUEST)
