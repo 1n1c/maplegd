@@ -9,6 +9,12 @@ const Harness = preload("res://test/fixtures/server_harness.gd")
 ## Rainbow Street's field west of Amherst: 5 reactors.
 const REACTOR_MAP: int = 1000
 const EFFECT_ITEM: int = 5010006
+## Primeval Forest II, which grows two of the Hollow's glowing flowers, and what they hold for "Light for the Road".
+const FLOWER_MAP: int = 10006020
+const POLLEN_QUEST: int = 10605
+const POLLEN: int = 4031189
+## How many times over each flower is broken when counting its drops.
+const FLOWER_BREAKS: int = 8
 
 var harness: Harness
 
@@ -168,3 +174,34 @@ func test_debug_mob_spawn_in_a_debug_build() -> void:
 		assert_eq(Harness.ops(replies), [Packet.MOB_ENTER_FIELD, Packet.MOB_CHANGE_CONTROLLER] as Array[int])
 	else:
 		assert_eq(replies, [] as Array[Dictionary])
+
+
+## The glowing flowers of the Forgotten Hollow give the Glowing Pollen that "Light for the Road" asks for, and only
+## while a character's own quest needs it (quest items are gated for everyone else).
+func test_glowing_flowers_give_their_pollen_to_the_quest() -> void:
+	var session: ClientSession = harness.join("Gatherer", FLOWER_MAP)
+	harness.tick(5000)
+	assert_eq(session.field.reactors.size(), 2, "the map's two flowers")
+	assert_eq(_break_flowers_for_pollen(session), 0, "none before the quest is started")
+	session.character.quests.apply(POLLEN_QUEST, QuestRecords.State.STARTED, "")
+	assert_gt(_break_flowers_for_pollen(session), 0, "the pollen drops once it is wanted")
+
+
+## Breaks every flower of [param session]'s map [constant FLOWER_BREAKS] times over, and returns how many Glowing
+## Pollen they dropped. (The rate is a third, so a run of breaks is what tells the two cases apart.)
+func _break_flowers_for_pollen(session: ClientSession) -> int:
+	var found: int = 0
+	for round_index: int in FLOWER_BREAKS:
+		for object_id: int in session.field.reactors.keys():
+			for hit: int in 10:
+				if not bool(session.field.reactors[object_id]["alive"]):
+					break
+				harness.send(session, ReactorPackets.reactor_hit(object_id, 0, 0, 0))
+				harness.step(session, 1000)
+		for drop: ServerDrop in session.field.drops.values():
+			if drop.item_id == POLLEN:
+				found += 1
+		session.field.drops.clear()
+		# Past their 90 s the flowers are back.
+		harness.tick(91000)
+	return found
