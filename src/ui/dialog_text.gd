@@ -7,6 +7,8 @@
 ## font height + 2); a piece more than 5 px shorter than its line is centered on it, others sit on its bottom, and
 ## every menu piece sits 10 px lower (the line aligner). Colors and bold follow the style codes; [code]#L<n>#…#l[/code]
 ## makes a menu item.
+## The quest window's detail panel draws its text through here too (one table, RichText__Layout_q), so quest data
+## exercises codes no NPC script uses: a quest's name ("#y"), where it stands ("#u") and its mob count ("#a").
 ## Assumed: a lone LF breaks like CR (the clone's own scripts use it); an image piece is as big as its texture.
 ## With "npc_layout" in the context (the NPC dialog; ui-drawing.md "Rich-text layout", RichText__AlignLine_q) the
 ## rules are the RE's exact ones: text cells are 15 px tall, a line is max(tallest, 16); a segment is centered only
@@ -72,6 +74,10 @@ const NAMED_COLORS: Dictionary[String, int] = {
 const RUN_CODES: String = "BCFLMZ_acfhimopqstuvxyz"
 ## Codes running up to and including the next '#'.
 const CLOSED_CODES: String = "DHQRWj"
+## A quest's state, as "#u" says it (SP 2731-2733), by [enum QuestRecords.State].
+const QUEST_STATE_TEXTS: Array[String] = ["Not Started", "In Progress", "Complete"]
+## What "#y" shows for a quest id no data has (the client's own single character).
+const UNKNOWN_QUEST_NAME: String = "."
 ## Codes that draw nothing in the NPC dialog.
 const SILENT_CODES: PackedStringArray = ["#E", "#I", "#S", "#K", "#w", "#W", "#j", "#Q", "#D"]
 const BREAK: String = "\n"
@@ -150,7 +156,8 @@ static func tokenize(text: String, lone_lf_breaks: bool = true, split_literal_cr
 
 ## Lays [param text] out [param width] px wide with [param margin] around it, in [param default_color] (an index of
 ## [constant COLORS]). [param context]: "name" (the character's name), "count" (Callable(item_id) -> int),
-## "quest_progress" (Callable(quest_id, entry) -> String); for other windows' text also "font_size" and
+## "quest_progress" (Callable(quest_id, entry) -> String), "quest_state" (Callable(quest_id) -> int, one of
+## [enum QuestRecords.State]); for other windows' text also "font_size" and
 ## "line_height" (Arial 12 and [constant FONT_HEIGHT] by default), "colors" (replacing [constant COLORS]) and
 ## "w_image" (Callable(name) -> Texture2D, the picture a "#W<name>#" code shows).
 ## Returns {"pieces": Array[Piece], "height": int}.
@@ -258,11 +265,24 @@ static func _substitute(token: String, context: Dictionary) -> Variant:
 			var count: Callable = context.get("count", Callable())
 			return count.call(id) if count.is_valid() else 0
 		"a":
-			# Quest progress: "#a<quest id × 10 + entry>" (entries counted from 1 in the live data) → "count / need".
+			# A quest's mob count: "#a<quest id × 10 + entry>" → "count / need". The entry is counted from 1, and an
+			# entry of 0 names none, so it shows nothing.
 			var progress: Callable = context.get("quest_progress", Callable())
 			@warning_ignore("integer_division")
-			return progress.call(id / 10, maxi(id % 10 - 1, 0)) if progress.is_valid() else null
-		"f", "F", "B", "u", "R", "H", "M", "x", "Z", "_":
+			if id % 10 == 0 or not progress.is_valid():
+				return null
+			return progress.call(id / 10, id % 10 - 1)
+		"y":
+			# A quest's name, and a lone "." for an id no quest has.
+			var named: QuestData = Assets.quest(id)
+			return named.quest_name if named != null else UNKNOWN_QUEST_NAME
+		"u":
+			# Where a quest stands: started first, so a repeatable one in progress reads that way.
+			var quest_state: Callable = context.get("quest_state", Callable())
+			if not quest_state.is_valid():
+				return null
+			return QUEST_STATE_TEXTS[clampi(int(quest_state.call(id)), 0, QUEST_STATE_TEXTS.size() - 1)]
+		"f", "F", "B", "R", "H", "M", "x", "Z", "_":
 			# Records and the other codes: not in the clone yet.
 			return null
 		"#":

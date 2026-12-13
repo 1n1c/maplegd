@@ -108,6 +108,8 @@ func get_dialog_context() -> Dictionary:
 		# The player speaker's look ([constant NpcDialogs.PARAM_PLAYER_LEFT]).
 		"look": field.player.look if field.player != null else [],
 		"count": _count_item,
+		"quest_state": func(quest_id: int) -> int:
+			return field.quests.records.get_state(quest_id),
 		"quest_progress": func(quest_id: int, entry: int) -> String:
 			var quest: QuestData = Assets.quest(quest_id)
 			var targets: Array[Dictionary] = QuestData.get_entries(quest.complete_check, "mob") if quest != null else []

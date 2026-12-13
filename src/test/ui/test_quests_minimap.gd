@@ -12,6 +12,11 @@ const UiFixtures: GDScript = preload("res://test/ui/ui_fixtures.gd")
 ## be hidden in Henesys.
 const STARTED_QUEST: int = 10009
 const COMPLETED_QUEST: int = 10000
+## "Sacrifice to King Clang" and the three quests its demand summary names.
+const CLANG_QUEST: int = 10709
+const RIEL_QUEST: int = 10711
+const ROEL_QUEST: int = 10712
+const RAEL_QUEST: int = 10713
 ## The rows' icons animate by the clock (QuestWindow picks their frame at
 ## Time.get_ticks_msec()), so they are masked out of the snapshots by their
 ## top-left corner: x 11 (QuestWindow.ICON_X), or 26 on the In Progress tab,
@@ -308,3 +313,33 @@ func test_a_kept_detail_comes_back_with_a_hint_set() -> void:
 	assert_true(window.info_window.visible, "open again with the list")
 	assert_eq(window.info_window.quest.id, COMPLETED_QUEST, "on the quest it was showing")
 	window.call(&"_close_details")
+
+
+## A demand summary naming other quests (10709 "Sacrifice to King Clang", the only CW quest that does) shows each
+## one's name and where it stands, not the raw "#y" / "#u" codes.
+func test_a_demand_summary_names_the_quests_it_waits_on() -> void:
+	var quests: ClientQuests = _make_quests()
+	# The summary box is the In Progress page's, so the quest waiting on the three is started itself.
+	quests.records.apply(CLANG_QUEST, QuestRecords.State.STARTED, "")
+	quests.records.apply(RIEL_QUEST, QuestRecords.State.STARTED, "")
+	quests.records.apply(ROEL_QUEST, QuestRecords.State.COMPLETED, 0)
+	var window: QuestWindow = QuestWindow.create(quests)
+	window.text_context = func() -> Dictionary:
+		return {
+			"name": "Tester",
+			"quest_state": func(quest_id: int) -> int:
+				return quests.records.get_state(quest_id),
+		}
+	await UiFixtures.show(self, window)
+	window.show_quest_detail(CLANG_QUEST)
+	await wait_process_frames(2)
+	var texts: PackedStringArray = UiHelpers.visible_texts(window.info_window)
+	var joined: String = " ".join(texts)
+	assert_false(joined.contains("#y"), "no raw codes left: %s" % joined)
+	for line: Array in [
+		[Assets.quest(RIEL_QUEST).quest_name, "In Progress"],
+		[Assets.quest(ROEL_QUEST).quest_name, "Complete"],
+		[Assets.quest(RAEL_QUEST).quest_name, "Not Started"],
+	]:
+		assert_true(joined.contains(str(line[0])), "%s is named: %s" % [line[0], joined])
+		assert_true(joined.contains(str(line[1])), "%s stands at %s: %s" % [line[0], line[1], joined])
