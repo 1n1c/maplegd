@@ -150,13 +150,14 @@ func get_npc_icon(npc_id: int) -> int:
 	return -1
 
 
-## [param quest_ids] without the repeatable quests done before: they still start from their NPC's menu, but show no
-## bulb and stay out of the quest window's Available tab (by choice: e.g. Arwen's Glass Shoe, and the Community
-## Board's dailies and weeklies for a citizen of the highest grade).
+## [param quest_ids] without the ones a character has nothing to gain from: a repeatable quest done before, and a
+## weekly whose craft or town is at the top. They still start from their NPC's menu, but show no bulb, no minimap
+## mark and no Available row (by choice: e.g. Arwen's Glass Shoe, and the Community Board's dailies and weeklies
+## for a citizen of the highest grade).
 func get_shown_startable(quest_ids: Array) -> Array:
 	return quest_ids.filter(
 		func(quest_id: int) -> bool:
-			return not is_repeat_done(quest_id),
+			return not (is_repeat_done(quest_id) or is_weekly_topped_out(quest_id)),
 	)
 
 
@@ -172,9 +173,9 @@ func is_repeat_done(quest_id: int) -> bool:
 
 ## Whether [param quest_id] is a weekly pool quest asking for a craft or a town the character has already taken
 ## as far as it goes: a profession at [constant Crafting.MAX_LEVEL] or a citizenship at
-## [constant Citizenship.MAX_GRADE]. The quest window leaves those out of Available, so the tab reads as what is
-## still worth doing, while the NPC hands them out as ever and one taken there lists in the other tabs (the
-## project owner's choice: docs/intentional-differences.md). The dailies are left alone: they
+## [constant Citizenship.MAX_GRADE]. Those lose their bulb, their minimap mark and their Available row, so what
+## is pointed at is what is still worth doing, while the NPC hands them out as ever and one taken there lists in
+## the other tabs (the project owner's choice: docs/intentional-differences.md). The dailies are left alone: they
 ## are the day's work whatever the grade.
 func is_weekly_topped_out(quest_id: int) -> bool:
 	if str(RecurringQuests.get_group(quest_id).get("type", "")) != RecurringQuests.WEEKLY:

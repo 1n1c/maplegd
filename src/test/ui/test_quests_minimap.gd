@@ -141,8 +141,8 @@ func test_a_repeat_done_before_shows_no_bulb() -> void:
 
 
 ## The Community Board's (NPC 235) weekly Donating to Henesys (506019, a pool quest) keeps showing however often it
-## was done, until the character holds Henesys' highest grade: then one done before shows no bulb and isn't in the
-## Available tab, though the board's menu still offers it (by choice). One never done still shows.
+## was done, until the character holds Henesys' highest grade: then it shows no bulb and isn't in the Available
+## tab, though the board's menu still offers it (by choice).
 func test_a_maxed_citizen_sees_no_done_community_board_quest() -> void:
 	var quests: ClientQuests = _make_quests()
 	quests.context.now = 2_000_000_000
@@ -158,18 +158,20 @@ func test_a_maxed_citizen_sees_no_done_community_board_quest() -> void:
 	var window: QuestWindow = QuestWindow.create(quests)
 	await UiFixtures.show(self, window)
 	assert_false(window.call(&"_is_startable", Assets.quest(506019)), "not in Available")
-	# Another town's grade doesn't count, and a quest never done still shows.
+	# Another town's grade doesn't count.
 	quests.context.citizenship_town = 2
 	assert_false(quests.is_repeat_done(506019))
+	# Never done, the weekly is still kept back at the highest grade: see the weekly test below.
 	var fresh: ClientQuests = _make_quests()
 	fresh.context.citizenship_town = 1
 	fresh.context.citizenship_grade = Citizenship.MAX_GRADE
-	assert_has(fresh.get_shown_startable([506019]), 506019, "never done: it shows")
+	assert_false(fresh.is_repeat_done(506019), "it is the grade that keeps it back, not a completion")
+	assert_does_not_have(fresh.get_shown_startable([506019]), 506019)
 
 
 ## A weekly pool quest asking for a craft the character has taken as far as it goes keeps out of the Available
-## tab, done before or not (by choice): Silas Irons in Need of Help (80010, NPC 504) wants Smithing 2 or higher,
-## and a Smithing 9 blacksmith takes it from the NPC instead.
+## tab and off the bulbs and minimap marks, done before or not (by choice): Silas Irons in Need of Help (80010,
+## NPC 504) wants Smithing 2 or higher, and a Smithing 9 blacksmith takes it from the NPC instead.
 func test_a_maxed_profession_leaves_its_weekly_out_of_available() -> void:
 	var quests: ClientQuests = _make_quests()
 	quests.context.now = 2_000_000_000
@@ -182,10 +184,14 @@ func test_a_maxed_profession_leaves_its_weekly_out_of_available() -> void:
 	await UiFixtures.show(self, window)
 	window.set(&"_tab", QuestWindow.Tab.AVAILABLE)
 	assert_not_null(window.call(&"_quest_row", Assets.quest(80010)), "on the way up it lists")
+	assert_has(quests.get_shown_startable([80010]), 80010, "and is pointed at")
 	smithing[0] = Crafting.MAX_LEVEL
 	assert_true(window.call(&"_is_startable", Assets.quest(80010)), "it can still start")
 	assert_null(window.call(&"_quest_row", Assets.quest(80010)), "at the top it leaves Available")
+	assert_does_not_have(quests.get_shown_startable([80010]), 80010, "and the minimap marks")
 	assert_has(quests.get_npc_lists(504)[ClientQuests.Kind.STARTABLE], 80010, "Silas still offers it")
+	# His own chain quest keeps its mark: the rule is the weekly's, not the NPC's.
+	assert_has(quests.get_shown_startable([80009]), 80009, "the chain quest Smithing 9 opens")
 	# Another profession's level is nothing to do with it.
 	smithing[0] = 2
 	assert_not_null(window.call(&"_quest_row", Assets.quest(80010)), "and comes back if it were ever lost")
@@ -205,8 +211,10 @@ func test_a_maxed_citizen_leaves_the_weekly_but_keeps_the_daily() -> void:
 	window.set(&"_tab", QuestWindow.Tab.AVAILABLE)
 	assert_true(window.call(&"_is_startable", Assets.quest(506019)), "it can still start")
 	assert_null(window.call(&"_quest_row", Assets.quest(506019)), "the weekly leaves Available")
+	assert_does_not_have(quests.get_shown_startable([506019]), 506019, "and the minimap marks")
 	assert_has(quests.get_npc_lists(235)[ClientQuests.Kind.STARTABLE], 506019, "the board still offers it")
 	assert_not_null(window.call(&"_quest_row", Assets.quest(506001)), "the daily stays")
+	assert_has(quests.get_shown_startable([506001]), 506001, "with its mark")
 	quests.context.citizenship_grade = Citizenship.MAX_GRADE - 1
 	assert_not_null(window.call(&"_quest_row", Assets.quest(506019)), "a grade short of the top it lists")
 

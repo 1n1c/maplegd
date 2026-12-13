@@ -33,7 +33,7 @@ Two companion pages:
 | A chat word filter | None | Out of scope: a private server's operators moderate their own players |
 | Channel locks and similar load-management limits (the KPQ channel lock, for instance) | Not applied | These protect a live service running at commercial scale. A self-hosted server with a handful of players gets no benefit and loses features |
 | Repeatable quests already done still show their light bulb, their minimap mark and an Available-tab row | Hidden once done; the NPC's own menu still offers them | The markers are meant to point at something new |
-| Weekly crafting and citizenship quests keep their Available-tab row at the top of the profession or the grade | Left out of the tab once the profession is at level 9 or the town's citizenship at grade 10; the NPC still hands them out | At the top there is nothing left to earn from them, and the tab is for what is still worth doing. The dailies stay: they are the day's work whatever the grade |
+| Weekly crafting and citizenship quests keep their light bulb, their minimap mark and their Available-tab row at the top of the profession or the grade | All three dropped once the profession is at level 9 or the town's citizenship at grade 10; the NPC's own menu still hands them out | At the top there is nothing left to earn from them, and the tab is for what is still worth doing. The dailies stay: they are the day's work whatever the grade |
 | A kill's quest progress is deferred ~1000 ms outside towns | Applied at once, everywhere | Matches what the live client actually shows |
 
 ## 3. Additions that are not in CW at all
