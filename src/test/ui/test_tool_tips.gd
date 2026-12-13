@@ -202,6 +202,19 @@ func test_item_flags_share_a_line() -> void:
 	assert_string_contains(str(flags[0]), ", ")
 
 
+## A tooltip break at a mark takes the comma or the full stop up with it and leaves the colon or the semicolon to
+## open the line below (ui-drawing.md "Tooltip rich-text # rules": only "," and "." are consumed).
+func test_a_tooltip_break_keeps_a_comma_above_and_a_colon_below() -> void:
+	var font: Font = Assets.ui_font(12)
+	# A space after the mark would be the later break and take the line itself, so the mark carries this one.
+	for entry: Array in [[",", "alpha,", "beta"], [":", "alpha", ":beta"]]:
+		var text: String = "alpha%sbeta" % entry[0]
+		var width: float = font.get_string_size("alpha%sb" % entry[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+		var lines: Array[Array] = UiRichText.wrap(text, Color.WHITE, font, 12, width)
+		assert_eq(String((lines[0] as Array)[0][0]), String(entry[1]), "above the break at '%s'" % entry[0])
+		assert_eq(String((lines[1] as Array)[0][0]), String(entry[2]), "below it")
+
+
 ## A ". , : ;" between digits is no break: "1.5x" stays whole.
 func test_wrap_keeps_a_decimal_number_whole() -> void:
 	var font: Font = Assets.ui_font(12)

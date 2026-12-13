@@ -2,18 +2,26 @@
 ## top-left. The static helpers read Classic World's strings (decomp/spec/ui-drawing.md): a literal backslash-n
 ## breaks the line and "#c…#" marks a highlight.
 ##
-## The client lays rich text out two ways, and so does this class. [method wrap] is the tooltips' way ("Tooltip
-## rich-text # rules"): it breaks once the pen passes the limit (tested before each character, so the last one may
-## reach past it), back at the last space (dropped) or after the last ", . : ;" (kept; not one between digits),
-## mid-word when there is none. [method wrap_window] is the one the windows' own rich text goes through
-## ("Rich-text layout"): a whole line that doesn't fit is split against a budget 10 px short of the box and
-## retreats to a space, keeping it, or failing that to a full stop.
+## The client breaks lines on one set of marks for its tooltips and on another for its windows' own rich text, and
+## so does this class; which way a given text goes is the client's to say, and ui-drawing.md's "Rich-text layout"
+## names the owner of each.
+##
+## [method wrap] is the tooltips' way, and the one the canvas's own wrapped text follows ("Tooltip rich-text #
+## rules"): it breaks once the pen passes the limit (tested before each character, so the last one may reach past
+## it), back at the last space (dropped), after the last "," or "." or before the last ":" or ";" (none of them
+## between digits), mid-word when there is none.
+##
+## [method wrap_window] is the windows' own ("Rich-text layout"): a line that doesn't fit is split against a
+## budget 10 px short of the box and retreats to a space, keeping it, or failing that to a full stop.
 class_name UiRichText
 extends Control
 
 ## The highlight "#c…#" gives.
 const HIGHLIGHT := Color8(0xFF, 0xCC, 0x00)
-const BREAK_AFTER: String = ",.:;"
+## A comma or a full stop is consumed into the line above the break; a colon or a semicolon is not, so it opens
+## the line below instead.
+const BREAK_AFTER: String = ",."
+const BREAK_BEFORE: String = ":;"
 ## What the window layout holds back from the box before it looks for a break, and the marks it retreats to.
 const SPLIT_RESERVE: float = 10.0
 const WINDOW_BREAK_AFTER: String = "."
@@ -204,6 +212,8 @@ static func _fit(characters: Array, start: int, text_font: Font, text_size: int,
 			last_break = index
 		elif character in BREAK_AFTER and not _is_in_number(characters, index):
 			last_break = index + 1
+		elif character in BREAK_BEFORE and not _is_in_number(characters, index):
+			last_break = index
 	return characters.size()
 
 
