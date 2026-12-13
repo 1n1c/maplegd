@@ -167,6 +167,50 @@ func test_a_maxed_citizen_sees_no_done_community_board_quest() -> void:
 	assert_has(fresh.get_shown_startable([506019]), 506019, "never done: it shows")
 
 
+## A weekly pool quest asking for a craft the character has taken as far as it goes keeps out of the Available
+## tab, done before or not (by choice): Silas Irons in Need of Help (80010, NPC 504) wants Smithing 2 or higher,
+## and a Smithing 9 blacksmith takes it from the NPC instead.
+func test_a_maxed_profession_leaves_its_weekly_out_of_available() -> void:
+	var quests: ClientQuests = _make_quests()
+	quests.context.now = 2_000_000_000
+	quests.records.apply(80008, QuestRecords.State.COMPLETED, 1_000_000_000)
+	quests.records.ex[90007] = QuestRecords.format_ex({ "craftingWeekly": "80010" })
+	var smithing: Array[int] = [2]
+	quests.context.get_skill_level = func(skill_id: int) -> int:
+		return smithing[0] if skill_id == Crafting.get_skill(0) else 0
+	var window: QuestWindow = QuestWindow.create(quests)
+	await UiFixtures.show(self, window)
+	window.set(&"_tab", QuestWindow.Tab.AVAILABLE)
+	assert_not_null(window.call(&"_quest_row", Assets.quest(80010)), "on the way up it lists")
+	smithing[0] = Crafting.MAX_LEVEL
+	assert_true(window.call(&"_is_startable", Assets.quest(80010)), "it can still start")
+	assert_null(window.call(&"_quest_row", Assets.quest(80010)), "at the top it leaves Available")
+	assert_has(quests.get_npc_lists(504)[ClientQuests.Kind.STARTABLE], 80010, "Silas still offers it")
+	# Another profession's level is nothing to do with it.
+	smithing[0] = 2
+	assert_not_null(window.call(&"_quest_row", Assets.quest(80010)), "and comes back if it were ever lost")
+
+
+## The same for a weekly of a town the character already holds the highest grade in, one never done: Donating to
+## Henesys (506019, the Community Board, NPC 235). Its dailies are the day's work whatever the grade, so they stay.
+func test_a_maxed_citizen_leaves_the_weekly_but_keeps_the_daily() -> void:
+	var quests: ClientQuests = _make_quests()
+	quests.context.now = 2_000_000_000
+	quests.context.citizenship_town = Citizenship.HENESYS
+	quests.context.citizenship_grade = Citizenship.MAX_GRADE
+	quests.records.ex[510002] = QuestRecords.format_ex({ "q1_w": "506019" })
+	quests.records.ex[510001] = QuestRecords.format_ex({ "q1_d": "506001" })
+	var window: QuestWindow = QuestWindow.create(quests)
+	await UiFixtures.show(self, window)
+	window.set(&"_tab", QuestWindow.Tab.AVAILABLE)
+	assert_true(window.call(&"_is_startable", Assets.quest(506019)), "it can still start")
+	assert_null(window.call(&"_quest_row", Assets.quest(506019)), "the weekly leaves Available")
+	assert_has(quests.get_npc_lists(235)[ClientQuests.Kind.STARTABLE], 506019, "the board still offers it")
+	assert_not_null(window.call(&"_quest_row", Assets.quest(506001)), "the daily stays")
+	quests.context.citizenship_grade = Citizenship.MAX_GRADE - 1
+	assert_not_null(window.call(&"_quest_row", Assets.quest(506019)), "a grade short of the top it lists")
+
+
 ## Where a completed quest that can start again lists (quests.md "Quest window" 4, CW v2.1.0): the weekly Donating to
 ## Henesys (506019, a pool quest) after the week rolled over only in Available, not in Completed.
 func test_a_reset_pool_quest_lists_only_in_available() -> void:

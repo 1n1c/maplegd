@@ -7,6 +7,9 @@ extends RefCounted
 
 const DATA_PATH: String = "res://server/data/recurring_quest_groups.json"
 const SEPARATOR: String = "|"
+## A group's "type": what the server picks it afresh for.
+const DAILY: String = "daily"
+const WEEKLY: String = "weekly"
 
 static var _groups: Array = []
 ## quest id → its group.

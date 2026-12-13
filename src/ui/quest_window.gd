@@ -559,9 +559,12 @@ func _is_startable(quest: QuestData) -> bool:
 	)
 
 
-## The tab's own exclusions: disableAt*Tab, and Maple Island quests off the island (Available and In Progress).
+## The tab's own exclusions: disableAt*Tab, Maple Island quests off the island (Available and In Progress), and a
+## weekly pool quest with nothing left to give.
 func _is_shown_in_tab(quest: QuestData) -> bool:
 	if _tab < DISABLE_KEYS.size() and int(quest.info.get(DISABLE_KEYS[_tab], 0)) != 0:
+		return false
+	if _tab == Tab.AVAILABLE and quests.is_weekly_topped_out(quest.id):
 		return false
 	var off_island: bool = quests.context.map_id >= VICTORIA_FIRST_MAP
 	return not (

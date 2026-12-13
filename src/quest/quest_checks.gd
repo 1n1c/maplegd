@@ -215,9 +215,9 @@ static func _check_repeat(quest: QuestData, context: Context) -> int:
 		if quest.id in (group.get("do_not_repeat", []) as Array):
 			return START_NOT_REPEATABLE
 		match str(group.get("type", "")):
-			"daily":
+			RecurringQuests.DAILY:
 				return START_DAILY_DONE if _same_date(completed_at, context.now) else OK
-			"weekly":
+			RecurringQuests.WEEKLY:
 				return OK if get_week(context.now) > get_week(completed_at) else START_WEEKLY_DONE
 	if check.has("interval"):
 		# Minutes after the last completion.

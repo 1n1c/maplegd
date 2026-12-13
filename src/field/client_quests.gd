@@ -170,6 +170,33 @@ func is_repeat_done(quest_id: int) -> bool:
 	return RecurringQuests.get_group(quest_id).is_empty() or _is_citizenship_maxed(quest_id)
 
 
+## Whether [param quest_id] is a weekly pool quest asking for a craft or a town the character has already taken
+## as far as it goes: a profession at [constant Crafting.MAX_LEVEL] or a citizenship at
+## [constant Citizenship.MAX_GRADE]. The quest window leaves those out of Available, so the tab reads as what is
+## still worth doing, while the NPC hands them out as ever and one taken there lists in the other tabs (the
+## project owner's choice: docs/intentional-differences.md). The dailies are left alone: they
+## are the day's work whatever the grade.
+func is_weekly_topped_out(quest_id: int) -> bool:
+	if str(RecurringQuests.get_group(quest_id).get("type", "")) != RecurringQuests.WEEKLY:
+		return false
+	return _is_citizenship_maxed(quest_id) or _is_profession_maxed(quest_id)
+
+
+## Whether [param quest_id] asks for a crafting profession the character already has at its highest level.
+func _is_profession_maxed(quest_id: int) -> bool:
+	var quest: QuestData = Assets.quest(quest_id)
+	if quest == null:
+		return false
+	for entry: Dictionary in QuestData.get_entries(quest.start_check, "skill"):
+		var skill_id: int = int(entry.get("id", 0))
+		if (
+			Crafting.get_profession_of_skill(skill_id) >= 0
+			and int(context.get_skill_level.call(skill_id)) >= Crafting.MAX_LEVEL
+		):
+			return true
+	return false
+
+
 ## Whether [param quest_id] is a citizenship quest of the town where the character holds the highest grade
 ## ([member context] is the caller's, refreshed).
 func _is_citizenship_maxed(quest_id: int) -> bool:

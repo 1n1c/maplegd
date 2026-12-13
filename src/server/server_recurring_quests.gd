@@ -48,7 +48,7 @@ static func _is_taken_up(session: ClientSession, quest_id: int) -> bool:
 
 ## The period a pick holds for: the date for dailies, the week (from Monday 00:00) for weeklies.
 static func _get_period(pool: Dictionary, now: int) -> String:
-	if str(pool["type"]) == "weekly":
+	if str(pool["type"]) == RecurringQuests.WEEKLY:
 		return "w%d" % QuestChecks.get_week(now)
 	return Time.get_date_string_from_unix_time(now).replace("-", "")
 
