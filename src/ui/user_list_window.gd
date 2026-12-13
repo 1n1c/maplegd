@@ -258,8 +258,8 @@ func _ready() -> void:
 	refresh()
 
 
-## Opens or brings the window forward on [param new_tab].
-## The controller's LB / RB (ui.md "Controller" 5): the next or previous tab, wrapping.
+## Tab and the controller's LB / RB (ui-windows.md "Cycling a window's tabs"): the next or previous tab,
+## wrapping.
 func cycle_tab(step: int) -> void:
 	select_tab(SHOWN_TABS[posmod(SHOWN_TABS.find(tab) + step, SHOWN_TABS.size())])
 

@@ -776,6 +776,8 @@ func close_top_window() -> bool:
 ##
 ## [param repeat] marks a held key rather than a fresh press. The quest window takes one step per press however
 ## long Tab is held, which it keeps by sitting the repeats out; the others walk on with them.
+##
+## A tab walked to is silent: live keeps the tab sound for the click on the tab itself, which the tab plays.
 func cycle_top_window_tab(step: int, repeat: bool = false) -> bool:
 	var top: Node = dialogs.get_top_dialog()
 	if top == null:

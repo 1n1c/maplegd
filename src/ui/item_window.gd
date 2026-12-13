@@ -468,15 +468,15 @@ func refresh() -> void:
 	_show_slots()
 
 
-## The controller's LB / RB (ui.md "Controller" 5): the next or previous tab, wrapping.
+## Tab and the controller's LB / RB (ui-windows.md "Cycling a window's tabs"): the next or previous tab,
+## wrapping.
 func cycle_tab(step: int) -> void:
-	select_tab(posmod(current_tab - ItemData.Tab.EQUIP + step, ItemData.Tab.CASH) + ItemData.Tab.EQUIP)
+	select_tab(posmod(current_tab - ItemData.Tab.EQUIP + step, ItemData.Tab.size()) + ItemData.Tab.EQUIP)
 
 
 func select_tab(tab: int) -> void:
 	if tab == current_tab or _held_slot != 0:
 		return
-	UiTab.play_sound(self)
 	_show_tab(tab)
 
 

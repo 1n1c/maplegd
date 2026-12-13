@@ -257,3 +257,15 @@ func test_tabs_remember_their_scroll() -> void:
 	again.select_tab(ItemData.Tab.ETC)
 	assert_eq((again.get_node(ItemWindow.SCROLL_BAR) as UiScrollBar).first, 7, "a new window")
 	ItemWindow.scroll_rows.clear()
+
+
+## The walk takes in Decoration, the tab Classic World adds past Cash (ui-windows.md "Cycling a window's tabs").
+func test_cycling_the_tabs_reaches_every_one_of_them() -> void:
+	var window: ItemWindow = await _open()
+	var walked: Array[int] = []
+	for step: int in ItemData.Tab.size():
+		window.cycle_tab(1)
+		walked.append(window.current_tab)
+	assert_eq(walked, [2, 3, 4, 5, 6, 1] as Array[int], "forward from Equip, wrapping past Decoration")
+	window.cycle_tab(-1)
+	assert_eq(window.current_tab, ItemData.Tab.DECO, "back from Equip")

@@ -536,7 +536,6 @@ func cycle_tab(step: int) -> void:
 func _select_tab(tab: int) -> void:
 	if tab == _tab:
 		return
-	UiTab.play_sound(self)
 	_show_tab(tab)
 
 

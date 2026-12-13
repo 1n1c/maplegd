@@ -447,19 +447,13 @@ func _get_icon_skill(at: Vector2) -> SkillData:
 	return skill
 
 
-## The tab (0-based, among the job's books) under [param at], -1 for none.
-## The controller's LB / RB (ui.md "Controller" 5): the next or previous tab, wrapping.
+## Tab and the controller's LB / RB (ui-windows.md "Cycling a window's tabs"): the next or previous tab,
+## wrapping.
 func cycle_tab(step: int) -> void:
 	if stats == null:
 		return
 	var books: Array = CharacterGrowth.get_books(stats.job)
-	_select_book(books[posmod(books.find(book) + step, books.size())])
-
-
-func _select_book(new_book: int) -> void:
-	if new_book != book:
-		UiTab.play_sound(self)
-	_show_book(new_book)
+	_show_book(books[posmod(books.find(book) + step, books.size())])
 
 
 ## A click on tab [param index] (the tab plays the tab sound): its book, from the top (the shown one too).
