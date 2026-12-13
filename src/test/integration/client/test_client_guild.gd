@@ -319,6 +319,39 @@ func test_the_guild_name_draws_under_a_name_tag_only_while_the_tag_is_live() -> 
 	assert_eq(str((remote.name_tag.lines[1] as Array)[0]), "")
 
 
+## Tab walks the user list's tabs one way only. The client's own handler reads no modifier before it cycles
+## (CWvsContext__OnKey_q 0x142B2C4E0, the direction a literal 0 at 0x142B2C861), so Shift+Tab goes forward too.
+func test_tab_walks_the_user_lists_tabs_forward_whether_shift_is_held_or_not() -> void:
+	await client.start("Hero", ServerHarness.HENESYS)
+	var window: UserListWindow = client.field.hud.windows.user_list_window
+	if window == null or not window.visible:
+		client.field.hud.windows.toggle_user_list(UserListWindow.Tab.BUDDY)
+		client.step(2)
+		window = client.field.hud.windows.user_list_window
+	window.select_tab(UserListWindow.Tab.BUDDY)
+	var order: Array = UserListWindow.SHOWN_TABS
+	for held: bool in [false, true]:
+		var before: int = order.find(window.tab)
+		_press_tab(held)
+		await wait_process_frames(1)
+		var after: int = order.find(window.tab)
+		assert_eq(
+			after,
+			posmod(before + 1, order.size()),
+			"Tab moves on by one%s" % (" with Shift held" if held else ""),
+		)
+
+
+func _press_tab(with_shift: bool) -> void:
+	for pressed: bool in [true, false]:
+		var key := InputEventKey.new()
+		key.keycode = KEY_TAB
+		key.physical_keycode = KEY_TAB
+		key.shift_pressed = with_shift
+		key.pressed = pressed
+		get_viewport().push_input(key)
+
+
 ## Walking into another map builds the character and its tag afresh, and the guild line has to come back with
 ## them: nothing else redraws the own tag once the record has arrived.
 func test_the_guild_name_follows_its_character_into_the_next_map() -> void:

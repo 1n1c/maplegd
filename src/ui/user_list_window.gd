@@ -42,7 +42,7 @@ enum Tab {
 
 const UI_NAME: String = "UserList"
 const SCENE_NAME: String = "UserListWindow"
-## The tabs shown, in Tab / Shift+Tab order.
+## The tabs shown, in the order Tab walks them.
 const SHOWN_TABS: Array[Tab] = [Tab.BUDDY, Tab.PARTY, Tab.GUILD, Tab.BLACKLIST]
 ## The strip slot the Blacklist tab draws in, which is its data position.
 const BLACKLIST_SLOT: int = 3
@@ -469,7 +469,10 @@ func _gui_input(event: InputEvent) -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if visible and key != null and key.pressed and key.keycode == KEY_TAB:
-		cycle_tab(-1 if key.shift_pressed else 1)
+		# Tab goes one way only: the client's own handler reads no modifier at all, so Shift+Tab walks forward
+		# with it (CWvsContext__OnKey_q 0x142B2C4E0, which passes a literal 0 for the direction at 0x142B2C861).
+		# Backward belongs to the pad's left shoulder, which the clone reaches through [method cycle_tab].
+		cycle_tab(1)
 		get_viewport().set_input_as_handled()
 
 
