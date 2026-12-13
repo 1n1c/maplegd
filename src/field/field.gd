@@ -1382,6 +1382,10 @@ func _spawn_player() -> void:
 	player_tag = NameTag.for_character(player_stats.character_name)
 	player_tag.style = player.get_ring_value("nameTag")
 	player.add_child(player_tag)
+	# A map change builds the tag afresh from the name alone, so the guild writes its own line back under it
+	# (guild.md 9). The first map of a session has no client yet; its record arrives later and draws it then.
+	if guild_client != null:
+		guild_client.show_own_tag()
 	# Diseases carry over a map change: their art comes back on the new character (Phase 3 audit LIF-05).
 	for stat: int in TemporaryStats.DISEASES.values() + [TemporaryStats.SLOW]:
 		if player_stats.temporary.regular.has(stat):

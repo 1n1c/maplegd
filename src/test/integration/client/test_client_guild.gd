@@ -5,6 +5,7 @@ extends "res://test/fixtures/cw_test.gd"
 
 const ClientFixture := preload("res://test/integration/client/client_helpers.gd")
 const HudHelpers := preload("res://test/integration/client/hud_helpers.gd")
+const World := preload("res://test/integration/client/world_helpers.gd")
 
 var client: ClientFixture
 
@@ -316,6 +317,25 @@ func test_the_guild_name_draws_under_a_name_tag_only_while_the_tag_is_live() -> 
 	client.step(2)
 	assert_eq(str((own_lines.call()[1] as Array)[0]), "", "the tag running out takes it away again")
 	assert_eq(str((remote.name_tag.lines[1] as Array)[0]), "")
+
+
+## Walking into another map builds the character and its tag afresh, and the guild line has to come back with
+## them: nothing else redraws the own tag once the record has arrived.
+func test_the_guild_name_follows_its_character_into_the_next_map() -> void:
+	await client.start("Hero", ServerHarness.HENESYS)
+	var guild: ServerGuild = make_guild()
+	guild.tag_live = true
+	guilds().send_guild_data(guild)
+	client.step(2)
+	var own_guild_line: Callable = func() -> String:
+		return str((client.field.player_tag.lines[1] as Array)[0])
+	assert_eq(own_guild_line.call(), "Cosmic", "it stands under the name to begin with")
+	client.connection.send(ChatPackets.command("/goto kerning"))
+	assert_true(await World.wait_for_map(client, World.KERNING), "the map changed")
+	client.step(5)
+	await wait_process_frames(2)
+	assert_eq(own_guild_line.call(), "Cosmic", "and is still there in the next map")
+	assert_false(client.field.player_tag.emblem.is_empty(), "with the emblem that hangs off it")
 
 
 func test_the_minimap_marks_the_guild_master_and_the_members() -> void:
