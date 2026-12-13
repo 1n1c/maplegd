@@ -6,12 +6,16 @@
 ## (208, y + 1), then its item lines (held / needed) and mob lines (killed / needed), "%d / %d " then the name cut to
 ## 198 − the count's width, 16 px apart, then a blank line. Counts aren't clamped; met lines look the same.
 ## - Adding: refused silently for an auto add with AUTO off, Maple Island quests off the island (unless done),
-##   quests with no requirement, listed ones, auto adds of excluded ones, and at 5. Auto adds (any started or
-##   progressed record of a quest that isn't completable, with an item or mob requirement) go at the end with their
-##   add time; manual ones (the detail panel's helper button) go before the first auto-added one. Adding expands it.
+##   quests with no requirement, listed ones, auto adds of excluded ones, and at 5. Auto adds (a quest that isn't
+##   completable, with an item or mob requirement, on a started or progressed record of it or on a rise in the count
+##   of an item it demands) go at the end with their add time; manual ones (the detail panel's helper button) go
+##   before the first auto-added one. Adding expands it. The client takes the same two triggers for mesos, which no
+##   CW quest demands to complete.
 ## - Removing: a record that isn't started any more; BtDelete (excludes the quest from auto adds this session, with
-##   SP 2819 in gray); an auto-added quest not done 10 minutes after its last record update (a click on its name
-##   keeps it). The X clears the list and closes it.
+##   SP 2819 in gray); an auto-added quest not done 10 minutes after its last progress (a record, or any change to
+##   the count of an item it demands; a click on its name keeps it). The X clears the list and closes it.
+## A quest that is started, incomplete and not in the save is not listed at the journal load: it waits for its next
+## progress (nothing in the client's load path registers it).
 ## - BtMax on an empty list posts SP 2820; a double-click on a quest opens its detail.
 ## AUTO on shows BtAuto's normal (orange) art, off its disabled (gray) art while staying clickable (live screenshots,
 ## 2026-10-23). Assumed: it opens at its default spot ((1142, 50) at 1366 × 768, else
@@ -263,7 +267,9 @@ func on_record(quest_id: int, state: QuestRecords.State) -> void:
 ## for. While it isn't completable it is added, or its add time pushed on so the ten minutes start over. An item's
 ## count is held in the inventory rather than in the quest record, so a quest asking only for items is only ever
 ## progressed through here.
-func on_progress(quest_id: int) -> void:
+## [param may_add] is false where only the add time is at stake: the client takes a listed quest's time forward on
+## any change to a demanded item's count, but adds an absent one only where the count rose.
+func on_progress(quest_id: int, may_add: bool = true) -> void:
 	var quest: QuestData = Assets.quest(quest_id)
 	if quest == null or QuestChecks.check_complete(quest, quests.context, QuestChecks.ANY_NPC) == QuestChecks.OK:
 		refresh()
@@ -272,8 +278,10 @@ func on_progress(quest_id: int) -> void:
 		if added_ms.has(quest_id):
 			added_ms[quest_id] = Time.get_ticks_msec()
 		refresh()
-	else:
+	elif may_add:
 		add_quest(quest_id, true)
+	else:
+		refresh()
 
 
 ## Takes [param quest_id] off the list (the quest window's checkbox).

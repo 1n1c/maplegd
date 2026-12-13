@@ -129,6 +129,7 @@ func count_touched(tab: int, slots: Dictionary) -> Dictionary[int, int]:
 ## a changed item, when its count changed and was below the need before. The quest helper takes the same change as
 ## progress, whether or not a notice shows for it.
 func show_item_progress(held_before: Dictionary[int, int]) -> void:
+	# Each quest a changed item belongs to, and whether its count rose (the helper adds an absent quest only then).
 	var progressed: Dictionary[int, bool] = { }
 	for item_id: int in held_before:
 		var now_held: int = _count_item(item_id)
@@ -143,12 +144,12 @@ func show_item_progress(held_before: Dictionary[int, int]) -> void:
 				var needed: int = int(entry.get("count", 0))
 				if int(entry.get("id", 0)) != item_id or needed <= 0:
 					continue
-				progressed[quest_id] = true
+				progressed[quest_id] = progressed.get(quest_id, false) or now_held > before
 				if before < needed and int(quest.info.get("disableScreenMessage", 0)) == 0:
 					hud.quest_notices.show_item(quest_id, item_id, now_held, needed)
 	if hud.quest_helper != null:
 		for quest_id: int in progressed:
-			hud.quest_helper.on_progress(quest_id)
+			hud.quest_helper.on_progress(quest_id, progressed[quest_id])
 
 
 ## The mob quest notices (quests.md "Quest progress notice" 2): each mob entry of the quest's complete check whose

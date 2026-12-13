@@ -69,6 +69,26 @@ func _start_todd_quest() -> Array:
 	return shown
 
 
+## Drops one of [param item_id] where the character stands.
+func _drop_one(item_id: int) -> void:
+	var tab: int = ItemData.get_tab(item_id)
+	for slot: int in (client.field.inventory.get(tab, { }) as Dictionary):
+		var entry: Variant = client.field.inventory[tab][slot]
+		if slot > 0 and entry is Array and int(entry[0]) == item_id:
+			client.connection.send(
+				InventoryPackets.item_move(
+					tab,
+					slot,
+					0,
+					1,
+					int(client.field.player.controller.x),
+					int(client.field.player.controller.y),
+				)
+			)
+			client.step(3)
+			return
+
+
 ## The quest requests the client sent, as [action, quest, npc].
 func _quest_actions() -> Array:
 	return client.sent_with_op(Packet.QUEST_ACTION).map(
@@ -194,3 +214,20 @@ func test_an_item_pickup_puts_an_expired_quest_back_on_the_helper() -> void:
 	Helpers.make_item(client, QUEST_ITEM, 1)
 	_settle()
 	assert_has(helper.listed, TODD_QUEST, "back after an item pickup")
+
+
+## An item going the other way takes a listed quest's ten minutes forward but
+## doesn't put an absent one back: the client adds off an item's count only
+## where the count rose.
+func test_losing_a_quest_item_leaves_an_expired_quest_off_the_helper() -> void:
+	await _start()
+	_start_todd_quest()
+	Helpers.make_item(client, QUEST_ITEM, 2)
+	_settle()
+	var helper: QuestHelper = client.field.hud.quest_helper
+	helper.expire(Time.get_ticks_msec() + QuestHelper.EXPIRE_MS + 1)
+	assert_false(TODD_QUEST in helper.listed, "dropped by the ten minutes")
+	_drop_one(QUEST_ITEM)
+	_settle()
+	assert_eq(Helpers.count_item(client, QUEST_ITEM), 1, "one item left")
+	assert_false(TODD_QUEST in helper.listed, "still off the helper")
