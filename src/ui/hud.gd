@@ -769,6 +769,32 @@ func close_top_window() -> bool:
 	return escape_stack.close_top()
 
 
+## Walks the tabs of the window on top by [param step], as Tab and the pad's shoulders do
+## (ui-windows.md "Cycling a window's tabs"): a dialog over the windows first, else the Esc stack's top. Only
+## the windows the client itself walks answer - a tab control of its own is not enough, or the shop, the
+## storage, the options and the key bindings would walk too. False leaves the key to its own binding.
+##
+## [param repeat] marks a held key rather than a fresh press. The quest window takes one step per press however
+## long Tab is held, which it keeps by sitting the repeats out; the others walk on with them.
+func cycle_top_window_tab(step: int, repeat: bool = false) -> bool:
+	var top: Node = dialogs.get_top_dialog()
+	if top == null:
+		top = escape_stack.get_top()
+	if not (
+		top is ItemWindow
+		or top is SkillWindow
+		or top is UserListWindow
+		or top is QuestWindow
+		or top is CraftingWindow
+		or top is EquipmentWindow
+	):
+		return false
+	# The key is the window's either way: a quest page that sits a repeat out still swallows it.
+	if not (repeat and top is QuestWindow):
+		top.call(&"cycle_tab", step)
+	return true
+
+
 ## Starts or ends Picture Mode ([method MenuActions.set_picture_mode]).
 func set_picture_mode(on: bool) -> void:
 	menu_actions.set_picture_mode(on)
@@ -853,6 +879,8 @@ func _ready() -> void:
 			set_picture_mode(false)
 			return true
 		return close_top_window()
+	key_router.tab_handler = func(repeat: bool) -> bool:
+		return cycle_top_window_tab(1, repeat)
 	key_router.quiet = func() -> bool:
 		return picture_mode
 	add_child(key_router)

@@ -75,6 +75,9 @@ var face_handler: Callable = func(_expression: int) -> void:
 ## Closes the most recently opened window; false when none is open.
 var escape_handler: Callable = func() -> bool:
 	return false
+## Walks the tabs of the window on top one place on; false when the window on top has none to walk.
+var tab_handler: Callable = func(_repeat: bool) -> bool:
+	return false
 ## The NPC Chat key was pressed.
 var npc_chat_handler: Callable = func() -> void:
 	pass
@@ -221,6 +224,10 @@ func _dispatch(scan: int, repeat: bool) -> bool:
 		return false
 	var binding: Array = key_map.get_binding(scan)
 	var menu: bool = int(binding[0]) == KeyMapData.Type.MENU
+	# Tab is weighed before any binding, as the client weighs it: a window with tabs on top takes it, and
+	# anything else leaves it to the binding below (ui-windows.md "Cycling a window's tabs").
+	if scan == ScanCodes.TAB and not typing.call() and tab_handler.call(repeat):
+		return true
 	if (scan == ScanCodes.ESCAPE or menu and int(binding[1]) == KeyMapData.MENU_ESCAPE) and not typing.call():
 		if escape_handler.call():
 			return true

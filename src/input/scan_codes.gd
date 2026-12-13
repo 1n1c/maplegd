@@ -5,6 +5,8 @@ class_name ScanCodes
 extends RefCounted
 
 const ESCAPE: int = 1
+## Tab, which walks the tabs of the window on top before any binding of its own is looked at.
+const TAB: int = 15
 const RIGHT_SHIFT: int = 54
 const RIGHT_CTRL: int = 89
 const RIGHT_ALT: int = 90

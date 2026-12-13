@@ -114,6 +114,12 @@ func test_crafting_journal_per_profession() -> void:
 		await wait_process_frames(1)
 		assert_eq(window.profession, profession)
 		_pin("crafting_%d" % profession, window)
+	# Tab and the pad's shoulders walk the professions, wrapping at either end.
+	window.show_profession(Crafting.PROFESSION_NAMES.size() - 1)
+	window.cycle_tab(1)
+	assert_eq(window.profession, 0, "walking on from the last goes round to the first")
+	window.cycle_tab(-1)
+	assert_eq(window.profession, Crafting.PROFESSION_NAMES.size() - 1, "and back round the other way")
 
 
 func test_cash_shop_stage() -> void:

@@ -132,16 +132,10 @@ func add_controller() -> void:
 		var scaler: ScreenScalerNode = ScreenScalerNode.of(_hud)
 		var cursor: GameCursor = scaler.cursor if scaler != null else null
 		return cursor.state if cursor != null else GameCursor.NORMAL
-	# The top window's tabs: a modal's dialog first (the Options window opens as one; audit P56-11), else the Esc
-	# stack's.
+	# The shoulders walk the top window's tabs through the same gate Tab walks them by, so both know the same
+	# short list of windows (ui-windows.md "Cycling a window's tabs").
 	_hud.controller.cycle_tab = func(step: int) -> bool:
-		var top: Node = _hud.dialogs.get_top_dialog()
-		if top == null:
-			top = _hud.escape_stack.get_top()
-		if top == null or not top.has_method(&"cycle_tab"):
-			return false
-		top.call(&"cycle_tab", step)
-		return true
+		return _hud.cycle_top_window_tab(step)
 	_hud.add_child(_hud.controller)
 	_hud.controller.mode_changed.connect(
 		func(_on: bool) -> void:

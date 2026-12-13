@@ -466,16 +466,6 @@ func _gui_input(event: InputEvent) -> void:
 		_tool_tip.visible = false
 
 
-func _unhandled_key_input(event: InputEvent) -> void:
-	var key := event as InputEventKey
-	if visible and key != null and key.pressed and key.keycode == KEY_TAB:
-		# Tab goes one way only: the client's own handler reads no modifier at all, so Shift+Tab walks forward
-		# with it (CWvsContext__OnKey_q 0x142B2C4E0, which passes a literal 0 for the direction at 0x142B2C861).
-		# Backward belongs to the pad's left shoulder, which the clone reaches through [method cycle_tab].
-		cycle_tab(1)
-		get_viewport().set_input_as_handled()
-
-
 ## The rectangle the "Pick-Up Rights: …" text is drawn in (window coordinates): from its right edge at
 ## [constant PICKUP_RIGHT] back by its width, the font's height tall. Empty without a party.
 func get_pickup_text_rect() -> Rect2:

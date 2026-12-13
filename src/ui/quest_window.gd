@@ -522,7 +522,13 @@ func _started_state(quest: QuestData) -> RowState:
 	return RowState.IN_PROGRESS
 
 
-## The controller's LB / RB (ui.md "Controller" 5): the next or previous tab, wrapping.
+## The tab the page is showing, one of [enum Tab].
+func get_shown_tab() -> int:
+	return _tab
+
+
+## Tab and the controller's LB / RB (ui-windows.md "Cycling a window's tabs"): the next or previous tab,
+## wrapping. The page takes one step per press of the key, which the gate above keeps by sitting its repeats out.
 func cycle_tab(step: int) -> void:
 	_select_tab(posmod(_tab + step, TAB_X.size()))
 

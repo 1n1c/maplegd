@@ -257,6 +257,13 @@ func _ready() -> void:
 	show_profession(profession)
 
 
+## Walks the profession tabs by [param step], wrapping at either end, for Tab and the pad's shoulders. A tab
+## walked to while something is being made is left where it is, as a clicked one is.
+func cycle_tab(step: int) -> void:
+	var count: int = Crafting.PROFESSION_NAMES.size()
+	_on_tab_chosen(posmod(profession + step, count))
+
+
 ## Switches to [param shown]'s tab, selecting its first recipe.
 func show_profession(shown: int) -> void:
 	profession = clampi(shown, 0, Crafting.PROFESSION_NAMES.size() - 1)
