@@ -293,3 +293,18 @@ func test_the_last_pick_stands_in_for_a_hint_until_the_window_closes() -> void:
 	window.visible = true
 	await wait_process_frames(1)
 	assert_eq(window.get_shown_tab(), QuestWindow.Tab.AVAILABLE, "the pick went with the window")
+
+
+## A detail panel left open comes back with the list even while the server names a quest of its own: the focus
+## rule is for a list that opens with no panel.
+func test_a_kept_detail_comes_back_with_a_hint_set() -> void:
+	var window: QuestWindow = await _open_window_with_hint(STARTED_QUEST)
+	window.show_quest_detail(COMPLETED_QUEST)
+	await wait_process_frames(1)
+	assert_true(window.info_window.visible, "the panel is open")
+	window.visible = false
+	window.visible = true
+	await wait_process_frames(1)
+	assert_true(window.info_window.visible, "open again with the list")
+	assert_eq(window.info_window.quest.id, COMPLETED_QUEST, "on the quest it was showing")
+	window.call(&"_close_details")

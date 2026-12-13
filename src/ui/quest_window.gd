@@ -21,7 +21,7 @@
 ##   1099, [QuestFocus]), else the last row picked there; with nothing to select it drops to Available. Picking
 ##   another row asks the server to drop the hint, which only ever points somewhere once. Available selects
 ##   nothing: the client reads a saved FocusedMainQuest option for that tab, which nothing in it ever writes. A
-##   detail panel left open when the list closed opens the list on its own quest instead, hint aside.
+##   detail panel left open when the list closed comes back with it, on its own quest, in place of all of this.
 ## Opens first at (210, 210); dragged by its top 20 px (assumed). Assumed: chain members go in id order;
 ## a chain with no started member and none startable is In Progress (state 5) while some members are done and some
 ## aren't. Its scene (res://ui/<client>/QuestWindow.tscn, made by [method build_extras]) holds the background, the tabs'
@@ -357,7 +357,8 @@ func _on_visibility_changed() -> void:
 	if not placed:
 		placed = true
 		position = FIRST_POSITION
-	if _kept_detail > 0 and get_focus_quest() <= 0:
+	# A panel left open comes back on its own quest, hint or no hint: the focus rule is for a list opening cold.
+	if _kept_detail > 0:
 		apply_saved_option(_kept_detail)
 		return
 	_open_on_focus()
