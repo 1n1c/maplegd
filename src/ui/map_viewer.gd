@@ -2,10 +2,10 @@
 ## (res://ui/<client>/MapViewer.tscn): every map as its minimap picture ([MapViewerBox]) on one canvas, laid out as
 ## the world map has them, joined by a line per portal and per script teleport ([MapGraph] reads and places them;
 ## the first opening loads every map, a slice per frame). A line nothing leads back along carries an arrow, and each
-## map's frame has the color of the town it belongs to, which the legend names. Drag moves the canvas, the wheel
-## zooms about the cursor, pointing at a map lists its portals, NPCs, mobs and players, and a click on a spot of a
-## map asks for a teleport there ([signal teleport_requested]). The search box moves to the first map whose name or
-## id matches.
+## map's frame has the color of the town it belongs to, which the legend names; a jump quest stands apart from its
+## town, as its own cluster in its own color. Drag moves the canvas, the wheel zooms about the cursor, pointing at
+## a map lists its portals, NPCs, mobs and players, and a click on a spot of a map asks for a teleport there
+## ([signal teleport_requested]). The search box moves to the first map whose name or id matches.
 class_name MapViewer
 extends Control
 
@@ -58,6 +58,10 @@ const REGION_COLORS: Array[Color] = [
 	Color(0.9, 0.85, 0.35),
 ]
 const OTHER_REGION_COLOR := Color(0.6, 0.6, 0.6)
+## Every jump quest's color: they are islands of their own, and few enough maps never to earn a town's color.
+const JUMP_QUEST_COLOR := Color(1.0, 0.85, 0.4)
+## Their one legend row: the cluster's own boxes name the quest.
+const JUMP_QUEST_LABEL: String = "Jump quest"
 ## A legend row's color patch.
 const PATCH_SIZE := Vector2(10, 10)
 const LEGEND_FONT_SIZE: int = 12
@@ -213,12 +217,19 @@ func _build() -> void:
 	for row: Array in DevSearchBox.load_index("mobs"):
 		_mob_names[int(row[0])] = str(row[1])
 	var regions: Array[int] = graph.get_regions()
+	var towns: Array[int] = regions.filter(
+		func(region: int) -> bool:
+			return not graph.is_jump_quest_region(region),
+	)
 	# The towns with the most maps take the colors, but in id order: a town keeps its color as the world grows.
-	var colored: Array[int] = regions.slice(0, REGION_COLORS.size())
+	var colored: Array[int] = towns.slice(0, REGION_COLORS.size())
 	colored.sort()
 	for index: int in colored.size():
 		_region_colors[colored[index]] = REGION_COLORS[index]
-	_fill_legend(colored)
+	for region: int in regions:
+		if graph.is_jump_quest_region(region):
+			_region_colors[region] = JUMP_QUEST_COLOR
+	_fill_legend(colored, regions.size() > towns.size())
 	var box_scene := load(UiSceneBuilder.get_scene_path(Assets.root, BOX_SCENE)) as PackedScene
 	var boxes: Control = get_node(BOXES)
 	for map_id: int in graph.nodes:
@@ -264,16 +275,18 @@ func get_region_color(region: int) -> Color:
 	return _region_colors.get(region, OTHER_REGION_COLOR)
 
 
-## The legend: a row per town of [param regions] (those with a color of their own), then the two kinds of line.
-func _fill_legend(regions: Array[int]) -> void:
+## The legend: a row per town of [param regions] (those with a color of their own), one for the jump quests when
+## there are any ([param jump_quests]), then the two kinds of line.
+func _fill_legend(regions: Array[int], jump_quests: bool) -> void:
 	var list: Control = get_node(LEGEND)
 	for child: Node in list.get_children():
 		list.remove_child(child)
 		child.queue_free()
 	for region: int in regions:
 		var node: MapGraph.MapNode = graph.nodes.get(region)
-		var region_name: String = node.map_name if node != null else str(region)
-		list.add_child(_make_legend_row(get_region_color(region), region_name))
+		list.add_child(_make_legend_row(get_region_color(region), node.map_name if node != null else str(region)))
+	if jump_quests:
+		list.add_child(_make_legend_row(JUMP_QUEST_COLOR, JUMP_QUEST_LABEL))
 	list.add_child(_make_legend_row(LINE_COLOR, "Portal"))
 	list.add_child(_make_legend_row(SCRIPT_LINE_COLOR, "Teleport"))
 

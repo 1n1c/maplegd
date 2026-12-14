@@ -4,6 +4,11 @@
 extends "res://test/fixtures/cw_test.gd"
 
 const UiFixtures := preload("res://test/ui/ui_fixtures.gd")
+const UiHelpers := preload("res://test/ui/ui_helpers.gd")
+## Ellinia and its jump quest, which the world map lists on the town's own spot.
+const ELLINIA: int = 10002000
+const FIRST_STEP: int = 10002040
+const QUEST_NAME: String = "The Forest of Patience"
 
 var viewer: MapViewer
 var first: MapGraph.MapNode
@@ -211,3 +216,41 @@ func test_players_show_on_their_maps() -> void:
 	viewer.set_players({ })
 	assert_eq(box.get_node(MapViewerBox.PLAYER_MARKERS).get_child_count(), 0)
 	assert_eq((box.get_node(MapViewerBox.COUNTS) as Label).text, "1 mob")
+
+
+## A jump quest is an area of its own: its steps keep the region named after the quest rather than the town they
+## return to, and the viewer frames them in the jump quest color and names the quest in the legend.
+func test_a_jump_quest_is_its_own_area() -> void:
+	var town: MapGraph.MapNode = _node(
+		ELLINIA,
+		"Ellinia",
+		Vector2(200, 100),
+		[["in", Vector2(100, 100), FIRST_STEP, "out"]],
+	)
+	town.town = true
+	town.return_map = ELLINIA
+	var steps: Array[MapGraph.MapNode] = []
+	for index: int in 2:
+		var step: MapGraph.MapNode = _node(
+			FIRST_STEP + index,
+			"%s <Step %d>" % [QUEST_NAME, index + 1],
+			Vector2(120, 80),
+			[["out", Vector2(60, 40), ELLINIA, "in"]],
+		)
+		step.return_map = ELLINIA
+		steps.append(step)
+	var graph: MapGraph = MapGraph.from_nodes([town, steps[0], steps[1]] as Array[MapGraph.MapNode])
+	assert_eq(town.region, ELLINIA, "the town keeps its own region")
+	for step: MapGraph.MapNode in steps:
+		assert_eq(step.region, FIRST_STEP, "%s belongs to the quest" % step.map_name)
+		assert_false(step.anchored, "%s is off the island" % step.map_name)
+	assert_true(town.anchored, "the town stays on the island")
+	assert_true(graph.is_jump_quest_region(FIRST_STEP))
+	assert_false(graph.is_jump_quest_region(ELLINIA))
+	var quest_viewer: MapViewer = MapViewer.create()
+	quest_viewer.graph = graph
+	quest_viewer.current_map = ELLINIA
+	await UiFixtures.show(self, quest_viewer)
+	await get_tree().process_frame
+	assert_eq(quest_viewer.get_region_color(FIRST_STEP), MapViewer.JUMP_QUEST_COLOR, "the quest's own color")
+	assert_true(UiHelpers.shows_text(quest_viewer, MapViewer.JUMP_QUEST_LABEL), "the legend has its own row")

@@ -9,7 +9,8 @@
 ## other apart; and each spot's maps are carried back toward their spot, so a cluster stays put while its maps
 ## arrange themselves inside it. Maps the world map doesn't show (the Free Market, the party quest, instanced maps)
 ## are grown out from their neighbors instead ([method _grow]) and the networks left over start rows of their own
-## below.
+## below. A jump quest's steps go there too ([method get_jump_quest]): the world map lists them on the spot of the
+## town they start from, where they would sprawl through its maps, and they carry a region of their own.
 class_name MapGraph
 extends RefCounted
 
@@ -115,6 +116,8 @@ const ANCHOR_PULL: float = 0.12
 ## A region is named after the town in its root's block of ids (Henesys Townstreet returns to itself, but belongs
 ## to Henesys).
 const REGION_BLOCK: int = 1000
+## What a jump quest's maps carry in their name, "<quest> <Step 3>".
+const STEP_MARK: String = " <Step "
 ## Where a script that teleports lives ([method NpcScript.get_teleports]): a portal's by its script name, an NPC's
 ## by its template id.
 const PORTAL_SCRIPT_PATH: String = "res://server/scripts/portal/%s.gd"
@@ -234,6 +237,7 @@ func layout() -> void:
 	links = make_links(nodes)
 	for id: int in nodes:
 		nodes[id].region = get_region(id)
+	_set_jump_quest_regions()
 	# A map's links, outgoing and incoming: a map only a one-way portal leaves is still placed next to its target.
 	var neighbors: Dictionary[int, Array] = { }
 	for link: Link in links:
@@ -309,6 +313,34 @@ func get_region(id: int) -> int:
 	return at
 
 
+## Hands every jump quest's steps a region of their own, named after the quest: they return to the town they start
+## from, so the town would otherwise take them. The chain's lowest map id stands for it, as a town's own id stands
+## for the town.
+func _set_jump_quest_regions() -> void:
+	var firsts: Dictionary[String, int] = { }
+	for id: int in nodes:
+		var quest: String = get_jump_quest(nodes[id].map_name)
+		if not quest.is_empty():
+			firsts[quest] = mini(firsts.get(quest, id), id)
+	for id: int in nodes:
+		var quest: String = get_jump_quest(nodes[id].map_name)
+		if not quest.is_empty():
+			nodes[id].region = firsts[quest]
+
+
+## The jump quest [param map_name] is a step of ("The Forest of Patience <Step 3>" → "The Forest of Patience"), or
+## "" for a map that is no step of one. CW has two; one added later joins them with no list to keep here.
+static func get_jump_quest(map_name: String) -> String:
+	var at: int = map_name.find(STEP_MARK)
+	return map_name.substr(0, at) if at > 0 and map_name.ends_with(">") else ""
+
+
+## Whether [param region] is a jump quest's rather than a town's.
+func is_jump_quest_region(region: int) -> bool:
+	var node: MapNode = nodes.get(region)
+	return node != null and not get_jump_quest(node.map_name).is_empty()
+
+
 ## The regions of the maps there are, the one with the most maps first (a steady order for the viewer's colors).
 func get_regions() -> Array[int]:
 	var counts: Dictionary[int, int] = { }
@@ -348,8 +380,10 @@ func _get_anchors() -> Dictionary[Vector2, Array]:
 				if not layout_data.values.has(id_key):
 					break
 				var id: int = int(layout_data.values[id_key])
-				# A map listed on two spots (or on both world maps) belongs to the first that names it.
-				if nodes.has(id) and not seen.has(id):
+				# A map listed on two spots (or on both world maps) belongs to the first that names it. A jump
+				# quest's steps are listed on the spot of the town they start from, and left there they would
+				# sprawl through its maps, so they are held back for an island of their own.
+				if nodes.has(id) and not seen.has(id) and get_jump_quest(nodes[id].map_name).is_empty():
 					seen[id] = true
 					on_spot.append(id)
 					room += _get_room(nodes[id])
@@ -391,7 +425,9 @@ func _spread_anchors(spots: Dictionary[Vector2, Array], neighbors: Dictionary[in
 				reached.append(link.to_map if link.from_map == id else link.from_map)
 		reached.sort()
 		for next_id: int in reached:
-			if spot_of.has(next_id):
+			# A jump quest hangs off the town it starts from by one portal; left on the island it would sprawl
+			# through the town's own maps, so its steps stay off and settle as an island of their own.
+			if spot_of.has(next_id) or not get_jump_quest(nodes[next_id].map_name).is_empty():
 				continue
 			spot_of[next_id] = spot_of[id]
 			spots[spot_of[id]].append(next_id)
