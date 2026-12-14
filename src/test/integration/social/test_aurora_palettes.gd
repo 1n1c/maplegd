@@ -311,13 +311,17 @@ func test_a_refused_palette_is_kept() -> void:
 	assert_true(ann.character.inventory.has(Palettes.MYSTERY_PALETTE))
 
 
-## The holiday deals of Nexon's 2026-12-09 notes are on the stamp shop's menu, and each coupon hands over the item
-## it promises: the two Christmas Recharger Chairs, the Christmas Tree effect and the Snowman effect, all for good.
-func test_the_holiday_coupons_give_what_they_promise() -> void:
+## The exchange coupons hand over what they promise. The Turkey deals (2026-11-23) rotated out before the clone
+## listed them, so only their coupons are built; the holiday ones (2026-12-09) are on the shop's menu as well.
+func test_the_exchange_coupons_give_what_they_promise() -> void:
 	var priced: Dictionary[int, int] = { }
 	for good: Array in AuroraStampShopScript.GOODS:
 		priced[int(good[0])] = int(good[2])
 	for deal: Array in [
+		# The Turkey rotation: its coupons work, but the shop no longer sells them.
+		[2430066, 0, 5000018],
+		[2430067, 0, 1802010],
+		[2430068, 0, 3015043],
 		[AuroraStampShopScript.GREEN_CHAIR_COUPON, 150, 3015050],
 		[AuroraStampShopScript.RED_CHAIR_COUPON, 150, 3015051],
 		[AuroraStampShopScript.TREE_COUPON, 200, 5010009],
@@ -329,3 +333,9 @@ func test_the_holiday_coupons_give_what_they_promise() -> void:
 		harness.send(ann, InventoryPackets.script_item(ItemData.Tab.USE, slot, coupon))
 		harness.step(ann)
 		assert_true(ann.character.inventory.has(int(deal[2])), "coupon %d gives item %d" % [coupon, int(deal[2])])
+	# The Turkey is a pet, so its slot carries a pet record with its own 30 days, not a bare stack.
+	for entry: Variant in (ann.character.inventory.tabs[ItemData.Tab.CASH] as Dictionary).values():
+		if entry is Array and int(entry[0]) == 5000018:
+			var pet: Dictionary = entry[2] if (entry as Array).size() > 2 else { }
+			assert_gt(int(pet.get("serial", 0)), 0, "the Turkey has a pet record")
+			assert_gt(int(pet.get("expire", 0)), 0, "and its own life")

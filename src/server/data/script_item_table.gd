@@ -278,6 +278,11 @@ const ITEMS: Dictionary[int, Dictionary] = {
 	2430062: { "kind": "choose", "pick": 1, "options": [[1057073, 1, 10], [1057074, 1, 10], [1057075, 1, 10]] },
 	2430063: { "kind": "give", "items": [[1112111, 1, 30]] },
 	2430064: { "kind": "give", "items": [[1112224, 1, 30]] },
+	# The Aurora Stamp Shop's Turkey deals (Nexon's 2026-11-23 cash shop notes). The pet's own 30 days come from its
+	# "life", so it is given plainly: the slot it lands in needs a pet record, which an expiring gift doesn't build.
+	2430066: { "kind": "give", "items": [[5000018, 1, 0]] },
+	2430067: { "kind": "give", "items": [[1802010, 1, 0]] },
+	2430068: { "kind": "give", "items": [[3015043, 1, 0]] },
 	# The Aurora Stamp Shop's holiday deals (Nexon's 2026-12-09 cash shop notes): each rewards its item for good.
 	2430075: { "kind": "give", "items": [[3015050, 1, 0]] },
 	2430076: { "kind": "give", "items": [[3015051, 1, 0]] },
