@@ -425,3 +425,29 @@ func test_character_card_tooltips_use_the_viewer_stats() -> void:
 	var other := CharacterStats.new()
 	window.stats = other
 	assert_eq(list.stats, other, "and on a later change")
+
+
+## The Item Inventory's Cash and Deco tabs take a click: they are drawn on a group with no size of its own, so the
+## stage hit-tests them the way it hit-tests its category tabs.
+func test_cash_shop_item_inventory_tabs_take_a_click() -> void:
+	var stage: CashShopStage = CashShopStage.create()
+	stage.get_stats = func() -> CharacterStats:
+		return _character["stats"]
+	stage.get_inventory = func() -> Dictionary:
+		return _character["inventory"]
+	await UiFixtures.show(self, stage)
+	# The panel lays its tabs out when the locker arrives.
+	stage.set_locker([])
+	await wait_process_frames(1)
+	assert_eq(stage.inventory_tab, 0, "it opens on Cash")
+	for index: int in [1, 0]:
+		var art: TextureRect = stage.get_node("itemInven/Tabs/Tab%d" % index)
+		assert_gt(art.size.x, 0.0, "tab %d is laid out" % index)
+		var click := InputEventMouseButton.new()
+		click.pressed = true
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.position = art.get_global_rect().get_center()
+		click.global_position = click.position
+		stage.get_viewport().push_input(click)
+		await wait_process_frames(1)
+		assert_eq(stage.inventory_tab, index, "the click opens tab %d" % index)

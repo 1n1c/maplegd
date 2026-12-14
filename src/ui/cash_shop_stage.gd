@@ -668,21 +668,6 @@ func _connect_panels(context: Control) -> void:
 			cart_checked.clear()
 			refresh(),
 	)
-	inventory_group.gui_input.connect(
-		func(event: InputEvent) -> void:
-			var click := event as InputEventMouseButton
-			if click == null or not click.pressed or click.button_index != MOUSE_BUTTON_LEFT:
-				return
-			for index: int in INVENTORY_TABS.size():
-				var art: TextureRect = inventory_group.get_node("Tabs/Tab%d" % index)
-				if Rect2(art.position, art.size).has_point(click.position) and index != inventory_tab:
-					Sfx.play(self, UiTab.SOUND)
-					inventory_tab = index
-					(inventory_group.get_node(^"Grid") as CashShopItemGrid).clear_selection()
-					_show_inventory()
-					return,
-	)
-	inventory_group.mouse_filter = Control.MOUSE_FILTER_PASS
 
 
 func _find_hud() -> Hud:
@@ -1660,6 +1645,9 @@ func _gui_input(event: InputEvent) -> void:
 				Sfx.play(self, UiTab.SOUND)
 			select_tab(clicked)
 		return
+	# The Item Inventory's own Cash / Deco tabs, which sit on a group with no size to take a click of its own.
+	if _click_inventory_tab(at):
+		return
 	var context: Control = get_node(CONTEXT)
 	# A sub-tab name.
 	var holder: Control = context.get_node(^"Subs")
@@ -1684,6 +1672,25 @@ func _gui_input(event: InputEvent) -> void:
 			refresh()
 			return
 		number += 1
+
+
+## A click at [param at] on the Item Inventory's Cash / Deco tabs: it opens that tab, with the tab sound for a
+## move. True when a tab took the click, so nothing below it reads the same one.
+func _click_inventory_tab(at: Vector2) -> bool:
+	var group: Control = get_node(^"itemInven")
+	if not group.visible:
+		return false
+	for index: int in INVENTORY_TABS.size():
+		var art: TextureRect = group.get_node("Tabs/Tab%d" % index)
+		if not art.visible or not Rect2(group.position + art.position, art.size).has_point(at):
+			continue
+		if index != inventory_tab:
+			Sfx.play(self, UiTab.SOUND)
+			inventory_tab = index
+			(group.get_node(^"Grid") as CashShopItemGrid).clear_selection()
+			_show_inventory()
+		return true
+	return false
 
 
 static func _width(font: Font, text: String, font_size: int = FONT_SIZE) -> float:
