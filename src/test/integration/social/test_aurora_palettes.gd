@@ -354,3 +354,18 @@ func test_the_maplemas_box_gives_the_piece_picked() -> void:
 	assert_true(ann.character.inventory.has(3000094), "the third piece arrives")
 	assert_false(ann.character.inventory.has(3000092), "and only that one")
 	assert_false(ann.character.inventory.has(2430070), "the box is used up")
+
+
+## The Mysterious Love Letter gives the 27 Fame it promises, and says so the way a quest's fame reward does.
+func test_the_love_letter_gives_its_fame() -> void:
+	var before: int = ann.character.stats.fame
+	var slot: int = Social.give(ann, 2430072)
+	harness.send(ann, InventoryPackets.script_item(ItemData.Tab.USE, slot, 2430072))
+	var replies: Array[Dictionary] = harness.step(ann)
+	assert_eq(ann.character.stats.fame, before + 27, "the fame arrives")
+	var messages: Array[Dictionary] = Harness.with_op(replies, Packet.MESSAGE).filter(
+		func(message: Dictionary) -> bool:
+			return int(message.get("type", -1)) == MessagePackets.INC_FAME,
+	)
+	assert_eq(messages.size(), 1, "and is announced")
+	assert_false(ann.character.inventory.has(2430072), "the letter is used up")

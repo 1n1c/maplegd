@@ -1,5 +1,6 @@
 {
 "choose": 9,
+"fame": 1,
 "give": 61,
 "journal": 6,
 "points": 5,

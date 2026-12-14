@@ -283,6 +283,9 @@ const ITEMS: Dictionary[int, Dictionary] = {
 	2430066: { "kind": "give", "items": [[5000018, 1, 0]] },
 	2430067: { "kind": "give", "items": [[1802010, 1, 0]] },
 	2430068: { "kind": "give", "items": [[3015043, 1, 0]] },
+	# The Mysterious Love Letter (CW v3.0): its own description names the fame it gives, and the fame number rises
+	# the way a quest's reward does.
+	2430072: { "kind": "fame", "amount": 27 },
 	# The Maplemas Furniture Box (CW v3.0): the six pieces its own description lists, one of the player's choosing.
 	2430070: {
 		"kind": "choose",

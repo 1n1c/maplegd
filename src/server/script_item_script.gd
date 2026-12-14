@@ -57,6 +57,13 @@ func talk() -> void:
 			if _use_up():
 				ServerCashShop.set_points(server, session, ServerCashShop.get_points(session) + int(entry["amount"]))
 				await say(todo(POINTS_DONE % str(int(entry["amount"]))))
+		"fame":
+			if _use_up():
+				var character: ServerCharacter = get_character()
+				character.stats.fame += int(entry["amount"])
+				session.send_to_client(CharacterPackets.stat_changed(character.get_stat_values(["fame"])))
+				session.send_to_client(MessagePackets.inc_fame(int(entry["amount"])))
+				server.save_character(session)
 		"storage":
 			var storage: Dictionary = get_character().storage
 			if int(storage["slots"]) >= STORAGE_MAX:
