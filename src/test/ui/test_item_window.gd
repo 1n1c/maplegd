@@ -5,6 +5,8 @@ extends "res://test/fixtures/cw_test.gd"
 
 const UiHelpers: GDScript = preload("res://test/ui/ui_helpers.gd")
 const UiFixtures: GDScript = preload("res://test/ui/ui_fixtures.gd")
+## Queasy, the first Emotion item (its face slot is 8, vomit).
+const QUEASY: int = 5160000
 
 var _character: Dictionary
 var _saved_slot_counts: Dictionary[int, int] = { }
@@ -269,3 +271,31 @@ func test_cycling_the_tabs_reaches_every_one_of_them() -> void:
 	assert_eq(walked, [2, 3, 4, 5, 6, 1] as Array[int], "forward from Equip, wrapping past Decoration")
 	window.cycle_tab(-1)
 	assert_eq(window.current_tab, ItemData.Tab.DECO, "back from Equip")
+
+
+## An Emotion item plays its face slot, from a double-click or its key, and stays in the inventory: the item is
+## what the key needs to be there, not a charge (avatar.md 23a).
+func test_an_emotion_item_plays_its_face_and_stays() -> void:
+	var window: ItemWindow = await _open()
+	var cash: Dictionary = window.inventory[ItemData.Tab.CASH]
+	var saved: Variant = cash.get(7, null)
+	cash[7] = [QUEASY, 1]
+	var played: Array[int] = []
+	window.emotion_requested.connect(
+		func(expression: int) -> void:
+			played.append(expression),
+	)
+	window.use_item_id(QUEASY)
+	assert_eq(played, [8] as Array[int], "Queasy is the vomit slot")
+	assert_true(cash.has(7), "and the item stays")
+	# The whole family, by the client's own arithmetic: 5160000-5160014 are slots 8-22 in order.
+	var slots: Array[int] = []
+	for index: int in 15:
+		slots.append(Emotions.get_slot(QUEASY + index))
+	assert_eq(slots, range(8, 23) as Array[int])
+	assert_eq(Emotions.get_slot(Emotions.REPEAT_FIRST), 23, "the repeat block picks up where they end")
+	assert_eq(Emotions.get_slot(5010000), 0, "an effect item is no emotion")
+	if saved == null:
+		cash.erase(7)
+	else:
+		cash[7] = saved

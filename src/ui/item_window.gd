@@ -66,6 +66,8 @@ signal portable_storage_requested(slot: int)
 signal item_megaphone_requested(slot: int, item_id: int)
 ## An effect item (501xxxx) was double-clicked or its key pressed.
 signal effect_item_toggled(item_id: int, slot: int)
+## An Emotion item (516xxxx) was double-clicked or its key pressed: the face slot it plays.
+signal emotion_requested(expression: int)
 ## An AP or SP Reset Scroll was double-clicked.
 signal stat_reset_requested(slot: int, item_id: int)
 ## Scroll the Use-tab [param scroll_slot] holds onto the equip at [param tab] / [param equip_position].
@@ -1172,6 +1174,10 @@ func _try_cash_item(slot: int) -> void:
 		return
 	if EffectItems.is_effect_item(item_id):
 		effect_item_toggled.emit(item_id, slot)
+		return
+	# An Emotion item plays its face and stays: holding it is what the key needs ([Emotions]).
+	if Emotions.is_emotion(item_id):
+		emotion_requested.emit(Emotions.get_slot(item_id))
 		return
 	if ScriptItems.is_script_item(item):
 		script_item_used.emit(ItemData.Tab.CASH, slot, item_id)

@@ -77,6 +77,13 @@ func bind_hud() -> void:
 	hud.item_window.weather_requested.connect(_ask_weather)
 	hud.item_window.stat_reset_requested.connect(_ask_stat_reset)
 	hud.item_window.effect_item_toggled.connect(_toggle_effect_item)
+	# An Emotion item plays its face the way a face key does, and is neither used up nor sent to the server.
+	hud.item_window.emotion_requested.connect(
+		func(expression: int) -> void:
+			if field.player != null and not field.player.refuse_while_morphed():
+				field.player.avatar.set_expression(expression, -1)
+				field.send(UserPackets.emotion(expression, -1)),
+	)
 	hud.item_window.portable_storage_requested.connect(
 		func(slot: int) -> void:
 			hud.ask_yes_no(
