@@ -10,6 +10,8 @@ const JOB_CHANGED: int = 14
 const SKILL_USE: int = 1
 ## A party buff or Heal reached that player ("skill_id").
 const AFFECTED: int = 4
+## A firework that player set off ("bursts"; [Fireworks]), matching [constant UserEffectPackets.FIREWORK].
+const FIREWORK: int = 90
 
 
 static func user_effect_remote(character_id: int, type: int, extra: Dictionary = { }) -> Dictionary:

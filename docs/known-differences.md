@@ -367,6 +367,11 @@ Differences that are **deliberate** are in `intentional-differences.md` instead.
   - **The Available tab selects nothing.** Live reads a saved `FocusedMainQuest` option for that tab, which no
     code in the client ever stores a quest id in - only clears, on a row click. The clone keeps its own saved
     option there (the detail panel left open when the list closed, which opens the list on its quest again).
+* **What the New Year's fireworks look like (2026-12-14)**: the Small and Big Firework set off the weather art's
+  squibs around the character - three and eight of them, within 110 px and 70 px above the feet. Nexon's December
+  notes give the items, their 7 days and the 30-second cooldown they share, but not the sight; CW draws it from
+  its own server, so the art is the one the client has (the Fireworks weather item's squib0-4) and the
+  arrangement is the clone's. One live firework would settle it.
 * **Permanent event quests (2026-10-25)**: their scripts are server-side and CW-only, so the stand-ins follow each
   quest's own text and reward summary.
   - Their 2026 date windows are ignored.

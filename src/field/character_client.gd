@@ -444,6 +444,8 @@ func _on_user_effect(message: Dictionary) -> void:
 		var skill: SkillData = Assets.skill(int(message["skill_id"]))
 		if skill != null:
 			field.player.play_skill_cast_effect(skill, not field.player.is_facing_left())
+	if int(message["type"]) == UserEffectPackets.FIREWORK and field.player != null:
+		FireworkEffect.play(field.free_effect_layer, field.player.position, int(message.get("bursts", 0)))
 	if int(message["type"]) == UserEffectPackets.PORTAL_SOUND:
 		Sfx.play(field, "Game/Portal")
 	if int(message["type"]) == UserEffectPackets.QUEST_CLEAR and field.player != null:

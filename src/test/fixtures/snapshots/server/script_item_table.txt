@@ -286,6 +286,12 @@ Dictionary[int, Dictionary]({
 "amount": 27,
 "kind": "fame"
 },
+2430073: {
+"kind": "firework"
+},
+2430074: {
+"kind": "firework"
+},
 2430075: {
 "items": [[3015050, 1, 0]],
 "kind": "give"

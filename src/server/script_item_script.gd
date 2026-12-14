@@ -57,6 +57,8 @@ func talk() -> void:
 			if _use_up():
 				ServerCashShop.set_points(server, session, ServerCashShop.get_points(session) + int(entry["amount"]))
 				await say(todo(POINTS_DONE % str(int(entry["amount"]))))
+		"firework":
+			_set_off_fireworks()
 		"fame":
 			if _use_up():
 				var character: ServerCharacter = get_character()
@@ -207,6 +209,29 @@ func _give_expiring(item: ItemData, count: int, days: int) -> void:
 	data[CashShopRules.EXPIRE_KEY] = int(Time.get_unix_time_from_system() * 1000.0) + days * ServerCashShop.DAY_MS
 	inventory.tabs[item_tab][free] = [item.id, count, data]
 	session.send_to_client(InventoryPackets.inventory_operation(item_tab, { free: inventory.tabs[item_tab][free] }))
+
+
+## A firework (2430073 / 2430074; [Fireworks]): the squibs go up around the character for everyone on the map,
+## and the item's own 30-second cooldown starts, which the pair share. Nothing is said: live shows no dialog.
+func _set_off_fireworks() -> void:
+	var item: ItemData = Assets.item(item_id)
+	var character: ServerCharacter = get_character()
+	var group: int = GameServer.get_cooldown_group(item) if item != null else item_id
+	if item == null or session.field == null or character.cooldowns.has(group):
+		return
+	if not _use_up():
+		return
+	var bursts: int = Fireworks.get_bursts(item_id)
+	session.send_to_client(UserEffectPackets.firework_effect(bursts))
+	session.field.broadcast_others(
+		session,
+		RemoteEffectPackets.user_effect_remote(character.id, RemoteEffectPackets.FIREWORK, { "bursts": bursts }),
+	)
+	var seconds: int = int(item.info.get("useCooldown", 0))
+	if seconds > 0:
+		character.cooldowns[group] = server.now_ms + seconds * 1000
+		session.send_to_client(InventoryPackets.item_cooldown(group, false, seconds * 1000))
+	server.save_character(session)
 
 
 ## Takes one script item from its slot (false when it's gone) and sends the change.

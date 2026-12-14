@@ -283,6 +283,10 @@ const ITEMS: Dictionary[int, Dictionary] = {
 	2430066: { "kind": "give", "items": [[5000018, 1, 0]] },
 	2430067: { "kind": "give", "items": [[1802010, 1, 0]] },
 	2430068: { "kind": "give", "items": [[3015043, 1, 0]] },
+	# The New Year's fireworks (Nexon's December patch notes): squibs around the character, on the 30-second
+	# cooldown the items share ([Fireworks]).
+	2430073: { "kind": "firework" },
+	2430074: { "kind": "firework" },
 	# The Winter Box, carried by monsters level 10 and above from 2027-01-06 (Nexon's December patch notes): one of
 	# nine, even odds (the notes give no rates). Its items' own expiry dates go the way the events' date windows do.
 	2430069: {

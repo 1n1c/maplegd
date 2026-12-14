@@ -25,6 +25,8 @@ const CITIZENSHIP_GRADE_UP: int = 84
 ## the server sends nothing but the number.
 const GUILD_CREATE: int = 85
 const GUILD_JOIN: int = 86
+## A firework the character set off ("bursts"; [Fireworks]): the clone's own type, since CW's own is unread.
+const FIREWORK: int = 90
 ## The portal sound a server portal script plays as it sends the character on (v83's PlayPortalSE, user effect 7;
 ## the client's script-portal request plays none: field.md Portals 8).
 const PORTAL_SOUND: int = 7
@@ -67,3 +69,8 @@ static func user_effect_skill_use(skill_id: int, skill_level: int) -> Dictionary
 
 static func user_effect_heal(amount: int) -> Dictionary:
 	return { "op": Packet.USER_EFFECT, "type": HEAL, "amount": amount }
+
+
+## The firework the character set off: [param bursts] squibs around them ([Fireworks]).
+static func firework_effect(bursts: int) -> Dictionary:
+	return { "op": Packet.USER_EFFECT, "type": FIREWORK, "bursts": bursts }

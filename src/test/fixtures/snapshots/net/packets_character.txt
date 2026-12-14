@@ -63,6 +63,11 @@
 "delta": -30,
 "op": 100013
 }, 100013],
+"firework_effect": [{
+"bursts": 3,
+"op": 100029,
+"type": 90
+}, 100029],
 "inc_exp": [{
 "exp": 120,
 "in_chat": false,

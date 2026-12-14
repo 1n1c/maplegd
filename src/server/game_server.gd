@@ -594,7 +594,7 @@ func _use_item(session: ClientSession, message: Dictionary, from_pet: bool = fal
 	var refused: bool = (
 		item == null or not slots.has(slot) or int(slots[slot][0]) != item_id or character.stats.hp <= 0
 		or character.stats.level < int(item.info.get("reqLevel", 0))
-		or (not from_pet and character.cooldowns.has(_get_cooldown_group(item)))
+		or (not from_pet and character.cooldowns.has(get_cooldown_group(item)))
 		or (
 			item.restores_hp_or_mp() and session.field != null and session.field.data.info != null
 			and session.field.data.info.field_limit & MapInfoData.FieldLimit.NO_POTIONS
@@ -672,7 +672,7 @@ func _use_item(session: ClientSession, message: Dictionary, from_pet: bool = fal
 	session.send_to_client(CharacterPackets.stat_changed(character.get_stat_values(changed), true))
 	var seconds: int = int(item.info.get("useCooldown", 0))
 	if seconds > 0:
-		var group: int = _get_cooldown_group(item)
+		var group: int = get_cooldown_group(item)
 		character.cooldowns[group] = now_ms + seconds * 1000
 		session.send_to_client(InventoryPackets.item_cooldown(group, false, seconds * 1000))
 
@@ -887,7 +887,7 @@ static func _is_int(value: Variant) -> bool:
 
 
 ## The id an item's cooldown is kept under: its shared group, or itself.
-static func _get_cooldown_group(item: ItemData) -> int:
+static func get_cooldown_group(item: ItemData) -> int:
 	return int(item.info.get("useCooldownSharedItemID", item.id))
 
 

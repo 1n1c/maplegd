@@ -247,3 +247,38 @@ func test_the_windows_request_clears_the_focus_hint() -> void:
 	_settle()
 	assert_eq(QuestFocus.get_quest(character.quests), 0, "dropped on the server")
 	assert_eq(QuestFocus.get_quest(client.field.quests.records), 0, "and on the client")
+
+
+## A firework throws its squibs around the character and starts the thirty seconds the pair share: the item is
+## used up, the effects land on the field's free layer, and a second one inside the cooldown does nothing.
+func test_a_firework_throws_its_squibs() -> void:
+	await _start()
+	Helpers.make_item(client, Fireworks.SMALL, 1)
+	Helpers.make_item(client, Fireworks.BIG, 1)
+	_settle()
+	var layer: Node2D = client.field.free_effect_layer
+	var before: int = layer.get_child_count()
+	var slot: int = _slot_of(Fireworks.SMALL)
+	client.connection.send(InventoryPackets.script_item(ItemData.Tab.USE, slot, Fireworks.SMALL))
+	client.step(5)
+	await wait_process_frames(2)
+	# A literal count, so a squib the art failed to give would show up here rather than agreeing with itself.
+	assert_eq(layer.get_child_count() - before, 3, "the small one's three squibs are up")
+	assert_eq(Fireworks.get_bursts(Fireworks.SMALL), 3, "which is what it throws")
+	for child: Node in layer.get_children().slice(before):
+		assert_true(child is OneShotEffect, "each squib plays once")
+		assert_false((child as OneShotEffect).animation.frames.is_empty(), "with frames of its own")
+	assert_eq(Helpers.count_item(client, Fireworks.SMALL), 0, "and it is used up")
+	var big_slot: int = _slot_of(Fireworks.BIG)
+	client.connection.send(InventoryPackets.script_item(ItemData.Tab.USE, big_slot, Fireworks.BIG))
+	client.step(5)
+	assert_eq(Helpers.count_item(client, Fireworks.BIG), 1, "the big one waits for the shared cooldown")
+
+
+## The Use slot holding [param item_id], 0 for none.
+func _slot_of(item_id: int) -> int:
+	var slots: Dictionary = client.field.inventory.get(ItemData.Tab.USE, { })
+	for slot: int in slots:
+		if int(slots[slot][0]) == item_id:
+			return slot
+	return 0

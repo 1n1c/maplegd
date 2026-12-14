@@ -158,6 +158,8 @@ func _on_user_effect_remote(message: Dictionary) -> void:
 				shown_on.play_skill_use(int(message["skill_id"]), int(message["skill_level"]))
 			RemoteEffectPackets.AFFECTED:
 				shown_on.play_affected(int(message["skill_id"]))
+			RemoteEffectPackets.FIREWORK:
+				FireworkEffect.play(field.free_effect_layer, shown_on.position, int(message.get("bursts", 0)))
 
 
 func _on_user_temporary_set(message: Dictionary) -> void:
