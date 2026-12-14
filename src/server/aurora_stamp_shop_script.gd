@@ -1,18 +1,30 @@
 ## The Aurora Stamp Shop (decomp/spec/items.md 10: double-clicking the stamps runs the item's script "consume_2430044"
 ## with NPC 9010000; CW has no shop window, only the script's dialogs). The goods and prices are Nexon's Season 1
 ## list: the Aurora Mystery Fashion Crate (20 stamps, or 10 for 200; 7 days), the Mystery Palette Exchange Coupon (5)
-## and the Palette Cleanser Exchange Coupon (10) (14 days each). The lines aren't CW's (TODO_DIALOG).
+## and the Palette Cleanser Exchange Coupon (10) (14 days each), then whichever seasonal deals are running. The
+## seasonal ones stay listed: Nexon swaps them every few weeks and the clone doesn't model their windows. The lines
+## aren't CW's (TODO_DIALOG).
 class_name AuroraStampShopScript
 extends NpcScript
 
 const NPC: int = 9010000
 const AURORA_CRATE: int = 5222100
+## The 2026-12-09 holiday deals' coupons: the two Christmas Recharger Chairs, the Christmas Tree and the Snowman.
+const GREEN_CHAIR_COUPON: int = 2430075
+const RED_CHAIR_COUPON: int = 2430076
+const TREE_COUPON: int = 2430077
+const SNOWMAN_COUPON: int = 2430078
 ## [item id, count, stamps, days].
 const GOODS: Array[Array] = [
 	[AURORA_CRATE, 1, 20, 7],
 	[AURORA_CRATE, 10, 200, 7],
 	[Aurora.PALETTE_COUPON, 1, 5, 14],
 	[Aurora.CLEANSER_COUPON, 1, 10, 14],
+	# The holiday deals, from Nexon's 2026-12-09 cash shop notes (sale/49176).
+	[GREEN_CHAIR_COUPON, 1, 150, 7],
+	[RED_CHAIR_COUPON, 1, 150, 7],
+	[TREE_COUPON, 1, 200, 7],
+	[SNOWMAN_COUPON, 1, 200, 7],
 ]
 const CASH_FULL: String = "Please make room in your Cash tab and try again."
 ## The menu's text and its rows (the stamp's icon, name and count; each good's icon, name, count and price) and the

@@ -309,3 +309,23 @@ func test_a_refused_palette_is_kept() -> void:
 		],
 	)
 	assert_true(ann.character.inventory.has(Palettes.MYSTERY_PALETTE))
+
+
+## The holiday deals of Nexon's 2026-12-09 notes are on the stamp shop's menu, and each coupon hands over the item
+## it promises: the two Christmas Recharger Chairs, the Christmas Tree effect and the Snowman effect, all for good.
+func test_the_holiday_coupons_give_what_they_promise() -> void:
+	var priced: Dictionary[int, int] = { }
+	for good: Array in AuroraStampShopScript.GOODS:
+		priced[int(good[0])] = int(good[2])
+	for deal: Array in [
+		[AuroraStampShopScript.GREEN_CHAIR_COUPON, 150, 3015050],
+		[AuroraStampShopScript.RED_CHAIR_COUPON, 150, 3015051],
+		[AuroraStampShopScript.TREE_COUPON, 200, 5010009],
+		[AuroraStampShopScript.SNOWMAN_COUPON, 200, 5010010],
+	]:
+		var coupon: int = int(deal[0])
+		assert_eq(priced.get(coupon, 0), int(deal[1]), "coupon %d costs its stamps" % coupon)
+		var slot: int = Social.give(ann, coupon)
+		harness.send(ann, InventoryPackets.script_item(ItemData.Tab.USE, slot, coupon))
+		harness.step(ann)
+		assert_true(ann.character.inventory.has(int(deal[2])), "coupon %d gives item %d" % [coupon, int(deal[2])])

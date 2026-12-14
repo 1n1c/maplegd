@@ -278,6 +278,11 @@ const ITEMS: Dictionary[int, Dictionary] = {
 	2430062: { "kind": "choose", "pick": 1, "options": [[1057073, 1, 10], [1057074, 1, 10], [1057075, 1, 10]] },
 	2430063: { "kind": "give", "items": [[1112111, 1, 30]] },
 	2430064: { "kind": "give", "items": [[1112224, 1, 30]] },
+	# The Aurora Stamp Shop's holiday deals (Nexon's 2026-12-09 cash shop notes): each rewards its item for good.
+	2430075: { "kind": "give", "items": [[3015050, 1, 0]] },
+	2430076: { "kind": "give", "items": [[3015051, 1, 0]] },
+	2430077: { "kind": "give", "items": [[5010009, 1, 0]] },
+	2430078: { "kind": "give", "items": [[5010010, 1, 0]] },
 	5680000: { "kind": "storage" },
 	5680001: { "kind": "slots" },
 	5680002: {

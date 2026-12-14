@@ -1,6 +1,6 @@
 {
 "choose": 8,
-"give": 54,
+"give": 58,
 "journal": 6,
 "points": 5,
 "random": 4,

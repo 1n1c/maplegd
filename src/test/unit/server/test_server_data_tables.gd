@@ -152,8 +152,8 @@ func test_script_item_table() -> void:
 	assert_eq(ScriptItemTable.DEFAULT_NPC, 9010000)
 	assert_eq(ScriptItemTable.ITEMS[5680017], { "kind": "give", "items": [[5130000, 1, 0]] })
 	assert_eq(ScriptItemTable.ITEMS[2430000]["kind"], "random")
-	assert_eq(ScriptItemTable.ITEMS.size(), 80)
-	assert_eq(kinds["give"], 54)
+	assert_eq(ScriptItemTable.ITEMS.size(), 84)
+	assert_eq(kinds["give"], 58)
 	assert_snapshot("server/script_item_kinds", kinds)
 	assert_snapshot("server/script_item_table", ScriptItemTable.ITEMS)
 

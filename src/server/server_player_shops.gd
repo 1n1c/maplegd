@@ -123,7 +123,7 @@ func _create(session: ClientSession, message: Dictionary) -> void:
 		_refuse(session, PlayerShopPackets.NOT_HERE)
 		return
 	if (
-		not PlayerShops.PERMIT_LISTINGS.has(permit) or title.is_empty() or character.stats.hp <= 0
+		PlayerShops.get_listings(permit) <= 0 or title.is_empty() or character.stats.hp <= 0
 		or is_in_shop(session) or _server.mini_rooms.is_in_room(session) or _server.trades.is_trading(session)
 	):
 		_refuse(session, PlayerShopPackets.UNABLE)
@@ -133,7 +133,7 @@ func _create(session: ClientSession, message: Dictionary) -> void:
 	_next_id += 1
 	shop.title = title
 	shop.permit_id = permit
-	shop.max_listings = PlayerShops.PERMIT_LISTINGS[permit]
+	shop.max_listings = PlayerShops.get_listings(permit)
 	shop.field = session.field
 	shop.seats.resize(SEATS)
 	shop.seats[0] = session

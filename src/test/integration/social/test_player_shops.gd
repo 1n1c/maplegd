@@ -109,10 +109,24 @@ func test_create_opens_a_shop_in_setup_with_the_permits_listings() -> void:
 
 
 func test_permits_set_the_listing_limit() -> void:
+	var listings: Dictionary[int, int] = { }
+	for permit: int in [5140000, 5140001, 5140002, 5140003, 5140004, 5140005, 5140006, 5140007]:
+		listings[permit] = PlayerShops.get_listings(permit)
 	assert_eq(
-		PlayerShops.PERMIT_LISTINGS,
-		{ 5140000: 12, 5140001: 18, 5140002: 18, 5140003: 18, 5140004: 18, 5140005: 24 },
+		listings,
+		{
+			5140000: 12,
+			5140001: 18,
+			5140002: 18,
+			5140003: 18,
+			5140004: 18,
+			5140005: 24,
+			5140006: 12,
+			# The Holiday Store Permit, sold from 2026-12-09.
+			5140007: 18,
+		} as Dictionary[int, int],
 	)
+	assert_eq(PlayerShops.get_listings(5030000), 0, "a hired merchant is no store permit")
 	var slot: int = Social.give(seller, SPECIAL_PERMIT)
 	var replies: Array = create("Big", slot)
 	assert_eq(int(Social.event(replies[0], EVENT, PlayerShopPackets.EVENT_ENTERED)["max_listings"]), 24)
