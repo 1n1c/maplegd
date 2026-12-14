@@ -369,3 +369,45 @@ func test_the_love_letter_gives_its_fame() -> void:
 	)
 	assert_eq(messages.size(), 1, "and is announced")
 	assert_false(ann.character.inventory.has(2430072), "the letter is used up")
+
+
+## The two event boxes give one of their own pool (Nexon's December patch notes): the Winter Box a snowboard or a
+## winter treat, Maple Claws' Gift Box a treat, an ornament or the Snowball.
+func test_the_event_boxes_give_one_of_their_pool() -> void:
+	for box: Array in [
+		[2430069, [1442014, 1442015, 1442016, 2020032, 2020038, 2020039, 2020040, 2020041, 2020042]],
+		[
+			2430071,
+			[
+				2020032,
+				2020033,
+				2020034,
+				2020035,
+				2020036,
+				2020037,
+				2070008,
+				3992000,
+				3992001,
+				3992003,
+				3992004,
+				3992024,
+				3992025,
+				3992026,
+				3992035,
+				3992036,
+				3992037,
+			],
+		],
+	]:
+		var pool: Array = box[1]
+		var slot: int = Social.give(ann, int(box[0]))
+		harness.send(ann, InventoryPackets.script_item(ItemData.Tab.USE, slot, int(box[0])))
+		harness.step(ann)
+		var got: Array = pool.filter(
+			func(item_id: int) -> bool:
+				return ann.character.inventory.has(item_id),
+		)
+		assert_eq(got.size(), 1, "box %d gave one of its pool, not %s" % [int(box[0]), got])
+		assert_false(ann.character.inventory.has(int(box[0])), "box %d is used up" % int(box[0]))
+		for item_id: int in got:
+			ann.character.inventory.take_item(item_id, 99)

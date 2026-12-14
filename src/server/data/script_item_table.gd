@@ -283,6 +283,46 @@ const ITEMS: Dictionary[int, Dictionary] = {
 	2430066: { "kind": "give", "items": [[5000018, 1, 0]] },
 	2430067: { "kind": "give", "items": [[1802010, 1, 0]] },
 	2430068: { "kind": "give", "items": [[3015043, 1, 0]] },
+	# The Winter Box, carried by monsters level 10 and above from 2027-01-06 (Nexon's December patch notes): one of
+	# nine, even odds (the notes give no rates). Its items' own expiry dates go the way the events' date windows do.
+	2430069: {
+		"kind": "random",
+		"pool": [
+			[1442014, 1, 0],
+			[1442015, 1, 0],
+			[1442016, 1, 0],
+			[2020032, 1, 0],
+			[2020038, 1, 0],
+			[2020039, 1, 0],
+			[2020040, 1, 0],
+			[2020041, 1, 0],
+			[2020042, 1, 0],
+		],
+	},
+	# Maple Claws' Gift Box, Happyville's (Nexon's December patch notes): one of seventeen, the treats and the
+	# ornaments in the amounts the notes give, even odds.
+	2430071: {
+		"kind": "random",
+		"pool": [
+			[2020032, 30, 0],
+			[2020033, 30, 0],
+			[2020034, 30, 0],
+			[2020035, 30, 0],
+			[2020037, 30, 0],
+			[2020036, 10, 0],
+			[3992000, 3, 0],
+			[3992001, 3, 0],
+			[3992003, 3, 0],
+			[3992004, 3, 0],
+			[3992035, 3, 0],
+			[3992036, 3, 0],
+			[3992037, 3, 0],
+			[3992024, 3, 0],
+			[3992025, 3, 0],
+			[3992026, 3, 0],
+			[2070008, 1, 0],
+		],
+	},
 	# The Mysterious Love Letter (CW v3.0): its own description names the fame it gives, and the fame number rises
 	# the way a quest's reward does.
 	2430072: { "kind": "fame", "amount": 27 },
