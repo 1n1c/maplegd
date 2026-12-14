@@ -1,5 +1,5 @@
 {
-"choose": 8,
+"choose": 9,
 "give": 61,
 "journal": 6,
 "points": 5,

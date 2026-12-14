@@ -283,6 +283,19 @@ const ITEMS: Dictionary[int, Dictionary] = {
 	2430066: { "kind": "give", "items": [[5000018, 1, 0]] },
 	2430067: { "kind": "give", "items": [[1802010, 1, 0]] },
 	2430068: { "kind": "give", "items": [[3015043, 1, 0]] },
+	# The Maplemas Furniture Box (CW v3.0): the six pieces its own description lists, one of the player's choosing.
+	2430070: {
+		"kind": "choose",
+		"pick": 1,
+		"options": [
+			[3000092, 1, 0],
+			[3000093, 1, 0],
+			[3000094, 1, 0],
+			[3000095, 1, 0],
+			[3000096, 1, 0],
+			[3000097, 1, 0],
+		],
+	},
 	# The Aurora Stamp Shop's holiday deals (Nexon's 2026-12-09 cash shop notes): each rewards its item for good.
 	2430075: { "kind": "give", "items": [[3015050, 1, 0]] },
 	2430076: { "kind": "give", "items": [[3015051, 1, 0]] },

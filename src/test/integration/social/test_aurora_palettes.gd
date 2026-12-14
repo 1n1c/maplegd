@@ -339,3 +339,18 @@ func test_the_exchange_coupons_give_what_they_promise() -> void:
 			var pet: Dictionary = entry[2] if (entry as Array).size() > 2 else { }
 			assert_gt(int(pet.get("serial", 0)), 0, "the Turkey has a pet record")
 			assert_gt(int(pet.get("expire", 0)), 0, "and its own life")
+
+
+## The Maplemas Furniture Box offers its six pieces and gives the one picked (CW v3.0, the box's own description).
+func test_the_maplemas_box_gives_the_piece_picked() -> void:
+	var slot: int = Social.give(ann, 2430070)
+	harness.send(ann, InventoryPackets.script_item(ItemData.Tab.USE, slot, 2430070))
+	var menu: Dictionary = Harness.first_op(harness.step(ann), Packet.NPC_DIALOG)
+	assert_eq(int(menu["type"]), NpcDialogs.ASK_MENU, "it asks which piece")
+	for piece: int in [3000092, 3000093, 3000094, 3000095, 3000096, 3000097]:
+		assert_string_contains(str(menu["text"]), "#t%d#" % piece)
+	harness.send(ann, NpcPackets.npc_dialog_reply(NpcDialogs.ASK_MENU, 2))
+	harness.step(ann)
+	assert_true(ann.character.inventory.has(3000094), "the third piece arrives")
+	assert_false(ann.character.inventory.has(3000092), "and only that one")
+	assert_false(ann.character.inventory.has(2430070), "the box is used up")
