@@ -603,6 +603,7 @@ func _use_item(session: ClientSession, message: Dictionary, from_pet: bool = fal
 			item.spec.has("hp") or item.spec.has("mp") or item.spec.has("hpR") or item.spec.has("mpR")
 			or not TemporaryStats.get_item_values(item).is_empty() or item.spec.has("exp")
 			or item.spec.has("moveTo") or not item.summons.is_empty() or Beauty.is_cosmetic(item)
+			or MesoPouches.get_amount(item_id) > 0
 		)
 		or character.stats.level > int(item.info.get("maxLevel", character.stats.level))
 	)
@@ -658,6 +659,12 @@ func _use_item(session: ClientSession, message: Dictionary, from_pet: bool = fal
 	if not item.summons.is_empty() and session.field != null:
 		session.field.summon_from_sack(character, item)
 	var changed: Array[String] = ["hp", "mp"]
+	# A meso pouch's mesos ([MesoPouches]; its own data carries none, as CW's server holds the amount). At the cap
+	# the pouch is still used up, as an over-cap reward is elsewhere.
+	var pouch: int = MesoPouches.get_amount(item_id)
+	if pouch > 0 and character.add_mesos(pouch):
+		changed.append("meso")
+		session.send_to_client(MessagePackets.inc_meso(pouch))
 	var book_exp: int = int(item.spec.get("exp", 0))
 	if book_exp > 0:
 		changed.append_array(character.gain_exp(book_exp, exp_table))

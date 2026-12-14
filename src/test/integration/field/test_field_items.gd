@@ -284,3 +284,27 @@ func test_sp_reset_clears_the_job_skills() -> void:
 	assert_eq(int(session.character.stats.sp[100]), 7)
 	assert_eq(replies[-1], InventoryPackets.stat_reset_result(SP_RESET, true))
 	assert_true(SkillPackets.skill_changed({ 1000000: 0 }, true) in replies)
+
+
+## A meso pouch gives the mesos its own name promises and is used up; the Mysterious one names none, so it is
+## refused rather than handed an invented amount ([MesoPouches]).
+func test_meso_pouches_give_what_they_name() -> void:
+	var session: ClientSession = harness.join(
+		"Rich",
+		Helpers.EMPTY_HOUSE,
+		null,
+		[],
+		{ 2028001: 1, 2028002: 1, 2028000: 1 },
+	)
+	var before: int = session.character.stats.meso
+	harness.send(session, InventoryPackets.use_item(1, 2028001))
+	var replies: Array[Dictionary] = harness.step(session)
+	assert_eq(session.character.stats.meso, before + 10_000, "the 10,000 pouch")
+	assert_eq(Harness.with_op(replies, Packet.MESSAGE).size(), 1, "and says so")
+	assert_false(session.character.inventory.has(2028001), "used up")
+	harness.send(session, InventoryPackets.use_item(2, 2028002))
+	harness.step(session)
+	assert_eq(session.character.stats.meso, before + 60_000, "the 50,000 pouch on top")
+	harness.send(session, InventoryPackets.use_item(3, 2028000))
+	assert_eq(harness.step(session), _refused(), "the Mysterious one holds no number we know")
+	assert_true(session.character.inventory.has(2028000), "and is kept")
