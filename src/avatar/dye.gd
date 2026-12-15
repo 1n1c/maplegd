@@ -9,8 +9,9 @@ extends RefCounted
 
 const DATA_KEY: String = "dye"
 ## The weapon- or item-effect dye's key (CW's second dword, prism1): the Weapon Effect Prism's own color, kept
-## apart from the item's so each palette can leave the other alone. The clone draws no effect layers, so it is
-## stored, shown and sent but changes nothing on screen.
+## apart from the item's so each palette can leave the other alone. It colors a worn item's own effect
+## ([ItemEffectLayer]); a weapon's effect is not drawn yet, so a weapon-effect dye is stored, shown and sent but
+## changes nothing on screen.
 const EFFECT_KEY: String = "effect_dye"
 ## A dye dword's target flags (bits 28-30): which layers it colors. Only [constant FLAG_WEAPON_EFFECT] is read,
 ## to tell a weapon-effect dye from an item-effect one; the clone keeps all three so a dye survives a round trip.

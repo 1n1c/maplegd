@@ -107,10 +107,17 @@ static func get_category(item_id: int) -> String:
 
 
 ## The look entry of worn inventory entry [param entry] ([item id, count, data]): [category, item id], plus its
-## palette dye ([Dye]) as a third element when dyed.
+## palette dye ([Dye]) as a third element when dyed and its effect's own dye as a fourth when it has one. CW's look
+## carries both dwords of every slot (items.md 10 "Storage"), so others see an effect's color as well as an item's.
+## A dye with no target flags is the legacy form and colors both, which the drawing reads from the third element
+## ([method Avatar.get_look_effect_dyes]) rather than being repeated here.
 static func look_entry(entry: Array) -> Array:
 	var item_id: int = int(entry[0])
-	var dye: Dictionary = Dye.of(entry[2]) if entry.size() > 2 and entry[2] is Dictionary else { }
+	var data: Dictionary = entry[2] if entry.size() > 2 and entry[2] is Dictionary else { }
+	var dye: Dictionary = Dye.of(data)
+	var effect: Dictionary = Dye.effect_of(data)
+	if not effect.is_empty():
+		return [get_category(item_id), item_id, dye.duplicate(), effect.duplicate()]
 	return [get_category(item_id), item_id, dye.duplicate()] if not dye.is_empty() else [get_category(item_id), item_id]
 
 

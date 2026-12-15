@@ -267,3 +267,42 @@ func test_a_transformed_character_hides_its_item_effects() -> void:
 	character.avatar.set_morph(null, false)
 	layer.follow()
 	assert_true(layer.visible)
+
+
+## A palette colors a worn item's own effect, not just the item (items.md 10: the dye's target flag 2). The Tania
+## Cloak's wings are drawn black and red, so a dyed one has to come out some other color.
+func test_a_palette_colors_the_items_own_effect() -> void:
+	var dye: Dictionary = { "range": 0, "tone": 120, "chroma": 150, "brightness": 150 }
+	var character: CharacterView = _dress([["Cape", TANIA_CLOAK, { }, dye]])
+	var layer: ItemEffectLayer = _layer_of(character, TANIA_CLOAK)
+	assert_not_null(layer, "the cape's effect is drawn")
+	_act(character, &"stand1")
+	var plain: CharacterView = _dress([["Cape", TANIA_CLOAK]])
+	_act(plain, &"stand1")
+	var plain_layer: ItemEffectLayer = _layer_of(plain, TANIA_CLOAK)
+	assert_eq(layer.animation.frames.size(), plain_layer.animation.frames.size(), "the same frames")
+	var dyed_pixels: Array = _opaque_colors(layer.animation.frames[0].texture)
+	var plain_pixels: Array = _opaque_colors(plain_layer.animation.frames[0].texture)
+	assert_gt(plain_pixels.size(), 100, "the undyed wing has pixels to compare")
+	assert_eq(dyed_pixels.size(), plain_pixels.size(), "the dye keeps every pixel it had")
+	assert_ne(dyed_pixels, plain_pixels, "and draws them in another color")
+	# The frames are shared art, and this character was dressed after the dyed one: a dye that had recolored the
+	# art itself rather than a copy would have reached these pixels too, and the comparison above would pass by
+	# matching rather than by differing.
+	assert_eq(
+		plain_layer.animation,
+		ItemEffects.get_animation(Assets.item_effects(), TANIA_CLOAK, &"stand1", EffectOptions.ALL_ON),
+		"the undyed layer plays the art itself",
+	)
+
+
+## The opaque pixels of [param texture], in order.
+func _opaque_colors(texture: Texture2D) -> Array:
+	var colors: Array = []
+	var image: Image = texture.get_image()
+	for y: int in image.get_height():
+		for x: int in image.get_width():
+			var pixel: Color = image.get_pixel(x, y)
+			if pixel.a8 > 0:
+				colors.append(pixel)
+	return colors

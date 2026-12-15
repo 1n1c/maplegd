@@ -25,6 +25,10 @@ var place_by_z: Callable = func(_z: int) -> void:
 ## The "z" the layer is placed for; no state has this value, so the first state always places it.
 var _placed_z: int = -0x7FFFFFFF
 
+## [state instance id, dye] → the recolored copy ([method dyed]), emptied once it holds [constant CACHE_LIMIT].
+static var _dyed: Dictionary = { }
+const CACHE_LIMIT: int = 256
+
 
 func _process(delta: float) -> void:
 	super._process(delta)
@@ -39,6 +43,8 @@ func follow() -> void:
 	visible = shown != null and not avatar.is_morph_shown()
 	if shown == null:
 		return
+	# A palette colors the effect as well as the item it belongs to (items.md 10: target flag 2).
+	shown = dyed(shown, avatar.effect_dyes.get(item_id, { }))
 	# Assigning restarts the animation, so only a state change may do it.
 	if animation != shown:
 		animation = shown
@@ -51,6 +57,30 @@ func follow() -> void:
 	var head := Vector2(avatar.get_anchor(BROW))
 	scale.x = avatar.scale.x
 	position = Vector2(head.x * avatar.scale.x, head.y) if _is_on_head(shown) else Vector2.ZERO
+
+
+## [param shown] with every frame recolored by [param dye] ([Dye]), or [param shown] itself when undyed. The copy
+## is kept, so the same state and dye give the same animation back and assigning it doesn't restart the loop.
+static func dyed(shown: SpriteAnimationData, dye: Dictionary) -> SpriteAnimationData:
+	if not Dye.is_dyed(dye):
+		return shown
+	var key: String = "%d:%s" % [shown.get_instance_id(), Dye.describe(dye)]
+	if _dyed.has(key):
+		return _dyed[key]
+	var copy := SpriteAnimationData.new()
+	copy.properties = shown.properties
+	for piece: SpriteData in shown.frames:
+		var recolored := SpriteData.new()
+		recolored.texture = Dye.recolor(piece.texture, dye)
+		recolored.origin = piece.origin
+		recolored.z = piece.z
+		recolored.delay = piece.delay
+		recolored.properties = piece.properties
+		copy.frames.append(recolored)
+	if _dyed.size() >= CACHE_LIMIT:
+		_dyed.clear()
+	_dyed[key] = copy
+	return copy
 
 
 ## Whether [param shown] hangs from the head ("pos" 1) rather than from the character's own position.

@@ -103,6 +103,8 @@ const JUMP_ACTION: StringName = &"jump"
 var parts: Array[AvatarPartData] = []
 ## Item id → its palette dye ([Dye]): those parts draw recolored.
 var dyes: Dictionary = { }
+## Item id → the dye its own effect draws in ([ItemEffectLayer]), which a palette keeps apart from the item's.
+var effect_dyes: Dictionary = { }
 ## A mixed hair / face's base part id → [the mix variant's part, the mix's ratio] ([ColorMix]).
 var mixes: Dictionary = { }
 var layers: AvatarLayerData
@@ -186,6 +188,7 @@ func wear(look: Array) -> void:
 		if part != null:
 			worn_parts.append(part)
 	dyes = get_look_dyes(look)
+	effect_dyes = get_look_effect_dyes(look)
 	set_parts(worn_parts, Assets.avatar_layers())
 
 
@@ -224,10 +227,28 @@ static func resolve_part(category: String, id: int, found_mixes: Dictionary) -> 
 
 ## The dyes [param look]'s entries carry (a third element: [Dye]'s dictionary), by item id.
 static func get_look_dyes(look: Array) -> Dictionary:
+	return _get_look_dyes(look, 2)
+
+
+## The dyes [param look]'s entries draw their own effects in, by item id: the effect's own dye (a fourth element),
+## else the item's when that carries no target flags, which is the legacy form that colors an item and its effect
+## together (items.md 10 "Storage").
+static func get_look_effect_dyes(look: Array) -> Dictionary:
+	var found: Dictionary = _get_look_dyes(look, 3)
+	for entry: Array in look:
+		var item_id: int = int(entry[1])
+		if found.has(item_id) or entry.size() < 3 or not entry[2] is Dictionary or not Dye.is_dyed(entry[2]):
+			continue
+		if int((entry[2] as Dictionary).get(Dye.FLAGS_KEY, 0)) == 0:
+			found[item_id] = entry[2]
+	return found
+
+
+static func _get_look_dyes(look: Array, at: int) -> Dictionary:
 	var found: Dictionary = { }
 	for entry: Array in look:
-		if entry.size() > 2 and entry[2] is Dictionary and Dye.is_dyed(entry[2]):
-			found[int(entry[1])] = entry[2]
+		if entry.size() > at and entry[at] is Dictionary and Dye.is_dyed(entry[at]):
+			found[int(entry[1])] = entry[at]
 	return found
 
 

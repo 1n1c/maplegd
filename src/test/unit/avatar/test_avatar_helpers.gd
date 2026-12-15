@@ -220,6 +220,30 @@ func test_look_entry_carries_the_dye() -> void:
 	assert_eq(EquipSlots.look_entry([1302000, 1]), ["Weapon", 1302000])
 
 
+## A dye the item's own effect draws in rides along as a fourth element, so others see a dyed effect: the palette's
+## own pair is the item dye flagged 1 and the effect's flagged 2, while the legacy form carries no flags and
+## colors both from the one dye (items.md 10 "Storage").
+func test_look_entry_carries_the_effect_dye() -> void:
+	var item: Dictionary = { "tone": 30, "flags": Dye.FLAG_ITEM }
+	var effect: Dictionary = { "tone": 90, "flags": Dye.FLAG_ITEM_EFFECT }
+	assert_eq(
+		EquipSlots.look_entry([1107063, 1, { "dye": item, "effect_dye": effect }]),
+		["Cape", 1107063, item, effect],
+	)
+	assert_eq(
+		EquipSlots.look_entry([1107063, 1, { "dye": item }]),
+		["Cape", 1107063, item],
+		"an item-only dye leaves the effect alone",
+	)
+	# A dye with no flags is the legacy form: one color for the item and its effect, which the look carries once
+	# and the drawing reads from the item's own.
+	var legacy: Dictionary = { "tone": 30 }
+	assert_eq(EquipSlots.look_entry([1107063, 1, { "dye": legacy }]), ["Cape", 1107063, legacy])
+	assert_eq(Avatar.get_look_effect_dyes([["Cape", 1107063, legacy]]), { 1107063: legacy })
+	assert_eq(Avatar.get_look_effect_dyes([["Cape", 1107063, item]]), { }, "a flagged item dye stays on the item")
+	assert_eq(Avatar.get_look_effect_dyes([["Cape", 1107063, item, effect]]), { 1107063: effect })
+
+
 func test_face_expression_rests_then_blinks() -> void:
 	seed(42)
 	var face: AvatarPartData = Assets.avatar_part("Face", FACE_ID)
