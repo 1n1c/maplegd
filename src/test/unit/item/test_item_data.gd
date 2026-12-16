@@ -129,3 +129,39 @@ func test_return_scrolls_obey_field_limits() -> void:
 	no_town.return_map = HENESYS
 	assert_eq(ItemData.get_scroll_target(nearest, HUNTING_GROUND, no_town), [HENESYS, ""])
 	assert_eq(ItemData.get_scroll_target(lith, HUNTING_GROUND, no_town), [0, "map"])
+
+
+func test_inventory_icon_prefers_regular_icon() -> void:
+	var item := ItemData.new()
+	var regular := SpriteData.new()
+	var raw := SpriteData.new()
+	item.icon = SpriteAnimationData.new()
+	item.icon.frames.append(regular)
+	item.icon_raw = SpriteAnimationData.new()
+	item.icon_raw.frames.append(raw)
+	assert_eq(item.get_inventory_icon(), regular)
+
+
+func test_inventory_icon_falls_back_to_raw() -> void:
+	var item := ItemData.new()
+	var raw := SpriteData.new()
+	item.icon_raw = SpriteAnimationData.new()
+	item.icon_raw.frames.append(raw)
+	assert_eq(item.get_inventory_icon(), raw)
+
+
+func test_inventory_icon_falls_back_when_regular_is_empty() -> void:
+	var item := ItemData.new()
+	var raw := SpriteData.new()
+	item.icon = SpriteAnimationData.new()
+	item.icon_raw = SpriteAnimationData.new()
+	item.icon_raw.frames.append(raw)
+	assert_eq(item.get_inventory_icon(), raw)
+
+
+func test_inventory_icon_without_frames_returns_null() -> void:
+	var item := ItemData.new()
+	assert_null(item.get_inventory_icon())
+	item.icon = SpriteAnimationData.new()
+	item.icon_raw = SpriteAnimationData.new()
+	assert_null(item.get_inventory_icon())
