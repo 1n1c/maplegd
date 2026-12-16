@@ -111,9 +111,7 @@ static func _get_faded_shadow(texture: Texture2D) -> Texture2D:
 ## The inventory icon of item [param id], or null.
 static func get_icon(id: int) -> SpriteData:
 	var item: ItemData = Assets.item(id)
-	if item == null or item.icon == null or item.icon.frames.is_empty():
-		return null
-	return item.icon.frames[0]
+	return item.get_inventory_icon() if item != null else null
 
 
 ## The look as nodes on the internal canvas (made again after a change).

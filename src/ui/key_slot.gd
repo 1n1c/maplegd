@@ -141,10 +141,7 @@ static func get_icon(key_binding: Array, key_layout: UiLayoutData, use_disabled:
 				return null
 			return skill.icon_disabled if use_disabled and skill.icon_disabled != null else skill.icon
 		KeyMapData.Type.ITEM:
-			var item: ItemData = Assets.item(int(key_binding[1]))
-			if item == null or item.icon == null or item.icon.frames.is_empty():
-				return null
-			return item.icon.frames[0]
+			return ItemSlot.get_icon(int(key_binding[1]))
 		KeyMapData.Type.MENU, KeyMapData.Type.ACTION, KeyMapData.Type.FACE:
 			if key_layout == null:
 				return null

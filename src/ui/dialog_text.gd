@@ -209,11 +209,7 @@ static func layout(text: String, width: int, margin: int, default_color: int, co
 			pass
 		elif token[1] in "iv":
 			var item: ItemData = Assets.item(_id_of(token))
-			var icon: SpriteData = (
-				item.icon.frames[0]
-				if (item != null and item.icon != null and not item.icon.frames.is_empty())
-				else null
-			)
+			var icon: SpriteData = item.get_inventory_icon() if item != null else null
 			if icon != null:
 				state.add_image(icon.texture)
 				state.pieces[-1].item_id = item.id

@@ -65,6 +65,16 @@ static func get_tab(item_id: int, cash: bool = false) -> Tab:
 	return Tab.DECO if cash and tab == Tab.EQUIP else tab
 
 
+## The inventory icon, falling back to "iconRaw" for items
+## that only provide the raw icon.
+func get_inventory_icon() -> SpriteData:
+	if icon != null and not icon.frames.is_empty():
+		return icon.frames[0]
+	if icon_raw != null and not icon_raw.frames.is_empty():
+		return icon_raw.frames[0]
+	return null
+
+
 ## Whether it restores HP or MP (a stat-change item).
 func restores_hp_or_mp() -> bool:
 	return spec.has("hp") or spec.has("mp") or spec.has("hpR") or spec.has("mpR")
@@ -129,7 +139,7 @@ static func get_scroll_target(item: ItemData, map_id: int, map_info: MapInfoData
 		return [0, "map"]
 	var continent: int = get_continent(map_id)
 	var same_continent: bool = continent >= 0 and continent == get_continent(move_to)
-	if (not same_continent and int(item.info.get("ignoreContinent", 0)) == 0) or not Assets.has_map(move_to):
+	if ((not same_continent and int(item.info.get("ignoreContinent", 0)) == 0) or not Assets.has_map(move_to)):
 		return [0, "place"]
 	return [move_to, ""]
 
