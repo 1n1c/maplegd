@@ -149,12 +149,17 @@ func _repaint() -> void:
 			UiNodeCanvas.texture(_canvas, thumb, _at(_get_thumb_top(thumb), _across(thumb)))
 
 
-## Piece [param piece] in its current state ("prev0", "thumb2" …; the disabled set has stateless pieces).
+## Piece [param piece] in its current state ("prev0", "thumb2" …; the disabled set has stateless pieces). A set
+## that doesn't draw the state falls back to its normal piece rather than nothing: Basic's bars have all three,
+## the palette picker's only 0 and 1, and a missing mouse-over piece used to take the thumb or an arrow off the
+## screen for as long as the pointer was on it.
 func _get_texture(look: Dictionary, piece: String) -> Texture2D:
 	var sprite: SpriteData = look.get(piece)
 	if sprite == null:
 		var state: int = 1 if _held == piece else (2 if _hovered == piece else 0)
 		sprite = look.get("%s%d" % [piece, state])
+		if sprite == null:
+			sprite = look.get("%s0" % piece)
 	return sprite.texture if sprite != null else null
 
 

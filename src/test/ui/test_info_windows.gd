@@ -492,12 +492,16 @@ func test_the_palette_preview_shows_the_items_effect() -> void:
 	var layer: ItemEffectLayer = figure.get_node_or_null(NodePath("ItemEffect%d" % TANIA_CLOAK))
 	assert_not_null(layer, "the cape's wings are previewed")
 	assert_eq(figure.scale, Vector2.ONE, "100 %% to start")
-	var plain: Array = _opaque_colors(layer.animation.frames[0].texture)
+	var plain: Array = _opaque_colors(layer.call(&"_get_frame_texture", layer.animation.frames[0]))
 	window.set(&"dye", { "range": 0, "tone": 120, "chroma": 150, "brightness": 150 })
 	window.call(&"_refresh_preview")
 	await wait_process_frames(2)
 	assert_eq(figure.get_node_or_null(NodePath("ItemEffect%d" % TANIA_CLOAK)), layer, "the same layer plays on")
-	assert_ne(_opaque_colors(layer.animation.frames[0].texture), plain, "and takes the dye being dragged")
+	assert_ne(
+		_opaque_colors(layer.call(&"_get_frame_texture", layer.animation.frames[0])),
+		plain,
+		"and takes the dye being dragged",
+	)
 	window.set(&"_zoom", 1)
 	window.call(&"_refresh_preview")
 	await wait_process_frames(1)
@@ -514,3 +518,37 @@ func _opaque_colors(texture: Texture2D) -> Array:
 			if pixel.a8 > 0:
 				colors.append(pixel)
 	return colors
+
+
+## A scroll bar whose set has no mouse-over piece keeps its normal one: the palette picker's bars are drawn in
+## states 0 and 1 only, and the pointer used to take the thumb and the arrows off the screen.
+func test_a_hovered_palette_slider_keeps_its_pieces() -> void:
+	var window: PalettePickerWindow = PalettePickerWindow.create()
+	await UiFixtures.show(self, window)
+	await wait_process_frames(1)
+	var slider: UiScrollBar = window.get_node(^"Tone")
+	for piece: String in ["thumb", "prev", "next"]:
+		var normal: Texture2D = slider.call(&"_get_texture", slider.get(&"_enabled"), piece)
+		assert_not_null(normal, "%s is drawn" % piece)
+		slider.set(&"_hovered", piece)
+		assert_eq(slider.call(&"_get_texture", slider.get(&"_enabled"), piece), normal, "%s survives a hover" % piece)
+		slider.set(&"_hovered", "")
+
+
+## The color range list hangs out of its combo and over the buttons, which are built after it, so the combo draws
+## last while the list is open and goes back afterwards.
+func test_the_color_range_list_draws_over_the_buttons() -> void:
+	var window: PalettePickerWindow = PalettePickerWindow.create()
+	await UiFixtures.show(self, window)
+	await wait_process_frames(1)
+	var combo: Control = window.get_node(^"ColorRange")
+	var confirm: Control = window.get_node(^"Confirm")
+	assert_lt(combo.get_index(), confirm.get_index(), "the buttons are built after it")
+	window.call(&"_open_range_list")
+	await wait_process_frames(1)
+	assert_not_null(combo.get_node_or_null(^"List"), "the list is open")
+	assert_gt(combo.get_index(), confirm.get_index(), "and the combo draws last")
+	window.call(&"_close_range_list")
+	await wait_process_frames(1)
+	assert_null(combo.get_node_or_null(^"List"), "the list is gone")
+	assert_lt(combo.get_index(), confirm.get_index(), "and the combo is back where it was")

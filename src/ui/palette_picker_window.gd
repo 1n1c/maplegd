@@ -102,6 +102,9 @@ var modal_handler: Callable = Callable()
 var _item_only: bool = false
 var _zoom: int = 0
 var _backdrop: int = 0
+## Where the color range combo sits among the window's children, so its open list can draw over the buttons and
+## go back afterwards.
+var _range_combo_place: int = 0
 ## The preview's item effect layers ([method _show_preview_effects]).
 var _preview_effects: Array[ItemEffectLayer] = []
 var _action: int = 0
@@ -291,6 +294,7 @@ func _ready() -> void:
 	var combo: Control = get_node_or_null(^"ColorRange")
 	if combo != null:
 		combo.gui_input.connect(_on_range_input)
+		_range_combo_place = combo.get_index()
 	for button_name: String in ["Reset", "BtOff", "Back", "Confirm", "Close", "Max", "Min"]:
 		var button: TextureButton = get_node_or_null(NodePath(button_name))
 		if button != null:
@@ -538,7 +542,7 @@ func _on_range_input(event: InputEvent) -> void:
 		return
 	var list: Control = get_node_or_null(^"ColorRange/List")
 	if list != null:
-		list.queue_free()
+		_close_range_list()
 		return
 	_open_range_list()
 
@@ -547,6 +551,9 @@ func _open_range_list() -> void:
 	var combo: Control = get_node_or_null(^"ColorRange")
 	if combo == null:
 		return
+	# The list hangs out of the combo's own rect, over the buttons, which are built after it: while it is open the
+	# combo draws last.
+	move_child(combo, -1)
 	var text_left: float = (get_node(^"ColorRange/Text") as Control).position.x
 	var list := ColorRect.new()
 	list.name = "List"
@@ -570,11 +577,21 @@ func _open_range_list() -> void:
 				var click := event as InputEventMouseButton
 				if click == null or not click.pressed or click.button_index != MOUSE_BUTTON_LEFT:
 					return
-				list.queue_free()
+				_close_range_list()
 				choose_range(index),
 		)
 		list.add_child(row)
 	combo.add_child(list)
+
+
+## Closes the color range list and puts the combo back among the window's children, before the buttons.
+func _close_range_list() -> void:
+	var list: Control = get_node_or_null(^"ColorRange/List")
+	if list != null:
+		list.queue_free()
+	var combo: Control = get_node_or_null(^"ColorRange")
+	if combo != null:
+		move_child(combo, _range_combo_place)
 
 
 ## Picks color range [param index]: the window asks SP 1159 first and, on Yes, resets the color to that range's
