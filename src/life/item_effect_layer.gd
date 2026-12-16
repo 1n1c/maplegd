@@ -59,6 +59,30 @@ func follow() -> void:
 	position = Vector2(head.x * avatar.scale.x, head.y) if _is_on_head(shown) else Vector2.ZERO
 
 
+## Builds a layer on [param parent] for every effect [param worn_by]'s look carries that has a state for its
+## action, each placed by [param place] (its state's z, relative: below 0 behind the avatar), and returns them in
+## the order worn. The caller frees the layers it had.
+static func build_for(worn_by: Avatar, parent: Node, place: Callable = Callable()) -> Array[ItemEffectLayer]:
+	var layers: Array[ItemEffectLayer] = []
+	var set_data: SpriteAnimationSetData = Assets.item_effects()
+	if set_data == null or worn_by == null:
+		return layers
+	for worn: int in worn_by.get_item_effect_ids():
+		if ItemEffects.get_state(set_data, worn, worn_by.action).is_empty():
+			continue
+		var layer := ItemEffectLayer.new()
+		layer.name = StringName("ItemEffect%d" % worn)
+		layer.item_id = worn
+		layer.effects = set_data
+		layer.avatar = worn_by
+		if place.is_valid():
+			layer.place_by_z = func(relative: int) -> void:
+				place.call(layer, relative)
+		parent.add_child(layer)
+		layers.append(layer)
+	return layers
+
+
 ## [param shown] with every frame recolored by [param dye] ([Dye]), or [param shown] itself when undyed. The copy
 ## is kept, so the same state and dye give the same animation back and assigning it doesn't restart the loop.
 static func dyed(shown: SpriteAnimationData, dye: Dictionary) -> SpriteAnimationData:

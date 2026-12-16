@@ -7,6 +7,8 @@ extends "res://test/fixtures/cw_test.gd"
 
 const UiHelpers: GDScript = preload("res://test/ui/ui_helpers.gd")
 const UiFixtures: GDScript = preload("res://test/ui/ui_fixtures.gd")
+## The Tania Cloak, whose wings are an Effect/ItemEff effect.
+const TANIA_CLOAK: int = 1107063
 
 var _character: Dictionary
 
@@ -471,3 +473,44 @@ func test_the_palette_sliders_take_a_click_across_their_whole_height() -> void:
 	slider.call(&"_gui_input", click)
 	await wait_process_frames(1)
 	assert_gt(slider.first, before, "a click on the track moves it")
+
+
+## The picker's preview shows the item's own effect, which is the whole point for the Weapon Effect Prism, and
+## colors it with the dye being dragged. The zoom magnifies both axes: the avatar's own scale is its facing, so
+## the magnification rides on the figure the effects sit beside.
+func test_the_palette_preview_shows_the_items_effect() -> void:
+	var window: PalettePickerWindow = PalettePickerWindow.create()
+	await UiFixtures.show(self, window)
+	window.open(
+		Palettes.COLORING_PRISM,
+		TANIA_CLOAK,
+		{ },
+		[["", 2000], ["", 12000], ["Face", 20000], ["Hair", 30000], ["Cape", TANIA_CLOAK]],
+	)
+	await wait_process_frames(2)
+	var figure: Node2D = window.get_node(^"Preview/Figure")
+	var layer: ItemEffectLayer = figure.get_node_or_null(NodePath("ItemEffect%d" % TANIA_CLOAK))
+	assert_not_null(layer, "the cape's wings are previewed")
+	assert_eq(figure.scale, Vector2.ONE, "100 %% to start")
+	var plain: Array = _opaque_colors(layer.animation.frames[0].texture)
+	window.set(&"dye", { "range": 0, "tone": 120, "chroma": 150, "brightness": 150 })
+	window.call(&"_refresh_preview")
+	await wait_process_frames(2)
+	assert_eq(figure.get_node_or_null(NodePath("ItemEffect%d" % TANIA_CLOAK)), layer, "the same layer plays on")
+	assert_ne(_opaque_colors(layer.animation.frames[0].texture), plain, "and takes the dye being dragged")
+	window.set(&"_zoom", 1)
+	window.call(&"_refresh_preview")
+	await wait_process_frames(1)
+	assert_eq(figure.scale, Vector2(2, 2), "200 %% magnifies both axes")
+
+
+## The opaque pixels of [param texture], in order.
+func _opaque_colors(texture: Texture2D) -> Array:
+	var colors: Array = []
+	var image: Image = texture.get_image()
+	for y: int in image.get_height():
+		for x: int in image.get_width():
+			var pixel: Color = image.get_pixel(x, y)
+			if pixel.a8 > 0:
+				colors.append(pixel)
+	return colors

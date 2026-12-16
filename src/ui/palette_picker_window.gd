@@ -102,6 +102,8 @@ var modal_handler: Callable = Callable()
 var _item_only: bool = false
 var _zoom: int = 0
 var _backdrop: int = 0
+## The preview's item effect layers ([method _show_preview_effects]).
+var _preview_effects: Array[ItemEffectLayer] = []
 var _action: int = 0
 ## Set while code moves a slider or fills a box, so its own change doesn't come back around.
 var _refreshing: bool = false
@@ -161,10 +163,15 @@ func _build_preview(layout: UiLayoutData) -> void:
 	var backdrop: TextureRect = UiSceneBuilder.make_canvas(layout, ROOT + "Preview/0")
 	backdrop.name = "Backdrop"
 	preview.add_child(backdrop)
+	# The figure carries the place and the zoom, so the avatar keeps its scale for facing and its item effects,
+	# which sit beside it, share its origin.
+	var figure := Node2D.new()
+	figure.name = "Figure"
+	figure.position = FEET_AT
+	preview.add_child(figure)
 	var avatar := Avatar.new()
 	avatar.name = "Avatar"
-	avatar.position = FEET_AT
-	preview.add_child(avatar)
+	figure.add_child(avatar)
 	add_child(preview)
 
 
@@ -418,14 +425,42 @@ func _refresh_preview() -> void:
 		var entry: Control = get_node_or_null(NodePath("Action/" + ACTION_ENTRIES[index]))
 		if entry != null:
 			entry.visible = index == _action
-	var avatar: Avatar = get_node_or_null(^"Preview/Avatar")
-	if avatar == null:
+	var figure: Node2D = get_node_or_null(^"Preview/Figure")
+	var avatar: Avatar = get_node_or_null(^"Preview/Figure/Avatar")
+	if figure == null or avatar == null:
 		return
-	avatar.scale = Vector2.ONE * ZOOMS[_zoom]
+	figure.scale = Vector2.ONE * ZOOMS[_zoom]
 	avatar.wear(_preview_look())
 	var jumping: bool = ACTION_ENTRIES[_action] == "Jump"
-	avatar.position = FEET_AT - Vector2(0.0, JUMP_LIFT if jumping else 0.0)
+	figure.position = FEET_AT - Vector2(0.0, JUMP_LIFT if jumping else 0.0)
 	avatar.show_action(_preview_action(avatar), true)
+	_show_preview_effects(figure, avatar)
+
+
+## The worn items' own effects on the preview ([ItemEffectLayer]), which the picker needs as much as the parts: a
+## Weapon Effect Prism colors nothing else. Rebuilt only when the look brings other effects, so dragging a slider
+## doesn't restart them; the color follows the avatar's own effect dyes every frame.
+func _show_preview_effects(figure: Node2D, avatar: Avatar) -> void:
+	var shown: Array[int] = []
+	for layer: ItemEffectLayer in _preview_effects:
+		if is_instance_valid(layer):
+			shown.append(layer.item_id)
+	var wanted: Array[int] = []
+	var effects: SpriteAnimationSetData = Assets.item_effects()
+	for worn: int in avatar.get_item_effect_ids():
+		if effects != null and not ItemEffects.get_state(effects, worn, avatar.action).is_empty():
+			wanted.append(worn)
+	if shown == wanted:
+		return
+	for layer: ItemEffectLayer in _preview_effects:
+		if is_instance_valid(layer):
+			layer.queue_free()
+	_preview_effects = ItemEffectLayer.build_for(
+		avatar,
+		figure,
+		func(layer: ItemEffectLayer, relative: int) -> void:
+			figure.move_child(layer, maxi(avatar.get_index() + (1 if relative >= 0 else 0), 0)),
+	)
 
 
 ## The look the preview wears: the whole look with the item dyed, or (BtOff) the item alone.
