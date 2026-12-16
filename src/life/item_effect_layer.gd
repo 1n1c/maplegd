@@ -25,6 +25,10 @@ var place_by_z: Callable = func(_z: int) -> void:
 ## The "z" the layer is placed for; no state has this value, so the first state always places it.
 var _placed_z: int = -0x7FFFFFFF
 
+## Where the avatar it belongs to stands in the parent's space. Zero where the layer is a sibling of the avatar
+## at the character's own origin ([CharacterView], the palette picker's figure); the windows that place an avatar
+## in a panel of their own set it to that place instead ([PaletteWindow], [PaletteConfirmWindow]).
+var origin := Vector2.ZERO
 ## The dye the frames are drawn in, taken from the avatar each time the layer follows it.
 var _dye: Dictionary = { }
 
@@ -57,7 +61,7 @@ func follow() -> void:
 	# which show the character's back, are never mirrored.
 	var head := Vector2(avatar.get_anchor(BROW))
 	scale.x = avatar.scale.x
-	position = Vector2(head.x * avatar.scale.x, head.y) if _is_on_head(shown) else Vector2.ZERO
+	position = origin + (Vector2(head.x * avatar.scale.x, head.y) if _is_on_head(shown) else Vector2.ZERO)
 
 
 ## Builds a layer on [param parent] for every effect [param worn_by]'s look carries that has a state for its
@@ -93,3 +97,27 @@ static func _is_on_head(shown: SpriteAnimationData) -> bool:
 ## color and the art itself is never touched).
 func _get_frame_texture(shown: SpriteData) -> Texture2D:
 	return Dye.recolor(shown.texture, _dye)
+
+
+## The worn items' own effects beside [param worn_by], among its parent's children: each takes the avatar's place
+## ([member origin]) and draws before or after it by the state's own "z". For a window that stands a character
+## somewhere of its own ([PaletteWindow], [PaletteConfirmWindow], the palette picker's preview); [CharacterView]
+## places its layers itself. The avatar's own layers from an earlier look go first, leaving any other character's
+## in the same parent alone: the result window stands two side by side.
+static func build_beside(worn_by: Avatar) -> Array[ItemEffectLayer]:
+	var parent: Node = worn_by.get_parent() if worn_by != null else null
+	if parent == null:
+		return []
+	for child: Node in parent.get_children():
+		if child is ItemEffectLayer and (child as ItemEffectLayer).avatar == worn_by:
+			parent.remove_child(child)
+			child.queue_free()
+	var layers: Array[ItemEffectLayer] = build_for(
+		worn_by,
+		parent,
+		func(layer: ItemEffectLayer, relative: int) -> void:
+			parent.move_child(layer, maxi(worn_by.get_index() + (1 if relative >= 0 else 0), 0)),
+	)
+	for layer: ItemEffectLayer in layers:
+		layer.origin = worn_by.position
+	return layers

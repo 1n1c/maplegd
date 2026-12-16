@@ -552,3 +552,37 @@ func test_the_color_range_list_draws_over_the_buttons() -> void:
 	await wait_process_frames(1)
 	assert_null(combo.get_node_or_null(^"List"), "the list is gone")
 	assert_lt(combo.get_index(), confirm.get_index(), "and the combo is back where it was")
+
+
+## The windows that show what a palette did stand the character before and after, so the item's own effect belongs
+## in both: the Tania Cloak's wings are most of what its dye changes.
+func test_the_palette_result_and_confirm_windows_show_the_items_effect() -> void:
+	var look: Array = [["", 2000], ["", 12000], ["Face", 20000], ["Hair", 30000], ["Cape", TANIA_CLOAK]]
+	var dyed: Dictionary = { "range": 0, "tone": 120, "chroma": 150, "brightness": 150 }
+	var result: PaletteWindow = PaletteWindow.create(false)
+	await UiFixtures.show(self, result)
+	result.show_change(TANIA_CLOAK, look, { }, dyed)
+	await wait_process_frames(2)
+	for side: String in ["Before", "After"]:
+		var avatar: Avatar = result.get_node(NodePath(side + "Avatar"))
+		var layer: ItemEffectLayer = _effect_layer(result, avatar)
+		assert_not_null(layer, "the %s side's wings are shown" % side.to_lower())
+		assert_eq(layer.origin, avatar.position, "where that side's character stands")
+	var confirm: PaletteConfirmWindow = PaletteConfirmWindow.create()
+	await UiFixtures.show(self, confirm)
+	confirm.show_change(TANIA_CLOAK, look, { }, dyed, "Using a Palette Pro")
+	await wait_process_frames(2)
+	for side: String in PaletteConfirmWindow.SIDES:
+		var panel: Control = confirm.get_node(NodePath(side))
+		var avatar: Avatar = panel.get_node(^"Avatar")
+		var layer: ItemEffectLayer = _effect_layer(panel, avatar)
+		assert_not_null(layer, "the %s panel's wings are shown" % side.to_lower())
+		assert_eq(layer.origin, avatar.position, "where its character stands")
+
+
+## The effect layer [param parent] holds for [param avatar]; two characters side by side each have their own.
+func _effect_layer(parent: Node, avatar: Avatar) -> ItemEffectLayer:
+	for child: Node in parent.get_children():
+		if child is ItemEffectLayer and (child as ItemEffectLayer).avatar == avatar:
+			return child
+	return null

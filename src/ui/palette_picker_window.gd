@@ -438,13 +438,13 @@ func _refresh_preview() -> void:
 	var jumping: bool = ACTION_ENTRIES[_action] == "Jump"
 	figure.position = FEET_AT - Vector2(0.0, JUMP_LIFT if jumping else 0.0)
 	avatar.show_action(_preview_action(avatar), true)
-	_show_preview_effects(figure, avatar)
+	_show_preview_effects(avatar)
 
 
 ## The worn items' own effects on the preview ([ItemEffectLayer]), which the picker needs as much as the parts: a
 ## Weapon Effect Prism colors nothing else. Rebuilt only when the look brings other effects, so dragging a slider
 ## doesn't restart them; the color follows the avatar's own effect dyes every frame.
-func _show_preview_effects(figure: Node2D, avatar: Avatar) -> void:
+func _show_preview_effects(avatar: Avatar) -> void:
 	var shown: Array[int] = []
 	for layer: ItemEffectLayer in _preview_effects:
 		if is_instance_valid(layer):
@@ -456,15 +456,7 @@ func _show_preview_effects(figure: Node2D, avatar: Avatar) -> void:
 			wanted.append(worn)
 	if shown == wanted:
 		return
-	for layer: ItemEffectLayer in _preview_effects:
-		if is_instance_valid(layer):
-			layer.queue_free()
-	_preview_effects = ItemEffectLayer.build_for(
-		avatar,
-		figure,
-		func(layer: ItemEffectLayer, relative: int) -> void:
-			figure.move_child(layer, maxi(avatar.get_index() + (1 if relative >= 0 else 0), 0)),
-	)
+	_preview_effects = ItemEffectLayer.build_beside(avatar)
 
 
 ## The look the preview wears: the whole look with the item dyed, or (BtOff) the item alone.
