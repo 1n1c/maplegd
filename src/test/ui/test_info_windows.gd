@@ -451,3 +451,23 @@ func test_cash_shop_item_inventory_tabs_take_a_click() -> void:
 		stage.get_viewport().push_input(click)
 		await wait_process_frames(1)
 		assert_eq(stage.inventory_tab, index, "the click opens tab %d" % index)
+
+
+## The palette picker's sliders are as thick as their arrows, not as the 1-px strip they tile for a track, so the
+## whole row takes a click; the thumb and the track are centered across that thickness.
+func test_the_palette_sliders_take_a_click_across_their_whole_height() -> void:
+	var window: PalettePickerWindow = PalettePickerWindow.create()
+	await UiFixtures.show(self, window)
+	await wait_process_frames(1)
+	var slider: UiScrollBar = window.get_node(^"Tone")
+	assert_eq(slider.size, Vector2(302, 18), "as thick as the arrows")
+	assert_true(slider.is_scrollable(), "the tone slider has somewhere to go")
+	var before: int = slider.first
+	# Halfway down the row, which the 1-px-tall bar never reached.
+	var click := InputEventMouseButton.new()
+	click.pressed = true
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.position = Vector2(200, 9)
+	slider.call(&"_gui_input", click)
+	await wait_process_frames(1)
+	assert_gt(slider.first, before, "a click on the track moves it")
