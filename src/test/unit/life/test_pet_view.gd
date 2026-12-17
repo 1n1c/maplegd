@@ -82,9 +82,9 @@ func test_the_equip_draws_the_bodys_own_frame() -> void:
 		assert_eq(equip.frame_index, index, "on the body's own frame %d" % index)
 
 
-## An equip with fewer pictures than the body has frames is filled up to the body's length by the converter, so
-## following the body's index stays in range: the Baby Turkey Carriage's three stand0 pictures are laid over
-## the Turkey's four frames as the zigzag walk takes them, 0 1 2 1.
+## An equip drawn from fewer pictures than it has frames still has one frame per body frame, so following the
+## body's index stays in range: the Baby Turkey Carriage's stand0 is four frames over three pictures, the
+## last one turning back on the second.
 func test_a_short_equip_follows_the_body_through_its_repeats() -> void:
 	var movement := MovementController.new(Helpers.space_of(Helpers.HENESYS))
 	movement.move_action = MoveAction.make(MoveAction.STAND, true)
@@ -101,5 +101,5 @@ func test_a_short_equip_follows_the_body_through_its_repeats() -> void:
 	assert_eq(
 		equip.animation.frames[3].texture,
 		equip.animation.frames[1].texture,
-		"the last frame turns back on the second, as the zigzag does",
+		"the last frame turns back on the second picture",
 	)

@@ -188,9 +188,8 @@ func _show_equip() -> void:
 ## Draws the equip on the body's own frame (pets.md 0a). The equip is no animation of its own: the client
 ## copies each body frame's delay into the equip frame beside it, and the data is built for that - not one
 ## converted equip frame carries a delay, so left to play alone they all fall to the 180 ms default and drift
-## away from a body frame that lasts anything else. An equip shorter than the body is already cycled up to its
-## length by the converter (the Baby Turkey Carriage's two sleep frames become the body's ten), so the index
-## is in range; the guard only keeps it that way.
+## away from a body frame that lasts anything else. Every equip in the data has a frame for every frame of the
+## body it is worn by (all 1,881 equip-action pairs), so the index is in range; the guard only keeps it so.
 func _follow_equip() -> void:
 	var index: int = _sprite.frame_index
 	_equip_sprite.visible = _equip_animation != null and index < _equip_animation.frames.size()
