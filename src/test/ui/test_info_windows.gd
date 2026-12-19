@@ -188,6 +188,127 @@ func test_cash_shop_preview_chat_lifetime() -> void:
 		assert_ne(third.get_instance_id(), second_id, "a fresh balloon appears")
 
 
+## The preview fills the four shown ring slots, with the same effect precedence as worn equipment.
+func test_cash_shop_ring_preview() -> void:
+	var stage: CashShopStage = CashShopStage.create()
+	var inventory: Dictionary = (_character["inventory"] as Dictionary).duplicate(true)
+	var normal: Dictionary = inventory.get(ItemData.Tab.EQUIP, { })
+	var cash: Dictionary = inventory.get(ItemData.Tab.DECO, { })
+	normal[-12] = [1112101, 1] # Blue Label Ring, covered by the cash ring.
+	cash[-112] = [1112100, 1] # White Label Ring, nameTag 1.
+	cash[-115] = [1112200, 1] # Pink Chat Ring, chatBalloon 1.
+	inventory[ItemData.Tab.EQUIP] = normal
+	inventory[ItemData.Tab.DECO] = cash
+	var original: Dictionary = inventory.duplicate(true)
+	stage.get_inventory = func() -> Dictionary:
+		return inventory
+	stage.get_stats = func() -> CharacterStats:
+		return _character["stats"]
+	stage.get_look = func() -> Array:
+		return AvatarLook.build({ }, inventory)
+	await UiFixtures.show(self, stage)
+	stage.set_locker([])
+	var preview: Control = stage.get_node(^"preview")
+	var tag: NameTag = preview.get_node(^"View/NameTag")
+
+	assert_eq(_cash_shop_preview_rings(stage), [1112100, 1112200], "cash ring covers normal ring")
+	assert_eq(tag.style, 1)
+	_assert_cash_shop_balloon(preview, "1")
+	stage.try_on(1112161, 101) # Snowy Christmas Label Ring, nameTag 19, fills slot 13.
+	stage.try_on(1112215, 102) # Kitty Chat Ring, chatBalloon 18, fills slot 16.
+	assert_eq(_cash_shop_preview_rings(stage), [1112100, 1112161, 1112200, 1112215], "four shown rings")
+	assert_eq(stage.tried.size(), 2, "two worn rings are not added to the try row")
+	assert_eq(tag.style, 19, "the later shown label slot wins")
+	_assert_cash_shop_balloon(preview, "18")
+	stage.try_on(1112102, 103) # Blue Label Ring 2 replaces the first occupied slot.
+	assert_eq(_cash_shop_preview_rings(stage), [1112102, 1112161, 1112200, 1112215])
+	assert_eq(tag.style, 19, "a newly tried earlier slot does not override a later label")
+	stage.try_on(1112102, 103)
+	assert_eq(_cash_shop_preview_rings(stage), [1112100, 1112161, 1112200, 1112215], "toggle restores worn slot")
+
+	var row: Control = preview.get_node(^"TryRow")
+	var click := InputEventMouseButton.new()
+	click.pressed = true
+	click.double_click = true
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.position = Vector2(CashShopStage.TRY_STEP + 1, 1)
+	row.gui_input.emit(click)
+	assert_eq(_cash_shop_preview_rings(stage), [1112100, 1112161, 1112200])
+	assert_eq(stage.tried.size(), 1, "try-row removal takes off the intended ring")
+	assert_eq(tag.style, 19)
+	_assert_cash_shop_balloon(preview, "1")
+
+	(preview.get_node(^"button_default") as BaseButton).pressed.emit()
+	assert_eq(_cash_shop_preview_rings(stage), [1112100, 1112200])
+	assert_eq(tag.style, 1, "Revert restores worn label")
+	assert_true(stage.tried.is_empty())
+	(preview.get_node(^"button_takeoff") as BaseButton).pressed.emit()
+	assert_true(_cash_shop_preview_rings(stage).is_empty())
+	assert_eq(tag.style, 0, "Remove All clears worn label")
+	_assert_cash_shop_balloon(preview, "0")
+
+	# Four distinct tries, including two of each effect kind, and a fifth replacing the first slot only.
+	stage.try_on(1112101, 201)
+	stage.try_on(1112161, 202)
+	stage.try_on(1112200, 203)
+	stage.try_on(1112215, 204)
+	assert_eq(stage.tried.size(), 4)
+	assert_eq(_cash_shop_preview_rings(stage), [1112101, 1112161, 1112200, 1112215])
+	assert_eq(tag.style, 19)
+	_assert_cash_shop_balloon(preview, "18")
+	stage.try_on(1112102, 205)
+	assert_eq(stage.tried.size(), 4, "fifth try replaces only the first slot")
+	assert_eq(_cash_shop_preview_rings(stage), [1112102, 1112161, 1112200, 1112215])
+	assert_false(
+		stage.tried.any(
+			func(entry: Dictionary) -> bool:
+				return int(entry["sn"]) == 201,
+		),
+		"displaced ring is no longer in the try row",
+	)
+	stage.try_on(1112161, 202)
+	assert_eq(tag.style, 4, "removing the later label reveals the earlier label")
+	stage.try_on(1112101, 201)
+	assert_eq(_cash_shop_preview_rings(stage), [1112101, 1112102, 1112200, 1112215], "reuse the empty slot")
+	assert_eq(tag.style, 3)
+	(preview.get_node(^"button_default") as BaseButton).pressed.emit()
+	assert_eq(inventory, original, "preview never changes the character's inventory")
+	assert_eq(_cash_shop_preview_rings(stage), [1112100, 1112200])
+	assert_eq(tag.style, 1)
+	_assert_cash_shop_balloon(preview, "1")
+
+
+func _cash_shop_preview_rings(stage: CashShopStage) -> Array[int]:
+	var rings: Array[int] = []
+	for entry: Array in stage.get_preview_look():
+		var item_id: int = int(entry[1])
+		if EquipSlots.get_slot(item_id) == EquipSlots.RING:
+			rings.append(item_id)
+	rings.sort()
+	return rings
+
+
+## Submit through the real chat input and compare the displayed balloon, not a private stage method.
+func _assert_cash_shop_balloon(preview: Control, style: String) -> void:
+	var avatar: Avatar = preview.get_node(^"View/Avatar")
+	var box: LineEdit = preview.get_node(^"ChatInput")
+	var previous: Variant = avatar.get_meta(&"balloon", false)
+	var previous_id: int = previous.get_instance_id() if is_instance_valid(previous) else 0
+	box.text = "hello"
+	box.text_submitted.emit(box.text)
+	var balloon: Variant = avatar.get_meta(&"balloon", false)
+	assert_true(is_instance_valid(balloon), "a preview balloon appears")
+	if not is_instance_valid(balloon):
+		return
+	assert_ne(balloon.get_instance_id(), previous_id, "a fresh balloon is shown")
+	var sprite: Sprite2D = balloon.get_child(0)
+	var expected: Dictionary = ChatBalloon.compose(Assets.chat_balloon(style), "hello")
+	var image: Image = expected.get("image")
+	assert_not_null(image)
+	if image != null:
+		assert_true(sprite.texture.get_image().get_data() == image.get_data(), "balloon style " + style)
+
+
 ## The item list's rows show their item's tooltip on hover: the row under a point gives its entry, and the tooltip
 ## shows the equip's own stats.
 func test_character_item_list_rows_give_their_items() -> void:

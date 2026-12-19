@@ -191,12 +191,8 @@ var get_stats: Callable = func() -> CharacterStats:
 	return null
 var get_pet: Callable = func() -> int:
 	return 0
-## The character's name tag and chat balloon styles (its rings: 0 for the plain ones).
-var get_tag_style: Callable = func() -> int:
-	return 0
-var get_balloon_style: Callable = func() -> int:
-	return 0
 ## The tried items in order: {"item_id", "sn"} (sn 0 for a locker / inventory item).
+## A ring also has "ring_position", its negative position in the preview's four shown slots.
 var tried: Array[Dictionary] = []
 var try_page: int = 0
 ## takeoff: the base look is the bare one (hair and face) and no pet.
@@ -833,7 +829,7 @@ func _show_preview() -> void:
 		)
 		var tag: NameTag = preview.get_node(^"View/NameTag")
 		tag.lines = NameTag.character_lines(stats.character_name)
-		tag.style = int(get_tag_style.call())
+		tag.style = AvatarLook.get_ring_value({ ItemData.Tab.EQUIP: _preview_ring_slots() }, "nameTag")
 	var avatar: Avatar = preview.get_node(^"View/Avatar")
 	var look: Array = get_preview_look()
 	var pet_id: int = get_pet.call() if preview_pet < 0 else preview_pet
@@ -875,17 +871,39 @@ func _show_preview() -> void:
 	_show_zoom(preview)
 
 
+## The four shown ring slots, expressed as Equip positions so cash and normal rings share a preview slot.
+## Start with the worn rings (cash covers normal), then overlay the tries without changing the inventory.
+func _preview_ring_slots() -> Dictionary:
+	var slots: Dictionary = { }
+	if not bare:
+		var inventory: Dictionary = get_inventory.call()
+		var normal: Dictionary = inventory.get(ItemData.Tab.EQUIP, { })
+		var cash: Dictionary = inventory.get(ItemData.Tab.DECO, { })
+		for slot: int in EquipSlots.RING_SLOTS:
+			var ring_position: int = -slot
+			var cash_position: int = ring_position - EquipSlots.CASH_OFFSET
+			if cash.has(cash_position):
+				slots[ring_position] = cash[cash_position]
+			elif normal.has(ring_position):
+				slots[ring_position] = normal[ring_position]
+	for entry: Dictionary in tried:
+		if entry.has("ring_position"):
+			slots[int(entry["ring_position"])] = [int(entry["item_id"]), 1]
+	return slots
+
+
 ## The preview's look: yours (or only the body, hair and face after takeoff) with the tried items on.
 func get_preview_look() -> Array:
 	var look: Array = (get_look.call() as Array).duplicate(true)
-	if bare:
-		look = look.filter(
-			func(entry: Array) -> bool:
-				return EquipSlots.get_slot(int(entry[1])) == 0,
-		)
+	# All shown rings come from the same slots used to resolve their label and chat effects.
+	look = look.filter(
+		func(entry: Array) -> bool:
+			var slot: int = EquipSlots.get_slot(int(entry[1]))
+			return slot != EquipSlots.RING and (not bare or slot == 0),
+	)
 	for entry: Dictionary in tried:
 		var item_id: int = int(entry["item_id"])
-		if EquipSlots.get_slot(item_id) == 0:
+		if EquipSlots.get_slot(item_id) in [0, EquipSlots.RING]:
 			continue
 		var category: String = EquipSlots.get_category(item_id)
 		var cleared: Array[String] = [category]
@@ -907,6 +925,7 @@ func get_preview_look() -> Array:
 				return not str(worn[0]) in cleared or (skin and not CashWeaponSkin.is_skin(int(worn[1]))),
 		)
 		look.append([category, item_id])
+	look.append_array(AvatarLook.get_worn_parts({ ItemData.Tab.EQUIP: _preview_ring_slots() }))
 	for category: Variant in tried_styles:
 		look = look.filter(
 			func(worn: Array) -> bool:
@@ -944,6 +963,7 @@ func _try_one(item_id: int, sn: int) -> void:
 		if hud != null:
 			hud.chat_log.add_line(WRONG_GENDER, ChatType.SYSTEM)
 		return
+	var tried_entry: Dictionary = { "item_id": item_id, "sn": sn }
 	if Pets.is_pet(item_id):
 		tried = tried.filter(
 			func(entry: Dictionary) -> bool:
@@ -953,6 +973,14 @@ func _try_one(item_id: int, sn: int) -> void:
 		_pet_greeting = true
 	elif EquipSlots.get_slot(item_id) == 0:
 		return
+	elif EquipSlots.get_slot(item_id) == EquipSlots.RING:
+		# Like equipping a ring, use the first empty slot (or the first slot when all four are occupied).
+		var ring_position: int = EquipSlots.pick_position(item_id, false, _preview_ring_slots())
+		tried = tried.filter(
+			func(entry: Dictionary) -> bool:
+				return int(entry.get("ring_position", 0)) != ring_position,
+		)
+		tried_entry["ring_position"] = ring_position
 	else:
 		# The same body part's earlier try goes, and what it can't be worn with.
 		var clashes: Array[String] = _get_clashes(item_id)
@@ -967,7 +995,7 @@ func _try_one(item_id: int, sn: int) -> void:
 					)
 				),
 		)
-	tried.append({ "item_id": item_id, "sn": sn })
+	tried.append(tried_entry)
 	@warning_ignore("integer_division")
 	try_page = maxi((tried.size() - 1) / TRY_PER_PAGE, 0)
 
@@ -1288,7 +1316,8 @@ func _send_chat() -> void:
 	if line.is_empty():
 		return
 	var avatar: Avatar = get_node(^"preview/View/Avatar")
-	_say(avatar, line, str(get_balloon_style.call()), -avatar.get_height())
+	var style: int = AvatarLook.get_ring_value({ ItemData.Tab.EQUIP: _preview_ring_slots() }, "chatBalloon")
+	_say(avatar, line, str(style), -avatar.get_height())
 
 
 ## The picked background (layer:preview_backN) and the picker (layer:preview_back with its buttons).

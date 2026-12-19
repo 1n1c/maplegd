@@ -350,9 +350,12 @@ func use_palette(palette_slot: int, palette_id: int, deco_slot: int) -> void:
 ## say which of the item's two dyes it replaces.
 func _open_picker(palette_slot: int, palette_id: int, deco_slot: int, item_id: int, data: Dictionary) -> void:
 	var window: PalettePickerWindow = PalettePickerWindow.create()
-	window.ask_handler = func(question: String, yes: Callable) -> void: hud.ask_yes_no(question, yes)
-	window.notice_handler = func(text: String) -> void: hud.show_notice(text)
-	window.modal_handler = func(dialog: Control) -> void: hud.show_modal(dialog)
+	window.ask_handler = func(question: String, yes: Callable) -> void:
+		hud.ask_yes_no(question, yes)
+	window.notice_handler = func(text: String) -> void:
+		hud.show_notice(text)
+	window.modal_handler = func(dialog: Control) -> void:
+		hud.show_modal(dialog)
 	window.picked.connect(
 		func(dye: Dictionary, mode: int) -> void:
 			if not hud.exclusive_gate.begin(field.player_stats.hp > 0, STAMP_GATE_MS):
@@ -370,7 +373,8 @@ func _open_picker(palette_slot: int, palette_id: int, deco_slot: int, item_id: i
 		item_id,
 		data,
 		field.player.look if field.player != null else [],
-		func(question: String, yes: Callable, no: Callable) -> void: hud.ask_yes_no(question, yes, no),
+		func(question: String, yes: Callable, no: Callable) -> void:
+			hud.ask_yes_no(question, yes, no),
 	)
 
 
@@ -605,10 +609,6 @@ func _open() -> void:
 		return field.player.look if field.player != null else []
 	stage.get_stats = func() -> CharacterStats:
 		return field.player_stats
-	stage.get_tag_style = func() -> int:
-		return field.player.get_ring_value("nameTag") if field.player != null else 0
-	stage.get_balloon_style = func() -> int:
-		return field.player.get_ring_value("chatBalloon") if field.player != null else 0
 	stage.get_pet = func() -> int:
 		return field.pet_client.local_view.pet_id if field.pet_client != null and field.pet_client.has_pet() else 0
 	field.set_world_hidden(true)
