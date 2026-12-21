@@ -187,7 +187,7 @@ func test_the_dimlit_path_wants_fifty_glowing_dust() -> void:
 	assert_eq(members[0].field.map_id, run.get_map(4), "40 is not enough")
 	GameServer.give_item(members[2], RoadHomePartyQuest.DUST, RoadHomePartyQuest.DUST_NEEDED - 40)
 	_use(members[0], "next00")
-	assert_true(run.cleared.get(4, false), "50 clears the stage")
+	assert_true(run.cleared.get(4, false), "what the stage asks for clears it")
 	assert_eq(run.count_dust(), 0, "and the stage takes the dust")
 	assert_eq(members[0].field.map_id, run.get_map(5), "on to The Abandoned House")
 
@@ -268,7 +268,11 @@ func test_the_stage_four_monsters_drop_the_dust() -> void:
 		assert_eq(dust.chance, 1.0, "every one of them has it")
 		wave += dust.max_count * (8 if mob_id == RoadHomePartyQuest.MYEWOOD else 20)
 	assert_eq(wave + RoadHomePartyQuest.FLOWER_DUST, 41, "a wave and the flower, as the guide counts them")
-	assert_lt(wave + RoadHomePartyQuest.FLOWER_DUST, RoadHomePartyQuest.DUST_NEEDED, "one respawn short of 50")
+	assert_lt(
+		wave + RoadHomePartyQuest.FLOWER_DUST,
+		RoadHomePartyQuest.DUST_NEEDED,
+		"a wave and the flower fall short of the toll",
+	)
 	# And it really falls: a dropped item is gated on quests that want it, which this one is not.
 	var mob: ServerMob = null
 	for candidate: ServerMob in field.mobs.values():

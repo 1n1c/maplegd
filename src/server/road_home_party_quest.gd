@@ -23,7 +23,7 @@
 ##   per set is the answer, so 27 combinations, and a wrong try costs neither HP nor time. [A] The door opens the
 ##   moment one member stands on each of the three right stumps, which is the reading that needs no NPC to ask and
 ##   the only one that works: whoever walks to the door has stepped off their own stump by the time they reach it.
-## - Stage 4, The Dimlit Path: 50 Glowing Dust from the stage's monsters, 5 of them from its one glowing flower.
+## - Stage 4, The Dimlit Path: 75 Glowing Dust from the stage's monsters, 5 of them from its one glowing flower.
 ##   [A] The dust is taken when the stage clears, as KPQ takes its passes.
 ## - Stage 5, The Abandoned House: Darkwood. Its heal below 70%, its two clones and its weakness are its own mob
 ##   skills (114, 122 and 200 in its data), so the fight needs nothing here beyond noticing that it died.
@@ -53,7 +53,7 @@ const DUST: int = 4001024
 ## come to the 36 a full wave gives in the guide's count, 41 with the flower's 5.
 const MYEWOOD: int = 800032
 const ROTTEN_MUSHROOM: int = 800033
-const DUST_NEEDED: int = 50
+const DUST_NEEDED: int = 75
 ## The glowing flower on the Dimlit Path's bottom floor, and the dust it gives (player reports in the guide). It
 ## does not grow back, so it is worth taking the long way for.
 const FLOWER: int = 1000014
@@ -87,7 +87,7 @@ const STAGE_LINES: Array[String] = [
 	"Find the right tree hollow and follow me down!",
 	"I'm sure one of these four entrances leads to my home!",
 	"Find the 3 Platforms that can open the door to the next stage!",
-	"Gather 50 Glowing Dust to clear the way to the next stage.",
+	"Gather %d Glowing Dust to clear the way to the next stage." % DUST_NEEDED,
 	"",
 ]
 

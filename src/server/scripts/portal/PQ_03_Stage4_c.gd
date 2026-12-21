@@ -1,5 +1,5 @@
 ## The Dimlit Path's way out, where Zelya waits at the top (script PQ_03_Stage4_c): it opens once the party has
-## gathered its 50 Glowing Dust, which the stage takes, and leads to The Abandoned House.
+## gathered its 75 Glowing Dust, which the stage takes, and leads to The Abandoned House.
 extends PortalScript
 
 
