@@ -23,7 +23,6 @@ script = ExtResource("2_v2ubl")
 bgm = "Bgm03/Subway"
 return_map = 10003000
 forced_return = 999999999
-mob_rate = 0.9
 view_range_edges = 15
 view_range_left = -585
 view_range_top = -817

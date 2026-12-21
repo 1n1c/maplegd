@@ -251,7 +251,7 @@ info = SubResource("Resource_4xyxo")
 map_name = "Another Sanctuary"
 street_name = "Deep Passage"
 minimap = SubResource("Resource_714")
-asset_root = "assets_cw"
+asset_root = "res://assets_cw"
 
 [node name="Backgrounds" type="Node2D" parent="." unique_id=748825128]
 
@@ -910,6 +910,7 @@ spawn_y = 691
 foothold_id = 38
 range_left = -1819
 range_right = 1639
+respawn_time = 30
 
 [node name="Mob13" parent="Layer3/Life" unique_id=1504721458 instance=ExtResource("11_8youl")]
 position = Vector2(1285, 300)
@@ -942,6 +943,7 @@ spawn_y = 687
 foothold_id = 44
 range_left = -1819
 range_right = 1639
+respawn_time = 30
 
 [node name="Mob17" parent="Layer3/Life" unique_id=732628558 instance=ExtResource("11_8youl")]
 position = Vector2(873, 489)

@@ -11,9 +11,9 @@
 [ext_resource type="Script" path="res://field/map/map_object.gd" id="9_o7wfk"]
 [ext_resource type="TileSet" path="res://maps/tilesets/cw/tile_grassySoil.tres" id="10_ertj2"]
 [ext_resource type="PackedScene" path="res://mobs/cw/0000048.tscn" id="11_w4jm2"]
-[ext_resource type="PackedScene" path="res://mobs/cw/0000016.tscn" id="12_3iedr"]
-[ext_resource type="PackedScene" path="res://mobs/cw/0000035.tscn" id="13_u1d8e"]
 [ext_resource type="PackedScene" path="res://mobs/cw/0000028.tscn" id="14_svhsa"]
+[ext_resource type="PackedScene" path="res://mobs/cw/0000035.tscn" id="13_u1d8e"]
+[ext_resource type="PackedScene" path="res://mobs/cw/0000016.tscn" id="12_3iedr"]
 [ext_resource type="Script" path="res://field/map/map_portal.gd" id="15_eudbl"]
 [ext_resource type="Script" path="res://field/map/map_foothold.gd" id="16_1kh06"]
 [ext_resource type="Script" path="res://field/map/map_ladder_rope.gd" id="17_gub2k"]
@@ -405,6 +405,7 @@ spawn_y = -544
 foothold_id = 8
 range_left = -64
 range_right = 424
+respawn_time = 30
 
 [node name="Mob6" parent="Layer2/Life" unique_id=2079705724 instance=ExtResource("11_w4jm2")]
 position = Vector2(329, -535)
@@ -413,6 +414,7 @@ spawn_y = -551
 foothold_id = 13
 range_left = -64
 range_right = 424
+respawn_time = 30
 
 [node name="Mob9" parent="Layer2/Life" unique_id=700737716 instance=ExtResource("14_svhsa")]
 position = Vector2(173, -535)
@@ -492,6 +494,7 @@ spawn_y = -271
 foothold_id = 23
 range_left = -109
 range_right = 469
+respawn_time = 30
 
 [node name="Mob13" parent="Layer3/Life" unique_id=1410373267 instance=ExtResource("13_u1d8e")]
 position = Vector2(39, -265)
@@ -508,6 +511,7 @@ spawn_y = -276
 foothold_id = 27
 range_left = -109
 range_right = 469
+respawn_time = 30
 
 [node name="Mob20" parent="Layer3/Life" unique_id=1766252117 instance=ExtResource("11_w4jm2")]
 position = Vector2(348, -265)
@@ -516,6 +520,7 @@ spawn_y = -277
 foothold_id = 32
 range_left = -109
 range_right = 469
+respawn_time = 30
 
 [node name="Layer4" type="Node2D" parent="." unique_id=749408705]
 script = ExtResource("8_gw8yq")
@@ -646,6 +651,7 @@ spawn_y = -7
 foothold_id = 46
 range_left = -154
 range_right = 514
+respawn_time = 30
 
 [node name="Mob5" parent="Layer4/Life" unique_id=128395862 instance=ExtResource("12_3iedr")]
 position = Vector2(-106, 5)

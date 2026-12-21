@@ -936,6 +936,7 @@ spawn_y = -824
 foothold_id = 67
 range_left = -961
 range_right = 772
+respawn_time = 30
 
 [node name="Mob2" parent="Layer3/Life" unique_id=449647027 instance=ExtResource("10_sby2g")]
 position = Vector2(-477, -795)
@@ -960,6 +961,7 @@ spawn_y = -851
 foothold_id = 83
 range_left = -961
 range_right = 772
+respawn_time = 30
 
 [node name="Mob5" parent="Layer3/Life" unique_id=543214321 instance=ExtResource("11_w7ej0")]
 position = Vector2(-22, -171)
@@ -984,6 +986,7 @@ spawn_y = -381
 foothold_id = 51
 range_left = -961
 range_right = 772
+respawn_time = 30
 
 [node name="Mob8" parent="Layer3/Life" unique_id=1150713959 instance=ExtResource("10_sby2g")]
 position = Vector2(484, -653)

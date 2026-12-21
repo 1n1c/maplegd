@@ -11,8 +11,8 @@
 [ext_resource type="Script" path="res://field/map/map_object.gd" id="9_coe1e"]
 [ext_resource type="TileSet" path="res://maps/tilesets/cw/tile_dryRock.tres" id="10_jbu7x"]
 [ext_resource type="PackedScene" path="res://mobs/cw/0000050.tscn" id="11_1v5m2"]
-[ext_resource type="PackedScene" path="res://mobs/cw/0000040.tscn" id="12_no1mt"]
 [ext_resource type="PackedScene" path="res://mobs/cw/0000030.tscn" id="13_jj1b5"]
+[ext_resource type="PackedScene" path="res://mobs/cw/0000040.tscn" id="12_no1mt"]
 [ext_resource type="Script" path="res://field/map/map_portal.gd" id="14_dms5a"]
 [ext_resource type="Script" path="res://field/map/map_foothold.gd" id="15_3asrm"]
 [ext_resource type="Script" path="res://field/map/map_ladder_rope.gd" id="16_5m431"]
@@ -725,6 +725,7 @@ spawn_y = 1656
 foothold_id = 14
 range_left = -470
 range_right = 746
+respawn_time = 30
 
 [node name="Mob14" parent="Layer4/Life" unique_id=1307681488 instance=ExtResource("11_1v5m2")]
 position = Vector2(431, 1706)
@@ -741,6 +742,7 @@ spawn_y = 1692
 foothold_id = 20
 range_left = -470
 range_right = 746
+respawn_time = 30
 
 [node name="Mob16" parent="Layer4/Life" unique_id=648646388 instance=ExtResource("11_1v5m2")]
 position = Vector2(1073, 1698)
@@ -1172,6 +1174,7 @@ spawn_y = 2242
 foothold_id = 87
 range_left = -633
 range_right = 1533
+respawn_time = 30
 
 [node name="Mob1" parent="Layer5/Life" unique_id=438459882 instance=ExtResource("11_1v5m2")]
 position = Vector2(21, 2263)
@@ -1220,6 +1223,7 @@ spawn_y = 2245
 foothold_id = 99
 range_left = -633
 range_right = 1533
+respawn_time = 30
 
 [node name="Mob9" parent="Layer5/Life" unique_id=1704630525 instance=ExtResource("11_1v5m2")]
 position = Vector2(-139, 2268)

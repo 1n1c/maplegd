@@ -761,13 +761,13 @@ foothold_id = 221
 range_left = -352
 range_right = -169
 
-[node name="Mob16" parent="Layer4/Life" unique_id=575776950 instance=ExtResource("10_j3m8b")]
-position = Vector2(1098, -237)
+[node name="Mob16" parent="Layer4/Life" unique_id=575776950 instance=ExtResource("11_utps2")]
+position = Vector2(1222, -627)
 spawn_id = 16
-spawn_y = -259
-foothold_id = 73
-range_left = -1732
-range_right = 1813
+spawn_y = -648
+foothold_id = 173
+range_left = 658
+range_right = 1334
 
 [node name="Mob17" parent="Layer4/Life" unique_id=283352621 instance=ExtResource("11_utps2")]
 position = Vector2(973, -748)
@@ -785,13 +785,13 @@ foothold_id = 143
 range_left = 184
 range_right = 529
 
-[node name="Mob19" parent="Layer4/Life" unique_id=1742560522 instance=ExtResource("10_j3m8b")]
-position = Vector2(-111, -263)
+[node name="Mob19" parent="Layer4/Life" unique_id=1742560522 instance=ExtResource("11_utps2")]
+position = Vector2(1104, -637)
 spawn_id = 19
-spawn_y = -284
-foothold_id = 47
-range_left = -1732
-range_right = 1813
+spawn_y = -666
+foothold_id = 182
+range_left = 658
+range_right = 1334
 
 [node name="Mob20" parent="Layer4/Life" unique_id=1655718043 instance=ExtResource("13_psmmh")]
 position = Vector2(936, -233)
@@ -802,12 +802,12 @@ range_left = -1732
 range_right = 1813
 
 [node name="Mob21" parent="Layer4/Life" unique_id=1167864189 instance=ExtResource("10_j3m8b")]
-position = Vector2(546, -246)
+position = Vector2(422, -523)
 spawn_id = 21
-spawn_y = -275
-foothold_id = 63
-range_left = -1732
-range_right = 1813
+spawn_y = -554
+foothold_id = 152
+range_left = 364
+range_right = 736
 
 [node name="Mob22" parent="Layer4/Life" unique_id=21242893 instance=ExtResource("11_utps2")]
 position = Vector2(312, -721)
@@ -857,61 +857,61 @@ foothold_id = 43
 range_left = -1732
 range_right = 1813
 
-[node name="Mob28" parent="Layer4/Life" unique_id=411007606 instance=ExtResource("10_j3m8b")]
-position = Vector2(-466, -274)
-spawn_id = 28
-spawn_y = -313
-foothold_id = 40
-range_left = -1732
-range_right = 1813
-
-[node name="Mob29" parent="Layer4/Life" unique_id=1959646936 instance=ExtResource("10_j3m8b")]
-position = Vector2(748, -244)
-spawn_id = 29
-spawn_y = -282
-foothold_id = 67
-range_left = -1732
-range_right = 1813
-
-[node name="Mob30" parent="Layer4/Life" unique_id=1039999175 instance=ExtResource("13_psmmh")]
-position = Vector2(-616, 147)
-spawn_id = 30
-spawn_y = 133
-foothold_id = 5
-range_left = -1732
-range_right = 1813
-
-[node name="Mob31" parent="Layer4/Life" unique_id=1624527129 instance=ExtResource("11_utps2")]
-position = Vector2(1222, -627)
-spawn_id = 31
-spawn_y = -648
-foothold_id = 173
-range_left = 658
-range_right = 1334
-
-[node name="Mob32" parent="Layer4/Life" unique_id=1523338298 instance=ExtResource("10_j3m8b")]
-position = Vector2(422, -523)
-spawn_id = 32
-spawn_y = -554
-foothold_id = 152
-range_left = 364
-range_right = 736
-
-[node name="Mob33" parent="Layer4/Life" unique_id=1012264138 instance=ExtResource("11_utps2")]
+[node name="Mob28" parent="Layer4/Life" unique_id=411007606 instance=ExtResource("11_utps2")]
 position = Vector2(225, -257)
-spawn_id = 33
+spawn_id = 28
 spawn_y = -286
 foothold_id = 55
 range_left = -1732
 range_right = 1813
 
+[node name="Mob29" parent="Layer4/Life" unique_id=1959646936 instance=ExtResource("13_psmmh")]
+position = Vector2(-616, 147)
+spawn_id = 29
+spawn_y = 133
+foothold_id = 5
+range_left = -1732
+range_right = 1813
+
+[node name="Mob30" parent="Layer4/Life" unique_id=1039999175 instance=ExtResource("11_utps2")]
+position = Vector2(-102, -263)
+spawn_id = 30
+spawn_y = -298
+foothold_id = 47
+range_left = -1732
+range_right = 1813
+
+[node name="Mob31" parent="Layer4/Life" unique_id=1624527129 instance=ExtResource("11_utps2")]
+position = Vector2(-479, -274)
+spawn_id = 31
+spawn_y = -325
+foothold_id = 40
+range_left = -1732
+range_right = 1813
+
+[node name="Mob32" parent="Layer4/Life" unique_id=1523338298 instance=ExtResource("11_utps2")]
+position = Vector2(555, -247)
+spawn_id = 32
+spawn_y = -284
+foothold_id = 63
+range_left = -1732
+range_right = 1813
+
+[node name="Mob33" parent="Layer4/Life" unique_id=1012264138 instance=ExtResource("11_utps2")]
+position = Vector2(749, -244)
+spawn_id = 33
+spawn_y = -279
+foothold_id = 67
+range_left = -1732
+range_right = 1813
+
 [node name="Mob34" parent="Layer4/Life" unique_id=650551480 instance=ExtResource("11_utps2")]
-position = Vector2(1104, -637)
+position = Vector2(1111, -237)
 spawn_id = 34
-spawn_y = -666
-foothold_id = 182
-range_left = 658
-range_right = 1334
+spawn_y = -276
+foothold_id = 73
+range_left = -1732
+range_right = 1813
 
 [node name="Layer5" type="Node2D" parent="." unique_id=498849933]
 script = ExtResource("8_b85b1")
@@ -2704,7 +2704,7 @@ id = 1
 layer = 4
 group = 17
 end = Vector2i(142, -5)
-prev_id = 194
+prev_id = 101
 next_id = 2
 
 [node name="Foothold2" type="Node2D" parent="Footholds" unique_id=2097743163]
@@ -2715,608 +2715,648 @@ layer = 4
 group = 17
 end = Vector2i(18, 10)
 prev_id = 1
-next_id = 7
+next_id = 3
 
-[node name="Foothold7" type="Node2D" parent="Footholds" unique_id=1820765049]
+[node name="Foothold3" type="Node2D" parent="Footholds" unique_id=689812754]
 position = Vector2(-694, 158)
 script = ExtResource("15_y6j8w")
-id = 7
+id = 3
 layer = 4
 group = 17
 end = Vector2i(28, -1)
 prev_id = 2
+next_id = 4
+
+[node name="Foothold4" type="Node2D" parent="Footholds" unique_id=1673092981]
+position = Vector2(-666, 157)
+script = ExtResource("15_y6j8w")
+id = 4
+layer = 4
+group = 17
+end = Vector2i(17, -8)
+prev_id = 3
+next_id = 5
+
+[node name="Foothold5" type="Node2D" parent="Footholds" unique_id=1607140510]
+position = Vector2(-649, 149)
+script = ExtResource("15_y6j8w")
+id = 5
+layer = 4
+group = 17
+end = Vector2i(142, -11)
+prev_id = 4
+next_id = 6
+
+[node name="Foothold6" type="Node2D" parent="Footholds" unique_id=1537328303]
+position = Vector2(-507, 138)
+script = ExtResource("15_y6j8w")
+id = 6
+layer = 4
+group = 17
+end = Vector2i(33, -18)
+prev_id = 5
+next_id = 7
+
+[node name="Foothold7" type="Node2D" parent="Footholds" unique_id=1820765049]
+position = Vector2(-474, 120)
+script = ExtResource("15_y6j8w")
+id = 7
+layer = 4
+group = 17
+end = Vector2i(43, 3)
+prev_id = 6
 next_id = 8
 
 [node name="Foothold8" type="Node2D" parent="Footholds" unique_id=958897053]
-position = Vector2(-666, 157)
+position = Vector2(-431, 123)
 script = ExtResource("15_y6j8w")
 id = 8
 layer = 4
 group = 17
-end = Vector2i(17, -8)
+end = Vector2i(74, 33)
 prev_id = 7
 next_id = 9
 
 [node name="Foothold9" type="Node2D" parent="Footholds" unique_id=674052968]
-position = Vector2(-649, 149)
+position = Vector2(-357, 156)
 script = ExtResource("15_y6j8w")
 id = 9
 layer = 4
 group = 17
-end = Vector2i(142, -11)
+end = Vector2i(62, 0)
 prev_id = 8
 next_id = 10
 
 [node name="Foothold10" type="Node2D" parent="Footholds" unique_id=948365644]
-position = Vector2(-507, 138)
+position = Vector2(-295, 156)
 script = ExtResource("15_y6j8w")
 id = 10
 layer = 4
 group = 17
-end = Vector2i(33, -18)
+end = Vector2i(59, -38)
 prev_id = 9
 next_id = 11
 
 [node name="Foothold11" type="Node2D" parent="Footholds" unique_id=1281983701]
-position = Vector2(-474, 120)
+position = Vector2(-236, 118)
 script = ExtResource("15_y6j8w")
 id = 11
 layer = 4
 group = 17
-end = Vector2i(43, 3)
+end = Vector2i(52, -2)
 prev_id = 10
 next_id = 12
 
 [node name="Foothold12" type="Node2D" parent="Footholds" unique_id=367299587]
-position = Vector2(-431, 123)
+position = Vector2(-184, 116)
 script = ExtResource("15_y6j8w")
 id = 12
 layer = 4
 group = 17
-end = Vector2i(74, 33)
+end = Vector2i(60, 14)
 prev_id = 11
 next_id = 13
 
 [node name="Foothold13" type="Node2D" parent="Footholds" unique_id=655139365]
-position = Vector2(-357, 156)
+position = Vector2(-124, 130)
 script = ExtResource("15_y6j8w")
 id = 13
 layer = 4
 group = 17
-end = Vector2i(62, 0)
+end = Vector2i(88, 44)
 prev_id = 12
 next_id = 14
 
 [node name="Foothold14" type="Node2D" parent="Footholds" unique_id=1021706196]
-position = Vector2(-295, 156)
+position = Vector2(-36, 174)
 script = ExtResource("15_y6j8w")
 id = 14
 layer = 4
 group = 17
-end = Vector2i(59, -38)
+end = Vector2i(43, 5)
 prev_id = 13
 next_id = 15
 
 [node name="Foothold15" type="Node2D" parent="Footholds" unique_id=1477930359]
-position = Vector2(-236, 118)
+position = Vector2(7, 179)
 script = ExtResource("15_y6j8w")
 id = 15
 layer = 4
 group = 17
-end = Vector2i(52, -2)
+end = Vector2i(90, -45)
 prev_id = 14
 next_id = 16
 
 [node name="Foothold16" type="Node2D" parent="Footholds" unique_id=1129920640]
-position = Vector2(-184, 116)
+position = Vector2(97, 134)
 script = ExtResource("15_y6j8w")
 id = 16
 layer = 4
 group = 17
-end = Vector2i(60, 14)
+end = Vector2i(51, -3)
 prev_id = 15
 next_id = 17
 
 [node name="Foothold17" type="Node2D" parent="Footholds" unique_id=954490055]
-position = Vector2(-124, 130)
+position = Vector2(148, 131)
 script = ExtResource("15_y6j8w")
 id = 17
 layer = 4
 group = 17
-end = Vector2i(88, 44)
+end = Vector2i(31, 11)
 prev_id = 16
 next_id = 18
 
 [node name="Foothold18" type="Node2D" parent="Footholds" unique_id=1095229835]
-position = Vector2(-36, 174)
+position = Vector2(179, 142)
 script = ExtResource("15_y6j8w")
 id = 18
 layer = 4
 group = 17
-end = Vector2i(43, 5)
+end = Vector2i(33, 19)
 prev_id = 17
 next_id = 19
 
 [node name="Foothold19" type="Node2D" parent="Footholds" unique_id=1314934105]
-position = Vector2(7, 179)
+position = Vector2(212, 161)
 script = ExtResource("15_y6j8w")
 id = 19
 layer = 4
 group = 17
-end = Vector2i(90, -45)
+end = Vector2i(97, 0)
 prev_id = 18
 next_id = 20
 
 [node name="Foothold20" type="Node2D" parent="Footholds" unique_id=1664783699]
-position = Vector2(97, 134)
+position = Vector2(309, 161)
 script = ExtResource("15_y6j8w")
 id = 20
 layer = 4
 group = 17
-end = Vector2i(51, -3)
+end = Vector2i(45, -10)
 prev_id = 19
 next_id = 21
 
 [node name="Foothold21" type="Node2D" parent="Footholds" unique_id=1326670115]
-position = Vector2(148, 131)
+position = Vector2(354, 151)
 script = ExtResource("15_y6j8w")
 id = 21
 layer = 4
 group = 17
-end = Vector2i(31, 11)
+end = Vector2i(51, -27)
 prev_id = 20
 next_id = 22
 
 [node name="Foothold22" type="Node2D" parent="Footholds" unique_id=1497994309]
-position = Vector2(179, 142)
+position = Vector2(405, 124)
 script = ExtResource("15_y6j8w")
 id = 22
 layer = 4
 group = 17
-end = Vector2i(33, 19)
+end = Vector2i(51, -10)
 prev_id = 21
 next_id = 23
 
 [node name="Foothold23" type="Node2D" parent="Footholds" unique_id=963064241]
-position = Vector2(212, 161)
+position = Vector2(456, 114)
 script = ExtResource("15_y6j8w")
 id = 23
 layer = 4
 group = 17
-end = Vector2i(97, 0)
+end = Vector2i(45, 9)
 prev_id = 22
 next_id = 24
 
 [node name="Foothold24" type="Node2D" parent="Footholds" unique_id=1716265589]
-position = Vector2(309, 161)
+position = Vector2(501, 123)
 script = ExtResource("15_y6j8w")
 id = 24
 layer = 4
 group = 17
-end = Vector2i(45, -10)
+end = Vector2i(86, 34)
 prev_id = 23
 next_id = 25
 
 [node name="Foothold25" type="Node2D" parent="Footholds" unique_id=669076035]
-position = Vector2(354, 151)
+position = Vector2(587, 157)
 script = ExtResource("15_y6j8w")
 id = 25
 layer = 4
 group = 17
-end = Vector2i(51, -27)
+end = Vector2i(44, 0)
 prev_id = 24
 next_id = 26
 
 [node name="Foothold26" type="Node2D" parent="Footholds" unique_id=900121003]
-position = Vector2(405, 124)
+position = Vector2(631, 157)
 script = ExtResource("15_y6j8w")
 id = 26
 layer = 4
 group = 17
-end = Vector2i(51, -10)
+end = Vector2i(86, -44)
 prev_id = 25
 next_id = 27
 
 [node name="Foothold27" type="Node2D" parent="Footholds" unique_id=883913682]
-position = Vector2(456, 114)
+position = Vector2(717, 113)
 script = ExtResource("15_y6j8w")
 id = 27
 layer = 4
 group = 17
-end = Vector2i(45, 9)
+end = Vector2i(62, 9)
 prev_id = 26
 next_id = 28
 
 [node name="Foothold28" type="Node2D" parent="Footholds" unique_id=27345849]
-position = Vector2(501, 123)
+position = Vector2(779, 122)
 script = ExtResource("15_y6j8w")
 id = 28
 layer = 4
 group = 17
-end = Vector2i(86, 34)
+end = Vector2i(45, 18)
 prev_id = 27
 next_id = 29
 
 [node name="Foothold29" type="Node2D" parent="Footholds" unique_id=1094043968]
-position = Vector2(587, 157)
+position = Vector2(824, 140)
 script = ExtResource("15_y6j8w")
 id = 29
 layer = 4
 group = 17
-end = Vector2i(44, 0)
+end = Vector2i(112, 0)
 prev_id = 28
-next_id = 30
+next_id = 103
 
 [node name="Foothold30" type="Node2D" parent="Footholds" unique_id=282092881]
-position = Vector2(631, 157)
+position = Vector2(-1752, 168)
 script = ExtResource("15_y6j8w")
 id = 30
 layer = 4
 group = 17
-end = Vector2i(86, -44)
-prev_id = 29
+end = Vector2i(54, -14)
 next_id = 31
 
 [node name="Foothold31" type="Node2D" parent="Footholds" unique_id=1586004209]
-position = Vector2(717, 113)
+position = Vector2(-1698, 154)
 script = ExtResource("15_y6j8w")
 id = 31
 layer = 4
 group = 17
-end = Vector2i(62, 9)
+end = Vector2i(142, -5)
 prev_id = 30
-next_id = 32
+next_id = 89
 
 [node name="Foothold32" type="Node2D" parent="Footholds" unique_id=831425585]
-position = Vector2(779, 122)
+position = Vector2(-823, -273)
 script = ExtResource("15_y6j8w")
 id = 32
 layer = 4
 group = 17
-end = Vector2i(45, 18)
-prev_id = 31
+end = Vector2i(43, -13)
 next_id = 33
 
 [node name="Foothold33" type="Node2D" parent="Footholds" unique_id=310125357]
-position = Vector2(824, 140)
+position = Vector2(-780, -286)
 script = ExtResource("15_y6j8w")
 id = 33
 layer = 4
 group = 17
-end = Vector2i(112, 0)
+end = Vector2i(63, 1)
 prev_id = 32
-next_id = 196
+next_id = 34
 
 [node name="Foothold34" type="Node2D" parent="Footholds" unique_id=452809140]
-position = Vector2(-1752, 168)
+position = Vector2(-717, -285)
 script = ExtResource("15_y6j8w")
 id = 34
 layer = 4
 group = 17
-end = Vector2i(54, -14)
+end = Vector2i(24, 3)
+prev_id = 33
 next_id = 35
 
 [node name="Foothold35" type="Node2D" parent="Footholds" unique_id=1547442336]
-position = Vector2(-1698, 154)
+position = Vector2(-693, -282)
 script = ExtResource("15_y6j8w")
 id = 35
 layer = 4
 group = 17
-end = Vector2i(142, -5)
+end = Vector2i(68, -1)
 prev_id = 34
-next_id = 182
+next_id = 36
 
 [node name="Foothold36" type="Node2D" parent="Footholds" unique_id=1800374124]
-position = Vector2(-823, -273)
+position = Vector2(-625, -283)
 script = ExtResource("15_y6j8w")
 id = 36
 layer = 4
 group = 17
-end = Vector2i(43, -13)
+end = Vector2i(7, 2)
+prev_id = 35
 next_id = 37
 
 [node name="Foothold37" type="Node2D" parent="Footholds" unique_id=1792445274]
-position = Vector2(-780, -286)
+position = Vector2(-618, -281)
 script = ExtResource("15_y6j8w")
 id = 37
 layer = 4
 group = 17
-end = Vector2i(63, 1)
+end = Vector2i(33, 6)
 prev_id = 36
 next_id = 38
 
 [node name="Foothold38" type="Node2D" parent="Footholds" unique_id=1314470888]
-position = Vector2(-717, -285)
+position = Vector2(-585, -275)
 script = ExtResource("15_y6j8w")
 id = 38
 layer = 4
 group = 17
-end = Vector2i(24, 3)
+end = Vector2i(53, -4)
 prev_id = 37
 next_id = 39
 
 [node name="Foothold39" type="Node2D" parent="Footholds" unique_id=2094601214]
-position = Vector2(-693, -282)
+position = Vector2(-532, -279)
 script = ExtResource("15_y6j8w")
 id = 39
 layer = 4
 group = 17
-end = Vector2i(68, -1)
+end = Vector2i(26, 5)
 prev_id = 38
 next_id = 40
 
 [node name="Foothold40" type="Node2D" parent="Footholds" unique_id=1564129952]
-position = Vector2(-625, -283)
+position = Vector2(-506, -274)
 script = ExtResource("15_y6j8w")
 id = 40
 layer = 4
 group = 17
-end = Vector2i(7, 2)
+end = Vector2i(88, 0)
 prev_id = 39
 next_id = 41
 
 [node name="Foothold41" type="Node2D" parent="Footholds" unique_id=567255845]
-position = Vector2(-618, -281)
+position = Vector2(-418, -274)
 script = ExtResource("15_y6j8w")
 id = 41
 layer = 4
 group = 17
-end = Vector2i(33, 6)
+end = Vector2i(72, 10)
 prev_id = 40
 next_id = 42
 
 [node name="Foothold42" type="Node2D" parent="Footholds" unique_id=684800588]
-position = Vector2(-585, -275)
+position = Vector2(-346, -264)
 script = ExtResource("15_y6j8w")
 id = 42
 layer = 4
 group = 17
-end = Vector2i(53, -4)
+end = Vector2i(64, -6)
 prev_id = 41
 next_id = 43
 
 [node name="Foothold43" type="Node2D" parent="Footholds" unique_id=1529244520]
-position = Vector2(-532, -279)
+position = Vector2(-282, -270)
 script = ExtResource("15_y6j8w")
 id = 43
 layer = 4
 group = 17
-end = Vector2i(26, 5)
+end = Vector2i(64, 4)
 prev_id = 42
 next_id = 44
 
 [node name="Foothold44" type="Node2D" parent="Footholds" unique_id=602220934]
-position = Vector2(-506, -274)
+position = Vector2(-218, -266)
 script = ExtResource("15_y6j8w")
 id = 44
 layer = 4
 group = 17
-end = Vector2i(88, 0)
+end = Vector2i(4, -1)
 prev_id = 43
 next_id = 45
 
 [node name="Foothold45" type="Node2D" parent="Footholds" unique_id=485638223]
-position = Vector2(-418, -274)
+position = Vector2(-214, -267)
 script = ExtResource("15_y6j8w")
 id = 45
 layer = 4
 group = 17
-end = Vector2i(72, 10)
+end = Vector2i(63, 1)
 prev_id = 44
 next_id = 46
 
 [node name="Foothold46" type="Node2D" parent="Footholds" unique_id=715969659]
-position = Vector2(-346, -264)
+position = Vector2(-151, -266)
 script = ExtResource("15_y6j8w")
 id = 46
 layer = 4
 group = 17
-end = Vector2i(64, -6)
+end = Vector2i(24, 3)
 prev_id = 45
 next_id = 47
 
 [node name="Foothold47" type="Node2D" parent="Footholds" unique_id=680059743]
-position = Vector2(-282, -270)
+position = Vector2(-127, -263)
 script = ExtResource("15_y6j8w")
 id = 47
 layer = 4
 group = 17
-end = Vector2i(64, 4)
+end = Vector2i(68, -1)
 prev_id = 46
 next_id = 48
 
 [node name="Foothold48" type="Node2D" parent="Footholds" unique_id=668415185]
-position = Vector2(-218, -266)
+position = Vector2(-59, -264)
 script = ExtResource("15_y6j8w")
 id = 48
 layer = 4
 group = 17
-end = Vector2i(4, -1)
+end = Vector2i(22, 8)
 prev_id = 47
 next_id = 49
 
 [node name="Foothold49" type="Node2D" parent="Footholds" unique_id=1506076880]
-position = Vector2(-214, -267)
+position = Vector2(-37, -256)
 script = ExtResource("15_y6j8w")
 id = 49
 layer = 4
 group = 17
-end = Vector2i(63, 1)
+end = Vector2i(21, 4)
 prev_id = 48
 next_id = 50
 
 [node name="Foothold50" type="Node2D" parent="Footholds" unique_id=1786337810]
-position = Vector2(-151, -266)
+position = Vector2(-16, -252)
 script = ExtResource("15_y6j8w")
 id = 50
 layer = 4
 group = 17
-end = Vector2i(24, 3)
+end = Vector2i(53, -4)
 prev_id = 49
 next_id = 51
 
 [node name="Foothold51" type="Node2D" parent="Footholds" unique_id=315966312]
-position = Vector2(-127, -263)
+position = Vector2(37, -256)
 script = ExtResource("15_y6j8w")
 id = 51
 layer = 4
 group = 17
-end = Vector2i(68, -1)
+end = Vector2i(26, 5)
 prev_id = 50
 next_id = 52
 
 [node name="Foothold52" type="Node2D" parent="Footholds" unique_id=1570110205]
-position = Vector2(-59, -264)
+position = Vector2(63, -251)
 script = ExtResource("15_y6j8w")
 id = 52
 layer = 4
 group = 17
-end = Vector2i(22, 8)
+end = Vector2i(69, 0)
 prev_id = 51
-next_id = 53
+next_id = 57
 
 [node name="Foothold53" type="Node2D" parent="Footholds" unique_id=326215658]
-position = Vector2(-37, -256)
+position = Vector2(302, -260)
 script = ExtResource("15_y6j8w")
 id = 53
 layer = 4
 group = 17
-end = Vector2i(21, 4)
-prev_id = 52
-next_id = 54
+end = Vector2i(7, 2)
+prev_id = 58
+next_id = 59
 
 [node name="Foothold54" type="Node2D" parent="Footholds" unique_id=1525009267]
-position = Vector2(-16, -252)
+position = Vector2(239, -259)
 script = ExtResource("15_y6j8w")
 id = 54
 layer = 4
 group = 17
-end = Vector2i(53, -4)
-prev_id = 53
-next_id = 55
+end = Vector2i(61, 0)
+prev_id = 55
+next_id = 58
 
 [node name="Foothold55" type="Node2D" parent="Footholds" unique_id=1963699363]
-position = Vector2(37, -256)
+position = Vector2(215, -256)
 script = ExtResource("15_y6j8w")
 id = 55
 layer = 4
 group = 17
-end = Vector2i(26, 5)
-prev_id = 54
-next_id = 56
+end = Vector2i(24, -3)
+prev_id = 56
+next_id = 54
 
 [node name="Foothold56" type="Node2D" parent="Footholds" unique_id=741496613]
-position = Vector2(63, -251)
+position = Vector2(147, -257)
 script = ExtResource("15_y6j8w")
 id = 56
 layer = 4
 group = 17
-end = Vector2i(69, 0)
-prev_id = 55
-next_id = 61
+end = Vector2i(68, 1)
+prev_id = 57
+next_id = 55
 
 [node name="Foothold57" type="Node2D" parent="Footholds" unique_id=1197426706]
-position = Vector2(302, -260)
+position = Vector2(132, -251)
 script = ExtResource("15_y6j8w")
 id = 57
 layer = 4
 group = 17
-end = Vector2i(7, 2)
-prev_id = 62
-next_id = 63
+end = Vector2i(15, -6)
+prev_id = 52
+next_id = 56
 
 [node name="Foothold58" type="Node2D" parent="Footholds" unique_id=1105555294]
-position = Vector2(239, -259)
+position = Vector2(300, -259)
 script = ExtResource("15_y6j8w")
 id = 58
 layer = 4
 group = 17
-end = Vector2i(61, 0)
-prev_id = 59
-next_id = 62
+end = Vector2i(2, -1)
+prev_id = 54
+next_id = 53
 
 [node name="Foothold59" type="Node2D" parent="Footholds" unique_id=2012477934]
-position = Vector2(215, -256)
+position = Vector2(309, -258)
 script = ExtResource("15_y6j8w")
 id = 59
 layer = 4
 group = 17
-end = Vector2i(24, -3)
-prev_id = 60
-next_id = 58
+end = Vector2i(85, 11)
+prev_id = 53
+next_id = 60
 
 [node name="Foothold60" type="Node2D" parent="Footholds" unique_id=1032175082]
-position = Vector2(147, -257)
+position = Vector2(394, -247)
 script = ExtResource("15_y6j8w")
 id = 60
 layer = 4
 group = 17
-end = Vector2i(68, 1)
-prev_id = 61
-next_id = 59
+end = Vector2i(64, -6)
+prev_id = 59
+next_id = 61
 
 [node name="Foothold61" type="Node2D" parent="Footholds" unique_id=2087676188]
-position = Vector2(132, -251)
+position = Vector2(458, -253)
 script = ExtResource("15_y6j8w")
 id = 61
 layer = 4
 group = 17
-end = Vector2i(15, -6)
-prev_id = 56
-next_id = 60
+end = Vector2i(54, 3)
+prev_id = 60
+next_id = 62
 
 [node name="Foothold62" type="Node2D" parent="Footholds" unique_id=1272590293]
-position = Vector2(300, -259)
+position = Vector2(512, -250)
 script = ExtResource("15_y6j8w")
 id = 62
 layer = 4
 group = 17
-end = Vector2i(2, -1)
-prev_id = 58
-next_id = 57
+end = Vector2i(21, 4)
+prev_id = 61
+next_id = 63
 
 [node name="Foothold63" type="Node2D" parent="Footholds" unique_id=466103403]
-position = Vector2(309, -258)
+position = Vector2(533, -246)
 script = ExtResource("15_y6j8w")
 id = 63
 layer = 4
 group = 17
-end = Vector2i(85, 11)
-prev_id = 57
+end = Vector2i(53, -4)
+prev_id = 62
 next_id = 64
 
 [node name="Foothold64" type="Node2D" parent="Footholds" unique_id=1913063064]
-position = Vector2(394, -247)
+position = Vector2(586, -250)
 script = ExtResource("15_y6j8w")
 id = 64
 layer = 4
 group = 17
-end = Vector2i(64, -6)
+end = Vector2i(26, 5)
 prev_id = 63
 next_id = 65
 
 [node name="Foothold65" type="Node2D" parent="Footholds" unique_id=1349167779]
-position = Vector2(458, -253)
+position = Vector2(612, -245)
 script = ExtResource("15_y6j8w")
 id = 65
 layer = 4
 group = 17
-end = Vector2i(54, 3)
+end = Vector2i(84, 0)
 prev_id = 64
 next_id = 66
 
 [node name="Foothold66" type="Node2D" parent="Footholds" unique_id=1649141381]
-position = Vector2(512, -250)
+position = Vector2(696, -245)
 script = ExtResource("15_y6j8w")
 id = 66
 layer = 4
 group = 17
-end = Vector2i(21, 4)
+end = Vector2i(19, 3)
 prev_id = 65
 next_id = 67
 
 [node name="Foothold67" type="Node2D" parent="Footholds" unique_id=184110537]
-position = Vector2(533, -246)
+position = Vector2(715, -242)
 script = ExtResource("15_y6j8w")
 id = 67
 layer = 4
@@ -3326,7 +3366,7 @@ prev_id = 66
 next_id = 68
 
 [node name="Foothold68" type="Node2D" parent="Footholds" unique_id=57846899]
-position = Vector2(586, -250)
+position = Vector2(768, -246)
 script = ExtResource("15_y6j8w")
 id = 68
 layer = 4
@@ -3336,1545 +3376,1505 @@ prev_id = 67
 next_id = 69
 
 [node name="Foothold69" type="Node2D" parent="Footholds" unique_id=978251324]
-position = Vector2(612, -245)
+position = Vector2(794, -241)
 script = ExtResource("15_y6j8w")
 id = 69
 layer = 4
 group = 17
-end = Vector2i(84, 0)
+end = Vector2i(82, 0)
 prev_id = 68
 next_id = 70
 
 [node name="Foothold70" type="Node2D" parent="Footholds" unique_id=2119349927]
-position = Vector2(696, -245)
+position = Vector2(876, -241)
 script = ExtResource("15_y6j8w")
 id = 70
 layer = 4
 group = 17
-end = Vector2i(19, 3)
+end = Vector2i(73, 10)
 prev_id = 69
 next_id = 71
 
 [node name="Foothold71" type="Node2D" parent="Footholds" unique_id=1712324920]
-position = Vector2(715, -242)
+position = Vector2(949, -231)
 script = ExtResource("15_y6j8w")
 id = 71
 layer = 4
 group = 17
-end = Vector2i(53, -4)
+end = Vector2i(64, -6)
 prev_id = 70
 next_id = 72
 
 [node name="Foothold72" type="Node2D" parent="Footholds" unique_id=626509529]
-position = Vector2(768, -246)
+position = Vector2(1013, -237)
 script = ExtResource("15_y6j8w")
 id = 72
 layer = 4
 group = 17
-end = Vector2i(26, 5)
+end = Vector2i(27, 1)
 prev_id = 71
 next_id = 73
 
 [node name="Foothold73" type="Node2D" parent="Footholds" unique_id=1575380289]
-position = Vector2(794, -241)
+position = Vector2(1040, -236)
 script = ExtResource("15_y6j8w")
 id = 73
 layer = 4
 group = 17
-end = Vector2i(82, 0)
+end = Vector2i(152, -3)
 prev_id = 72
 next_id = 74
 
 [node name="Foothold74" type="Node2D" parent="Footholds" unique_id=601821476]
-position = Vector2(876, -241)
+position = Vector2(1192, -239)
 script = ExtResource("15_y6j8w")
 id = 74
 layer = 4
 group = 17
-end = Vector2i(73, 10)
+end = Vector2i(66, -13)
 prev_id = 73
 next_id = 75
 
 [node name="Foothold75" type="Node2D" parent="Footholds" unique_id=701456887]
-position = Vector2(949, -231)
+position = Vector2(1258, -252)
 script = ExtResource("15_y6j8w")
 id = 75
 layer = 4
 group = 17
-end = Vector2i(64, -6)
+end = Vector2i(50, -30)
 prev_id = 74
 next_id = 76
 
 [node name="Foothold76" type="Node2D" parent="Footholds" unique_id=1645288483]
-position = Vector2(1013, -237)
+position = Vector2(1308, -282)
 script = ExtResource("15_y6j8w")
 id = 76
 layer = 4
 group = 17
-end = Vector2i(27, 1)
+end = Vector2i(46, -9)
 prev_id = 75
 next_id = 77
 
 [node name="Foothold77" type="Node2D" parent="Footholds" unique_id=746670131]
-position = Vector2(1040, -236)
+position = Vector2(1354, -291)
 script = ExtResource("15_y6j8w")
 id = 77
 layer = 4
 group = 17
-end = Vector2i(152, -3)
+end = Vector2i(54, 16)
 prev_id = 76
-next_id = 78
 
 [node name="Foothold78" type="Node2D" parent="Footholds" unique_id=1138024107]
-position = Vector2(1192, -239)
+position = Vector2(1238, 99)
 script = ExtResource("15_y6j8w")
 id = 78
 layer = 4
 group = 17
-end = Vector2i(66, -13)
-prev_id = 77
+end = Vector2i(22, -7)
+prev_id = 109
 next_id = 79
 
 [node name="Foothold79" type="Node2D" parent="Footholds" unique_id=514641168]
-position = Vector2(1258, -252)
+position = Vector2(1260, 92)
 script = ExtResource("15_y6j8w")
 id = 79
 layer = 4
 group = 17
-end = Vector2i(50, -30)
+end = Vector2i(34, 1)
 prev_id = 78
 next_id = 80
 
 [node name="Foothold80" type="Node2D" parent="Footholds" unique_id=163564793]
-position = Vector2(1308, -282)
+position = Vector2(1294, 93)
 script = ExtResource("15_y6j8w")
 id = 80
 layer = 4
 group = 17
-end = Vector2i(46, -9)
+end = Vector2i(34, -8)
 prev_id = 79
 next_id = 81
 
 [node name="Foothold81" type="Node2D" parent="Footholds" unique_id=283818355]
-position = Vector2(1354, -291)
+position = Vector2(1328, 85)
 script = ExtResource("15_y6j8w")
 id = 81
 layer = 4
 group = 17
-end = Vector2i(54, 16)
+end = Vector2i(50, -4)
 prev_id = 80
-
-[node name="Foothold150" type="Node2D" parent="Footholds" unique_id=1880149058]
-position = Vector2(1238, 99)
-script = ExtResource("15_y6j8w")
-id = 150
-layer = 4
-group = 17
-end = Vector2i(22, -7)
-prev_id = 202
-next_id = 151
-
-[node name="Foothold151" type="Node2D" parent="Footholds" unique_id=1210964186]
-position = Vector2(1260, 92)
-script = ExtResource("15_y6j8w")
-id = 151
-layer = 4
-group = 17
-end = Vector2i(34, 1)
-prev_id = 150
-next_id = 152
-
-[node name="Foothold152" type="Node2D" parent="Footholds" unique_id=326209880]
-position = Vector2(1294, 93)
-script = ExtResource("15_y6j8w")
-id = 152
-layer = 4
-group = 17
-end = Vector2i(34, -8)
-prev_id = 151
-next_id = 153
-
-[node name="Foothold153" type="Node2D" parent="Footholds" unique_id=858156091]
-position = Vector2(1328, 85)
-script = ExtResource("15_y6j8w")
-id = 153
-layer = 4
-group = 17
-end = Vector2i(50, -4)
-prev_id = 152
-next_id = 154
-
-[node name="Foothold154" type="Node2D" parent="Footholds" unique_id=1099550300]
-position = Vector2(1378, 81)
-script = ExtResource("15_y6j8w")
-id = 154
-layer = 4
-group = 17
-end = Vector2i(291, 0)
-prev_id = 153
-next_id = 155
-
-[node name="Foothold155" type="Node2D" parent="Footholds" unique_id=222201775]
-position = Vector2(1669, 81)
-script = ExtResource("15_y6j8w")
-id = 155
-layer = 4
-group = 17
-end = Vector2i(27, 26)
-prev_id = 154
-next_id = 156
-
-[node name="Foothold156" type="Node2D" parent="Footholds" unique_id=2096307029]
-position = Vector2(1696, 107)
-script = ExtResource("15_y6j8w")
-id = 156
-layer = 4
-group = 17
-end = Vector2i(24, 5)
-prev_id = 155
-next_id = 157
-
-[node name="Foothold157" type="Node2D" parent="Footholds" unique_id=2028620389]
-position = Vector2(1720, 112)
-script = ExtResource("15_y6j8w")
-id = 157
-layer = 4
-group = 17
-end = Vector2i(26, 2)
-prev_id = 156
-next_id = 158
-
-[node name="Foothold158" type="Node2D" parent="Footholds" unique_id=1298330724]
-position = Vector2(1746, 114)
-script = ExtResource("15_y6j8w")
-id = 158
-layer = 4
-group = 17
-end = Vector2i(29, 3)
-prev_id = 157
-next_id = 159
-
-[node name="Foothold159" type="Node2D" parent="Footholds" unique_id=38860869]
-position = Vector2(1775, 117)
-script = ExtResource("15_y6j8w")
-id = 159
-layer = 4
-group = 17
-end = Vector2i(58, 31)
-prev_id = 158
-
-[node name="Foothold160" type="Node2D" parent="Footholds" unique_id=597246200]
-position = Vector2(1276, 79)
-script = ExtResource("15_y6j8w")
-id = 160
-layer = 4
-group = 17
-end = Vector2i(88, 0)
-
-[node name="Foothold182" type="Node2D" parent="Footholds" unique_id=2145938898]
-position = Vector2(-1556, 149)
-script = ExtResource("15_y6j8w")
-id = 182
-layer = 4
-group = 17
-end = Vector2i(0, -35)
-prev_id = 35
-next_id = 183
-
-[node name="Foothold183" type="Node2D" parent="Footholds" unique_id=1867486287]
-position = Vector2(-1556, 114)
-script = ExtResource("15_y6j8w")
-id = 183
-layer = 4
-group = 17
-end = Vector2i(94, 0)
-prev_id = 182
-next_id = 184
-
-[node name="Foothold184" type="Node2D" parent="Footholds" unique_id=749383444]
-position = Vector2(-1462, 114)
-script = ExtResource("15_y6j8w")
-id = 184
-layer = 4
-group = 17
-end = Vector2i(22, -7)
-prev_id = 183
-next_id = 185
-
-[node name="Foothold185" type="Node2D" parent="Footholds" unique_id=1724545429]
-position = Vector2(-1440, 107)
-script = ExtResource("15_y6j8w")
-id = 185
-layer = 4
-group = 17
-end = Vector2i(34, 1)
-prev_id = 184
-next_id = 186
-
-[node name="Foothold186" type="Node2D" parent="Footholds" unique_id=987037292]
-position = Vector2(-1406, 108)
-script = ExtResource("15_y6j8w")
-id = 186
-layer = 4
-group = 17
-end = Vector2i(34, -8)
-prev_id = 185
-next_id = 187
-
-[node name="Foothold187" type="Node2D" parent="Footholds" unique_id=1388356232]
-position = Vector2(-1372, 100)
-script = ExtResource("15_y6j8w")
-id = 187
-layer = 4
-group = 17
-end = Vector2i(50, -4)
-prev_id = 186
-next_id = 188
-
-[node name="Foothold188" type="Node2D" parent="Footholds" unique_id=248884007]
-position = Vector2(-1322, 96)
-script = ExtResource("15_y6j8w")
-id = 188
-layer = 4
-group = 17
-end = Vector2i(291, 0)
-prev_id = 187
-next_id = 189
-
-[node name="Foothold189" type="Node2D" parent="Footholds" unique_id=1098547802]
-position = Vector2(-1031, 96)
-script = ExtResource("15_y6j8w")
-id = 189
-layer = 4
-group = 17
-end = Vector2i(27, 26)
-prev_id = 188
-next_id = 190
-
-[node name="Foothold190" type="Node2D" parent="Footholds" unique_id=1744985555]
-position = Vector2(-1004, 122)
-script = ExtResource("15_y6j8w")
-id = 190
-layer = 4
-group = 17
-end = Vector2i(24, 5)
-prev_id = 189
-next_id = 191
-
-[node name="Foothold191" type="Node2D" parent="Footholds" unique_id=1013359009]
-position = Vector2(-980, 127)
-script = ExtResource("15_y6j8w")
-id = 191
-layer = 4
-group = 17
-end = Vector2i(26, 2)
-prev_id = 190
-next_id = 192
-
-[node name="Foothold192" type="Node2D" parent="Footholds" unique_id=1232987101]
-position = Vector2(-954, 129)
-script = ExtResource("15_y6j8w")
-id = 192
-layer = 4
-group = 17
-end = Vector2i(29, 3)
-prev_id = 191
-next_id = 193
-
-[node name="Foothold193" type="Node2D" parent="Footholds" unique_id=331481260]
-position = Vector2(-925, 132)
-script = ExtResource("15_y6j8w")
-id = 193
-layer = 4
-group = 17
-end = Vector2i(50, 27)
-prev_id = 192
-next_id = 194
-
-[node name="Foothold194" type="Node2D" parent="Footholds" unique_id=1935459814]
-position = Vector2(-875, 159)
-script = ExtResource("15_y6j8w")
-id = 194
-layer = 4
-group = 17
-end = Vector2i(21, -6)
-prev_id = 193
-next_id = 1
-
-[node name="Foothold195" type="Node2D" parent="Footholds" unique_id=1286663999]
-position = Vector2(-1424, 94)
-script = ExtResource("15_y6j8w")
-id = 195
-layer = 4
-group = 17
-end = Vector2i(88, 0)
-
-[node name="Foothold196" type="Node2D" parent="Footholds" unique_id=1811870910]
-position = Vector2(936, 140)
-script = ExtResource("15_y6j8w")
-id = 196
-layer = 4
-group = 17
-end = Vector2i(0, -30)
-prev_id = 33
-next_id = 197
-
-[node name="Foothold197" type="Node2D" parent="Footholds" unique_id=315178947]
-position = Vector2(936, 110)
-script = ExtResource("15_y6j8w")
-id = 197
-layer = 4
-group = 17
-end = Vector2i(96, 0)
-prev_id = 196
-next_id = 198
-
-[node name="Foothold198" type="Node2D" parent="Footholds" unique_id=1222073868]
-position = Vector2(1032, 110)
-script = ExtResource("15_y6j8w")
-id = 198
-layer = 4
-group = 17
-end = Vector2i(20, -5)
-prev_id = 197
-next_id = 199
-
-[node name="Foothold199" type="Node2D" parent="Footholds" unique_id=1764730130]
-position = Vector2(1052, 105)
-script = ExtResource("15_y6j8w")
-id = 199
-layer = 4
-group = 17
-end = Vector2i(34, 0)
-prev_id = 198
-next_id = 200
-
-[node name="Foothold200" type="Node2D" parent="Footholds" unique_id=1696288701]
-position = Vector2(1086, 105)
-script = ExtResource("15_y6j8w")
-id = 200
-layer = 4
-group = 17
-end = Vector2i(50, -9)
-prev_id = 199
-next_id = 201
-
-[node name="Foothold201" type="Node2D" parent="Footholds" unique_id=1623544937]
-position = Vector2(1136, 96)
-script = ExtResource("15_y6j8w")
-id = 201
-layer = 4
-group = 17
-end = Vector2i(32, 3)
-prev_id = 200
-next_id = 202
-
-[node name="Foothold202" type="Node2D" parent="Footholds" unique_id=821450733]
-position = Vector2(1168, 99)
-script = ExtResource("15_y6j8w")
-id = 202
-layer = 4
-group = 17
-end = Vector2i(70, 0)
-prev_id = 201
-next_id = 150
-
-[node name="Foothold203" type="Node2D" parent="Footholds" unique_id=1627582510]
-position = Vector2(-1431, -381)
-script = ExtResource("15_y6j8w")
-id = 203
-layer = 4
-group = 17
-end = Vector2i(64, -4)
-next_id = 204
-
-[node name="Foothold204" type="Node2D" parent="Footholds" unique_id=386953540]
-position = Vector2(-1367, -385)
-script = ExtResource("15_y6j8w")
-id = 204
-layer = 4
-group = 17
-end = Vector2i(41, 6)
-prev_id = 203
-next_id = 205
-
-[node name="Foothold205" type="Node2D" parent="Footholds" unique_id=1284722370]
-position = Vector2(-1326, -379)
-script = ExtResource("15_y6j8w")
-id = 205
-layer = 4
-group = 17
-end = Vector2i(87, 31)
-prev_id = 204
-next_id = 206
-
-[node name="Foothold206" type="Node2D" parent="Footholds" unique_id=517863704]
-position = Vector2(-1239, -348)
-script = ExtResource("15_y6j8w")
-id = 206
-layer = 4
-group = 17
-end = Vector2i(94, 4)
-prev_id = 205
-next_id = 207
-
-[node name="Foothold207" type="Node2D" parent="Footholds" unique_id=875405976]
-position = Vector2(-1145, -344)
-script = ExtResource("15_y6j8w")
-id = 207
-layer = 4
-group = 17
-end = Vector2i(54, -4)
-prev_id = 206
-next_id = 208
-
-[node name="Foothold208" type="Node2D" parent="Footholds" unique_id=1025886149]
-position = Vector2(-1091, -348)
-script = ExtResource("15_y6j8w")
-id = 208
-layer = 4
-group = 17
-end = Vector2i(37, 8)
-prev_id = 207
-
-[node name="Foothold3" type="Node2D" parent="Footholds" unique_id=689812754]
-position = Vector2(1610, -1360)
-script = ExtResource("15_y6j8w")
-id = 3
-layer = 4
-group = 153
-end = Vector2i(36, -9)
-prev_id = 4
-
-[node name="Foothold4" type="Node2D" parent="Footholds" unique_id=1673092981]
-position = Vector2(1536, -1318)
-script = ExtResource("15_y6j8w")
-id = 4
-layer = 4
-group = 153
-end = Vector2i(74, -42)
-prev_id = 5
-next_id = 3
-
-[node name="Foothold5" type="Node2D" parent="Footholds" unique_id=1607140510]
-position = Vector2(1506, -1294)
-script = ExtResource("15_y6j8w")
-id = 5
-layer = 4
-group = 153
-end = Vector2i(30, -24)
-prev_id = 6
-next_id = 4
-
-[node name="Foothold6" type="Node2D" parent="Footholds" unique_id=1537328303]
-position = Vector2(1445, -1264)
-script = ExtResource("15_y6j8w")
-id = 6
-layer = 4
-group = 153
-end = Vector2i(61, -30)
-next_id = 5
+next_id = 82
 
 [node name="Foothold82" type="Node2D" parent="Footholds" unique_id=1684518509]
-position = Vector2(-900, -656)
+position = Vector2(1378, 81)
 script = ExtResource("15_y6j8w")
 id = 82
 layer = 4
-group = 82
-end = Vector2i(154, -4)
+group = 17
+end = Vector2i(291, 0)
+prev_id = 81
 next_id = 83
 
 [node name="Foothold83" type="Node2D" parent="Footholds" unique_id=1615335054]
-position = Vector2(-746, -660)
+position = Vector2(1669, 81)
 script = ExtResource("15_y6j8w")
 id = 83
 layer = 4
-group = 82
-end = Vector2i(66, -13)
+group = 17
+end = Vector2i(27, 26)
 prev_id = 82
 next_id = 84
 
 [node name="Foothold84" type="Node2D" parent="Footholds" unique_id=1757255240]
-position = Vector2(-680, -673)
+position = Vector2(1696, 107)
 script = ExtResource("15_y6j8w")
 id = 84
 layer = 4
-group = 82
-end = Vector2i(50, -30)
+group = 17
+end = Vector2i(24, 5)
 prev_id = 83
 next_id = 85
 
 [node name="Foothold85" type="Node2D" parent="Footholds" unique_id=1486827322]
-position = Vector2(-630, -703)
+position = Vector2(1720, 112)
 script = ExtResource("15_y6j8w")
 id = 85
 layer = 4
-group = 82
-end = Vector2i(46, -9)
+group = 17
+end = Vector2i(26, 2)
 prev_id = 84
 next_id = 86
 
 [node name="Foothold86" type="Node2D" parent="Footholds" unique_id=44867684]
-position = Vector2(-584, -712)
+position = Vector2(1746, 114)
 script = ExtResource("15_y6j8w")
 id = 86
 layer = 4
-group = 82
-end = Vector2i(54, 16)
+group = 17
+end = Vector2i(29, 3)
 prev_id = 85
+next_id = 87
 
 [node name="Foothold87" type="Node2D" parent="Footholds" unique_id=2145688437]
-position = Vector2(-658, -1230)
+position = Vector2(1775, 117)
 script = ExtResource("15_y6j8w")
 id = 87
 layer = 4
-group = 131
-end = Vector2i(64, -4)
-next_id = 88
+group = 17
+end = Vector2i(58, 31)
+prev_id = 86
 
 [node name="Foothold88" type="Node2D" parent="Footholds" unique_id=1503760854]
-position = Vector2(-594, -1234)
+position = Vector2(1276, 79)
 script = ExtResource("15_y6j8w")
 id = 88
 layer = 4
-group = 131
-end = Vector2i(41, 6)
-prev_id = 87
-next_id = 89
+group = 17
+end = Vector2i(88, 0)
 
 [node name="Foothold89" type="Node2D" parent="Footholds" unique_id=228077520]
-position = Vector2(-553, -1228)
+position = Vector2(-1556, 149)
 script = ExtResource("15_y6j8w")
 id = 89
 layer = 4
-group = 131
-end = Vector2i(87, 31)
-prev_id = 88
+group = 17
+end = Vector2i(0, -35)
+prev_id = 31
 next_id = 90
 
 [node name="Foothold90" type="Node2D" parent="Footholds" unique_id=2141575440]
-position = Vector2(-466, -1197)
+position = Vector2(-1556, 114)
 script = ExtResource("15_y6j8w")
 id = 90
 layer = 4
-group = 131
-end = Vector2i(94, 4)
+group = 17
+end = Vector2i(94, 0)
 prev_id = 89
 next_id = 91
 
 [node name="Foothold91" type="Node2D" parent="Footholds" unique_id=1233826639]
-position = Vector2(-372, -1193)
+position = Vector2(-1462, 114)
 script = ExtResource("15_y6j8w")
 id = 91
 layer = 4
-group = 131
-end = Vector2i(54, -4)
+group = 17
+end = Vector2i(22, -7)
 prev_id = 90
 next_id = 92
 
 [node name="Foothold92" type="Node2D" parent="Footholds" unique_id=1852429056]
-position = Vector2(-318, -1197)
+position = Vector2(-1440, 107)
 script = ExtResource("15_y6j8w")
 id = 92
 layer = 4
-group = 131
-end = Vector2i(37, 8)
+group = 17
+end = Vector2i(34, 1)
 prev_id = 91
+next_id = 93
 
 [node name="Foothold93" type="Node2D" parent="Footholds" unique_id=794821583]
-position = Vector2(-52, -1034)
+position = Vector2(-1406, 108)
 script = ExtResource("15_y6j8w")
 id = 93
 layer = 4
-group = 120
-end = Vector2i(43, -13)
+group = 17
+end = Vector2i(34, -8)
+prev_id = 92
 next_id = 94
 
 [node name="Foothold94" type="Node2D" parent="Footholds" unique_id=333040658]
-position = Vector2(-9, -1047)
+position = Vector2(-1372, 100)
 script = ExtResource("15_y6j8w")
 id = 94
 layer = 4
-group = 120
-end = Vector2i(63, 1)
+group = 17
+end = Vector2i(50, -4)
 prev_id = 93
 next_id = 95
 
 [node name="Foothold95" type="Node2D" parent="Footholds" unique_id=185085364]
-position = Vector2(54, -1046)
+position = Vector2(-1322, 96)
 script = ExtResource("15_y6j8w")
 id = 95
 layer = 4
-group = 120
-end = Vector2i(24, 3)
+group = 17
+end = Vector2i(291, 0)
 prev_id = 94
 next_id = 96
 
 [node name="Foothold96" type="Node2D" parent="Footholds" unique_id=160388423]
-position = Vector2(78, -1043)
+position = Vector2(-1031, 96)
 script = ExtResource("15_y6j8w")
 id = 96
 layer = 4
-group = 120
-end = Vector2i(68, -1)
+group = 17
+end = Vector2i(27, 26)
 prev_id = 95
 next_id = 97
 
 [node name="Foothold97" type="Node2D" parent="Footholds" unique_id=470627481]
-position = Vector2(146, -1044)
+position = Vector2(-1004, 122)
 script = ExtResource("15_y6j8w")
 id = 97
 layer = 4
-group = 120
-end = Vector2i(25, 10)
+group = 17
+end = Vector2i(24, 5)
 prev_id = 96
+next_id = 98
 
 [node name="Foothold98" type="Node2D" parent="Footholds" unique_id=1988936283]
-position = Vector2(164, -728)
+position = Vector2(-980, 127)
 script = ExtResource("15_y6j8w")
 id = 98
 layer = 4
-group = 89
-end = Vector2i(38, 6)
+group = 17
+end = Vector2i(26, 2)
+prev_id = 97
 next_id = 99
 
 [node name="Foothold99" type="Node2D" parent="Footholds" unique_id=989974423]
-position = Vector2(202, -722)
+position = Vector2(-954, 129)
 script = ExtResource("15_y6j8w")
 id = 99
 layer = 4
-group = 89
-end = Vector2i(53, -4)
+group = 17
+end = Vector2i(29, 3)
 prev_id = 98
 next_id = 100
 
 [node name="Foothold100" type="Node2D" parent="Footholds" unique_id=218474370]
-position = Vector2(255, -726)
+position = Vector2(-925, 132)
 script = ExtResource("15_y6j8w")
 id = 100
 layer = 4
-group = 89
-end = Vector2i(26, 5)
+group = 17
+end = Vector2i(50, 27)
 prev_id = 99
 next_id = 101
 
 [node name="Foothold101" type="Node2D" parent="Footholds" unique_id=1764510785]
-position = Vector2(281, -721)
+position = Vector2(-875, 159)
 script = ExtResource("15_y6j8w")
 id = 101
 layer = 4
-group = 89
-end = Vector2i(68, 0)
+group = 17
+end = Vector2i(21, -6)
 prev_id = 100
-next_id = 209
-
-[node name="Foothold209" type="Node2D" parent="Footholds" unique_id=1763459494]
-position = Vector2(349, -721)
-script = ExtResource("15_y6j8w")
-id = 209
-layer = 4
-group = 89
-end = Vector2i(32, 5)
-prev_id = 101
-next_id = 210
-
-[node name="Foothold210" type="Node2D" parent="Footholds" unique_id=647293003]
-position = Vector2(381, -716)
-script = ExtResource("15_y6j8w")
-id = 210
-layer = 4
-group = 89
-end = Vector2i(53, -4)
-prev_id = 209
-next_id = 211
-
-[node name="Foothold211" type="Node2D" parent="Footholds" unique_id=2117856233]
-position = Vector2(434, -720)
-script = ExtResource("15_y6j8w")
-id = 211
-layer = 4
-group = 89
-end = Vector2i(26, 5)
-prev_id = 210
-next_id = 212
-
-[node name="Foothold212" type="Node2D" parent="Footholds" unique_id=1391754601]
-position = Vector2(460, -715)
-script = ExtResource("15_y6j8w")
-id = 212
-layer = 4
-group = 89
-end = Vector2i(89, 0)
-prev_id = 211
+next_id = 1
 
 [node name="Foothold102" type="Node2D" parent="Footholds" unique_id=1541432208]
-position = Vector2(-122, -539)
+position = Vector2(-1424, 94)
 script = ExtResource("15_y6j8w")
 id = 102
 layer = 4
-group = 72
-end = Vector2i(43, -13)
-next_id = 103
+group = 17
+end = Vector2i(88, 0)
 
 [node name="Foothold103" type="Node2D" parent="Footholds" unique_id=538574966]
-position = Vector2(-79, -552)
+position = Vector2(936, 140)
 script = ExtResource("15_y6j8w")
 id = 103
 layer = 4
-group = 72
-end = Vector2i(63, 1)
-prev_id = 102
+group = 17
+end = Vector2i(0, -30)
+prev_id = 29
 next_id = 104
 
 [node name="Foothold104" type="Node2D" parent="Footholds" unique_id=1914540143]
-position = Vector2(-16, -551)
+position = Vector2(936, 110)
 script = ExtResource("15_y6j8w")
 id = 104
 layer = 4
-group = 72
-end = Vector2i(24, 3)
+group = 17
+end = Vector2i(96, 0)
 prev_id = 103
 next_id = 105
 
 [node name="Foothold105" type="Node2D" parent="Footholds" unique_id=895235296]
-position = Vector2(8, -548)
+position = Vector2(1032, 110)
 script = ExtResource("15_y6j8w")
 id = 105
 layer = 4
-group = 72
-end = Vector2i(68, -1)
+group = 17
+end = Vector2i(20, -5)
 prev_id = 104
 next_id = 106
 
 [node name="Foothold106" type="Node2D" parent="Footholds" unique_id=396207799]
-position = Vector2(76, -549)
+position = Vector2(1052, 105)
 script = ExtResource("15_y6j8w")
 id = 106
 layer = 4
-group = 72
-end = Vector2i(25, 10)
+group = 17
+end = Vector2i(34, 0)
 prev_id = 105
+next_id = 107
 
 [node name="Foothold107" type="Node2D" parent="Footholds" unique_id=170503645]
-position = Vector2(588, -517)
+position = Vector2(1086, 105)
 script = ExtResource("15_y6j8w")
 id = 107
 layer = 4
-group = 67
-end = Vector2i(53, -4)
-prev_id = 222
+group = 17
+end = Vector2i(50, -9)
+prev_id = 106
 next_id = 108
 
 [node name="Foothold108" type="Node2D" parent="Footholds" unique_id=1731831808]
-position = Vector2(641, -521)
+position = Vector2(1136, 96)
 script = ExtResource("15_y6j8w")
 id = 108
 layer = 4
-group = 67
-end = Vector2i(26, 5)
+group = 17
+end = Vector2i(32, 3)
 prev_id = 107
 next_id = 109
 
 [node name="Foothold109" type="Node2D" parent="Footholds" unique_id=1090328046]
-position = Vector2(667, -516)
+position = Vector2(1168, 99)
 script = ExtResource("15_y6j8w")
 id = 109
 layer = 4
-group = 67
-end = Vector2i(89, 0)
+group = 17
+end = Vector2i(70, 0)
 prev_id = 108
-
-[node name="Foothold219" type="Node2D" parent="Footholds" unique_id=1180885997]
-position = Vector2(344, -533)
-script = ExtResource("15_y6j8w")
-id = 219
-layer = 4
-group = 67
-end = Vector2i(94, 13)
-next_id = 220
-
-[node name="Foothold220" type="Node2D" parent="Footholds" unique_id=2017840148]
-position = Vector2(438, -520)
-script = ExtResource("15_y6j8w")
-id = 220
-layer = 4
-group = 67
-end = Vector2i(64, -6)
-prev_id = 219
-next_id = 221
-
-[node name="Foothold221" type="Node2D" parent="Footholds" unique_id=487368940]
-position = Vector2(502, -526)
-script = ExtResource("15_y6j8w")
-id = 221
-layer = 4
-group = 67
-end = Vector2i(51, 3)
-prev_id = 220
-next_id = 223
-
-[node name="Foothold222" type="Node2D" parent="Footholds" unique_id=977759742]
-position = Vector2(553, -523)
-script = ExtResource("15_y6j8w")
-id = 222
-layer = 4
-group = 67
-end = Vector2i(35, 6)
-prev_id = 221
-next_id = 107
-
-[node name="Foothold223" type="Node2D" parent="Footholds" unique_id=1325424003]
-position = Vector2(553, -523)
-script = ExtResource("15_y6j8w")
-id = 223
-layer = 4
-group = 67
-end = Vector2i(21, 2)
-prev_id = 221
+next_id = 78
 
 [node name="Foothold110" type="Node2D" parent="Footholds" unique_id=1071657822]
-position = Vector2(179, -1324)
+position = Vector2(-1431, -381)
 script = ExtResource("15_y6j8w")
 id = 110
 layer = 4
-group = 155
-end = Vector2i(94, 13)
+group = 17
+end = Vector2i(64, -4)
 next_id = 111
 
 [node name="Foothold111" type="Node2D" parent="Footholds" unique_id=186234038]
-position = Vector2(273, -1311)
+position = Vector2(-1367, -385)
 script = ExtResource("15_y6j8w")
 id = 111
 layer = 4
-group = 155
-end = Vector2i(64, -6)
+group = 17
+end = Vector2i(41, 6)
 prev_id = 110
 next_id = 112
 
 [node name="Foothold112" type="Node2D" parent="Footholds" unique_id=1411756715]
-position = Vector2(337, -1317)
+position = Vector2(-1326, -379)
 script = ExtResource("15_y6j8w")
 id = 112
 layer = 4
-group = 155
-end = Vector2i(72, 5)
+group = 17
+end = Vector2i(87, 31)
 prev_id = 111
+next_id = 113
 
 [node name="Foothold113" type="Node2D" parent="Footholds" unique_id=145714088]
-position = Vector2(431, -1258)
+position = Vector2(-1239, -348)
 script = ExtResource("15_y6j8w")
 id = 113
 layer = 4
-group = 149
-end = Vector2i(43, -13)
+group = 17
+end = Vector2i(94, 4)
+prev_id = 112
 next_id = 114
 
 [node name="Foothold114" type="Node2D" parent="Footholds" unique_id=1990881949]
-position = Vector2(474, -1271)
+position = Vector2(-1145, -344)
 script = ExtResource("15_y6j8w")
 id = 114
 layer = 4
-group = 149
-end = Vector2i(63, 1)
+group = 17
+end = Vector2i(54, -4)
 prev_id = 113
 next_id = 115
 
 [node name="Foothold115" type="Node2D" parent="Footholds" unique_id=2103875053]
-position = Vector2(537, -1270)
+position = Vector2(-1091, -348)
 script = ExtResource("15_y6j8w")
 id = 115
 layer = 4
-group = 149
-end = Vector2i(24, 3)
+group = 17
+end = Vector2i(37, 8)
 prev_id = 114
-next_id = 116
 
 [node name="Foothold116" type="Node2D" parent="Footholds" unique_id=986566926]
-position = Vector2(561, -1267)
+position = Vector2(1610, -1360)
 script = ExtResource("15_y6j8w")
 id = 116
 layer = 4
-group = 149
-end = Vector2i(68, -1)
-prev_id = 115
-next_id = 117
+group = 153
+end = Vector2i(36, -9)
+prev_id = 117
 
 [node name="Foothold117" type="Node2D" parent="Footholds" unique_id=763595696]
-position = Vector2(629, -1268)
+position = Vector2(1536, -1318)
 script = ExtResource("15_y6j8w")
 id = 117
 layer = 4
-group = 149
-end = Vector2i(25, 10)
-prev_id = 116
+group = 153
+end = Vector2i(74, -42)
+prev_id = 118
+next_id = 116
 
 [node name="Foothold118" type="Node2D" parent="Footholds" unique_id=1546833274]
-position = Vector2(766, -1078)
+position = Vector2(1506, -1294)
 script = ExtResource("15_y6j8w")
 id = 118
 layer = 4
-group = 116
-end = Vector2i(36, 9)
-next_id = 119
+group = 153
+end = Vector2i(30, -24)
+prev_id = 119
+next_id = 117
 
 [node name="Foothold119" type="Node2D" parent="Footholds" unique_id=1425662843]
-position = Vector2(802, -1069)
+position = Vector2(1445, -1264)
 script = ExtResource("15_y6j8w")
 id = 119
 layer = 4
-group = 116
-end = Vector2i(74, 42)
-prev_id = 118
-next_id = 120
+group = 153
+end = Vector2i(61, -30)
+next_id = 118
 
 [node name="Foothold120" type="Node2D" parent="Footholds" unique_id=1160895026]
-position = Vector2(876, -1027)
+position = Vector2(-900, -656)
 script = ExtResource("15_y6j8w")
 id = 120
 layer = 4
-group = 116
-end = Vector2i(30, 24)
-prev_id = 119
+group = 82
+end = Vector2i(154, -4)
 next_id = 121
 
 [node name="Foothold121" type="Node2D" parent="Footholds" unique_id=103760296]
-position = Vector2(906, -1003)
+position = Vector2(-746, -660)
 script = ExtResource("15_y6j8w")
 id = 121
 layer = 4
-group = 116
-end = Vector2i(61, 30)
+group = 82
+end = Vector2i(66, -13)
 prev_id = 120
+next_id = 122
 
 [node name="Foothold122" type="Node2D" parent="Footholds" unique_id=64509745]
-position = Vector2(879, -752)
+position = Vector2(-680, -673)
 script = ExtResource("15_y6j8w")
 id = 122
 layer = 4
-group = 69
-end = Vector2i(63, 1)
-prev_id = 181
+group = 82
+end = Vector2i(50, -30)
+prev_id = 121
 next_id = 123
 
 [node name="Foothold123" type="Node2D" parent="Footholds" unique_id=846842053]
-position = Vector2(942, -751)
+position = Vector2(-630, -703)
 script = ExtResource("15_y6j8w")
 id = 123
 layer = 4
-group = 69
-end = Vector2i(24, 3)
+group = 82
+end = Vector2i(46, -9)
 prev_id = 122
 next_id = 124
 
 [node name="Foothold124" type="Node2D" parent="Footholds" unique_id=1978762126]
-position = Vector2(966, -748)
+position = Vector2(-584, -712)
 script = ExtResource("15_y6j8w")
 id = 124
 layer = 4
-group = 69
-end = Vector2i(68, -1)
+group = 82
+end = Vector2i(54, 16)
 prev_id = 123
-next_id = 125
 
 [node name="Foothold125" type="Node2D" parent="Footholds" unique_id=115145958]
-position = Vector2(1034, -749)
+position = Vector2(-658, -1230)
 script = ExtResource("15_y6j8w")
 id = 125
 layer = 4
-group = 69
-end = Vector2i(25, 10)
-prev_id = 124
+group = 131
+end = Vector2i(64, -4)
+next_id = 126
 
 [node name="Foothold126" type="Node2D" parent="Footholds" unique_id=1935861971]
-position = Vector2(1218, -627)
+position = Vector2(-594, -1234)
 script = ExtResource("15_y6j8w")
 id = 126
 layer = 4
-group = 69
-end = Vector2i(64, -6)
-prev_id = 218
+group = 131
+end = Vector2i(41, 6)
+prev_id = 125
 next_id = 127
 
 [node name="Foothold127" type="Node2D" parent="Footholds" unique_id=1592495910]
-position = Vector2(1282, -633)
+position = Vector2(-553, -1228)
 script = ExtResource("15_y6j8w")
 id = 127
 layer = 4
-group = 69
-end = Vector2i(72, 5)
+group = 131
+end = Vector2i(87, 31)
 prev_id = 126
-
-[node name="Foothold178" type="Node2D" parent="Footholds" unique_id=1497138381]
-position = Vector2(638, -760)
-script = ExtResource("15_y6j8w")
-id = 178
-layer = 4
-group = 69
-end = Vector2i(94, 13)
-next_id = 179
-
-[node name="Foothold179" type="Node2D" parent="Footholds" unique_id=1372336599]
-position = Vector2(732, -747)
-script = ExtResource("15_y6j8w")
-id = 179
-layer = 4
-group = 69
-end = Vector2i(64, -6)
-prev_id = 178
-next_id = 180
-
-[node name="Foothold180" type="Node2D" parent="Footholds" unique_id=843193083]
-position = Vector2(796, -753)
-script = ExtResource("15_y6j8w")
-id = 180
-layer = 4
-group = 69
-end = Vector2i(70, 5)
-prev_id = 179
-next_id = 181
-
-[node name="Foothold181" type="Node2D" parent="Footholds" unique_id=982139431]
-position = Vector2(866, -748)
-script = ExtResource("15_y6j8w")
-id = 181
-layer = 4
-group = 69
-end = Vector2i(13, -4)
-prev_id = 180
-next_id = 122
-
-[node name="Foothold213" type="Node2D" parent="Footholds" unique_id=64012948]
-position = Vector2(816, -587)
-script = ExtResource("15_y6j8w")
-id = 213
-layer = 4
-group = 69
-end = Vector2i(154, -4)
-next_id = 214
-
-[node name="Foothold214" type="Node2D" parent="Footholds" unique_id=141884693]
-position = Vector2(970, -591)
-script = ExtResource("15_y6j8w")
-id = 214
-layer = 4
-group = 69
-end = Vector2i(66, -13)
-prev_id = 213
-next_id = 215
-
-[node name="Foothold215" type="Node2D" parent="Footholds" unique_id=450727468]
-position = Vector2(1036, -604)
-script = ExtResource("15_y6j8w")
-id = 215
-layer = 4
-group = 69
-end = Vector2i(50, -30)
-prev_id = 214
-next_id = 216
-
-[node name="Foothold216" type="Node2D" parent="Footholds" unique_id=1422848992]
-position = Vector2(1086, -634)
-script = ExtResource("15_y6j8w")
-id = 216
-layer = 4
-group = 69
-end = Vector2i(46, -9)
-prev_id = 215
-next_id = 217
-
-[node name="Foothold217" type="Node2D" parent="Footholds" unique_id=351123589]
-position = Vector2(1132, -643)
-script = ExtResource("15_y6j8w")
-id = 217
-layer = 4
-group = 69
-end = Vector2i(25, 7)
-prev_id = 216
-next_id = 218
-
-[node name="Foothold218" type="Node2D" parent="Footholds" unique_id=1734882329]
-position = Vector2(1157, -636)
-script = ExtResource("15_y6j8w")
-id = 218
-layer = 4
-group = 69
-end = Vector2i(61, 9)
-prev_id = 217
-next_id = 126
+next_id = 128
 
 [node name="Foothold128" type="Node2D" parent="Footholds" unique_id=954510433]
-position = Vector2(1112, -1221)
+position = Vector2(-466, -1197)
 script = ExtResource("15_y6j8w")
 id = 128
 layer = 4
-group = 141
-end = Vector2i(43, -13)
+group = 131
+end = Vector2i(94, 4)
+prev_id = 127
 next_id = 129
 
 [node name="Foothold129" type="Node2D" parent="Footholds" unique_id=1873975080]
-position = Vector2(1155, -1234)
+position = Vector2(-372, -1193)
 script = ExtResource("15_y6j8w")
 id = 129
 layer = 4
-group = 141
-end = Vector2i(63, 1)
+group = 131
+end = Vector2i(54, -4)
 prev_id = 128
 next_id = 130
 
 [node name="Foothold130" type="Node2D" parent="Footholds" unique_id=760828339]
-position = Vector2(1218, -1233)
+position = Vector2(-318, -1197)
 script = ExtResource("15_y6j8w")
 id = 130
 layer = 4
-group = 141
-end = Vector2i(24, 3)
+group = 131
+end = Vector2i(37, 8)
 prev_id = 129
-next_id = 131
 
 [node name="Foothold131" type="Node2D" parent="Footholds" unique_id=1363710499]
-position = Vector2(1242, -1230)
+position = Vector2(-52, -1034)
 script = ExtResource("15_y6j8w")
 id = 131
 layer = 4
-group = 141
-end = Vector2i(68, -1)
-prev_id = 130
+group = 120
+end = Vector2i(43, -13)
 next_id = 132
 
 [node name="Foothold132" type="Node2D" parent="Footholds" unique_id=656558459]
-position = Vector2(1310, -1231)
+position = Vector2(-9, -1047)
 script = ExtResource("15_y6j8w")
 id = 132
 layer = 4
-group = 141
-end = Vector2i(25, 10)
+group = 120
+end = Vector2i(63, 1)
 prev_id = 131
+next_id = 133
 
 [node name="Foothold133" type="Node2D" parent="Footholds" unique_id=1397634019]
-position = Vector2(1393, -1057)
+position = Vector2(54, -1046)
 script = ExtResource("15_y6j8w")
 id = 133
 layer = 4
-group = 99
-end = Vector2i(43, -13)
+group = 120
+end = Vector2i(24, 3)
+prev_id = 132
 next_id = 134
 
 [node name="Foothold134" type="Node2D" parent="Footholds" unique_id=826475305]
-position = Vector2(1436, -1070)
+position = Vector2(78, -1043)
 script = ExtResource("15_y6j8w")
 id = 134
 layer = 4
-group = 99
-end = Vector2i(63, 1)
+group = 120
+end = Vector2i(68, -1)
 prev_id = 133
 next_id = 135
 
 [node name="Foothold135" type="Node2D" parent="Footholds" unique_id=203105333]
-position = Vector2(1499, -1069)
+position = Vector2(146, -1044)
 script = ExtResource("15_y6j8w")
 id = 135
 layer = 4
-group = 99
-end = Vector2i(24, 3)
+group = 120
+end = Vector2i(25, 10)
 prev_id = 134
-next_id = 136
 
 [node name="Foothold136" type="Node2D" parent="Footholds" unique_id=1195919428]
-position = Vector2(1523, -1066)
+position = Vector2(164, -728)
 script = ExtResource("15_y6j8w")
 id = 136
 layer = 4
-group = 99
-end = Vector2i(68, -1)
-prev_id = 135
+group = 89
+end = Vector2i(38, 6)
 next_id = 137
 
 [node name="Foothold137" type="Node2D" parent="Footholds" unique_id=2008698079]
-position = Vector2(1591, -1067)
+position = Vector2(202, -722)
 script = ExtResource("15_y6j8w")
 id = 137
 layer = 4
-group = 99
-end = Vector2i(25, 10)
+group = 89
+end = Vector2i(53, -4)
 prev_id = 136
+next_id = 138
+
+[node name="Foothold138" type="Node2D" parent="Footholds" unique_id=1961936308]
+position = Vector2(255, -726)
+script = ExtResource("15_y6j8w")
+id = 138
+layer = 4
+group = 89
+end = Vector2i(26, 5)
+prev_id = 137
+next_id = 139
+
+[node name="Foothold139" type="Node2D" parent="Footholds" unique_id=1623556218]
+position = Vector2(281, -721)
+script = ExtResource("15_y6j8w")
+id = 139
+layer = 4
+group = 89
+end = Vector2i(68, 0)
+prev_id = 138
+next_id = 140
+
+[node name="Foothold140" type="Node2D" parent="Footholds" unique_id=2005337830]
+position = Vector2(349, -721)
+script = ExtResource("15_y6j8w")
+id = 140
+layer = 4
+group = 89
+end = Vector2i(32, 5)
+prev_id = 139
+next_id = 141
+
+[node name="Foothold141" type="Node2D" parent="Footholds" unique_id=1211582613]
+position = Vector2(381, -716)
+script = ExtResource("15_y6j8w")
+id = 141
+layer = 4
+group = 89
+end = Vector2i(53, -4)
+prev_id = 140
+next_id = 142
 
 [node name="Foothold142" type="Node2D" parent="Footholds" unique_id=452966861]
-position = Vector2(1494, -890)
+position = Vector2(434, -720)
 script = ExtResource("15_y6j8w")
 id = 142
 layer = 4
-group = 99
-end = Vector2i(74, 42)
-prev_id = 149
+group = 89
+end = Vector2i(26, 5)
+prev_id = 141
 next_id = 143
 
 [node name="Foothold143" type="Node2D" parent="Footholds" unique_id=2090406318]
-position = Vector2(1568, -848)
+position = Vector2(460, -715)
 script = ExtResource("15_y6j8w")
 id = 143
 layer = 4
-group = 99
-end = Vector2i(30, 24)
+group = 89
+end = Vector2i(89, 0)
 prev_id = 142
-next_id = 144
 
 [node name="Foothold144" type="Node2D" parent="Footholds" unique_id=1623882432]
-position = Vector2(1598, -824)
+position = Vector2(-122, -539)
 script = ExtResource("15_y6j8w")
 id = 144
 layer = 4
-group = 99
-end = Vector2i(61, 30)
-prev_id = 143
+group = 72
+end = Vector2i(43, -13)
+next_id = 145
 
 [node name="Foothold145" type="Node2D" parent="Footholds" unique_id=1052066775]
-position = Vector2(1292, -994)
+position = Vector2(-79, -552)
 script = ExtResource("15_y6j8w")
 id = 145
 layer = 4
-group = 99
-end = Vector2i(36, 9)
+group = 72
+end = Vector2i(63, 1)
+prev_id = 144
 next_id = 146
 
 [node name="Foothold146" type="Node2D" parent="Footholds" unique_id=740491462]
-position = Vector2(1328, -985)
+position = Vector2(-16, -551)
 script = ExtResource("15_y6j8w")
 id = 146
 layer = 4
-group = 99
-end = Vector2i(74, 42)
+group = 72
+end = Vector2i(24, 3)
 prev_id = 145
 next_id = 147
 
 [node name="Foothold147" type="Node2D" parent="Footholds" unique_id=490382546]
-position = Vector2(1402, -943)
+position = Vector2(8, -548)
 script = ExtResource("15_y6j8w")
 id = 147
 layer = 4
-group = 99
-end = Vector2i(30, 24)
+group = 72
+end = Vector2i(68, -1)
 prev_id = 146
 next_id = 148
 
 [node name="Foothold148" type="Node2D" parent="Footholds" unique_id=409341524]
-position = Vector2(1432, -919)
+position = Vector2(76, -549)
 script = ExtResource("15_y6j8w")
 id = 148
 layer = 4
-group = 99
-end = Vector2i(55, 27)
+group = 72
+end = Vector2i(25, 10)
 prev_id = 147
-next_id = 149
 
 [node name="Foothold149" type="Node2D" parent="Footholds" unique_id=146397092]
-position = Vector2(1487, -892)
+position = Vector2(588, -517)
 script = ExtResource("15_y6j8w")
 id = 149
 layer = 4
-group = 99
-end = Vector2i(7, 2)
-prev_id = 148
-next_id = 142
+group = 67
+end = Vector2i(53, -4)
+prev_id = 155
+next_id = 150
 
-[node name="Foothold138" type="Node2D" parent="Footholds" unique_id=1961936308]
-position = Vector2(1562, -550)
+[node name="Foothold150" type="Node2D" parent="Footholds" unique_id=1880149058]
+position = Vector2(641, -521)
 script = ExtResource("15_y6j8w")
-id = 138
+id = 150
 layer = 4
-group = 66
-end = Vector2i(36, -9)
-prev_id = 139
+group = 67
+end = Vector2i(26, 5)
+prev_id = 149
+next_id = 151
 
-[node name="Foothold139" type="Node2D" parent="Footholds" unique_id=1623556218]
-position = Vector2(1488, -508)
+[node name="Foothold151" type="Node2D" parent="Footholds" unique_id=1210964186]
+position = Vector2(667, -516)
 script = ExtResource("15_y6j8w")
-id = 139
+id = 151
 layer = 4
-group = 66
-end = Vector2i(74, -42)
-prev_id = 140
-next_id = 138
+group = 67
+end = Vector2i(89, 0)
+prev_id = 150
 
-[node name="Foothold140" type="Node2D" parent="Footholds" unique_id=2005337830]
-position = Vector2(1458, -484)
+[node name="Foothold152" type="Node2D" parent="Footholds" unique_id=326209880]
+position = Vector2(344, -533)
 script = ExtResource("15_y6j8w")
-id = 140
+id = 152
 layer = 4
-group = 66
-end = Vector2i(30, -24)
-prev_id = 141
-next_id = 139
+group = 67
+end = Vector2i(94, 13)
+next_id = 153
 
-[node name="Foothold141" type="Node2D" parent="Footholds" unique_id=1211582613]
-position = Vector2(1397, -454)
+[node name="Foothold153" type="Node2D" parent="Footholds" unique_id=858156091]
+position = Vector2(438, -520)
 script = ExtResource("15_y6j8w")
-id = 141
+id = 153
 layer = 4
-group = 66
-end = Vector2i(61, -30)
-next_id = 140
+group = 67
+end = Vector2i(64, -6)
+prev_id = 152
+next_id = 154
+
+[node name="Foothold154" type="Node2D" parent="Footholds" unique_id=1099550300]
+position = Vector2(502, -526)
+script = ExtResource("15_y6j8w")
+id = 154
+layer = 4
+group = 67
+end = Vector2i(51, 3)
+prev_id = 153
+next_id = 156
+
+[node name="Foothold155" type="Node2D" parent="Footholds" unique_id=222201775]
+position = Vector2(553, -523)
+script = ExtResource("15_y6j8w")
+id = 155
+layer = 4
+group = 67
+end = Vector2i(35, 6)
+prev_id = 154
+next_id = 149
+
+[node name="Foothold156" type="Node2D" parent="Footholds" unique_id=2096307029]
+position = Vector2(553, -523)
+script = ExtResource("15_y6j8w")
+id = 156
+layer = 4
+group = 67
+end = Vector2i(21, 2)
+prev_id = 154
+
+[node name="Foothold157" type="Node2D" parent="Footholds" unique_id=2028620389]
+position = Vector2(179, -1324)
+script = ExtResource("15_y6j8w")
+id = 157
+layer = 4
+group = 155
+end = Vector2i(94, 13)
+next_id = 158
+
+[node name="Foothold158" type="Node2D" parent="Footholds" unique_id=1298330724]
+position = Vector2(273, -1311)
+script = ExtResource("15_y6j8w")
+id = 158
+layer = 4
+group = 155
+end = Vector2i(64, -6)
+prev_id = 157
+next_id = 159
+
+[node name="Foothold159" type="Node2D" parent="Footholds" unique_id=38860869]
+position = Vector2(337, -1317)
+script = ExtResource("15_y6j8w")
+id = 159
+layer = 4
+group = 155
+end = Vector2i(72, 5)
+prev_id = 158
+
+[node name="Foothold160" type="Node2D" parent="Footholds" unique_id=597246200]
+position = Vector2(431, -1258)
+script = ExtResource("15_y6j8w")
+id = 160
+layer = 4
+group = 149
+end = Vector2i(43, -13)
+next_id = 161
 
 [node name="Foothold161" type="Node2D" parent="Footholds" unique_id=1122318542]
-position = Vector2(-1338, -988)
+position = Vector2(474, -1271)
 script = ExtResource("15_y6j8w")
 id = 161
 layer = 4
-group = 113
-end = Vector2i(38, 6)
+group = 149
+end = Vector2i(63, 1)
+prev_id = 160
 next_id = 162
 
 [node name="Foothold162" type="Node2D" parent="Footholds" unique_id=1219878699]
-position = Vector2(-1300, -982)
+position = Vector2(537, -1270)
 script = ExtResource("15_y6j8w")
 id = 162
 layer = 4
-group = 113
-end = Vector2i(53, -4)
+group = 149
+end = Vector2i(24, 3)
 prev_id = 161
 next_id = 163
 
 [node name="Foothold163" type="Node2D" parent="Footholds" unique_id=150984656]
-position = Vector2(-1247, -986)
+position = Vector2(561, -1267)
 script = ExtResource("15_y6j8w")
 id = 163
 layer = 4
-group = 113
-end = Vector2i(26, 5)
+group = 149
+end = Vector2i(68, -1)
 prev_id = 162
 next_id = 164
 
 [node name="Foothold164" type="Node2D" parent="Footholds" unique_id=242097058]
-position = Vector2(-1221, -981)
+position = Vector2(629, -1268)
 script = ExtResource("15_y6j8w")
 id = 164
 layer = 4
-group = 113
-end = Vector2i(89, 0)
+group = 149
+end = Vector2i(25, 10)
 prev_id = 163
 
 [node name="Foothold165" type="Node2D" parent="Footholds" unique_id=1252270171]
-position = Vector2(-1347, -1446)
+position = Vector2(766, -1078)
 script = ExtResource("15_y6j8w")
 id = 165
 layer = 4
-group = 161
+group = 116
 end = Vector2i(36, 9)
 next_id = 166
 
 [node name="Foothold166" type="Node2D" parent="Footholds" unique_id=2058952005]
-position = Vector2(-1311, -1437)
+position = Vector2(802, -1069)
 script = ExtResource("15_y6j8w")
 id = 166
 layer = 4
-group = 161
+group = 116
 end = Vector2i(74, 42)
 prev_id = 165
 next_id = 167
 
 [node name="Foothold167" type="Node2D" parent="Footholds" unique_id=913454805]
-position = Vector2(-1237, -1395)
+position = Vector2(876, -1027)
 script = ExtResource("15_y6j8w")
 id = 167
 layer = 4
-group = 161
+group = 116
 end = Vector2i(30, 24)
 prev_id = 166
 next_id = 168
 
 [node name="Foothold168" type="Node2D" parent="Footholds" unique_id=190747055]
-position = Vector2(-1207, -1371)
+position = Vector2(906, -1003)
 script = ExtResource("15_y6j8w")
 id = 168
 layer = 4
-group = 161
+group = 116
 end = Vector2i(61, 30)
 prev_id = 167
 
 [node name="Foothold169" type="Node2D" parent="Footholds" unique_id=60135380]
-position = Vector2(-918, -1038)
+position = Vector2(879, -752)
 script = ExtResource("15_y6j8w")
 id = 169
 layer = 4
-group = 117
-end = Vector2i(38, 6)
+group = 69
+end = Vector2i(63, 1)
+prev_id = 178
 next_id = 170
 
 [node name="Foothold170" type="Node2D" parent="Footholds" unique_id=1023761812]
-position = Vector2(-880, -1032)
+position = Vector2(942, -751)
 script = ExtResource("15_y6j8w")
 id = 170
 layer = 4
-group = 117
-end = Vector2i(53, -4)
+group = 69
+end = Vector2i(24, 3)
 prev_id = 169
 next_id = 171
 
 [node name="Foothold171" type="Node2D" parent="Footholds" unique_id=1554845021]
-position = Vector2(-827, -1036)
+position = Vector2(966, -748)
 script = ExtResource("15_y6j8w")
 id = 171
 layer = 4
-group = 117
-end = Vector2i(26, 5)
+group = 69
+end = Vector2i(68, -1)
 prev_id = 170
 next_id = 172
 
 [node name="Foothold172" type="Node2D" parent="Footholds" unique_id=23228530]
-position = Vector2(-801, -1031)
+position = Vector2(1034, -749)
 script = ExtResource("15_y6j8w")
 id = 172
 layer = 4
-group = 117
-end = Vector2i(89, 0)
+group = 69
+end = Vector2i(25, 10)
 prev_id = 171
 
 [node name="Foothold173" type="Node2D" parent="Footholds" unique_id=1127382027]
-position = Vector2(-372, -576)
+position = Vector2(1218, -627)
 script = ExtResource("15_y6j8w")
 id = 173
 layer = 4
-group = 79
-end = Vector2i(43, -13)
+group = 69
+end = Vector2i(64, -6)
+prev_id = 184
 next_id = 174
 
 [node name="Foothold174" type="Node2D" parent="Footholds" unique_id=366825505]
-position = Vector2(-329, -589)
+position = Vector2(1282, -633)
 script = ExtResource("15_y6j8w")
 id = 174
 layer = 4
-group = 79
-end = Vector2i(63, 1)
+group = 69
+end = Vector2i(72, 5)
 prev_id = 173
-next_id = 175
 
 [node name="Foothold175" type="Node2D" parent="Footholds" unique_id=924665653]
-position = Vector2(-266, -588)
+position = Vector2(638, -760)
 script = ExtResource("15_y6j8w")
 id = 175
 layer = 4
-group = 79
-end = Vector2i(24, 3)
-prev_id = 174
+group = 69
+end = Vector2i(94, 13)
 next_id = 176
 
 [node name="Foothold176" type="Node2D" parent="Footholds" unique_id=310086868]
-position = Vector2(-242, -585)
+position = Vector2(732, -747)
 script = ExtResource("15_y6j8w")
 id = 176
 layer = 4
-group = 79
-end = Vector2i(68, -1)
+group = 69
+end = Vector2i(64, -6)
 prev_id = 175
 next_id = 177
 
 [node name="Foothold177" type="Node2D" parent="Footholds" unique_id=1024108854]
-position = Vector2(-174, -586)
+position = Vector2(796, -753)
 script = ExtResource("15_y6j8w")
 id = 177
 layer = 4
+group = 69
+end = Vector2i(70, 5)
+prev_id = 176
+next_id = 178
+
+[node name="Foothold178" type="Node2D" parent="Footholds" unique_id=1497138381]
+position = Vector2(866, -748)
+script = ExtResource("15_y6j8w")
+id = 178
+layer = 4
+group = 69
+end = Vector2i(13, -4)
+prev_id = 177
+next_id = 169
+
+[node name="Foothold179" type="Node2D" parent="Footholds" unique_id=1372336599]
+position = Vector2(816, -587)
+script = ExtResource("15_y6j8w")
+id = 179
+layer = 4
+group = 69
+end = Vector2i(154, -4)
+next_id = 180
+
+[node name="Foothold180" type="Node2D" parent="Footholds" unique_id=843193083]
+position = Vector2(970, -591)
+script = ExtResource("15_y6j8w")
+id = 180
+layer = 4
+group = 69
+end = Vector2i(66, -13)
+prev_id = 179
+next_id = 181
+
+[node name="Foothold181" type="Node2D" parent="Footholds" unique_id=982139431]
+position = Vector2(1036, -604)
+script = ExtResource("15_y6j8w")
+id = 181
+layer = 4
+group = 69
+end = Vector2i(50, -30)
+prev_id = 180
+next_id = 182
+
+[node name="Foothold182" type="Node2D" parent="Footholds" unique_id=2145938898]
+position = Vector2(1086, -634)
+script = ExtResource("15_y6j8w")
+id = 182
+layer = 4
+group = 69
+end = Vector2i(46, -9)
+prev_id = 181
+next_id = 183
+
+[node name="Foothold183" type="Node2D" parent="Footholds" unique_id=1867486287]
+position = Vector2(1132, -643)
+script = ExtResource("15_y6j8w")
+id = 183
+layer = 4
+group = 69
+end = Vector2i(25, 7)
+prev_id = 182
+next_id = 184
+
+[node name="Foothold184" type="Node2D" parent="Footholds" unique_id=749383444]
+position = Vector2(1157, -636)
+script = ExtResource("15_y6j8w")
+id = 184
+layer = 4
+group = 69
+end = Vector2i(61, 9)
+prev_id = 183
+next_id = 173
+
+[node name="Foothold185" type="Node2D" parent="Footholds" unique_id=1724545429]
+position = Vector2(1112, -1221)
+script = ExtResource("15_y6j8w")
+id = 185
+layer = 4
+group = 141
+end = Vector2i(43, -13)
+next_id = 186
+
+[node name="Foothold186" type="Node2D" parent="Footholds" unique_id=987037292]
+position = Vector2(1155, -1234)
+script = ExtResource("15_y6j8w")
+id = 186
+layer = 4
+group = 141
+end = Vector2i(63, 1)
+prev_id = 185
+next_id = 187
+
+[node name="Foothold187" type="Node2D" parent="Footholds" unique_id=1388356232]
+position = Vector2(1218, -1233)
+script = ExtResource("15_y6j8w")
+id = 187
+layer = 4
+group = 141
+end = Vector2i(24, 3)
+prev_id = 186
+next_id = 188
+
+[node name="Foothold188" type="Node2D" parent="Footholds" unique_id=248884007]
+position = Vector2(1242, -1230)
+script = ExtResource("15_y6j8w")
+id = 188
+layer = 4
+group = 141
+end = Vector2i(68, -1)
+prev_id = 187
+next_id = 189
+
+[node name="Foothold189" type="Node2D" parent="Footholds" unique_id=1098547802]
+position = Vector2(1310, -1231)
+script = ExtResource("15_y6j8w")
+id = 189
+layer = 4
+group = 141
+end = Vector2i(25, 10)
+prev_id = 188
+
+[node name="Foothold190" type="Node2D" parent="Footholds" unique_id=1744985555]
+position = Vector2(1393, -1057)
+script = ExtResource("15_y6j8w")
+id = 190
+layer = 4
+group = 99
+end = Vector2i(43, -13)
+next_id = 191
+
+[node name="Foothold191" type="Node2D" parent="Footholds" unique_id=1013359009]
+position = Vector2(1436, -1070)
+script = ExtResource("15_y6j8w")
+id = 191
+layer = 4
+group = 99
+end = Vector2i(63, 1)
+prev_id = 190
+next_id = 192
+
+[node name="Foothold192" type="Node2D" parent="Footholds" unique_id=1232987101]
+position = Vector2(1499, -1069)
+script = ExtResource("15_y6j8w")
+id = 192
+layer = 4
+group = 99
+end = Vector2i(24, 3)
+prev_id = 191
+next_id = 193
+
+[node name="Foothold193" type="Node2D" parent="Footholds" unique_id=331481260]
+position = Vector2(1523, -1066)
+script = ExtResource("15_y6j8w")
+id = 193
+layer = 4
+group = 99
+end = Vector2i(68, -1)
+prev_id = 192
+next_id = 194
+
+[node name="Foothold194" type="Node2D" parent="Footholds" unique_id=1935459814]
+position = Vector2(1591, -1067)
+script = ExtResource("15_y6j8w")
+id = 194
+layer = 4
+group = 99
+end = Vector2i(25, 10)
+prev_id = 193
+
+[node name="Foothold195" type="Node2D" parent="Footholds" unique_id=1286663999]
+position = Vector2(1494, -890)
+script = ExtResource("15_y6j8w")
+id = 195
+layer = 4
+group = 99
+end = Vector2i(74, 42)
+prev_id = 202
+next_id = 196
+
+[node name="Foothold196" type="Node2D" parent="Footholds" unique_id=1811870910]
+position = Vector2(1568, -848)
+script = ExtResource("15_y6j8w")
+id = 196
+layer = 4
+group = 99
+end = Vector2i(30, 24)
+prev_id = 195
+next_id = 197
+
+[node name="Foothold197" type="Node2D" parent="Footholds" unique_id=315178947]
+position = Vector2(1598, -824)
+script = ExtResource("15_y6j8w")
+id = 197
+layer = 4
+group = 99
+end = Vector2i(61, 30)
+prev_id = 196
+
+[node name="Foothold198" type="Node2D" parent="Footholds" unique_id=1222073868]
+position = Vector2(1292, -994)
+script = ExtResource("15_y6j8w")
+id = 198
+layer = 4
+group = 99
+end = Vector2i(36, 9)
+next_id = 199
+
+[node name="Foothold199" type="Node2D" parent="Footholds" unique_id=1764730130]
+position = Vector2(1328, -985)
+script = ExtResource("15_y6j8w")
+id = 199
+layer = 4
+group = 99
+end = Vector2i(74, 42)
+prev_id = 198
+next_id = 200
+
+[node name="Foothold200" type="Node2D" parent="Footholds" unique_id=1696288701]
+position = Vector2(1402, -943)
+script = ExtResource("15_y6j8w")
+id = 200
+layer = 4
+group = 99
+end = Vector2i(30, 24)
+prev_id = 199
+next_id = 201
+
+[node name="Foothold201" type="Node2D" parent="Footholds" unique_id=1623544937]
+position = Vector2(1432, -919)
+script = ExtResource("15_y6j8w")
+id = 201
+layer = 4
+group = 99
+end = Vector2i(55, 27)
+prev_id = 200
+next_id = 202
+
+[node name="Foothold202" type="Node2D" parent="Footholds" unique_id=821450733]
+position = Vector2(1487, -892)
+script = ExtResource("15_y6j8w")
+id = 202
+layer = 4
+group = 99
+end = Vector2i(7, 2)
+prev_id = 201
+next_id = 195
+
+[node name="Foothold203" type="Node2D" parent="Footholds" unique_id=1627582510]
+position = Vector2(1562, -550)
+script = ExtResource("15_y6j8w")
+id = 203
+layer = 4
+group = 66
+end = Vector2i(36, -9)
+prev_id = 204
+
+[node name="Foothold204" type="Node2D" parent="Footholds" unique_id=386953540]
+position = Vector2(1488, -508)
+script = ExtResource("15_y6j8w")
+id = 204
+layer = 4
+group = 66
+end = Vector2i(74, -42)
+prev_id = 205
+next_id = 203
+
+[node name="Foothold205" type="Node2D" parent="Footholds" unique_id=1284722370]
+position = Vector2(1458, -484)
+script = ExtResource("15_y6j8w")
+id = 205
+layer = 4
+group = 66
+end = Vector2i(30, -24)
+prev_id = 206
+next_id = 204
+
+[node name="Foothold206" type="Node2D" parent="Footholds" unique_id=517863704]
+position = Vector2(1397, -454)
+script = ExtResource("15_y6j8w")
+id = 206
+layer = 4
+group = 66
+end = Vector2i(61, -30)
+next_id = 205
+
+[node name="Foothold207" type="Node2D" parent="Footholds" unique_id=875405976]
+position = Vector2(-1338, -988)
+script = ExtResource("15_y6j8w")
+id = 207
+layer = 4
+group = 113
+end = Vector2i(38, 6)
+next_id = 208
+
+[node name="Foothold208" type="Node2D" parent="Footholds" unique_id=1025886149]
+position = Vector2(-1300, -982)
+script = ExtResource("15_y6j8w")
+id = 208
+layer = 4
+group = 113
+end = Vector2i(53, -4)
+prev_id = 207
+next_id = 209
+
+[node name="Foothold209" type="Node2D" parent="Footholds" unique_id=1763459494]
+position = Vector2(-1247, -986)
+script = ExtResource("15_y6j8w")
+id = 209
+layer = 4
+group = 113
+end = Vector2i(26, 5)
+prev_id = 208
+next_id = 210
+
+[node name="Foothold210" type="Node2D" parent="Footholds" unique_id=647293003]
+position = Vector2(-1221, -981)
+script = ExtResource("15_y6j8w")
+id = 210
+layer = 4
+group = 113
+end = Vector2i(89, 0)
+prev_id = 209
+
+[node name="Foothold211" type="Node2D" parent="Footholds" unique_id=2117856233]
+position = Vector2(-1347, -1446)
+script = ExtResource("15_y6j8w")
+id = 211
+layer = 4
+group = 161
+end = Vector2i(36, 9)
+next_id = 212
+
+[node name="Foothold212" type="Node2D" parent="Footholds" unique_id=1391754601]
+position = Vector2(-1311, -1437)
+script = ExtResource("15_y6j8w")
+id = 212
+layer = 4
+group = 161
+end = Vector2i(74, 42)
+prev_id = 211
+next_id = 213
+
+[node name="Foothold213" type="Node2D" parent="Footholds" unique_id=64012948]
+position = Vector2(-1237, -1395)
+script = ExtResource("15_y6j8w")
+id = 213
+layer = 4
+group = 161
+end = Vector2i(30, 24)
+prev_id = 212
+next_id = 214
+
+[node name="Foothold214" type="Node2D" parent="Footholds" unique_id=141884693]
+position = Vector2(-1207, -1371)
+script = ExtResource("15_y6j8w")
+id = 214
+layer = 4
+group = 161
+end = Vector2i(61, 30)
+prev_id = 213
+
+[node name="Foothold215" type="Node2D" parent="Footholds" unique_id=450727468]
+position = Vector2(-918, -1038)
+script = ExtResource("15_y6j8w")
+id = 215
+layer = 4
+group = 117
+end = Vector2i(38, 6)
+next_id = 216
+
+[node name="Foothold216" type="Node2D" parent="Footholds" unique_id=1422848992]
+position = Vector2(-880, -1032)
+script = ExtResource("15_y6j8w")
+id = 216
+layer = 4
+group = 117
+end = Vector2i(53, -4)
+prev_id = 215
+next_id = 217
+
+[node name="Foothold217" type="Node2D" parent="Footholds" unique_id=351123589]
+position = Vector2(-827, -1036)
+script = ExtResource("15_y6j8w")
+id = 217
+layer = 4
+group = 117
+end = Vector2i(26, 5)
+prev_id = 216
+next_id = 218
+
+[node name="Foothold218" type="Node2D" parent="Footholds" unique_id=1734882329]
+position = Vector2(-801, -1031)
+script = ExtResource("15_y6j8w")
+id = 218
+layer = 4
+group = 117
+end = Vector2i(89, 0)
+prev_id = 217
+
+[node name="Foothold219" type="Node2D" parent="Footholds" unique_id=1180885997]
+position = Vector2(-372, -576)
+script = ExtResource("15_y6j8w")
+id = 219
+layer = 4
+group = 79
+end = Vector2i(43, -13)
+next_id = 220
+
+[node name="Foothold220" type="Node2D" parent="Footholds" unique_id=2017840148]
+position = Vector2(-329, -589)
+script = ExtResource("15_y6j8w")
+id = 220
+layer = 4
+group = 79
+end = Vector2i(63, 1)
+prev_id = 219
+next_id = 221
+
+[node name="Foothold221" type="Node2D" parent="Footholds" unique_id=487368940]
+position = Vector2(-266, -588)
+script = ExtResource("15_y6j8w")
+id = 221
+layer = 4
+group = 79
+end = Vector2i(24, 3)
+prev_id = 220
+next_id = 222
+
+[node name="Foothold222" type="Node2D" parent="Footholds" unique_id=977759742]
+position = Vector2(-242, -585)
+script = ExtResource("15_y6j8w")
+id = 222
+layer = 4
+group = 79
+end = Vector2i(68, -1)
+prev_id = 221
+next_id = 223
+
+[node name="Foothold223" type="Node2D" parent="Footholds" unique_id=1325424003]
+position = Vector2(-174, -586)
+script = ExtResource("15_y6j8w")
+id = 223
+layer = 4
 group = 79
 end = Vector2i(25, 10)
-prev_id = 176
+prev_id = 222
 
 [node name="LadderRopes" type="Node2D" parent="." unique_id=1779631580]
 

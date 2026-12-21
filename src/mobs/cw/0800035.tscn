@@ -73,8 +73,8 @@ frames = Array[ExtResource("3_2efrn")]([SubResource("Resource_ckxrn"), SubResour
 
 [sub_resource type="Resource" id="Resource_ff0w3"]
 script = ExtResource("2_4e8xt")
-physical_damage = 811
-magic_damage = 885
+physical_damage = 738
+magic_damage = 811
 after_delay = 3000
 jump_attack = true
 attack_after = 900
@@ -171,8 +171,8 @@ frames = Array[ExtResource("3_2efrn")]([SubResource("Resource_suqmq"), SubResour
 script = ExtResource("2_4e8xt")
 index = 2
 type = 12
-physical_damage = 917
-magic_damage = 1001
+physical_damage = 834
+magic_damage = 917
 area = Rect2i(-120, -170, 120, 170)
 hit = SubResource("Resource_d4fmk")
 
@@ -1233,12 +1233,12 @@ _data = {
 &"stand": SubResource("Animation_e5aes")
 }
 
-[node name="Mob0800035" type="Node2D" unique_id=555201053]
+[node name="Mob0800035" type="Node2D" unique_id=1223502870]
 script = ExtResource("1_et0jq")
 info = {
-"MADamage": 770,
+"MADamage": 706,
 "MDDamage": 20,
-"PADamage": 706,
+"PADamage": 642,
 "PDDamage": 20,
 "acc": 152,
 "attack": {
@@ -1271,6 +1271,7 @@ info = {
 "elemAttr": "F3L2",
 "eva": 22,
 "exp": 5320,
+"firstAttack": 1,
 "fs": 10.0,
 "hideLevel": 0,
 "hpRecovery": 0,
@@ -1309,10 +1310,10 @@ attack_data = Array[ExtResource("2_4e8xt")]([SubResource("Resource_ff0w3"), SubR
 skills = Array[ExtResource("6_qys5u")]([SubResource("Resource_4pngr"), SubResource("Resource_ogqol"), SubResource("Resource_xcnuv")])
 template_id = 800035
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1870185726]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=2133409154]
 texture = SubResource("AtlasTexture_1")
 centered = false
 offset = Vector2(-78, -176)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=154448822]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1516963248]
 libraries/ = SubResource("AnimationLibrary_fjkns")

@@ -210,7 +210,7 @@ info = SubResource("Resource_tj87c")
 map_name = "Dilapidated Tomb"
 street_name = "Deep Passage"
 minimap = SubResource("Resource_901")
-asset_root = "assets_cw"
+asset_root = "res://assets_cw"
 
 [node name="Backgrounds" type="Node2D" parent="." unique_id=141438331]
 
@@ -1367,12 +1367,12 @@ range_left = -1369
 range_right = 649
 
 [node name="Mob5" parent="Layer3/Life" unique_id=103772472 instance=ExtResource("12_q84wn")]
-position = Vector2(-54, 889)
+position = Vector2(-862, -319)
 spawn_id = 5
-spawn_y = 878
-foothold_id = 89
-range_left = -1369
-range_right = 649
+spawn_y = -340
+foothold_id = 203
+range_left = -1178
+range_right = 323
 
 [node name="Mob6" parent="Layer3/Life" unique_id=162013747 instance=ExtResource("12_q84wn")]
 position = Vector2(66, 889)
@@ -1390,6 +1390,7 @@ spawn_y = 73
 foothold_id = 175
 range_left = -1369
 range_right = 649
+respawn_time = 30
 
 [node name="Mob8" parent="Layer3/Life" unique_id=872645282 instance=ExtResource("11_ljrpp")]
 position = Vector2(-399, 81)
@@ -1409,14 +1410,13 @@ range_left = -1369
 range_right = 649
 respawn_time = 180
 
-[node name="Mob10" parent="Layer3/Life" unique_id=2134464304 instance=ExtResource("11_ljrpp")]
-position = Vector2(-174, 70)
-scale = Vector2(-1, 1)
+[node name="Mob10" parent="Layer3/Life" unique_id=2134464304 instance=ExtResource("12_q84wn")]
+position = Vector2(-967, 432)
 spawn_id = 10
-spawn_y = 67
-foothold_id = 182
-range_left = -1369
-range_right = 649
+spawn_y = 414
+foothold_id = 184
+range_left = -1162
+range_right = -618
 
 [node name="Mob11" parent="Layer3/Life" unique_id=2005665932 instance=ExtResource("12_q84wn")]
 position = Vector2(204, 529)
@@ -1494,6 +1494,7 @@ spawn_y = -260
 foothold_id = 196
 range_left = -1178
 range_right = 323
+respawn_time = 30
 
 [node name="Mob20" parent="Layer3/Life" unique_id=1889931251 instance=ExtResource("12_q84wn")]
 position = Vector2(22, 529)
@@ -1510,22 +1511,6 @@ spawn_y = -339
 foothold_id = 201
 range_left = -1178
 range_right = 323
-
-[node name="Mob22" parent="Layer3/Life" unique_id=969064807 instance=ExtResource("12_q84wn")]
-position = Vector2(-862, -319)
-spawn_id = 22
-spawn_y = -340
-foothold_id = 203
-range_left = -1178
-range_right = 323
-
-[node name="Mob23" parent="Layer3/Life" unique_id=778006946 instance=ExtResource("12_q84wn")]
-position = Vector2(-967, 432)
-spawn_id = 23
-spawn_y = 414
-foothold_id = 184
-range_left = -1162
-range_right = -618
 
 [node name="Layer4" type="Node2D" parent="." unique_id=960464368]
 script = ExtResource("8_3khnx")

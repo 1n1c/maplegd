@@ -21,7 +21,7 @@ script = ExtResource("2_chu4p")
 bgm = "Bgm03/Beachway"
 return_map = 10007000
 forced_return = 999999999
-mob_rate = 0.6999999
+mob_rate = 0.79999995
 view_range_edges = 15
 view_range_left = -1992
 view_range_top = -2019
@@ -307,7 +307,7 @@ info = SubResource("Resource_nkjk1")
 map_name = "Scorching Sand"
 street_name = "Hidden Street"
 minimap = SubResource("Resource_450")
-asset_root = "assets_cw"
+asset_root = "res://assets_cw"
 
 [node name="Backgrounds" type="Node2D" parent="." unique_id=1768864699]
 
